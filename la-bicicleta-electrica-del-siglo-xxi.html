@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bicicleta Eléctrica del Siglo XXI — Curso Autodidacta</title>
+  <style>
+    :root {
+      --bg-main: #0a0e1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162238;
+      --border-accent: #1e3a5f;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --font-scale: 1;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #e2e8f0;
+      --border-accent: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: 112px;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Barra superior fija */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(10, 14, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-accent);
+    }
+
+    body.light-theme .top-header {
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .reading-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.15s ease-out;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-mini-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+    }
+
+    /* Barra de pestañas */
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 10px 8px;
+      scrollbar-width: thin;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .tab-nav::-webkit-scrollbar-thumb {
+      background: var(--border-accent);
+      border-radius: 4px;
+    }
+
+    .chip {
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover, .chip:focus-visible {
+      border-color: var(--accent);
+      outline: 2px solid transparent;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Cajón Índice Lateral */
+    #dr {
+      position: fixed;
+      top: 108px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.6);
+    }
+
+    #dr.o {
+      transform: none;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+
+    #dr a:hover, #dr a:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    #dr a.on {
+      background: rgba(0, 212, 255, 0.18);
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Buscador rápido */
+    .search-bar-wrap {
+      max-width: 1100px;
+      margin: 10px auto 0;
+      padding: 0 12px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 6px 10px;
+      align-items: center;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      min-height: 36px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .search-results-panel {
+      margin-top: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px;
+      display: none;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .search-results-panel.visible {
+      display: block;
+    }
+
+    .search-hit {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-accent);
+      font-size: 0.86rem;
+    }
+
+    .search-hit:last-child {
+      border-bottom: none;
+    }
+
+    .search-hit:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Contenedor principal */
+    .main-container {
+      max-width: 1100px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjetas y Tipografía */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-accent);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .alert-box {
+      border-left: 4px solid var(--danger);
+      background: rgba(248, 113, 113, 0.1);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .info-box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .ok-box {
+      border-left: 4px solid var(--ok);
+      background: rgba(52, 211, 153, 0.1);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    /* Tablas responsivas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-accent);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* SVG Hero Container */
+    .svg-stage {
+      width: 100%;
+      max-width: 520px;
+      margin: 14px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-accent);
+      background: radial-gradient(circle at 50% 45%, #112240 0%, #070b14 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border-top: 1px solid var(--border-accent);
+    }
+
+    /* Animaciones SVG internas */
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { opacity: 0.65; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes energyFlow {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-9px); opacity: 1; }
+    }
+
+    .ebike-wheel-spin {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinWheel 4.5s linear infinite;
+    }
+
+    .ebike-wheel-spin-fast {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinWheel 2.4s linear infinite;
+    }
+
+    .ebike-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseCore 2.2s ease-in-out infinite;
+    }
+
+    .ebike-flow-line {
+      stroke-dasharray: 8 8;
+      animation: energyFlow 1.2s linear infinite;
+    }
+
+    .ebike-particle {
+      animation: floatParticle 3s ease-in-out infinite;
+    }
+
+    .svg-paused * {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ebike-wheel-spin,
+      .ebike-wheel-spin-fast,
+      .ebike-pulse,
+      .ebike-flow-line,
+      .ebike-particle {
+        animation: none !important;
+      }
+    }
+
+    /* Acordeón Q&A */
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-accent);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    details.qa-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    details.qa-item summary {
+      padding: 12px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    details.qa-item[open] summary::after {
+      content: "−";
+    }
+
+    .qa-answer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    /* Bloques de Prompts copiables */
+    .prompt-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-pre {
+      background: #060a14;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid #1e3a5f;
+      margin: 8px 0;
+    }
+
+    /* Checklist interactivo */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      margin-bottom: 8px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Enlaces de fuentes */
+    .source-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .source-url-text {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      word-break: break-all;
+      display: block;
+      margin: 6px 0 10px;
+    }
+
+    .source-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Navegación inferior fija de cada pestaña */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-accent);
+      flex-wrap: wrap;
+    }
+
+    /* Botones Flotantes Arrastrables (INICIO y ARRIBA) */
+    .floating-fab {
+      position: fixed;
+      z-index: 50;
+      min-height: 46px;
+      min-width: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .floating-fab:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    #fab-home {
+      bottom: 16px;
+      left: 14px;
+    }
+
+    #fab-top {
+      bottom: 16px;
+      right: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      border-color: #38bdf8;
+    }
+
+    /* Toast de feedback */
+    .toast-banner {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      display: block;
+    }
+
+    /* Créditos destacados */
+    .author-spotlight {
+      text-align: center;
+      padding: 20px 14px;
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.45), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+
+    .author-name-huge {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    /* Estilos específicos de impresión A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+      }
+
+      .top-header,
+      #dr,
+      .search-bar-wrap,
+      .floating-fab,
+      .tab-footer-nav,
+      .qa-toolbar,
+      .source-actions,
+      .btn-copy-prompt,
+      .toast-banner {
+        display: none !important;
+      }
+
+      .tab-section {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 18pt;
+      }
+
+      .card, .source-card, .prompt-card, details.qa-item {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      h1, h2, h3, .author-name-huge {
+        color: #000000 !important;
+      }
+
+      .svg-stage {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .prompt-pre {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PLANTILLA ÚNICA SVG HERO (Se extrae y elimina del DOM al iniciar) -->
+  <template id="ebike-hero-template">
+    <svg viewBox="0 0 400 500" width="100%" height="100%" role="img" aria-label="Ilustración técnica animada de una bicicleta eléctrica del siglo XXI con motor central, batería de ion-litio, sensores y flujos de energía">
+      <defs>
+        <linearGradient id="__GID_BG__" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#071124"/>
+          <stop offset="50%" stop-color="#0f2342"/>
+          <stop offset="100%" stop-color="#081426"/>
+        </linearGradient>
+        <linearGradient id="__GID_ENERGY__" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#34d399"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+        <radialGradient id="__GID_GLOW__" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+          <stop offset="70%" stop-color="#0284c7" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="__GID_NEON__" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo técnico con retícula -->
+      <rect width="400" height="500" fill="url(#__GID_BG__)"/>
+      <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.45">
+        <line x1="0" y1="60" x2="400" y2="60"/>
+        <line x1="0" y1="140" x2="400" y2="140"/>
+        <line x1="0" y1="220" x2="400" y2="220"/>
+        <line x1="0" y1="300" x2="400" y2="300"/>
+        <line x1="0" y1="380" x2="400" y2="380"/>
+        <line x1="0" y1="450" x2="400" y2="450"/>
+        <line x1="60" y1="0" x2="60" y2="500"/>
+        <line x1="140" y1="0" x2="140" y2="500"/>
+        <line x1="200" y1="0" x2="200" y2="500"/>
+        <line x1="260" y1="0" x2="260" y2="500"/>
+        <line x1="340" y1="0" x2="340" y2="500"/>
+      </g>
+
+      <!-- Halo central del sistema -->
+      <circle cx="200" cy="260" r="145" fill="url(#__GID_GLOW__)" class="ebike-pulse"/>
+
+      <!-- Etiquetas de telemetría superior -->
+      <g font-family="monospace" font-size="11" fill="#38bdf8" opacity="0.9">
+        <rect x="20" y="20" width="115" height="28" rx="6" fill="#0f172a" stroke="#1e3a5f"/>
+        <text x="30" y="38">EPAC 250W MAX</text>
+        <rect x="255" y="20" width="125" height="28" rx="6" fill="#0f172a" stroke="#1e3a5f"/>
+        <text x="266" y="38">36V · 504Wh BMS</text>
+      </g>
+
+      <!-- Rueda Trasera (cx=102, cy=325) -->
+      <g class="ebike-wheel-spin">
+        <circle cx="102" cy="325" r="64" fill="none" stroke="#334155" stroke-width="10"/>
+        <circle cx="102" cy="325" r="57" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <g stroke="#64748b" stroke-width="1.3">
+          <line x1="102" y1="268" x2="102" y2="382"/>
+          <line x1="45" y1="325" x2="159" y2="325"/>
+          <line x1="62" y1="285" x2="142" y2="365"/>
+          <line x1="142" y1="285" x2="62" y2="365"/>
+        </g>
+        <!-- Rotor de freno trasero -->
+        <circle cx="102" cy="325" r="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
+      </g>
+      <circle cx="102" cy="325" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+
+      <!-- Rueda Delantera (cx=302, cy=325) -->
+      <g class="ebike-wheel-spin">
+        <circle cx="302" cy="325" r="64" fill="none" stroke="#334155" stroke-width="10"/>
+        <circle cx="302" cy="325" r="57" fill="none" stroke="#34d399" stroke-width="2.5"/>
+        <g stroke="#64748b" stroke-width="1.3">
+          <line x1="302" y1="268" x2="302" y2="382"/>
+          <line x1="245" y1="325" x2="359" y2="325"/>
+          <line x1="262" y1="285" x2="342" y2="365"/>
+          <line x1="342" y1="285" x2="262" y2="365"/>
+        </g>
+        <!-- Rotor de freno delantero -->
+        <circle cx="302" cy="325" r="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
+      </g>
+      <circle cx="302" cy="325" r="10" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+
+      <!-- Cuadro estructural E-Bike -->
+      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Vainas y tirantes traseros -->
+        <polyline points="102,325 186,325 152,226 102,325" stroke="#cbd5e1" stroke-width="6"/>
+        <!-- Tubo de sillín -->
+        <line x1="186" y1="325" x2="146" y2="195" stroke="#e2e8f0" stroke-width="7"/>
+        <!-- Tubo superior -->
+        <line x1="152" y1="226" x2="262" y2="204" stroke="#e2e8f0" stroke-width="7"/>
+        <!-- Tubo diagonal sobredimensionado (alojamiento batería) -->
+        <line x1="186" y1="325" x2="264" y2="215" stroke="#1e293b" stroke-width="18"/>
+        <line x1="186" y1="325" x2="264" y2="215" stroke="#38bdf8" stroke-width="2.5"/>
+        <!-- Pipa de dirección y horquilla -->
+        <line x1="258" y1="188" x2="302" y2="325" stroke="#cbd5e1" stroke-width="7"/>
+        <!-- Manillar y potencia -->
+        <polyline points="258,188 250,174 274,170" stroke="#94a3b8" stroke-width="5"/>
+        <!-- Sillín -->
+        <line x1="130" y1="194" x2="164" y2="194" stroke="#38bdf8" stroke-width="6"/>
+      </g>
+
+      <!-- Módulo Batería Ion-Litio integrada con celdas animadas -->
+      <g transform="translate(212, 268) rotate(-52)">
+        <rect x="-34" y="-7" width="68" height="14" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+        <rect x="-28" y="-4" width="12" height="8" rx="1.5" fill="#34d399" class="ebike-pulse"/>
+        <rect x="-12" y="-4" width="12" height="8" rx="1.5" fill="#34d399" class="ebike-pulse"/>
+        <rect x="4" y="-4" width="12" height="8" rx="1.5" fill="#38bdf8" class="ebike-pulse"/>
+        <rect x="20" y="-4" width="10" height="8" rx="1.5" fill="#38bdf8" class="ebike-pulse"/>
+      </g>
+
+      <!-- Motor Central (Mid-Drive BLDC/PMSM) + Controlador FOC -->
+      <g transform="translate(186, 325)">
+        <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3" filter="url(#__GID_NEON__)"/>
+        <circle cx="0" cy="0" r="15" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" class="ebike-wheel-spin-fast"/>
+        <circle cx="0" cy="0" r="6" fill="#38bdf8"/>
+      </g>
+
+      <!-- Flujos de energía y bus de datos animados -->
+      <path d="M 225 262 L 192 308" stroke="url(#__GID_ENERGY__)" stroke-width="3" fill="none" class="ebike-flow-line" filter="url(#__GID_NEON__)"/>
+      <path d="M 186 325 L 102 325" stroke="#34d399" stroke-width="2.5" fill="none" class="ebike-flow-line"/>
+      <path d="M 254 176 L 262 206 L 195 314" stroke="#818cf8" stroke-width="2" fill="none" class="ebike-flow-line"/>
+
+      <!-- Partículas de electrones / telemetría -->
+      <circle cx="145" cy="145" r="3" fill="#38bdf8" class="ebike-particle"/>
+      <circle cx="285" cy="135" r="2.5" fill="#34d399" class="ebike-particle"/>
+      <circle cx="80" cy="215" r="3" fill="#818cf8" class="ebike-particle"/>
+      <circle cx="330" cy="230" r="2.5" fill="#38bdf8" class="ebike-particle"/>
+
+      <!-- Panel inferior de diagnóstico en tiempo real -->
+      <g transform="translate(20, 412)">
+        <rect width="360" height="68" rx="10" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.5"/>
+        <text x="14" y="22" font-family="monospace" font-size="11" fill="#34d399" font-weight="bold">● SISTEMA VERIFICADO · SIN CÓDIGOS DE ERROR</text>
+        <text x="14" y="40" font-family="monospace" font-size="10" fill="#94a3b8">PAR · CADENCIA · VELOCIDAD · CORTE DE FRENO</text>
+        <text x="14" y="56" font-family="monospace" font-size="10" fill="#38bdf8">NORMA EN 15194 | SEGURIDAD ION-LITIO</text>
+      </g>
+    </svg>
+  </template>
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="top-header">
+    <div class="reading-progress-track">
+      <div class="reading-progress-fill" id="reading-progress"></div>
+    </div>
+    <div class="header-controls">
+      <div class="brand-mini">
+        <!-- Logo tutoriales IA integrado en SVG -->
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-label="Logo IA Tutoriales">
+          <defs>
+            <linearGradient id="logoGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#071124"/>
+          <path d="M32 6 L54 15 V31 C54 45 44 55 32 59 C20 55 10 45 10 31 V15 Z" fill="none" stroke="url(#logoGradTop)" stroke-width="3.5"/>
+          <path d="M30 18 C22 18 18 24 18 31 C18 38 22 44 30 44" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="23" r="2.5" fill="#818cf8"/>
+          <circle cx="44" cy="31" r="2.5" fill="#38bdf8"/>
+          <circle cx="40" cy="39" r="2.5" fill="#818cf8"/>
+          <line x1="34" y1="23" x2="40" y2="23" stroke="#818cf8" stroke-width="1.8"/>
+          <line x1="34" y1="31" x2="44" y2="31" stroke="#38bdf8" stroke-width="1.8"/>
+          <line x1="34" y1="39" x2="40" y2="39" stroke="#818cf8" stroke-width="1.8"/>
+          <polygon points="28,26 37,31 28,36" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-mini-title">E-Bike Siglo XXI</span>
+      </div>
+
+      <div class="utility-group">
+        <button class="icon-btn" id="btn-font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">A-</button>
+        <button class="icon-btn" id="btn-font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+        <button class="icon-btn" id="btn-theme" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">🌓</button>
+        <button class="icon-btn" id="btn-print" aria-label="Imprimir o guardar PDF" title="Imprimir / PDF">🖨️</button>
+      </div>
+    </div>
+
+    <!-- Barra de navegación con botón Índice primero y pestañas temáticas -->
+    <nav class="tab-nav" id="tab-nav" aria-label="Secciones del tutorial">
+      <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+      <button class="chip active" data-tab="0">Inicio</button>
+      <button class="chip" data-tab="1">Arquitectura E-Bike</button>
+      <button class="chip" data-tab="2">Sistema Mecánico</button>
+      <button class="chip" data-tab="3">Sistema Eléctrico</button>
+      <button class="chip" data-tab="4">Taller y Seguridad</button>
+      <button class="chip" data-tab="5">Diagnóstico</button>
+      <button class="chip" data-tab="6">Reparaciones</button>
+      <button class="chip" data-tab="7">Normativa y Calidad</button>
+      <button class="chip" data-tab="8">33 Preguntas (Q&amp;A)</button>
+      <button class="chip" data-tab="9">Errores y Riesgos</button>
+      <button class="chip" data-tab="10">10 Casos Prácticos</button>
+      <button class="chip" data-tab="11">10 Proyectos</button>
+      <button class="chip" data-tab="12">Prompts</button>
+      <button class="chip" data-tab="13">Glosario</button>
+      <button class="chip" data-tab="14">Fuentes</button>
+      <button class="chip" data-tab="15">Créditos</button>
+    </nav>
+  </header>
+
+  <!-- PANEL LATERAL ÍNDICE -->
+  <div id="dr" role="navigation" aria-label="Índice completo del curso"></div>
+
+  <!-- BUSCADOR INTERNO -->
+  <div class="search-bar-wrap">
+    <div class="search-box">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="search-input" placeholder="Buscar en todo el tutorial (ej. BMS, EN 15194, purga, sensor par)..." aria-label="Buscar en el tutorial" />
+      <button class="icon-btn" id="search-clear" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div class="search-results-panel" id="search-results"></div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL DE PESTAÑAS -->
+  <main class="main-container" id="main-content">
+
+    <!-- PESTAÑA 0: INICIO -->
+    <section class="tab-section active" data-t="Inicio">
+      <div class="card">
+        <span class="badge">CURSO AUTODIDACTA · EDICIÓN DICIEMBRE DE 2026</span>
+        <div class="hero-title-row">
+          <!-- Logo integrado en SVG a la izquierda del título principal -->
+          <svg width="52" height="52" viewBox="0 0 64 64" aria-label="Logo IA Tutoriales">
+            <defs>
+              <linearGradient id="logoGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="#071124" stroke="#1e3a5f" stroke-width="2"/>
+            <path d="M32 6 L54 15 V31 C54 45 44 55 32 59 C20 55 10 45 10 31 V15 Z" fill="none" stroke="url(#logoGradHero)" stroke-width="3.5"/>
+            <path d="M30 18 C22 18 18 24 18 31 C18 38 22 44 30 44" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="23" r="2.5" fill="#818cf8"/>
+            <circle cx="44" cy="31" r="2.5" fill="#38bdf8"/>
+            <circle cx="40" cy="39" r="2.5" fill="#818cf8"/>
+            <line x1="34" y1="23" x2="40" y2="23" stroke="#818cf8" stroke-width="1.8"/>
+            <line x1="34" y1="31" x2="44" y2="31" stroke="#38bdf8" stroke-width="1.8"/>
+            <line x1="34" y1="39" x2="40" y2="39" stroke="#818cf8" stroke-width="1.8"/>
+            <polygon points="28,26 37,31 28,36" fill="#38bdf8"/>
+          </svg>
+          <h1>La Bicicleta Eléctrica del Siglo XXI by Rubén Sbarsky</h1>
+        </div>
+        <p><strong>Curso autodidacta de mantenimiento, diagnóstico y reparación</strong> · Material de formación técnica preparado para Rubén Sbarsky (Edición: diciembre de 2026).</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;">
+          <button class="btn-secondary" id="ix">☰ Ver índice</button>
+          <button class="btn-secondary" id="btn-toggle-anim">⏯ Pausar / Reanudar animación</button>
+        </div>
+
+        <!-- Contenedor SVG Animado Instancia 1 -->
+        <div class="svg-stage">
+          <div id="svg-mount-home"></div>
+          <div class="svg-caption">Esquema dinámico EPAC: integración electromecánica, flujo de energía ion-litio y control de asistencia.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cómo utilizar este tutorial</h2>
+        <p>Este manual está pensado para aprender de forma autónoma. Avanza en orden: primero comprende el conjunto, después estudia los sistemas mecánicos, luego los eléctricos y finalmente practica inspección, mantenimiento y diagnóstico.</p>
+        <div class="info-box">
+          <strong>Regla de oro del taller:</strong> Cada bicicleta eléctrica es una combinación de una bicicleta convencional y un sistema de asistencia eléctrica. La arquitectura, los conectores, los pares de apriete, los procedimientos de diagnóstico y las piezas compatibles cambian según la marca y el modelo. Por eso, este manual enseña principios generales: <strong>el manual técnico del fabricante siempre prevalece</strong> para operaciones específicas.
+        </div>
+
+        <h3>Objetivos de aprendizaje</h3>
+        <p>Al terminar, el alumno debería poder:</p>
+        <ol>
+          <li>Identificar las partes mecánicas y eléctricas de una e-bike y explicar su función.</li>
+          <li>Comprender cómo se genera, almacena, controla y entrega la asistencia eléctrica.</li>
+          <li>Realizar una inspección de seguridad y un mantenimiento preventivo.</li>
+          <li>Reconocer desgaste y averías habituales en frenos, transmisión, ruedas, motor, batería y cableado.</li>
+          <li>Utilizar herramientas básicas y un multímetro con criterio.</li>
+          <li>Diferenciar una intervención de mantenimiento ordinario de una reparación que exige formación, herramientas o autorización especializada.</li>
+          <li>Documentar una intervención y verificar la bicicleta antes de devolverla al usuario.</li>
+        </ol>
+
+        <h3>Seguridad: límites del trabajo autodidacta</h3>
+        <div class="alert-box">
+          <p><strong>Peligro eléctrico y térmico en baterías de ion-litio:</strong> Una batería de ion-litio puede entregar corrientes muy elevadas y almacenar energía suficiente para provocar quemaduras, incendio o daños graves. No abras una batería, no puentes su BMS, no sueldes celdas, no sustituyas fusibles por otros de mayor intensidad ni improvises cargadores. Una batería hinchada, golpeada, perforada, mojada internamente, con olor extraño, calentamiento anormal, humo o siseo debe retirarse del servicio y aislarse de materiales combustibles siguiendo el protocolo local de emergencias.</p>
+          <p><strong>Aislamiento antes de intervenir:</strong> No trabajes en el sistema eléctrico con la batería conectada. Apaga la bicicleta, retira la batería cuando el diseño lo permita y espera el tiempo indicado por el fabricante. No midas resistencia o continuidad en un circuito energizado. Evita cortocircuitar terminales con puntas de prueba o herramientas metálicas.</p>
+          <p style="margin-bottom:0;"><strong>Seguridad estructural:</strong> Los frenos, la dirección, las ruedas y el cuadro son elementos de seguridad. Si detectas grietas, holguras estructurales, frenos sin eficacia o dirección bloqueada, no entregues ni permitas utilizar la bicicleta hasta resolverlo.</p>
+        </div>
+
+        <div class="tab-footer-nav">
+          <span></span>
+          <button class="btn-primary" data-goto="1">Siguiente: Arquitectura E-Bike →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 1: ARQUITECTURA E-BIKE -->
+    <section class="tab-section" data-t="Arquitectura E-Bike">
+      <div class="card">
+        <span class="badge">PARTE I · CONOCER LA BICICLETA ELÉCTRICA</span>
+        <h2>1. Qué es una bicicleta eléctrica</h2>
+        <p><strong>Qué es:</strong> Una bicicleta eléctrica de pedaleo asistido —habitualmente denominada <em>pedelec</em> o EPAC— incorpora un motor eléctrico que ayuda al ciclista mientras pedalea. El motor no sustituye la función humana: añade par a la transmisión o a la rueda para facilitar el desplazamiento.</p>
+        <p><strong>Marco técnico europeo (EN 15194):</strong> En la configuración EPAC habitual en la Unión Europea, la asistencia está vinculada al pedaleo, la potencia nominal continua máxima del motor es de <strong>250 W</strong> y la asistencia se reduce progresivamente y se interrumpe antes o al alcanzar <strong>25 km/h</strong>; también debe cesar cuando el ciclista deja de pedalear. La norma técnica de referencia es <strong>EN 15194</strong>, en su edición aplicable. La clasificación legal concreta debe comprobarse para cada vehículo y jurisdicción: una bicicleta con acelerador que propulse sin pedalear, mayor potencia o asistencia por encima del límite puede pertenecer a otra categoría y tener obligaciones distintas.</p>
+        <div class="info-box">
+          <strong>Distinción fundamental:</strong> No confundas <strong>potencia nominal</strong> con <strong>potencia máxima de pico</strong>. La primera es una magnitud reglamentaria y de diseño; la segunda puede ser superior durante intervalos limitados. Tampoco confundas <strong>vatios (W)</strong>, que expresan potencia, con <strong>vatios-hora (Wh)</strong>, que expresan energía almacenada.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Arquitectura general: dos bicicletas en una</h2>
+        <p>La e-bike tiene dos grandes subsistemas interdependientes:</p>
+        <ul>
+          <li><strong>Subsistema mecánico:</strong> cuadro, horquilla, ruedas, neumáticos, dirección, transmisión, pedales, bielas, frenos, suspensión y componentes de contacto.</li>
+          <li><strong>Subsistema eléctrico-electrónico:</strong> batería, BMS, controlador, motor, sensores, cableado, conectores, unidad de mando, pantalla, cargador y, según el modelo, luces, comunicaciones y software.</li>
+        </ul>
+        <p>Ambos subsistemas se afectan mutuamente. El peso y el par adicional aumentan las cargas sobre cadena, piñones, frenos, radios y neumáticos. Una transmisión desgastada puede hacer que el motor trabaje con golpes o pérdidas de eficiencia. Un sensor mal alineado puede impedir la asistencia aunque la batería esté cargada.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Tipos de bicicleta eléctrica</h2>
+        <h3>3.1 Según la ubicación del motor</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ubicación</th>
+                <th>Funcionamiento y ventajas</th>
+                <th>Implicaciones de mantenimiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Motor central o mid-drive</strong></td>
+                <td>Instalado en la zona del pedalier. Entrega el par a través de la cadena y los engranajes. Aprovecha las relaciones del cambio para subir pendientes con eficiencia.</td>
+                <td>Somete a cadena, plato y cassette a esfuerzos importantes. Requiere herramientas específicas de pedalier y pares de apriete exactos.</td>
+              </tr>
+              <tr>
+                <td><strong>Motor en buje delantero</strong></td>
+                <td>Alojado en el centro de la rueda delantera. Relativamente sencillo y no carga la transmisión con el par del motor.</td>
+                <td>Modifica el comportamiento de la dirección y la distribución de peso. Requiere revisar arandelas antirrotación en punteras de horquilla.</td>
+              </tr>
+              <tr>
+                <td><strong>Motor en buje trasero</strong></td>
+                <td>Integrado en el centro de la rueda trasera. Transmite fuerza directamente a esa rueda evitando que el par eléctrico pase por la cadena.</td>
+                <td>Complica el desmontaje de la rueda por el cable del motor; exige atención a conectores, arandelas antirrotación y fijaciones.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.2 Según el tipo de motor de buje</h3>
+        <ul>
+          <li><strong>Con engranajes reductores:</strong> utiliza engranajes planetarios internos para reducir la velocidad del rotor y aumentar el par en la rueda. Puede incorporar rueda libre interna. Es compacto y suele ofrecer buen par a baja velocidad.</li>
+          <li><strong>Direct drive:</strong> el rotor está unido directamente al buje, sin reducción mecánica. Tiene menos piezas móviles internas, pero suele ser más grande y pesado. Puede ofrecer frenado regenerativo en sistemas diseñados para ello; no debe suponerse que cualquier motor lo permite.</li>
+        </ul>
+
+        <h3>3.3 Según el uso</h3>
+        <ul>
+          <li><strong>Urbana y trekking:</strong> comodidad, autonomía, guardabarros, portaequipajes y luces.</li>
+          <li><strong>MTB eléctrica:</strong> suspensión, neumáticos adherentes, frenos potentes y protección frente a impactos.</li>
+          <li><strong>Carga o <em>cargo</em>:</strong> estructura reforzada, mayor capacidad de carga y exigencia especial para frenos, ruedas y cuadro.</li>
+          <li><strong>Plegable:</strong> articulaciones y cierres que requieren inspección frecuente.</li>
+          <li><strong>Carretera o gravel:</strong> menor peso, geometría específica y componentes adaptados a superficies rápidas o mixtas.</li>
+        </ul>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="0">← Anterior: Inicio</button>
+          <button class="btn-primary" data-goto="2">Siguiente: Sistema Mecánico →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: SISTEMA MECÁNICO -->
+    <section class="tab-section" data-t="Sistema Mecánico">
+      <div class="card">
+        <span class="badge">PARTE II · SISTEMA MECÁNICO: COMPONENTES Y FUNCIONES</span>
+        <h2>4. Cuadro, horquilla y dirección</h2>
+
+        <h3>Cuadro</h3>
+        <p>Es la estructura principal que une dirección, pedalier, sillín y ruedas. Soporta el peso del ciclista, la batería, el motor y la carga dinámica de baches y frenadas. Puede ser de aluminio, acero, carbono u otros materiales.</p>
+        <p>En una e-bike el cuadro puede incorporar: alojamiento interno de batería; soportes del motor central; guías y pasacables; puntos de anclaje para portaequipajes, guardabarros y pata de cabra; y refuerzos locales para soportar cargas adicionales.</p>
+        <p><strong>Mantenimiento:</strong> limpiar y revisar visualmente soldaduras, uniones, zonas de anclaje del motor, soporte de batería, bisagras de plegado y puntos donde el cable roza. Buscar fisuras, deformaciones, corrosión, pintura levantada o marcas de impacto. <strong>No reparar una fisura estructural con pegamento o soldadura improvisada.</strong></p>
+
+        <h3>Horquilla</h3>
+        <p>Sujeta la rueda delantera y permite dirigir. Puede ser rígida o de suspensión. Una horquilla de suspensión contiene muelle, elastómero o cámara de aire y un sistema hidráulico o mecánico de amortiguación.</p>
+        <p><strong>Mantenimiento:</strong> comprobar holgura, daños, retenes, fugas, presión y funcionamiento según el fabricante. No sujetar una horquilla por las barras con mordazas. No desmontar cartuchos presurizados sin formación.</p>
+
+        <h3>Dirección</h3>
+        <p>Conjunto de rodamientos, cazoletas, separadores, potencia y manillar que permite girar la horquilla dentro del tubo de dirección.</p>
+        <p><strong>Síntomas de problemas:</strong> golpeteo al frenar, juego longitudinal, giro áspero, puntos duros o crujidos. Para comprobar holgura, accionar el freno delantero y balancear suavemente la bicicleta; localizar si el movimiento procede de la dirección, la pinza o la horquilla. Ajustar precarga y tornillos siguiendo el sistema concreto: una dirección demasiado apretada puede impedir el giro libre y dañar rodamientos.</p>
+      </div>
+
+      <div class="card">
+        <h2>5. Ruedas y neumáticos</h2>
+        <ul>
+          <li><strong>Llanta:</strong> Aro que sostiene el neumático y recibe la tensión de los radios (compatible con cámara, tubeless o ambos). Revisar golpes, grietas, desgaste de pista de frenado en frenos de zapata y daños en el asiento del talón.</li>
+          <li><strong>Radios y cabecillas:</strong> Unen el buje con la llanta y trabajan principalmente a tracción. Una rueda con radios flojos puede descentrarse y romper radios sucesivos. Una tensión excesiva o desigual también puede dañar la llanta. El centrado profesional requiere llave de radios, soporte de centrado y criterio sobre tensión; no consiste simplemente en apretar el radio que parece flojo.</li>
+          <li><strong>Buje:</strong> Aloja eje y rodamientos. En la rueda motriz contiene el motor eléctrico. Revisar giro suave, holgura lateral, ruidos y fijación. En motores de buje, no tirar del cable ni girar el eje sujetándolo por el cable.</li>
+          <li><strong>Eje y sistema de fijación:</strong> Cierre rápido, eje pasante o tuercas. En motores de buje existen arandelas antirrotación y brazos de reacción que deben instalarse en la orientación exacta indicada por el fabricante para evitar que el eje gire dentro de las punteras.</li>
+          <li><strong>Neumático:</strong> Proporciona agarre, amortiguación y resistencia a la rodadura. Buscar cortes, bultos, grietas, objetos incrustados, desgaste irregular y talón mal asentado. Inflar dentro del rango indicado en el flanco o por el fabricante de la bicicleta/llanta, respetando siempre el límite más restrictivo.</li>
+          <li><strong>Cámara, válvula y sistema tubeless:</strong> Válvulas Presta y Schrader. En tubeless (cinta, válvula y líquido sellante), revisar pérdida de presión, renovar sellante conforme a su fabricante y limpiar válvula. El sellante no repara cortes grandes ni daños estructurales.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>6. Transmisión: cómo llega la fuerza a la rueda</h2>
+        <ul>
+          <li><strong>Pedales:</strong> Sus rodamientos deben girar sin holgura excesiva ni aspereza. El pedal izquierdo suele tener rosca inversa; forzarlo en el sentido incorrecto daña la biela.</li>
+          <li><strong>Bielas y eje de pedalier:</strong> En motores centrales, el conjunto motor integra o rodea el sistema de pedalier con procedimientos específicos. Utilizar siempre el par de apriete indicado.</li>
+          <li><strong>Plato:</strong> Engranaje delantero; en motor central suele ser específico con dentado estrecho-ancho o montaje propio.</li>
+          <li><strong>Cadena:</strong> Formada por placas, pasadores y rodillos. El desgaste aumenta el paso efectivo y acelera el desgaste de dientes. Medir con medidor compatible y sustituir a tiempo. Limpiar con producto adecuado, secar y lubricar cada articulación (seco, húmedo o cera) retirando el sobrante exterior.</li>
+          <li><strong>Cassette y piñón:</strong> Los dientes desgastados presentan perfiles deformados y provocan saltos bajo carga.</li>
+          <li><strong>Cambio trasero y desviador:</strong> La patilla del cambio conecta el cambio al cuadro y está diseñada como punto fusible reemplazable ante impactos. Una patilla doblada produce cambios imprecisos y requiere herramienta de alineación, no compensación con tensión de cable.</li>
+          <li><strong>Manetas y cables:</strong> Accionan cable mecánico o señal electrónica (con batería y actuadores propios).</li>
+          <li><strong>Correa y transmisión interna:</strong> La correa dentada no se lubrica con aceite de cadena; requiere tensión y alineación correctas.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>7, 8 y 9. Frenos, puntos de contacto y suspensión</h2>
+        <h3>7. Frenos: el sistema de seguridad prioritario</h3>
+        <p>El peso y la velocidad de una e-bike hacen crítica la eficacia de frenado:</p>
+        <ul>
+          <li><strong>Freno de disco hidráulico:</strong> Compuesto por <em>Maneta</em> (transforma fuerza de la mano en presión hidráulica), <em>Latiguillo</em>, <em>Pinza</em> (con pistones), <em>Pastillas</em>, <em>Disco o rotor</em> y <em>Adaptador/tornillería</em>. Medir desgaste de pastillas y disco según límites del fabricante. No tocar superficies de fricción con dedos grasientos.</li>
+          <li><strong>Purga hidráulica:</strong> Elimina aire del circuito y renueva fluido. Se requiere kit compatible, fluido exacto (<strong>aceite mineral o DOT según sistema — nunca mezclar fluidos</strong>, el DOT daña acabados y no es intercambiable con aceite mineral).</li>
+          <li><strong>Freno de disco mecánico y de llanta:</strong> Revisar cables deshilachados, fundas dañadas, centrado de pinza o estado de zapatas y pista de frenado.</li>
+          <li><strong>Sensor de corte de asistencia:</strong> Interrumpe el motor al frenar (integrado en maneta o magnético). Si queda activado, el motor no asiste; si falla en cortar, existe riesgo de seguridad. <strong>No anularlo.</strong></li>
+        </ul>
+
+        <h3>8 y 9. Sillín, tija, manillar y elementos auxiliares</h3>
+        <p>Revisar fisuras, marcas de inserción mínima y apriete. En cuadros de carbono, usar llave dinamométrica y pasta de montaje específica. En e-bikes de carga, comprobar anclajes, amortiguador trasero, luces, guardabarros, portaequipajes y límites de carga de la pata de cabra.</p>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="1">← Anterior: Arquitectura E-Bike</button>
+          <button class="btn-primary" data-goto="3">Siguiente: Sistema Eléctrico →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: SISTEMA ELÉCTRICO -->
+    <section class="tab-section" data-t="Sistema Eléctrico">
+      <div class="card">
+        <span class="badge">PARTE III · SISTEMA ELÉCTRICO Y ELECTRÓNICO</span>
+        <h2>10. Conceptos eléctricos esenciales</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Magnitud / Concepto</th>
+                <th>Definición y aplicación en E-Bikes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Voltio (V)</strong></td>
+                <td>Diferencia de potencial eléctrico (tensión nominal habitual: 36 V o 48 V).</td>
+              </tr>
+              <tr>
+                <td><strong>Amperio (A)</strong></td>
+                <td>Intensidad de corriente eléctrica que circula por el circuito.</td>
+              </tr>
+              <tr>
+                <td><strong>Vatio (W)</strong></td>
+                <td>Potencia instantánea. En corriente continua: P = V × I.</td>
+              </tr>
+              <tr>
+                <td><strong>Vatio-hora (Wh)</strong></td>
+                <td>Energía almacenada. Ejemplo: 36 V × 14 Ah ≈ 504 Wh.</td>
+              </tr>
+              <tr>
+                <td><strong>Amperio-hora (Ah)</strong></td>
+                <td>Capacidad de carga eléctrica. Para comparar energía se multiplica por el voltaje.</td>
+              </tr>
+              <tr>
+                <td><strong>Resistencia (Ω) y Continuidad</strong></td>
+                <td>Oposición al paso de corriente / existencia de camino conductor.</td>
+              </tr>
+              <tr>
+                <td><strong>Polaridad</strong></td>
+                <td>Orientación positiva (+) y negativa (−) de una conexión de corriente continua.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>11 y 12. Batería de ion-litio y cargador</h2>
+        <p><strong>Batería de ion-litio:</strong> Formada por celdas electroquímicas conectadas en serie (aumenta voltaje) y paralelo (aumenta capacidad/corriente), carcasa protectora, terminales y el <strong>BMS (Battery Management System)</strong>.</p>
+        <ul>
+          <li><strong>Funciones del BMS:</strong> Supervisa tensión de grupos de celdas, corriente y temperatura; impide sobrecarga y sobredescarga; limita corriente excesiva; equilibra celdas y registra fallos. <em>El BMS no convierte una batería dañada en segura ni debe puentearse jamás.</em></li>
+          <li><strong>Envejecimiento y autonomía:</strong> La capacidad disminuye con ciclos, calor y almacenamiento extremo; el frío reduce temporalmente energía y potencia. La autonomía depende de masa total, desnivel, presión de neumáticos, viento, temperatura, modo de asistencia, cadencia y superficie.</li>
+          <li><strong>Cargador:</strong> Convierte CA de red en CC controlada. Debe coincidir en química, tensión nominal, perfil y conector. Que la clavija encaje no garantiza compatibilidad.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>13 y 14. Motor eléctrico y controlador</h2>
+        <p><strong>Motor eléctrico (BLDC / PMSM):</strong> Síncrono de imanes permanentes sin escobillas. Sus elementos internos típicos son: <em>Estator</em> (bobinados fijos), <em>Rotor</em> (imanes permanentes), <em>Eje y rodamientos</em>, <em>Sensores Hall</em> de posición, <em>Reductor planetario</em> (en motores de buje con engranajes), <em>Embrague o rueda libre</em>, <em>Sensor de temperatura</em> y <em>Carcasa/juntas</em>.</p>
+        <p>En <strong>motor central</strong>, conviene reducir ligeramente la presión sobre los pedales al cambiar de marcha para evitar golpes en la transmisión. No abrir motores sellados sin documentación y útiles específicos.</p>
+        <p><strong>Controlador o unidad de control:</strong> Electrónica de potencia (transistores MOSFET) que interpreta sensores, conmuta fases del motor (a menudo mediante control orientado al campo <strong>FOC</strong> para suavidad y eficiencia), limita corriente/temperatura y gestiona cortes de freno y velocidad. No sustituirlo sin verificar antes batería, sensores y cableado.</p>
+      </div>
+
+      <div class="card">
+        <h2>15, 16, 17 y 18. Sensores, pantalla, cableado y luces</h2>
+        <ul>
+          <li><strong>Sensor de cadencia:</strong> Detecta giro de bielas (disco magnético + sensor Hall). Informa de que el ciclista pedalea, sin medir fuerza.</li>
+          <li><strong>Sensor de par:</strong> Mide el esfuerzo aplicado mediante deformación elástica y galgas extensométricas, modulando la asistencia proporcionalmente a la fuerza.</li>
+          <li><strong>Sensor de velocidad:</strong> Imán en rueda y sensor (o interno al motor) para calcular velocidad y ejecutar el corte a 25 km/h.</li>
+          <li><strong>Sensores de freno y térmicos:</strong> Cortan asistencia al frenar y protegen frente a sobrecalentamiento.</li>
+          <li><strong>Pantalla, unidad de mando y bus de comunicación:</strong> Protocolos propietarios; conectores físicamente iguales pueden tener señales incompatibles. Las actualizaciones de <strong>firmware</strong> deben hacerse por vía oficial, con batería suficiente y sin interrupciones.</li>
+          <li><strong>Cableado y conectores:</strong> Desconectar sujetando el cuerpo del conector, nunca tirando del cable. No empalmar cables de potencia con cinta aislante como reparación definitiva.</li>
+          <li><strong>Luces y accesorios:</strong> Alimentados mediante convertidor DC-DC desde la batería principal o batería propia. No tomar corriente de cables desconocidos.</li>
+        </ul>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="2">← Anterior: Sistema Mecánico</button>
+          <button class="btn-primary" data-goto="4">Siguiente: Taller y Seguridad →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: TALLER Y SEGURIDAD -->
+    <section class="tab-section" data-t="Taller y Seguridad">
+      <div class="card">
+        <span class="badge">PARTES IV Y V · HERRAMIENTAS Y MANTENIMIENTO PREVENTIVO</span>
+        <h2>19 y 20. Herramientas mecánicas, eléctricas y multímetro</h2>
+        <ul>
+          <li><strong>Equipo mecánico básico:</strong> Llaves Allen métricas, llaves Torx, destornilladores, llaves de pedal y útiles de biela, tronchacadenas y eslabón rápido, medidor de desgaste de cadena, desmontables y bomba con manómetro, llave dinamométrica, llave de radios, calibre, soporte de reparación, cepillos/paños, lubricante/limpiador, extractor de cassette y látigo de cadena, kit de purga específico.</li>
+          <li><strong>Equipo eléctrico y diagnóstico:</strong> Multímetro digital de calidad con puntas protegidas, equipo de diagnóstico oficial de marca, manuales y tablas de códigos de error, guantes y gafas de protección, zona ventilada libre de combustibles.</li>
+        </ul>
+        <div class="info-box">
+          <strong>Uso elemental del multímetro:</strong>
+          <ul style="margin-bottom:0;">
+            <li><strong>Tensión continua (V DC):</strong> Se mide en paralelo con puntas en bornes correctos.</li>
+            <li><strong>Resistencia (Ω) y Continuidad:</strong> Siempre con el circuito desenergizado y aislado.</li>
+            <li><strong>Corriente:</strong> Conexión en serie o pinza amperimétrica. <strong>Nunca conectar en modo amperímetro directamente entre polos de una batería (provocaría cortocircuito).</strong></li>
+            <li>No perforar aislamientos ni medir conectores a ciegas sin conocer el pinout.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>21, 22 y 23. Recepción, inspección A-B-C-D-E y limpieza</h2>
+        <h3>Recepción en taller (8 pasos)</h3>
+        <ol>
+          <li>Registrar marca, modelo, número de serie y kilometraje.</li>
+          <li>Preguntar por síntomas, cuándo aparecen, golpes, lavado y reparaciones previas.</li>
+          <li>Fotografiar daños visibles y accesorios recibidos.</li>
+          <li>Apagar la bicicleta y retirar la batería si el fabricante lo permite.</li>
+          <li>Comprobar zona limpia, iluminada y estable.</li>
+          <li>Proteger cuadro y componentes.</li>
+          <li>Consultar manual, pares de apriete y límites de desgaste.</li>
+          <li>No iniciar una reparación sin herramienta, recambio o información adecuada.</li>
+        </ol>
+
+        <h3>Inspección rápida A-B-C-D-E antes de cada salida</h3>
+        <ul>
+          <li><strong>A — Aire:</strong> presión, cortes, bultos y estado de neumáticos.</li>
+          <li><strong>B — Brakes (frenos):</strong> tacto, potencia, pastillas, disco y ausencia de fugas.</li>
+          <li><strong>C — Cadena y controles:</strong> lubricación, desgaste, cambios, manetas y mandos.</li>
+          <li><strong>D — Dirección y ruedas:</strong> holguras, fijaciones, radios y giro.</li>
+          <li><strong>E — Electricidad:</strong> batería bien fijada, conectores visibles, pantalla y asistencia sin avisos anormales.</li>
+        </ul>
+
+        <h3>Limpieza después de circular</h3>
+        <p>Retirar barro con agua suave, paño o cepillo. <strong>No utilizar vapor ni hidrolimpiadora a presión</strong> (fuerza entrada de agua en rodamientos, motor, pantalla y conectores). Secar cadena y contactos exteriores y lubricar cuando corresponda.</p>
+      </div>
+
+      <div class="card">
+        <h2>24 y 25. Plan de mantenimiento y cuidado de batería</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frecuencia orientativa</th>
+                <th>Trabajo recomendado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Antes de cada uso</td>
+                <td>Neumáticos, frenos, dirección, ruedas, batería fijada y mandos</td>
+              </tr>
+              <tr>
+                <td>Tras uso con lluvia/barro</td>
+                <td>Limpieza suave, secado, cadena y revisión de frenos</td>
+              </tr>
+              <tr>
+                <td>Cada pocas salidas</td>
+                <td>Desgaste de cadena, pastillas, presión, radios y tornillería visible</td>
+              </tr>
+              <tr>
+                <td>Mensual o según uso</td>
+                <td>Revisión completa de transmisión, holguras, neumáticos y conectores visibles</td>
+              </tr>
+              <tr>
+                <td>Según manual/kilometraje</td>
+                <td>Servicio de horquilla, amortiguador, frenos, rodamientos y diagnóstico electrónico</td>
+              </tr>
+              <tr>
+                <td>Anual o según fabricante</td>
+                <td>Inspección integral profesional y actualización/diagnóstico cuando proceda</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Seguridad de carga y almacenamiento:</strong> Cargar con cargador aprobado en ambiente seco y ventilado, lejos de camas, sofás, papel o disolventes. Si una batería emite humo, sisea, se hincha o se calienta rápidamente, no la manipules ni la transportes por interiores: aléjate, evita inhalar vapores y llama a emergencias.</p>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="3">← Anterior: Sistema Eléctrico</button>
+          <button class="btn-primary" data-goto="5">Siguiente: Diagnóstico →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: DIAGNÓSTICO -->
+    <section class="tab-section" data-t="Diagnóstico">
+      <div class="card">
+        <span class="badge">PARTE VI · DIAGNÓSTICO SISTEMÁTICO DE AVERÍAS</span>
+        <h2>26. Método sistemático: observar, aislar, comprobar, verificar</h2>
+        <p>No cambies piezas por intuición. Sigue esta secuencia de 9 pasos:</p>
+        <ol>
+          <li><strong>Confirmar el síntoma:</strong> ¿no enciende, no asiste, corta, hace ruido, muestra error o pierde autonomía?</li>
+          <li><strong>Reproducir de forma segura:</strong> comprobar cuándo ocurre sin someter el sistema a una prueba peligrosa.</li>
+          <li><strong>Inspección visual:</strong> daños, conectores, batería, sensor, cableado y fijaciones.</li>
+          <li><strong>Comprobaciones simples:</strong> carga, encendido, modo, frenos, imán de velocidad y conexiones accesibles.</li>
+          <li><strong>Leer código de error:</strong> registrar el código exacto y consultar documentación de marca.</li>
+          <li><strong>Aislar subsistemas:</strong> batería, mando, sensores, controlador, motor y cableado, solo con procedimientos aprobados.</li>
+          <li><strong>Reparar con recambio compatible.</strong></li>
+          <li><strong>Verificar:</strong> prueba funcional, frenos, dirección, fijaciones y ausencia de errores.</li>
+          <li><strong>Documentar:</strong> causa, trabajo, piezas, mediciones y recomendaciones.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>27 a 33. Guía rápida por síntoma</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Síntoma</th>
+                <th>Causas frecuentes</th>
+                <th>Acción segura recomendada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>27. No enciende</strong></td>
+                <td>Batería descargada o mal asentada, contacto defectuoso, fusible/BMS bloqueado, botón o cable de mando dañado.</td>
+                <td>Verificar colocación/cierre, carga, limpiar contactos según fabricante, comprobar secuencia de encendido y errores. No abrir ni puentear batería.</td>
+              </tr>
+              <tr>
+                <td><strong>28. Enciende pero no asiste</strong></td>
+                <td>Modo en cero, sensor de cadencia/par sin señal, imán de velocidad desplazado, sensor de freno activado, conector flojo.</td>
+                <td>Revisar modo, imán de rueda, manetas de freno y conectores externos. Consultar código de error. No anular sensor de freno.</td>
+              </tr>
+              <tr>
+                <td><strong>29. Asistencia intermitente</strong></td>
+                <td>Conector flojo, cable que se tira al girar manillar/suspensión, sensor desalineado, protección térmica.</td>
+                <td>Observar en qué maniobra ocurre sin forzar fallos con olor o chispas. Revisar guiado de cables.</td>
+              </tr>
+              <tr>
+                <td><strong>30. Autonomía reducida</strong></td>
+                <td>Presión baja, frenos rozando, frío, desnivel, modo alto, batería envejecida o celdas desequilibradas.</td>
+                <td>Descartar primero arrastre mecánico (giro libre de ruedas y presión) y evaluar salud real con herramienta oficial.</td>
+              </tr>
+              <tr>
+                <td><strong>31. Ruidos anormales</strong></td>
+                <td>Chasquido (pedales/bielas/tornillos motor), golpe (cambio bajo carga), zumbido (rodamientos/engranajes), roce periódico (disco/rueda).</td>
+                <td>Localizar origen antes de desmontar. No circular si hay holgura estructural o pérdida de frenada.</td>
+              </tr>
+              <tr>
+                <td><strong>32. Problemas de frenos</strong></td>
+                <td>Maneta esponjosa (aire), recorrido largo (desgaste/fuga), chirrido (contaminación), roce (pinza/disco alabeado).</td>
+                <td>Descontaminar o sustituir pastillas/disco, centrar pinza o purgar con fluido exacto. No entregar sin frenada óptima.</td>
+              </tr>
+              <tr>
+                <td><strong>33. Fallos de transmisión</strong></td>
+                <td>Saltos de cadena bajo carga por desgaste de cadena/cassette, cambio desajustado o patilla doblada.</td>
+                <td>Medir cadena antes de cambiar cassette, alinear patilla con útil específico y ajustar límites H/L.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="4">← Anterior: Taller y Seguridad</button>
+          <button class="btn-primary" data-goto="6">Siguiente: Reparaciones →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 6: REPARACIONES -->
+    <section class="tab-section" data-t="Reparaciones">
+      <div class="card">
+        <span class="badge">PARTE VII · REPARACIONES Y PROCEDIMIENTOS BÁSICOS</span>
+        <h2>34. Sustitución de cámara o reparación de pinchazo</h2>
+        <ol>
+          <li>Apagar la e-bike y retirar la batería si procede.</li>
+          <li>Desactivar el sistema y colocar la bicicleta estable.</li>
+          <li>Si la rueda es motriz, consultar el procedimiento específico para desconectar el motor.</li>
+          <li>Desmontar rueda respetando freno, eje, arandelas y cable.</li>
+          <li>Desinflar por completo y desmontar un lado del neumático con desmontables adecuados.</li>
+          <li>Extraer cámara, localizar el pinchazo y revisar el interior del neumático.</li>
+          <li>Comprobar cinta de llanta, válvula y posibles objetos punzantes.</li>
+          <li>Reparar la cámara con parche compatible o sustituirla.</li>
+          <li>Montar sin pellizcar la cámara y asentar el talón.</li>
+          <li>Inflar gradualmente comprobando asiento uniforme del neumático.</li>
+          <li>Montar la rueda con el par y orientación correctos.</li>
+          <li>Comprobar freno, giro, sensor de velocidad y cable del motor antes de circular.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>35 y 36. Sustitución de cadena y pastillas de freno</h2>
+        <h3>35. Sustitución de cadena</h3>
+        <ol>
+          <li>Identificar número de velocidades y cadena compatible (reforzada si requiere motor central).</li>
+          <li>Medir desgaste.</li>
+          <li>Colocar transmisión en posición que facilite el trabajo.</li>
+          <li>Retirar cadena con tronchacadenas o eslabón rápido específico.</li>
+          <li>Limpiar y revisar plato, cassette y roldanas.</li>
+          <li>Pasar cadena nueva por el recorrido correcto del cambio.</li>
+          <li>Ajustar longitud según fabricante de transmisión y bicicleta.</li>
+          <li>Cerrar con eslabón o pasador autorizado.</li>
+          <li>Comprobar articulación del eslabón y cambios en todas las marchas.</li>
+          <li>Lubricar y retirar exceso.</li>
+        </ol>
+
+        <h3>36. Sustitución de pastillas de freno: principios generales</h3>
+        <ol>
+          <li>Identificar modelo de pinza y pastilla exacta.</li>
+          <li>Evitar accionar la maneta con las pastillas retiradas (usar separador).</li>
+          <li>Retirar rueda y pastillas según manual.</li>
+          <li>Comprobar pistones, disco y ausencia de fugas.</li>
+          <li>Limpiar con producto aprobado.</li>
+          <li>Instalar pastillas compatibles y muelle/pasador correctamente.</li>
+          <li>Montar rueda y centrar pinza si corresponde.</li>
+          <li>Accionar la maneta hasta recuperar tacto firme.</li>
+          <li>Realizar asentamiento (rodaje) de pastillas en zona segura según fabricante.</li>
+          <li>Verificar frenada antes de uso normal.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>37 y 38. Rueda con motor de buje y trabajos prohibidos sin cualificación</h2>
+        <h3>37. Desmontaje de rueda con motor de buje</h3>
+        <p>Antes de empezar: identificar si el motor es delantero o trasero; localizar conector y guía de cable; fotografiar posición de arandelas y separadores; conocer par de apriete y orientación de brazos antirrotación; disponer de soporte para que la rueda no tire del cable. Desconectar sujetando el cuerpo del conector, nunca tirando del cable.</p>
+
+        <h3>38. Qué trabajos no debe improvisar un principiante</h3>
+        <div class="alert-box">
+          <ul style="margin-bottom:0;">
+            <li>Abrir, reconstruir o soldar baterías de litio.</li>
+            <li>Modificar BMS o controlador.</li>
+            <li>Alterar velocidad o potencia para eludir límites legales.</li>
+            <li>Reparar bobinados o electrónica de potencia sin formación.</li>
+            <li>Purgar frenos sin conocer el fluido y procedimiento exactos.</li>
+            <li>Intervenir en horquillas o amortiguadores presurizados sin útiles.</li>
+            <li>Reparar cuadros o componentes estructurales fisurados.</li>
+            <li>Manipular sistemas de alta corriente sin procedimiento de aislamiento.</li>
+            <li>Actualizar firmware con herramientas no oficiales o interrumpir actualizaciones.</li>
+            <li>Montar piezas eléctricas incompatibles porque "el enchufe parece igual".</li>
+          </ul>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="5">← Anterior: Diagnóstico</button>
+          <button class="btn-primary" data-goto="7">Siguiente: Normativa y Calidad →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 7: NORMATIVA Y CALIDAD -->
+    <section class="tab-section" data-t="Normativa y Calidad">
+      <div class="card">
+        <span class="badge">PARTE VIII · CALIDAD, LEGISLACIÓN Y SOSTENIBILIDAD</span>
+        <h2>39. Marco normativo básico en Europa y España</h2>
+        <p>La categoría <strong>EPAC</strong> habitual en la Unión Europea se caracteriza por asistencia vinculada al pedaleo, potencia nominal continua máxima de <strong>250 W</strong> y corte progresivo de asistencia a <strong>25 km/h</strong> o antes al cesar el pedaleo. La norma <strong>EN 15194</strong> establece requisitos técnicos de seguridad y métodos de ensayo.</p>
+        <p>No se debe modificar el sistema para aumentar potencia o velocidad sin comprobar consecuencias legales, de homologación (Reglamento UE 168/2013), seguro y circulación. En entorno profesional, cumplir normativa de seguridad laboral (EU-OSHA), transporte de mercancías peligrosas y residuos.</p>
+
+        <h2>40. Gestión ambiental y fin de vida</h2>
+        <p>Conforme al Reglamento (UE) 2023/1542, las baterías no deben tirarse a la basura doméstica ni abandonarse; deben entregarse en canales autorizados de recogida y reciclaje. Separar residuos eléctricos, baterías, aceites, líquidos de freno, neumáticos y metales. No almacenar baterías dañadas junto a materiales combustibles.</p>
+      </div>
+
+      <div class="card">
+        <h2>41. Control de calidad interactivo antes de entregar una bicicleta</h2>
+        <p>Marca cada verificación completada (se guarda automáticamente en tu navegador):</p>
+        <div id="qc-checklist-container">
+          <label class="checklist-item"><input type="checkbox" data-qc="0"/> <span>Cuadro, horquilla y ruedas sin daños estructurales visibles.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="1"/> <span>Dirección y pedalier sin holgura anormal.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="2"/> <span>Ruedas correctamente fijadas y centradas.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="3"/> <span>Neumáticos en buen estado y presión adecuada.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="4"/> <span>Frenos con tacto y potencia correctos.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="5"/> <span>Cadena y cambios funcionan en todo el rango.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="6"/> <span>Bielas, pedales, manillar, sillín y accesorios firmes.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="7"/> <span>Batería fijada y contactos sin daños.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="8"/> <span>Cableado correctamente guiado y sin roces.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="9"/> <span>Pantalla, mandos, luces y asistencia funcionan.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="10"/> <span>No aparecen códigos de error.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="11"/> <span>Prueba dinámica controlada completada.</span></label>
+          <label class="checklist-item"><input type="checkbox" data-qc="12"/> <span>Trabajo y piezas documentados y explicados al cliente.</span></label>
+        </div>
+        <button class="btn-secondary" id="btn-reset-qc" style="margin-top:8px;">Reiniciar lista de verificación</button>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="6">← Anterior: Reparaciones</button>
+          <button class="btn-primary" data-goto="8">Siguiente: 33 Preguntas (Q&amp;A) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 8: 33 PREGUNTAS (Q&A) — ANTES DE ERRORES -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)">
+      <div class="card">
+        <span class="badge">PARTE X · AUTOEVALUACIÓN PROGRESIVA</span>
+        <h2>33 Preguntas (Q&amp;A) ordenadas por dificultad</h2>
+        <p>Repasa todos los bloques del curso organizados en tres niveles progresivos (Nivel 1: Fundamentos, Nivel 2: Componentes y Diagnóstico, Nivel 3: Avanzado y Profesional).</p>
+
+        <div class="qa-toolbar">
+          <button class="btn-primary" id="btn-qa-expand">+ Desplegar todas respuestas</button>
+          <button class="btn-secondary" id="btn-qa-collapse">- Plegar todas las respuestas</button>
+        </div>
+
+        <!-- NIVEL 1 -->
+        <h3>Nivel 1 — Fundamentos y Componentes Básicos (Preguntas 1 a 11)</h3>
+
+        <details class="qa-item">
+          <summary>1. ¿Qué diferencia una bicicleta eléctrica de pedaleo asistido de una bicicleta convencional?</summary>
+          <div class="qa-answer">Incorpora un sistema eléctrico formado, como mínimo, por batería, motor, controlador y sensores. El motor aporta asistencia mientras se pedalea y dentro de los límites definidos para esa categoría. La parte mecánica sigue siendo esencial: ruedas, frenos, dirección y transmisión deben mantenerse correctamente.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>2. ¿Cuáles son los dos grandes subsistemas de una e-bike?</summary>
+          <div class="qa-answer">El subsistema mecánico —cuadro, horquilla, ruedas, transmisión, frenos, dirección y suspensión— y el subsistema eléctrico-electrónico —batería, BMS, motor, controlador, sensores, pantalla, mandos, cargador y cableado—. Su funcionamiento está interrelacionado.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>3. ¿Qué significan voltios, amperios, vatios y vatios-hora?</summary>
+          <div class="qa-answer">Voltios expresan tensión; amperios, intensidad de corriente; vatios, potencia instantánea; y vatios-hora, energía almacenada o consumida. Aproximadamente, potencia en corriente continua = voltios × amperios. La energía de una batería puede estimarse multiplicando tensión nominal por capacidad en Ah.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>4. ¿Qué función cumple el cuadro?</summary>
+          <div class="qa-answer">Es la estructura que soporta al ciclista y conecta dirección, pedalier y ruedas. En una e-bike también puede alojar batería, motor y cableado. Debe inspeccionarse por fisuras, deformaciones, corrosión y daños en anclajes.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>5. ¿Qué diferencia hay entre motor central y motor de buje?</summary>
+          <div class="qa-answer">El central aplica el par a la transmisión, por lo que utiliza las marchas y carga cadena, plato y cassette. El motor de buje aplica fuerza directamente a una rueda y no transmite su par a través de la cadena.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>6. ¿Qué hacen el sensor de cadencia y el sensor de par?</summary>
+          <div class="qa-answer">El sensor de cadencia detecta el giro de las bielas y permite saber que el usuario pedalea. El sensor de par mide el esfuerzo aplicado y permite modular la asistencia según la fuerza del ciclista. Algunos sistemas combinan ambas señales.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>7. ¿Qué es el BMS?</summary>
+          <div class="qa-answer">Es el sistema electrónico de gestión de batería. Supervisa tensiones, corrientes y temperaturas; puede proteger contra sobrecarga, sobredescarga, sobrecorriente y temperatura anormal, además de equilibrar celdas. No hace segura una batería físicamente dañada y nunca debe puentearse.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>8. ¿Para qué sirve el controlador?</summary>
+          <div class="qa-answer">Recibe información de sensores y mandos, calcula la asistencia y regula la energía que llega al motor. También puede limitar corriente, potencia y temperatura, coordinar el corte de freno y comunicar errores.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>9. ¿Qué función tiene el sensor de velocidad?</summary>
+          <div class="qa-answer">Informa al sistema de la velocidad de la bicicleta. El controlador utiliza esa señal para mostrar velocidad y gestionar el límite de asistencia. Un imán desplazado, sensor dañado o cable defectuoso puede provocar lecturas erróneas o ausencia de asistencia.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>10. ¿Qué elementos forman un freno de disco hidráulico?</summary>
+          <div class="qa-answer">Maneta, depósito y cilindro maestro según diseño, latiguillo, pinza, pistones, pastillas y disco. La presión del fluido mueve los pistones y las pastillas presionan el disco para frenar la rueda.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>11. ¿Por qué es importante medir el desgaste de la cadena?</summary>
+          <div class="qa-answer">Porque el alargamiento por desgaste altera el acoplamiento con los dientes y acelera el deterioro del cassette y del plato. Sustituir la cadena en el momento indicado puede evitar reemplazar más componentes.</div>
+        </details>
+
+        <!-- NIVEL 2 -->
+        <h3>Nivel 2 — Mantenimiento y Diagnóstico Operativo (Preguntas 12 a 23)</h3>
+
+        <details class="qa-item">
+          <summary>12. ¿Qué diferencia hay entre cassette y plato?</summary>
+          <div class="qa-answer">El plato es el engranaje delantero unido a las bielas o al sistema de motor central. El cassette es el conjunto de piñones traseros. La cadena engrana con ambos para transmitir la fuerza.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>13. ¿Qué se debe revisar en una rueda?</summary>
+          <div class="qa-answer">Estado de neumático, presión, llanta, radios, cabecillas, buje, rodamientos, eje y fijación. En una rueda motriz se añaden el cable, conector y fijaciones antirrotación cuando existan.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>14. ¿Por qué no se debe limpiar una e-bike con agua a presión?</summary>
+          <div class="qa-answer">El chorro puede forzar agua y suciedad hacia juntas, rodamientos, motor, batería, pantalla y conectores. Se recomienda limpieza suave, paño y cepillo, siguiendo las instrucciones del fabricante.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>15. ¿Qué pasos se siguen si la bicicleta no enciende?</summary>
+          <div class="qa-answer">Confirmar batería correcta, carga, colocación y cierre; inspeccionar contactos y cableado visible; comprobar la secuencia de encendido; registrar indicadores y errores; y consultar diagnóstico oficial. No se debe abrir ni puentear la batería.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>16. ¿Por qué una e-bike puede encender pero no asistir?</summary>
+          <div class="qa-answer">Puede estar en modo cero, tener un sensor de cadencia/par o velocidad sin señal, un sensor de freno activado, un conector flojo, un error de comunicación o una protección térmica. Se comprueban primero los elementos externos y el código de error.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>17. ¿Qué puede causar una asistencia intermitente?</summary>
+          <div class="qa-answer">Conectores flojos, cable dañado que se mueve al girar, sensor mal alineado, batería con contacto deficiente, protección térmica o avería electrónica. Es importante observar en qué condición aparece y no provocar el fallo de forma peligrosa.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>18. ¿Cómo se investiga una pérdida de autonomía?</summary>
+          <div class="qa-answer">Primero se descartan causas mecánicas: presión baja, frenos rozando, transmisión sucia, neumáticos y rodamientos. Después se consideran temperatura, desnivel, carga, modo de asistencia y envejecimiento de batería. El estado real se verifica con diagnóstico apropiado, no solo con el indicador de pantalla.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>19. ¿Qué indica una maneta hidráulica esponjosa?</summary>
+          <div class="qa-answer">Puede indicar aire en el circuito, fluido degradado, fuga o problema de componentes. Se debe identificar el fluido correcto y seguir el procedimiento específico de purga. No se mezclan DOT y aceite mineral.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>20. ¿Qué puede provocar saltos de cadena bajo carga?</summary>
+          <div class="qa-answer">Cadena o cassette desgastados, dientes dañados, cambio desajustado, patilla doblada o longitud/compatibilidad incorrectas. En motores centrales, el par elevado puede hacer que el fallo aparezca con mayor claridad.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>21. ¿Cómo se utiliza correctamente un multímetro?</summary>
+          <div class="qa-answer">La tensión se mide en paralelo; resistencia y continuidad, con el circuito desenergizado y aislado; la corriente exige conexión en serie o pinza apropiada. Nunca se conecta el multímetro en modo amperímetro directamente entre los polos de una batería.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>22. ¿Qué se debe hacer antes de desmontar una rueda con motor de buje?</summary>
+          <div class="qa-answer">Apagar la bicicleta, retirar batería si corresponde, identificar el conector, fotografiar la posición de arandelas y separadores, conocer el procedimiento de fijación y sostener la rueda. Nunca se tira del cable ni se ignoran las arandelas antirrotación.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>23. ¿Por qué no basta con que un conector encaje para considerarlo compatible?</summary>
+          <div class="qa-answer">Dos conectores pueden compartir forma y tener pinout, tensión, protocolo o capacidad de corriente diferentes. Conectarlos puede causar daños. Hay que confirmar compatibilidad exacta por referencia y documentación.</div>
+        </details>
+
+        <!-- NIVEL 3 -->
+        <h3>Nivel 3 — Ingeniería Avanzada, Seguridad y Normativa Profesional (Preguntas 24 a 33)</h3>
+
+        <details class="qa-item">
+          <summary>24. ¿Cómo funciona un motor BLDC o PMSM?</summary>
+          <div class="qa-answer">El estator contiene bobinados y el rotor incorpora imanes permanentes. El controlador conmuta corrientes en los bobinados para crear un campo magnético giratorio que mueve el rotor. Sensores Hall o estimación electrónica pueden informar de su posición.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>25. ¿Qué diferencia hay entre un motor de buje con engranajes y uno direct drive?</summary>
+          <div class="qa-answer">El motor con engranajes utiliza una reducción planetaria interna para aumentar el par en la rueda y puede incorporar rueda libre. El direct drive conecta rotor y buje sin esa reducción; suele ser más grande y puede admitir regeneración si el sistema está diseñado para ello.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>26. ¿Qué es el control FOC?</summary>
+          <div class="qa-answer">Es una estrategia electrónica de control orientado al campo que regula las componentes de corriente del motor para gestionar par y flujo magnético. Puede ofrecer funcionamiento suave y eficiente, pero requiere electrónica y algoritmos compatibles.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>27. ¿Qué función tienen los sensores térmicos?</summary>
+          <div class="qa-answer">Miden temperatura de batería, motor o controlador. La electrónica puede reducir potencia o desconectar el sistema para evitar daños por sobrecalentamiento. No deben anularse ni puentearse.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>28. ¿Qué precauciones exige una batería de ion-litio?</summary>
+          <div class="qa-answer">Evitar golpes, perforaciones, calor, agua, cortocircuitos y cargadores incompatibles. Cargar en condiciones indicadas por el fabricante y no abrirla. Si se hincha, humea, sisea o se calienta anormalmente, alejarse y activar el protocolo de emergencia.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>29. ¿Por qué no se debe reparar internamente una batería sin cualificación?</summary>
+          <div class="qa-answer">Las celdas almacenan energía y pueden entregar corrientes elevadas. Un error de conexión, aislamiento o soldadura puede provocar cortocircuito, fuga térmica e incendio. El BMS y las celdas forman un conjunto de seguridad diseñado y probado como unidad.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>30. ¿Qué establece, en términos generales, la categoría EPAC habitual en la UE?</summary>
+          <div class="qa-answer">La asistencia debe estar vinculada al pedaleo, con potencia nominal continua máxima de 250 W y reducción/corte de asistencia a 25 km/h o antes si se deja de pedalear. La clasificación concreta debe comprobarse con la legislación vigente y las características del vehículo.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>31. ¿Qué información debe contener un parte de mantenimiento profesional?</summary>
+          <div class="qa-answer">Identificación de bicicleta y cliente, kilometraje si existe, síntoma declarado, inspección, mediciones, códigos de error, diagnóstico, piezas y referencias instaladas, pares/procedimientos relevantes, pruebas finales y recomendaciones. La trazabilidad ayuda a la seguridad y al control de calidad.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>32. ¿Qué comprobaciones son imprescindibles antes de entregar una e-bike?</summary>
+          <div class="qa-answer">Revisar estructura, dirección, ruedas, neumáticos, frenos, transmisión, fijaciones, batería, cableado, pantalla, luces y asistencia. Confirmar que no hay errores y realizar una prueba controlada. Si un elemento de seguridad no está correcto, no se entrega para circular.</div>
+        </details>
+
+        <details class="qa-item">
+          <summary>33. ¿Cuál es la regla profesional más importante al diagnosticar una bicicleta eléctrica?</summary>
+          <div class="qa-answer">No adivinar ni sustituir piezas por ensayo y error. Confirmar el síntoma, inspeccionar, consultar manual y códigos, aislar subsistemas con procedimientos seguros, utilizar recambios compatibles y verificar el resultado. En baterías y electrónica de potencia, respetar estrictamente los límites de cualificación.</div>
+        </details>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="7">← Anterior: Normativa y Calidad</button>
+          <button class="btn-primary" data-goto="9">Siguiente: Errores y Riesgos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 9: ERRORES Y RIESGOS -->
+    <section class="tab-section" data-t="Errores y Riesgos">
+      <div class="card">
+        <span class="badge">PREVENCIÓN DE FALLOS CRÍTICOS</span>
+        <h2>Errores graves que debes evitar en el mantenimiento de e-bikes</h2>
+        <p>Compendio de errores documentados en el manual técnico que provocan averías costosas, pérdida de garantía o riesgos graves de seguridad:</p>
+
+        <div class="alert-box">
+          <strong>1. Errores eléctricos y de batería (Riesgo de incendio o destrucción electrónica):</strong>
+          <ul style="margin-bottom:0;">
+            <li>Abrir una batería de ion-litio, soldar celdas o puentear el BMS para intentar desbloquearla.</li>
+            <li>Conectar el multímetro en modo amperímetro directamente entre los polos de una batería (cortocircuito inmediato).</li>
+            <li>Medir resistencia o continuidad con el circuito energizado, o pinchar aislamientos con las puntas de prueba.</li>
+            <li>Conectar componentes o cargadores de distinta marca/generación solo porque el conector encaja físicamente.</li>
+            <li>Empalmar cables de potencia con cinta aislante como solución definitiva.</li>
+            <li>Interrumpir una actualización de firmware o usar herramientas no oficiales.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <strong>2. Errores mecánicos e hidráulicos habituales:</strong>
+          <ul style="margin-bottom:0;">
+            <li>Mezclar líquido de frenos <strong>DOT</strong> y <strong>aceite mineral</strong>, o contaminar disco y pastillas tocándolos con dedos grasientos.</li>
+            <li>Accionar la maneta de freno hidráulico con las pastillas retiradas sin bloque separador.</li>
+            <li>Lavar la bicicleta con hidrolimpiadora a presión o vapor dirigidos a motor, batería, rodamientos y pantalla.</li>
+            <li>Tirar del cable del motor de buje al desmontar la rueda u olvidar las arandelas antirrotación.</li>
+            <li>Compensar una patilla de cambio doblada tensando el cable en lugar de alinearla con herramienta específica.</li>
+            <li>Forzar el pedal izquierdo a derechas (tiene rosca inversa) o apretar cuadros de carbono sin llave dinamométrica.</li>
+            <li>Anular sensores de corte de freno o manipular límites de velocidad/potencia (25 km/h / 250 W).</li>
+          </ul>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="8">← Anterior: 33 Preguntas (Q&amp;A)</button>
+          <button class="btn-primary" data-goto="10">Siguiente: 10 Casos Prácticos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 10: 10 CASOS PRÁCTICOS -->
+    <section class="tab-section" data-t="10 Casos Prácticos">
+      <div class="card">
+        <span class="badge">RESOLUCIÓN DE ESCENARIOS DE TALLER</span>
+        <h2>10 Casos Prácticos basados en el Manual Técnico</h2>
+        <p>Aplicación directa de las actividades de aprendizaje (Parte XI) y los protocolos de diagnóstico (Parte VI) sobre situaciones reales:</p>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 1: Inspección A-B-C-D-E antes de ruta urbana</h3>
+          <p><strong>Escenario:</strong> E-bike urbana de 36 V que lleva dos semanas parada. Se ejecuta la secuencia A-B-C-D-E: <strong>A</strong>ire (neumáticos a 2,1 bar frente a 3,5 bar recomendados), <strong>B</strong>rakes (tacto firme), <strong>C</strong>adena (seca pero dentro de tolerancia), <strong>D</strong>irección (sin holgura al frenar delante), <strong>E</strong>lectricidad (batería bloqueada con clic y sin errores). <strong>Resolución:</strong> Inflar al rango del flanco antes de circular.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 2: Bicicleta enciende pero no entrega asistencia</h3>
+          <p><strong>Escenario:</strong> Pantalla encendida en modo ECO, batería al 85 %, pero al pedalear no hay empuje. <strong>Resolución:</strong> Siguiendo el Cap. 28, se inspecciona primero el imán del sensor de velocidad en el radio trasero (estaba girado 90° respecto al sensor de la vaina) y se verifica que las manetas de freno retornan completamente sin activar el corte.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 3: Corte intermitente de asistencia al girar el manillar</h3>
+          <p><strong>Escenario:</strong> El motor se desconecta brevemente en curvas cerradas a la izquierda. <strong>Resolución:</strong> Según el Cap. 29, se inspecciona el mazo de cables frontal y se detecta un conector de pantalla parcialmente salido por falta de holgura en una brida. Se asienta hasta el tope de su guía.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 4: Pérdida súbita del 30 % de autonomía</h3>
+          <p><strong>Escenario:</strong> Usuario reporta caída brusca de autonomía sin códigos de error. <strong>Resolución:</strong> Aplicando el Cap. 30, antes de culpar a la batería, se levanta la rueda trasera y se detecta roce continuo del disco por pistón perezoso, sumado a presión baja. Al liberar el rozamiento e inflar, se recupera el rendimiento normal.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 5: Saltos de cadena en piñones pequeños bajo par alto</h3>
+          <p><strong>Escenario:</strong> E-bike mid-drive salta la cadena al subir rampas en modo Turbo. <strong>Resolución:</strong> Según los Caps. 6 y 33, se mide elongación de cadena (&gt;0,75 %), se sustituye por cadena reforzada específica de e-bike y se comprueba el perfil de los dientes del cassette.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 6: Maneta de freno hidráulico esponjosa tras transporte tumbada</h3>
+          <p><strong>Escenario:</strong> La maneta trasera llega casi al puño tras transportar la bici horizontalmente. <strong>Resolución:</strong> Según los Caps. 7 y 32, hay aire en el circuito. Se identifica el fluido especificado en la maneta (aceite mineral) y se realiza purga con kit compatible.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 7: Pinchazo en rueda trasera con motor de buje</h3>
+          <p><strong>Escenario:</strong> Neumático trasero desinflado en bicicleta con motor de buje y cable axial. <strong>Resolución:</strong> Según los Caps. 34 y 37, se apaga el sistema, se fotografía la orientación exacta de las arandelas antirrotación, se desconecta tirando del cuerpo del conector (nunca del cable) y se repara sin tensionar el mazo.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 8: Limpieza segura tras ruta con barro</h3>
+          <p><strong>Escenario:</strong> E-MTB cubierta de barro húmedo. <strong>Resolución:</strong> Aplicando el Cap. 23, se retira la batería si el fabricante lo indica, se limpia con agua a baja presión, cepillo y paño (prohibida hidrolimpiadora), se secan contactos y se lubrica la cadena.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 9: Cálculo energético y compatibilidad de batería</h3>
+          <p><strong>Escenario:</strong> Comparar dos baterías de 36 V × 14 Ah y 48 V × 10,5 Ah. <strong>Resolución:</strong> Según el Cap. 10, ambas almacenan 504 Wh (36×14 = 504 Wh; 48×10,5 = 504 Wh), pero <strong>no son intercambiables</strong> porque la tensión nominal (36 V vs 48 V) debe coincidir exactamente con controlador y cargador.</p>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Caso Práctico 10: Recepción y redacción de parte profesional</h3>
+          <p><strong>Escenario:</strong> Entrada a taller de e-bike plegable con ruido delantero al frenar. <strong>Resolución:</strong> Según los Caps. 4, 21 y 41, se registra número de serie, se verifica holgura en dirección y bisagra de plegado, se ajusta precarga de dirección al par oficial y se completa la lista de control de calidad antes de la entrega.</p>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="9">← Anterior: Errores y Riesgos</button>
+          <button class="btn-primary" data-goto="11">Siguiente: 10 Proyectos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 11: 10 PROYECTOS -->
+    <section class="tab-section" data-t="10 Proyectos">
+      <div class="card">
+        <span class="badge">PRÁCTICAS GUIADAS DE FORMACIÓN AUTODIDACTA</span>
+        <h2>10 Proyectos Prácticos de Aprendizaje</h2>
+        <p>Desarrollados a partir de las 7 actividades prácticas del manual (Parte XI) y ampliados para cubrir todo el itinerario formativo sin riesgos:</p>
+
+        <ol>
+          <li><strong>Proyecto 1 — Mapa anatómico electromecánico (Actividad 1):</strong> Identificar sobre una e-bike real cuadro, horquilla, dirección, bujes, transmisión, frenos, batería, motor, pantalla, mandos, sensores y conectores; dibujar su diagrama de flujo de potencia y señales.</li>
+          <li><strong>Proyecto 2 — Auditoría A-B-C-D-E documentada (Actividad 2):</strong> Ejecutar y registrar en ficha técnica la inspección previa a salida (presiones, espesor de pastillas, elongación de cadena, holguras y corte de freno).</li>
+          <li><strong>Proyecto 3 — Servicio completo de transmisión e-bike (Actividad 3):</strong> Medir desgaste de cadena, evaluar dientes de plato y cassette, desengrasar, secar y aplicar lubricante específico retirando exceso.</li>
+          <li><strong>Proyecto 4 — Protocolo de desmontaje de rueda motriz (Actividad 4):</strong> Practicar primero en rueda convencional y elaborar un dosier fotográfico del orden de arandelas antirrotación, conectores y pares de apriete de una rueda con motor de buje.</li>
+          <li><strong>Proyecto 5 — Banco de pruebas de baja tensión con multímetro (Actividad 5):</strong> Practicar medición de tensión DC en paralelo, resistencia y continuidad en un circuito didáctico aislado de baja tensión (nunca sobre la batería de la e-bike).</li>
+          <li><strong>Proyecto 6 — Estudio comparativo de manuales oficiales (Actividad 6):</strong> Descargar documentación de Bosch, Shimano STEPS o Bafang, localizar tabla de códigos de error y diferenciar tareas de usuario frente a distribuidor autorizado.</li>
+          <li><strong>Proyecto 7 — Diseño de parte de taller y checklist de entrega (Actividad 7 y Cap. 41):</strong> Crear una plantilla profesional con trazabilidad completa de recepción, mediciones, recambios y prueba dinámica.</li>
+          <li><strong>Proyecto 8 — Plan de seguridad y gestión ambiental de baterías (Caps. 25 y 40):</strong> Diseñar el protocolo de zona de carga ventilada, detección de emergencia térmica y canalización de reciclaje conforme al Reglamento (UE) 2023/1542.</li>
+          <li><strong>Proyecto 9 — Auditoría normativa EPAC EN 15194 (Cap. 39):</strong> Verificar sobre una ficha técnica real el cumplimiento de asistencia vinculada al pedaleo, potencia nominal ≤ 250 W y corte progresivo a 25 km/h.</li>
+          <li><strong>Proyecto 10 — Árbol de decisión de diagnóstico sin ensayo y error (Cap. 26):</strong> Construir un diagrama lógico para aislar fallos de encendido, ausencia de asistencia y pérdida de autonomía.</li>
+        </ol>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="10">← Anterior: 10 Casos Prácticos</button>
+          <button class="btn-primary" data-goto="12">Siguiente: Prompts →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 12: PROMPTS -->
+    <section class="tab-section" data-t="Prompts">
+      <div class="card">
+        <span class="badge">ASISTENCIA IA PARA TALLER Y ESTUDIO</span>
+        <h2>Prompts Técnicos Reutilizables</h2>
+        <p>Colección completa de prompts listos para copiar y utilizar con modelos de IA como apoyo al estudio, documentación y diagnóstico seguro basado en este manual:</p>
+
+        <div class="prompt-card">
+          <h3>Prompt 1: Diagnóstico sistemático sin ensayo y error (Cap. 26)</h3>
+          <p><strong>Dónde se emplea:</strong> En la fase inicial de recepción y diagnóstico de averías (Pestaña Diagnóstico) para estructurar comprobaciones seguras antes de desmontar piezas.</p>
+          <pre class="prompt-pre" id="pr-1">Actúa como técnico especialista en bicicletas eléctricas (normativa EN 15194). Tengo una e-bike con el siguiente síntoma: [DESCRIBE EL SÍNTOMA Y CÓDIGO DE ERROR]. Guíame paso a paso siguiendo el método: 1) Confirmar síntoma, 2) Inspección visual externa, 3) Comprobaciones simples (carga, modo, imán de velocidad, sensores de freno), 4) Aislamiento seguro sin abrir batería ni puentear el BMS. Indícame qué manual del fabricante debo consultar.</pre>
+          <button class="btn-secondary btn-copy-prompt" data-copy-target="pr-1">📋 Copiar prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Prompt 2: Generador de parte de mantenimiento profesional (Caps. 21 y 41)</h3>
+          <p><strong>Dónde se emplea:</strong> En la recepción y control de calidad final (Pestañas Taller y Seguridad / Normativa y Calidad) para documentar la intervención entregada al usuario.</p>
+          <pre class="prompt-pre" id="pr-2">Redacta un parte de mantenimiento profesional para una bicicleta eléctrica con estos datos: Marca/Modelo: [MODELO], Kilometraje: [KM], Síntoma reportado: [SÍNTOMA], Hallazgos mecánicos y eléctricos: [HALLAZGOS], Recambios instalados: [PIEZAS]. Incluye la lista de verificación final de seguridad (estructura, frenos, transmisión, fijaciones, batería, cableado, prueba dinámica) y recomendaciones de uso y carga segura para el cliente.</pre>
+          <button class="btn-secondary btn-copy-prompt" data-copy-target="pr-2">📋 Copiar prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Prompt 3: Cálculo de energía Wh y verificación de compatibilidad (Caps. 10, 11 y 12)</h3>
+          <p><strong>Dónde se emplea:</strong> En el estudio del sistema eléctrico (Pestaña Sistema Eléctrico) para comparar capacidades de baterías y verificar compatibilidad con cargadores.</p>
+          <pre class="prompt-pre" id="pr-3">Calcula la energía nominal en vatios-hora (Wh) de una batería de bicicleta eléctrica de [VOLTIOS] V y [AMPERIOS_HORA] Ah. Explica por qué la autonomía real varía según masa total, desnivel, presión de neumáticos, temperatura y modo de asistencia, y enumera las comprobaciones obligatorias antes de conectar un cargador (tensión nominal, química, perfil de carga y conector oficial).</pre>
+          <button class="btn-secondary btn-copy-prompt" data-copy-target="pr-3">📋 Copiar prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Prompt 4: Evaluación de riesgos y límites de intervención autodidacta (Caps. 25 y 38)</h3>
+          <p><strong>Dónde se emplea:</strong> En prevención de riesgos y seguridad (Pestañas Inicio / Errores y Riesgos) para decidir si una reparación puede hacerse en casa o requiere servicio técnico autorizado.</p>
+          <pre class="prompt-pre" id="pr-4">Evalúa la siguiente intervención en una bicicleta eléctrica: [DESCRIPCIÓN DE LA TAREA]. Clasifícala según el nivel de riesgo eléctrico, hidráulico o estructural. Indica explícitamente si está prohibido improvisarla (apertura de batería ion-litio, modificación de BMS/controlador, purga sin fluido exacto o reparación de fisuras en cuadro) y detalla los equipos de protección y protocolo de aislamiento necesarios.</pre>
+          <button class="btn-secondary btn-copy-prompt" data-copy-target="pr-4">📋 Copiar prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <h3>Prompt 5: Tutor de autoevaluación progresiva (Parte X — 33 Preguntas)</h3>
+          <p><strong>Dónde se emplea:</strong> Como complemento activo de la pestaña 33 Preguntas (Q&amp;A) para entrenar exámenes técnicos de nivel inicial, intermedio y avanzado.</p>
+          <pre class="prompt-pre" id="pr-5">Ponme a prueba como alumno del curso "La Bicicleta Eléctrica del Siglo XXI". Hazme 5 preguntas técnicas de nivel [1: Fundamentos / 2: Mantenimiento y Diagnóstico / 3: Ingeniería BLDC, FOC y Normativa EN 15194], de una en una. Espera mi respuesta antes de pasar a la siguiente, corrígeme con rigor técnico y explícame el fundamento mecánico o eléctrico.</pre>
+          <button class="btn-secondary btn-copy-prompt" data-copy-target="pr-5">📋 Copiar prompt</button>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="11">← Anterior: 10 Proyectos</button>
+          <button class="btn-primary" data-goto="13">Siguiente: Glosario →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 13: GLOSARIO -->
+    <section class="tab-section" data-t="Glosario">
+      <div class="card">
+        <span class="badge">PARTE IX · TERMINOLOGÍA TÉCNICA</span>
+        <h2>Glosario Técnico Completo (27 Términos)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Término</th>
+                <th>Significado técnico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>EPAC</strong></td><td>Ciclo eléctricamente asistido por pedaleo</td></tr>
+              <tr><td><strong>Pedelec</strong></td><td>Bicicleta cuya asistencia está vinculada al pedaleo</td></tr>
+              <tr><td><strong>BMS</strong></td><td>Sistema electrónico de gestión y protección de batería</td></tr>
+              <tr><td><strong>BLDC</strong></td><td>Motor de corriente continua sin escobillas</td></tr>
+              <tr><td><strong>PMSM</strong></td><td>Motor síncrono de imanes permanentes</td></tr>
+              <tr><td><strong>FOC</strong></td><td>Control orientado al campo del motor</td></tr>
+              <tr><td><strong>Wh</strong></td><td>Vatio-hora, unidad de energía</td></tr>
+              <tr><td><strong>Ah</strong></td><td>Amperio-hora, unidad de capacidad eléctrica</td></tr>
+              <tr><td><strong>V</strong></td><td>Voltio, tensión eléctrica</td></tr>
+              <tr><td><strong>A</strong></td><td>Amperio, intensidad</td></tr>
+              <tr><td><strong>W</strong></td><td>Vatio, potencia</td></tr>
+              <tr><td><strong>Nm</strong></td><td>Newton metro, unidad de par</td></tr>
+              <tr><td><strong>PAS</strong></td><td>Sistema/sensor de asistencia al pedaleo</td></tr>
+              <tr><td><strong>Sensor Hall</strong></td><td>Sensor que detecta campos magnéticos</td></tr>
+              <tr><td><strong>Cadencia</strong></td><td>Velocidad de giro de las bielas</td></tr>
+              <tr><td><strong>Par</strong></td><td>Momento de fuerza aplicado a un eje</td></tr>
+              <tr><td><strong>Controlador</strong></td><td>Electrónica que regula el motor</td></tr>
+              <tr><td><strong>Firmware</strong></td><td>Software interno de un dispositivo</td></tr>
+              <tr><td><strong>Bus</strong></td><td>Sistema de comunicación entre módulos</td></tr>
+              <tr><td><strong>Cassette</strong></td><td>Conjunto de piñones traseros</td></tr>
+              <tr><td><strong>Patilla</strong></td><td>Pieza de unión del cambio trasero al cuadro</td></tr>
+              <tr><td><strong>Tubeless</strong></td><td>Sistema de neumático sin cámara</td></tr>
+              <tr><td><strong>Rotor/disco</strong></td><td>Disco metálico del freno</td></tr>
+              <tr><td><strong>Pinza</strong></td><td>Componente que presiona pastillas contra el disco</td></tr>
+              <tr><td><strong>Purga</strong></td><td>Eliminación de aire del circuito hidráulico</td></tr>
+              <tr><td><strong>Par de apriete</strong></td><td>Momento de fuerza especificado para fijar un tornillo</td></tr>
+              <tr><td><strong>Autonomía</strong></td><td>Distancia recorrida con la energía disponible</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="12">← Anterior: Prompts</button>
+          <button class="btn-primary" data-goto="14">Siguiente: Fuentes →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 14: FUENTES -->
+    <section class="tab-section" data-t="Fuentes">
+      <div class="card">
+        <span class="badge">DOCUMENTACIÓN OFICIAL Y NORMATIVA</span>
+        <h2>Fuentes y Documentación Técnica (15 Referencias)</h2>
+        <p>Las fuentes siguientes permiten ampliar el contenido y consultar procedimientos específicos. Los manuales del fabricante de la bicicleta y de cada componente son la referencia principal para pares de apriete, compatibilidad, desmontaje, mantenimiento y diagnóstico.</p>
+
+        <div id="sources-list">
+          <div class="source-card">
+            <strong>1. Bosch eBike Systems — Seguridad de baterías.</strong> Recomendaciones de carga, temperatura, almacenamiento, limpieza y manipulación.
+            <span class="source-url-text" id="url-1">https://www.bosch-ebike.com/en/service/battery-safety</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.bosch-ebike.com/en/service/battery-safety">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-1">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>2. Bosch eBike Systems — Manuales y descargas.</strong> Manuales de usuario y documentación de sistemas Bosch.
+            <span class="source-url-text" id="url-2">https://www.bosch-ebike.com/en/service/downloads</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.bosch-ebike.com/en/service/downloads">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-2">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>3. Bosch eBike Systems — Ayuda y servicio.</strong> Soporte y orientación para sistemas Bosch.
+            <span class="source-url-text" id="url-3">https://www.bosch-ebike.com/en/service</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.bosch-ebike.com/en/service">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-3">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>4. Shimano — Manuales y documentos técnicos.</strong> Documentación oficial de componentes y sistemas STEPS.
+            <span class="source-url-text" id="url-4">https://si.shimano.com/</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://si.shimano.com/">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-4">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>5. Shimano — E-TUBE Project.</strong> Plataforma oficial de configuración y mantenimiento de sistemas compatibles.
+            <span class="source-url-text" id="url-5">https://bike.shimano.com/en-EU/technologies/component/details/e-tube-project.html</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://bike.shimano.com/en-EU/technologies/component/details/e-tube-project.html">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-5">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>6. Bafang — Sitio oficial.</strong> Información de sistemas, motores y documentación de producto.
+            <span class="source-url-text" id="url-6">https://www.bafang-e.com/</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.bafang-e.com/">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-6">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>7. EN 15194:2017+A1:2023 — Cycles. Electrically power assisted cycles. EPAC Bicycles.</strong> Referencia técnica europea sobre seguridad y requisitos de ciclos eléctricamente asistidos.
+            <span class="source-url-text" id="url-7">https://standards.iteh.ai/catalog/standards/sist/121aa030-0f14-4003-aa93-755f629e864d/sist-en-15194-2017a1-2023</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://standards.iteh.ai/catalog/standards/sist/121aa030-0f14-4003-aa93-755f629e864d/sist-en-15194-2017a1-2023">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-7">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>8. Comisión Europea — Reglamento (UE) n.º 168/2013.</strong> Marco de homologación y vigilancia del mercado de vehículos de dos o tres ruedas y cuatriciclos.
+            <span class="source-url-text" id="url-8">https://eur-lex.europa.eu/eli/reg/2013/168/oj</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://eur-lex.europa.eu/eli/reg/2013/168/oj">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-8">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>9. Gobierno del Reino Unido — Battery safety for e-cycle users.</strong> Guía pública sobre riesgos y prevención de incendios de baterías de bicicletas eléctricas.
+            <span class="source-url-text" id="url-9">https://www.gov.uk/government/publications/battery-safety-for-e-cycle-users/battery-safety-for-e-cycle-users</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.gov.uk/government/publications/battery-safety-for-e-cycle-users/battery-safety-for-e-cycle-users">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-9">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>10. Park Tool — Repair Help.</strong> Biblioteca de procedimientos de mantenimiento y reparación de bicicletas: transmisión, frenos, ruedas, dirección y herramientas.
+            <span class="source-url-text" id="url-10">https://www.parktool.com/en-us/blog/repair-help</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.parktool.com/en-us/blog/repair-help">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-10">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>11. Park Tool — Big Blue Book of Bicycle Repair.</strong> Referencia formativa de mecánica de bicicletas.
+            <span class="source-url-text" id="url-11">https://www.parktool.com/en-us/product/big-blue-book-of-bicycle-repair-4th-edition-bbb-4</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.parktool.com/en-us/product/big-blue-book-of-bicycle-repair-4th-edition-bbb-4">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-11">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>12. CONEBI — Confederation of the European Bicycle Industry.</strong> Información sectorial sobre industria y mercado europeo de bicicletas.
+            <span class="source-url-text" id="url-12">https://www.conebi.eu/</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.conebi.eu/">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-12">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>13. AENOR — Normalización.</strong> Organismo español de normalización; consultar aquí la disponibilidad y edición vigente de normas UNE/EN aplicables.
+            <span class="source-url-text" id="url-13">https://www.aenor.com/</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://www.aenor.com/">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-13">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>14. Unión Europea — Reglamento (UE) 2023/1542 relativo a las pilas y baterías y sus residuos.</strong> Marco europeo para baterías, sostenibilidad, recogida y gestión al final de vida.
+            <span class="source-url-text" id="url-14">https://eur-lex.europa.eu/eli/reg/2023/1542/oj</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://eur-lex.europa.eu/eli/reg/2023/1542/oj">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-14">📋 Copiar URL</button>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <strong>15. Agencia Europea para la Seguridad y la Salud en el Trabajo (EU-OSHA).</strong> Recursos de seguridad y salud laboral para organizar un taller y evaluar riesgos.
+            <span class="source-url-text" id="url-15">https://osha.europa.eu/</span>
+            <div class="source-actions">
+              <button class="btn-primary btn-open-url" data-url="https://osha.europa.eu/">Abrir enlace en nueva ventana</button>
+              <button class="btn-secondary btn-copy-prompt" data-copy-target="url-15">📋 Copiar URL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ok-box">
+          <strong>Nota final para el alumno:</strong> Una buena persona técnica no es quien desmonta más piezas: es quien comprende el sistema, detecta el problema real, interviene sin crear riesgos y comprueba que la reparación ha funcionado. En una bicicleta eléctrica, la mecánica y la electrónica deben tratarse como un único conjunto. Aprende primero a inspeccionar, medir y documentar; desmonta solo cuando conozcas el procedimiento y dispongas de herramientas y competencia adecuadas.
+        </div>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="13">← Anterior: Glosario</button>
+          <button class="btn-primary" data-goto="15">Siguiente: Créditos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 15: CRÉDITOS -->
+    <section class="tab-section" data-t="Créditos">
+      <div class="card">
+        <h2>Créditos y Ficha Técnica de Edición</h2>
+
+        <!-- Instancia 2 del SVG Animado compartido con INICIO -->
+        <div class="svg-stage">
+          <div id="svg-mount-credits"></div>
+          <div class="svg-caption">Ilustración vectorial animada compartida: arquitectura EPAC 250 W, batería ion-litio BMS y transmisión de potencia.</div>
+        </div>
+
+        <div class="author-spotlight">
+          <div class="author-name-huge">Rubén Sbarsky</div>
+          <p style="font-size:1.1rem; font-weight:700; margin-bottom:0;">Autor del tutorial</p>
+        </div>
+
+        <p><strong>Obra:</strong> La Bicicleta Eléctrica del Siglo XXI — Curso autodidacta de mantenimiento, diagnóstico y reparación.</p>
+        <p><strong>Versión del documento:</strong> V001 (<code>tutorial_bicicleta_electrica_siglo_xxi_V001.html</code>)</p>
+        <p><strong>Fecha y hora de creación:</strong> 04/12/2026 — 11:59:05</p>
+        <p><strong>Diseño y arquitectura:</strong> Aplicación web educativa autónoma (HTML5, CSS3, JavaScript y SVG vectorial), optimizada para lectura en dispositivos móviles (360 px) y escritorio, sin dependencias externas.</p>
+
+        <div class="tab-footer-nav">
+          <button class="btn-secondary" data-goto="14">← Anterior: Fuentes</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTONES FLOTANTES ARRASTRABLES -->
+  <button class="floating-fab" id="fab-home" aria-label="Ir a Inicio" title="Arrastrar o pulsar para ir a Inicio">🏠 INICIO</button>
+  <button class="floating-fab" id="fab-top" aria-label="Subir al comienzo de la pestaña" title="Arrastrar o pulsar para ir arriba">⬆ ARRIBA</button>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_PREFIX = "ebike_v001_";
+      const tabSections = Array.from(document.querySelectorAll(".tab-section"));
+      const tabChips = Array.from(document.querySelectorAll("#tab-nav .chip[data-tab]"));
+      const drawerEl = document.querySelector("#dr");
+      const menuBtn = document.querySelector("#mb");
+      let activeTabIndex = 0;
+      let svgTemplateHtml = "";
+      let isAnimationPaused = false;
+
+      /* --- Utilidades seguras de almacenamiento --- */
+      function readStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(STORAGE_PREFIX + key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(STORAGE_PREFIX + key, value);
+        } catch (err) {
+          /* Silenciar si localStorage está restringido */
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast-banner");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+
+      /* --- Gestión de plantilla única SVG y montaje con IDs únicos --- */
+      function initSvgTemplate() {
+        const tpl = document.getElementById("ebike-hero-template");
+        if (!tpl) return;
+        svgTemplateHtml = tpl.innerHTML.trim();
+        tpl.remove();
+      }
+
+      function buildUniqueSvgMarkup(instanceSuffix) {
+        if (!svgTemplateHtml) return "";
+        return svgTemplateHtml
+          .replace(/__GID_BG__/g, "grad_bg_" + instanceSuffix)
+          .replace(/__GID_ENERGY__/g, "grad_en_" + instanceSuffix)
+          .replace(/__GID_GLOW__/g, "grad_gl_" + instanceSuffix)
+          .replace(/__GID_NEON__/g, "filt_ne_" + instanceSuffix);
+      }
+
+      function mountSvgInstance(containerId, instanceSuffix) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        try {
+          container.innerHTML = buildUniqueSvgMarkup(instanceSuffix);
+          if (isAnimationPaused) {
+            container.classList.add("svg-paused");
+          } else {
+            container.classList.remove("svg-paused");
+          }
+          if (!container.querySelector("svg")) {
+            throw new Error("SVG no renderizado");
+          }
+        } catch (err) {
+          const fallbackSvg = encodeURIComponent(buildUniqueSvgMarkup(instanceSuffix + "_fb"));
+          container.innerHTML = '<img src="data:image/svg+xml;utf8,' + fallbackSvg + '" alt="Ilustración bicicleta eléctrica EPAC" style="width:100%;display:block;" />';
+        }
+      }
+
+      function verifyVisibleSvgIntegrity() {
+        if (activeTabIndex === 0) {
+          const homeMount = document.getElementById("svg-mount-home");
+          if (homeMount && homeMount.innerHTML.trim() === "") {
+            mountSvgInstance("svg-mount-home", "home_repair");
+          }
+        }
+        if (activeTabIndex === 15) {
+          const credMount = document.getElementById("svg-mount-credits");
+          if (credMount && credMount.innerHTML.trim() === "") {
+            mountSvgInstance("svg-mount-credits", "credits_repair");
+          }
+        }
+      }
+
+      /* --- Navegación SPA y Cajón Índice --- */
+      const toggleDrawer = (forceState) => {
+        drawerEl.classList.toggle("o", forceState);
+        menuBtn.setAttribute("aria-expanded", String(drawerEl.classList.contains("o")));
+      };
+
+      function goToTab(index) {
+        const target = Math.max(0, Math.min(tabSections.length - 1, Number(index)));
+        activeTabIndex = target;
+
+        tabSections.forEach((sec, idx) => {
+          sec.classList.toggle("active", idx === target);
+        });
+
+        tabChips.forEach((chip, idx) => {
+          chip.classList.toggle("active", idx === target);
+          if (idx === target) {
+            chip.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        });
+
+        Array.from(drawerEl.children).forEach((link, idx) => {
+          link.classList.toggle("on", idx === target);
+        });
+
+        if (target === 0) {
+          mountSvgInstance("svg-mount-home", "home_" + Date.now());
+        } else if (target === 15) {
+          mountSvgInstance("svg-mount-credits", "credits_" + Date.now());
+        }
+
+        writeStorage("activeTab", String(target));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateReadingProgress();
+      }
+
+      function buildDrawerIndex() {
+        drawerEl.innerHTML = "";
+        tabSections.forEach((sec, idx) => {
+          const item = document.createElement("a");
+          const label = sec.dataset.t || (sec.querySelector("h2") ? sec.querySelector("h2").textContent : "Sección " + idx);
+          item.textContent = (idx ? idx + ". " : "") + label;
+          item.setAttribute("tabindex", "0");
+          item.onclick = () => {
+            goToTab(idx);
+            toggleDrawer(false);
+          };
+          item.onkeydown = (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              goToTab(idx);
+              toggleDrawer(false);
+            }
+          };
+          drawerEl.appendChild(item);
+        });
+      }
+
+      /* --- Controles de Q&A (Desplegar / Plegar todas) --- */
+      function initQaControls() {
+        const qaItems = Array.from(document.querySelectorAll("details.qa-item"));
+        qaItems.forEach((d) => d.removeAttribute("open"));
+
+        document.getElementById("btn-qa-expand").onclick = () => {
+          qaItems.forEach((d) => d.setAttribute("open", ""));
+          showToast("Todas las respuestas desplegadas");
+        };
+
+        document.getElementById("btn-qa-collapse").onclick = () => {
+          qaItems.forEach((d) => d.removeAttribute("open"));
+          showToast("Todas las respuestas plegadas");
+        };
+      }
+
+      /* --- Copiado al portapapeles y enlaces externos --- */
+      function copyTextSafely(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("Copiado al portapapeles");
+          }).catch(() => {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast("Copiado al portapapeles");
+          } else {
+            showToast("Selecciona el texto manualmente para copiar");
+          }
+        } catch (err) {
+          showToast("No se pudo acceder al portapapeles");
+        }
+      }
+
+      function initCopyAndLinks() {
+        document.querySelectorAll(".btn-copy-prompt").forEach((btn) => {
+          btn.onclick = () => {
+            const targetEl = document.getElementById(btn.dataset.copyTarget);
+            if (targetEl) {
+              copyTextSafely(targetEl.textContent.trim());
+            }
+          };
+        });
+
+        document.querySelectorAll(".btn-open-url").forEach((btn) => {
+          btn.onclick = () => {
+            const url = btn.dataset.url;
+            if (url) {
+              window.open(url, "_blank", "noopener,noreferrer");
+            }
+          };
+        });
+      }
+
+      /* --- Buscador interno --- */
+      function initSearch() {
+        const input = document.getElementById("search-input");
+        const clearBtn = document.getElementById("search-clear");
+        const panel = document.getElementById("search-results");
+
+        function executeSearch() {
+          const q = input.value.trim().toLowerCase();
+          panel.innerHTML = "";
+          if (q.length < 2) {
+            panel.classList.remove("visible");
+            return;
+          }
+
+          let matches = 0;
+          tabSections.forEach((sec, idx) => {
+            const title = sec.dataset.t || "Sección";
+            const text = sec.textContent;
+            const pos = text.toLowerCase().indexOf(q);
+            if (pos !== -1) {
+              matches++;
+              const start = Math.max(0, pos - 45);
+              const snippet = text.slice(start, pos + 95).replace(/\s+/g, " ");
+              const hit = document.createElement("div");
+              hit.className = "search-hit";
+              hit.innerHTML = "<strong>" + title + ":</strong> …" + snippet + "…";
+              hit.onclick = () => {
+                goToTab(idx);
+                panel.classList.remove("visible");
+              };
+              panel.appendChild(hit);
+            }
+          });
+
+          if (matches === 0) {
+            panel.innerHTML = '<div class="search-hit">Sin coincidencias para «' + input.value + '»</div>';
+          }
+          panel.classList.add("visible");
+        }
+
+        input.addEventListener("input", executeSearch);
+        clearBtn.onclick = () => {
+          input.value = "";
+          panel.classList.remove("visible");
+        };
+      }
+
+      /* --- Checklist persistente --- */
+      function initChecklist() {
+        const boxes = Array.from(document.querySelectorAll("#qc-checklist-container input[type='checkbox']"));
+        boxes.forEach((box) => {
+          const saved = readStorage("qc_" + box.dataset.qc, "0");
+          box.checked = saved === "1";
+          box.addEventListener("change", () => {
+            writeStorage("qc_" + box.dataset.qc, box.checked ? "1" : "0");
+          });
+        });
+
+        document.getElementById("btn-reset-qc").onclick = () => {
+          boxes.forEach((box) => {
+            box.checked = false;
+            writeStorage("qc_" + box.dataset.qc, "0");
+          });
+          showToast("Lista de verificación reiniciada");
+        };
+      }
+
+      /* --- Tema, Tamaño de Letra e Impresión --- */
+      function initAccessibilityAndPrint() {
+        let fontScale = parseFloat(readStorage("fontScale", "1")) || 1;
+        document.documentElement.style.setProperty("--font-scale", String(fontScale));
+
+        if (readStorage("theme", "dark") === "light") {
+          document.body.classList.add("light-theme");
+        }
+
+        document.getElementById("btn-font-inc").onclick = () => {
+          fontScale = Math.min(1.3, +(fontScale + 0.08).toFixed(2));
+          document.documentElement.style.setProperty("--font-scale", String(fontScale));
+          writeStorage("fontScale", String(fontScale));
+        };
+
+        document.getElementById("btn-font-dec").onclick = () => {
+          fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+          document.documentElement.style.setProperty("--font-scale", String(fontScale));
+          writeStorage("fontScale", String(fontScale));
+        };
+
+        document.getElementById("btn-theme").onclick = () => {
+          document.body.classList.toggle("light-theme");
+          writeStorage("theme", document.body.classList.contains("light-theme") ? "light" : "dark");
+        };
+
+        document.getElementById("btn-toggle-anim").onclick = () => {
+          isAnimationPaused = !isAnimationPaused;
+          ["svg-mount-home", "svg-mount-credits"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle("svg-paused", isAnimationPaused);
+          });
+          showToast(isAnimationPaused ? "Animación pausada" : "Animación reanudada");
+        };
+
+        /* Preparación de impresión A4 */
+        let closedDetailsBeforePrint = [];
+        function prepareForPrint() {
+          mountSvgInstance("svg-mount-home", "print_home");
+          mountSvgInstance("svg-mount-credits", "print_credits");
+          closedDetailsBeforePrint = Array.from(document.querySelectorAll("details.qa-item")).filter((d) => !d.open);
+          closedDetailsBeforePrint.forEach((d) => d.setAttribute("open", ""));
+        }
+
+        function restoreAfterPrint() {
+          closedDetailsBeforePrint.forEach((d) => d.removeAttribute("open"));
+          closedDetailsBeforePrint = [];
+        }
+
+        window.addEventListener("beforeprint", prepareForPrint);
+        window.addEventListener("afterprint", restoreAfterPrint);
+
+        document.getElementById("btn-print").onclick = () => {
+          try {
+            prepareForPrint();
+            window.print();
+          } catch (err) {
+            showToast("Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P");
+          }
+        };
+      }
+
+      /* --- Botones Flotantes Arrastrables (INICIO y ARRIBA) --- */
+      function makeDraggableFab(el, onClickAction) {
+        let isDragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        el.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          hasMoved = false;
+          const rect = el.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+            hasMoved = true;
+          }
+          if (hasMoved) {
+            const maxLeft = window.innerWidth - el.offsetWidth - 6;
+            const maxTop = window.innerHeight - el.offsetHeight - 6;
+            const newLeft = Math.max(6, Math.min(maxLeft, origLeft + dx));
+            const newTop = Math.max(6, Math.min(maxTop, origTop + dy));
+            el.style.left = newLeft + "px";
+            el.style.top = newTop + "px";
+            el.style.right = "auto";
+            el.style.bottom = "auto";
+          }
+        });
+
+        el.addEventListener("pointerup", (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          el.releasePointerCapture(e.pointerId);
+          if (!hasMoved) {
+            onClickAction();
+          }
+        });
+      }
+
+      /* --- Barra de progreso de lectura --- */
+      function updateReadingProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 100;
+        document.getElementById("reading-progress").style.width = pct + "%";
+      }
+
+      /* --- Inicialización General --- */
+      window.addEventListener("DOMContentLoaded", () => {
+        initSvgTemplate();
+        buildDrawerIndex();
+        initQaControls();
+        initCopyAndLinks();
+        initSearch();
+        initChecklist();
+        initAccessibilityAndPrint();
+
+        menuBtn.onclick = () => toggleDrawer();
+        document.getElementById("ix").onclick = () => toggleDrawer(true);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") toggleDrawer(false);
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("#dr, #mb, #ix")) {
+            toggleDrawer(false);
+          }
+        });
+
+        tabChips.forEach((chip) => {
+          chip.onclick = () => goToTab(chip.dataset.tab);
+        });
+
+        document.querySelectorAll("[data-goto]").forEach((btn) => {
+          btn.onclick = () => goToTab(btn.dataset.goto);
+        });
+
+        makeDraggableFab(document.getElementById("fab-home"), () => goToTab(0));
+        makeDraggableFab(document.getElementById("fab-top"), () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        window.addEventListener("scroll", updateReadingProgress, { passive: true });
+        setInterval(verifyVisibleSvgIntegrity, 2500);
+
+        const savedTab = parseInt(readStorage("activeTab", "0"), 10);
+        goToTab(Number.isNaN(savedTab) ? 0 : savedTab);
+      });
+    })();
+  </script>
+</body>
+</html>
