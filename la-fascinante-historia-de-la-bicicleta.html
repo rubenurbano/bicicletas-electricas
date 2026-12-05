@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA FASCINANTE HISTORIA DE LA BICICLETA by Rubén Sbarsky</title>
+    
+    <!-- Fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind para colores de marca y modo oscuro -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            900: '#164e63',
+                        },
+                        navy: {
+                            900: '#050b18',
+                            800: '#0b1528',
+                            700: '#11213d',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Barra de progreso de lectura fija en la parte superior -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-slate-200 dark:bg-slate-800">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-brand-400 via-blue-500 to-purple-500 w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MENÚ DE NAVEGACIÓN PRINCIPAL (STICKY + GLASSMORPHISM)                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-navy-900/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logotipo inspirado en IA TUTORIALES (SVG Inline) -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-xl bg-navy-900 border border-brand-400/50 shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Escudo neón -->
+                            <path d="M32 4C18 4 10 10 10 16V30C10 46 21 55 32 60C43 55 54 46 54 30V16C54 10 46 4 32 4Z" stroke="url(#shieldGrad)" stroke-width="2.5"/>
+                            <!-- Mitad izquierda cerebro orgánico -->
+                            <path d="M30 17C24 17 20 21 20 26C18 27 17 30 18 33C17 36 19 40 23 41C24 44 27 46 30 46" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M24 24C26 24 27 26 27 28M22 33C24 33 26 35 26 37" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Mitad derecha circuitos IA -->
+                            <path d="M34 17H40L44 21M34 25H43M34 39H42L45 36M34 46H39" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="45" cy="22" r="2" fill="#22d3ee"/>
+                            <circle cx="45" cy="25" r="2" fill="#a855f7"/>
+                            <circle cx="46" cy="35" r="2" fill="#22d3ee"/>
+                            <!-- Botón Play central -->
+                            <circle cx="32" cy="31" r="7" fill="#050b18" stroke="#22d3ee" stroke-width="2"/>
+                            <path d="M30 27.5L36 31L30 34.5V27.5Z" fill="#22d3ee"/>
+                            <defs>
+                                <linearGradient id="shieldGrad" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#22d3ee"/>
+                                    <stop offset="1" stop-color="#6366f1"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg md:text-xl font-black tracking-tight bg-gradient-to-r from-brand-500 via-blue-500 to-indigo-400 bg-clip-text text-transparent leading-none">IA TUTORIALES</span>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400 mt-0.5">Historia de la Bicicleta</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación para escritorio -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+                    <a href="#inicio" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Inicio</a>
+                    <a href="#explorador" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Módulos por Época</a>
+                    <a href="#linea-tiempo" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Línea de Tiempo</a>
+                    <a href="#ingenieria" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Laboratorio Técnico</a>
+                    <a href="#quiz" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Evaluación</a>
+                </nav>
+
+                <!-- Controles derechos: Progreso + Tema + Menú Móvil -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Indicador de progreso del tutorial -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-slate-600 dark:text-slate-300">Progreso:</span>
+                        <span id="nav-progress-text" class="text-brand-600 dark:text-brand-400">0/7</span>
+                    </div>
+
+                    <!-- Botón Modo Claro / Oscuro -->
+                    <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-400 border border-slate-200 dark:border-slate-700/80 transition-all hover:scale-105">
+                        <!-- Icono Sol (visible en modo oscuro) -->
+                        <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Icono Luna (visible en modo claro) -->
+                        <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Botón Hamburguesa (Móvil) -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Inicio</a>
+            <a href="#explorador" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Módulos por Época (Pestañas)</a>
+            <a href="#linea-tiempo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Línea de Tiempo Visual</a>
+            <a href="#ingenieria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Laboratorio Técnico</a>
+            <a href="#quiz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800">Evaluación Interactiva</a>
+        </div>
+    </header>
+
+    <!-- Notificación Toast Flotante (Reemplaza alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN HERO (PORTADA MODERNA)                                        -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Resplandores decorativos de fondo -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-brand-500/10 dark:bg-brand-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-500/10 dark:bg-indigo-600/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna de Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-600 dark:text-brand-400 text-xs sm:text-sm font-semibold">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        Tutorial Interactivo Completo · 1817 – Siglo XXI
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-slate-900 dark:text-white">
+                        LA FASCINANTE <span class="bg-gradient-to-r from-brand-400 via-blue-500 to-indigo-400 bg-clip-text text-transparent">HISTORIA DE LA BICICLETA</span>
+                        <span class="block text-xl sm:text-2xl font-bold text-slate-500 dark:text-slate-400 mt-3 tracking-normal">by Rubén Sbarsky</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Descubre cómo un vehículo de madera sin pedales impulsado con los pies se transformó en la máquina de transporte humano más eficiente jamás creada. Explora los <strong>7 hitos fundamentales</strong> mediante pestañas interactivas, planos mecánicos y evaluación práctica.
+                    </p>
+
+                    <!-- Botones de acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#explorador" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-500 to-blue-600 hover:from-brand-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 text-center">
+                            Comenzar Tutorial
+                        </a>
+                        <a href="#linea-tiempo" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-navy-800 hover:bg-slate-100 dark:hover:bg-navy-700 text-slate-800 dark:text-slate-100 font-semibold border border-slate-200 dark:border-slate-700 transition-all text-center">
+                            Ver Línea de Tiempo
+                        </a>
+                    </div>
+
+                    <!-- Métricas rápidas -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 max-w-lg mx-auto lg:mx-0">
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-navy-800/70 backdrop-blur border border-slate-200/80 dark:border-slate-700/60">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">200+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Años de evolución</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-navy-800/70 backdrop-blur border border-slate-200/80 dark:border-slate-700/60">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">7</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Hitos históricos</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-navy-800/70 backdrop-blur border border-slate-200/80 dark:border-slate-700/60">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">98%</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Eficiencia mecánica</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual (Tarjeta interactiva de vista previa) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl p-6 sm:p-8 bg-white dark:bg-navy-800/90 border border-slate-200 dark:border-slate-700/80 shadow-2xl shadow-brand-900/10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Evolución en Movimiento</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-900 text-xs font-mono text-slate-600 dark:text-slate-300" id="hero-preview-year">1817 → 2026</span>
+                        </div>
+                        
+                        <!-- Ilustración SVG estilizada moderna -->
+                        <div class="w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-navy-900 dark:to-navy-700/50 flex items-center justify-center p-4 border border-slate-200/60 dark:border-slate-700/50">
+                            <svg viewBox="0 0 320 180" class="w-full h-full max-w-[300px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Suelo brillante -->
+                                <line x1="20" y1="155" x2="300" y2="155" stroke="url(#roadGrad)" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Rueda trasera -->
+                                <circle cx="80" cy="115" r="38" stroke="#22d3ee" stroke-width="5"/>
+                                <circle cx="80" cy="115" r="28" stroke="#22d3ee" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <circle cx="80" cy="115" r="6" fill="#22d3ee"/>
+                                <!-- Rueda delantera -->
+                                <circle cx="240" cy="115" r="38" stroke="#6366f1" stroke-width="5"/>
+                                <circle cx="240" cy="115" r="28" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <circle cx="240" cy="115" r="6" fill="#6366f1"/>
+                                <!-- Cuadro moderno aerodinámico -->
+                                <path d="M80 115L145 115L210 62L122 62L80 115Z" stroke="url(#frameGrad)" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M145 115L122 62" stroke="url(#frameGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                                <!-- Horquilla y manillar -->
+                                <path d="M240 115L204 48H224" stroke="#e2e8f0" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Sillín -->
+                                <path d="M122 62L116 46M104 46H132" stroke="#e2e8f0" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="5" stroke-linecap="round"/>
+                                <!-- Batería integrada (guiño Siglo XXI) -->
+                                <rect x="158" y="79" width="38" height="10" rx="4" transform="rotate(-39 158 79)" fill="#22d3ee"/>
+                                <!-- Plato y pedalier -->
+                                <circle cx="145" cy="115" r="12" fill="#0b1528" stroke="#22d3ee" stroke-width="3"/>
+                                <defs>
+                                    <linearGradient id="frameGrad" x1="80" y1="62" x2="210" y2="115" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#22d3ee"/>
+                                        <stop offset="1" stop-color="#818cf8"/>
+                                    </linearGradient>
+                                    <linearGradient id="roadGrad" x1="20" y1="155" x2="300" y2="155" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#22d3ee" stop-opacity="0"/>
+                                        <stop offset="0.5" stop-color="#22d3ee"/>
+                                        <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Índice interactivo rápido -->
+                        <div class="mt-5">
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Salto rápido a cualquier hito:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="jumpToEra(0)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1817 Draisina</button>
+                                <button onclick="jumpToEra(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1861 Velocípedo</button>
+                                <button onclick="jumpToEra(2)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1870 Biciclo</button>
+                                <button onclick="jumpToEra(3)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1885 Seguridad</button>
+                                <button onclick="jumpToEra(4)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1888 Neumáticos</button>
+                                <button onclick="jumpToEra(5)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">1970s MTB</button>
+                                <button onclick="jumpToEra(6)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-brand-500 hover:text-white transition-colors">S. XXI Eléctrica</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: EXPLORADOR POR PESTAÑAS (LOS 7 HITOS HISTÓRICOS)           -->
+    <!-- ===================================================================== -->
+    <section id="explorador" class="py-16 lg:py-24 bg-slate-100/70 dark:bg-navy-800/40 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de sección -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Módulo 01 · Aprendizaje por Etapas</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Explora los 7 Hitos Históricos</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">Selecciona cada pestaña para estudiar a fondo la evolución histórica, las innovaciones mecánicas y el impacto de cada modelo.</p>
+                </div>
+                <!-- Barra de progreso de lecciones completadas -->
+                <div class="w-full md:w-64 bg-white dark:bg-navy-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-600 dark:text-slate-300">Progreso del tutorial</span>
+                        <span id="era-progress-pct" class="text-brand-600 dark:text-brand-400">0%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="era-progress-bar" class="h-full bg-gradient-to-r from-brand-400 to-emerald-400 w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Pestañas Principales (7 Épocas) -->
+            <div role="tablist" aria-label="Etapas de la historia de la bicicleta" id="era-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-8">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Panel de Contenido de la Pestaña Activa -->
+            <div id="era-panel" class="rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-xl overflow-hidden animate-fade-in">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- Columna Izquierda: Ilustración Vectorial + Ficha Técnica -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-navy-800/80 dark:to-navy-900 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="era-badge-year" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/30">1817</span>
+                                <span id="era-badge-origin" class="text-xs font-medium text-slate-500 dark:text-slate-400">Alemania</span>
+                            </div>
+
+                            <!-- Contenedor del SVG específico del modelo -->
+                            <div id="era-svg-container" class="w-full h-56 sm:h-64 rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center p-4 shadow-inner mb-6">
+                                <!-- SVG inyectado dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Ficha Técnica Rápida -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200/70 dark:border-slate-700/60">
+                                <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Inventor / Impulsor</div>
+                                <div id="era-inventor" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200/70 dark:border-slate-700/60">
+                                <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Material Principal</div>
+                                <div id="era-material" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200/70 dark:border-slate-700/60">
+                                <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Peso Aprox.</div>
+                                <div id="era-weight" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200/70 dark:border-slate-700/60">
+                                <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Velocidad Media</div>
+                                <div id="era-speed" class="text-sm font-bold text-brand-600 dark:text-brand-400 mt-0.5">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Sub-pestañas de Contenido Educativo -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 id="era-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">La Draisina</h3>
+                            <p id="era-subtitle" class="text-brand-600 dark:text-brand-400 font-semibold mt-1">Sin pedales, impulsada con los pies</p>
+
+                            <!-- Sub-pestañas (Historia | Innovación Mecánica | Impacto y Curiosidades) -->
+                            <div class="flex flex-wrap gap-2 mt-6 pb-4 border-b border-slate-200 dark:border-slate-800" role="tablist">
+                                <button onclick="selectSubTab('historia')" id="subtab-historia" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Historia y Contexto</button>
+                                <button onclick="selectSubTab('mecanica')" id="subtab-mecanica" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Innovación Mecánica</button>
+                                <button onclick="selectSubTab('impacto')" id="subtab-impacto" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Impacto y Dato Curioso</button>
+                            </div>
+
+                            <!-- Contenido dinámico de la sub-pestaña -->
+                            <div id="subtab-content" class="py-6 min-h-[210px] text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
+                                <!-- Inyectado por JS -->
+                            </div>
+                        </div>
+
+                        <!-- Controles inferiores: Anterior / Marcar completado / Siguiente -->
+                        <div class="pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <button id="btn-prev-era" onclick="navigateEra(-1)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                ← Anterior
+                            </button>
+
+                            <button id="btn-complete-era" onclick="toggleCompleteCurrentEra()" class="px-5 py-2.5 rounded-xl text-sm font-bold border transition-all flex items-center gap-2">
+                                <!-- Texto dinámico -->
+                            </button>
+
+                            <button id="btn-next-era" onclick="navigateEra(1)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: LÍNEA DE TIEMPO VISUAL COMPLETA (CON FILTROS)              -->
+    <!-- ===================================================================== -->
+    <section id="linea-tiempo" class="py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Módulo 02 · Vista Panorámica</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Línea de Tiempo Cronológica</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">Filtra por siglo o haz clic en cualquier hito para abrir su ficha técnica completa en el explorador superior.</p>
+            </div>
+
+            <!-- Filtros por siglo -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <button onclick="filterTimeline('all')" data-filter="all" class="timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-500/20">Todos los Hitos (7)</button>
+                <button onclick="filterTimeline('19')" data-filter="19" class="timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-navy-700">Siglo XIX (1817–1888)</button>
+                <button onclick="filterTimeline('20')" data-filter="20" class="timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-navy-700">Siglo XX (1970s)</button>
+                <button onclick="filterTimeline('21')" data-filter="21" class="timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-navy-700">Siglo XXI</button>
+            </div>
+
+            <!-- Contenedor de la Línea de Tiempo Vertical -->
+            <div class="relative">
+                <!-- Línea central vertical -->
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-brand-400 via-blue-500 to-purple-500 opacity-40"></div>
+                
+                <div id="timeline-container" class="space-y-6 md:space-y-8">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: LABORATORIO TÉCNICO (PESTAÑAS DE INGENIERÍA Y COMPARADOR)  -->
+    <!-- ===================================================================== -->
+    <section id="ingenieria" class="py-16 lg:py-24 bg-slate-100/70 dark:bg-navy-800/40 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Módulo 03 · Anatomía e Ingeniería</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Laboratorio de Evolución Mecánica</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">Compara el rendimiento entre dos épocas distintas y analiza los cuatro pilares tecnológicos que hicieron posible la bicicleta moderna.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Comparador Interactivo de Rendimiento -->
+                <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-lg">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Comparador Cara a Cara</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Elige dos modelos históricos para contrastar sus métricas de ingeniería.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <div>
+                            <label for="compare-a" class="block text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1.5">Modelo A</label>
+                            <select id="compare-a" onchange="updateComparison()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                        </div>
+                        <div>
+                            <label for="compare-b" class="block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Modelo B</label>
+                            <select id="compare-b" onchange="updateComparison()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                        </div>
+                    </div>
+
+                    <!-- Barras comparativas -->
+                    <div id="comparison-bars" class="space-y-5">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Pestañas de Pilares de Ingeniería -->
+                <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-lg flex flex-col">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Pilares Tecnológicos</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Haz clic en cada pestaña técnica para entender el salto de ingeniería.</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6" role="tablist">
+                        <button onclick="selectTechTab('transmision')" id="tech-btn-transmision" class="tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold transition-all">Transmisión</button>
+                        <button onclick="selectTechTab('ruedas')" id="tech-btn-ruedas" class="tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold transition-all">Neumáticos</button>
+                        <button onclick="selectTechTab('cuadro')" id="tech-btn-cuadro" class="tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold transition-all">Cuadros</button>
+                        <button onclick="selectTechTab('electrica')" id="tech-btn-electrica" class="tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold transition-all">E-Bike</button>
+                    </div>
+
+                    <div id="tech-tab-content" class="flex-1 p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/60 space-y-3">
+                        <!-- Inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 4: EVALUACIÓN INTERACTIVA (QUIZ DEL TUTORIAL)                 -->
+    <!-- ===================================================================== -->
+    <section id="quiz" class="py-16 lg:py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Módulo 04 · Pon a Prueba tus Conocimientos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Evaluación Final del Tutorial</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">Responde estas 5 preguntas basadas en los hitos históricos para obtener tu insignia de dominio.</p>
+            </div>
+
+            <div id="quiz-card" class="rounded-3xl bg-white dark:bg-navy-800/90 border border-slate-200 dark:border-slate-700/80 shadow-xl p-6 sm:p-8">
+                <!-- Cabecera del Quiz -->
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+                    <span id="quiz-counter">Pregunta 1 de 5</span>
+                    <span id="quiz-score-badge" class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400">Aciertos: 0</span>
+                </div>
+
+                <!-- Barra de progreso del Quiz -->
+                <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-navy-900 mb-6 overflow-hidden">
+                    <div id="quiz-progress" class="h-full bg-gradient-to-r from-brand-400 to-indigo-500 w-1/5 transition-all duration-300"></div>
+                </div>
+
+                <!-- Pregunta y opciones -->
+                <div id="quiz-body">
+                    <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-5">Cargando pregunta...</h3>
+                    <div id="quiz-options" class="space-y-3"></div>
+                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm leading-relaxed"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm transition-colors">
+                            Siguiente Pregunta →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Resultados (oculta hasta finalizar) -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-brand-400 to-indigo-500 flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-brand-500/30" id="quiz-final-score">5/5</div>
+                    <h3 id="quiz-result-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">¡Excelente trabajo!</h3>
+                    <p id="quiz-result-desc" class="text-slate-600 dark:text-slate-300 max-w-md mx-auto text-sm"></p>
+                    <div class="pt-2">
+                        <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-brand-500 hover:bg-slate-800 dark:hover:bg-brand-400 text-white font-bold text-sm transition-colors">
+                            Reiniciar Evaluación
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA (FOOTER)                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-base font-black bg-gradient-to-r from-brand-500 to-indigo-400 bg-clip-text text-transparent">IA TUTORIALES</span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">LA FASCINANTE HISTORIA DE LA BICICLETA by Rubén Sbarsky</span>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <a href="#inicio" class="hover:text-brand-500 transition-colors">Volver arriba ↑</a>
+                </div>
+            </div>
+
+            <!-- Bloque de Créditos Oficiales -->
+            <div class="pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex justify-center">
+                <div class="px-5 py-3 rounded-2xl bg-slate-100/80 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 text-center text-xs sm:text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-200 shadow-sm">
+                    CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 04/12/2026. HORA 🕰: 11:31:32. VALENCIA
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT (DATOS, PESTAÑAS, SVGS, COMPARADOR Y QUIZ)          -->
+    <!-- ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. BASE DE DATOS DE LOS 7 HITOS HISTÓRICOS (BASADOS EN LA INFOGRAFÍA)
+         * ------------------------------------------------------------------- */
+        const ERAS = [
+            {
+                id: 'draisina',
+                year: '1817',
+                century: '19',
+                shortTitle: 'La Draisina',
+                title: '1817 - La Draisina',
+                subtitle: 'Sin pedales, impulsada con los pies',
+                origin: 'Mannheim, Alemania',
+                inventor: 'Karl von Drais',
+                material: 'Madera y hierro',
+                weight: '22 kg',
+                speed: '14 km/h',
+                metrics: { speed: 20, comfort: 15, safety: 45, efficiency: 25 },
+                historia: `
+                    <p>En 1817, tras la erupción del volcán Tambora que provocó escasez de cosechas y encareció enormemente el mantenimiento de caballos, el barón alemán <strong>Karl von Drais</strong> inventó la <em>Laufmaschine</em> (máquina para correr), conocida popularmente como <strong>Draisina</strong>.</p>
+                    <p>Fue el primer vehículo de dos ruedas alineadas con dirección orientable. Aunque carecía de pedales, demostró por primera vez que el equilibrio sobre dos ruedas era posible y permitía duplicar la velocidad de una persona caminando.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Propulsión directa:</strong> El ciclista se sentaba sobre una barra de madera acolchada y se impulsaba dando zancadas contra el suelo.</li>
+                        <li><strong>Horquilla direccional:</strong> Incorporaba un manillar pivotante conectado a la rueda delantera, un avance crucial respecto a carros rígidos anteriores.</li>
+                        <li><strong>Ruedas de carruaje:</strong> Ruedas de madera con radios gruesos y aros metálicos sin ningún tipo de amortiguación.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>La Draisina desató una breve pero intensa moda en Europa y Norteamérica bajo el nombre de <em>Hobby Horse</em>. Sin embargo, los caminos empedrados hacían el viaje incómodo y las autoridades llegaron a prohibir su uso en aceras.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> El diseño de la Draisina nunca murió del todo; hoy en día sigue vivo en las populares <em>bicicletas de equilibrio</em> con las que millones de niños aprenden a mantener la estabilidad antes de usar pedales.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="142" x2="260" y2="142" stroke="#64748b" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Ruedas de madera -->
+                        <circle cx="70" cy="108" r="32" stroke="#b45309" stroke-width="6"/>
+                        <circle cx="70" cy="108" r="24" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        <circle cx="70" cy="108" r="5" fill="#78350f"/>
+                        <circle cx="210" cy="108" r="32" stroke="#b45309" stroke-width="6"/>
+                        <circle cx="210" cy="108" r="24" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        <circle cx="210" cy="108" r="5" fill="#78350f"/>
+                        <!-- Estructura de madera -->
+                        <path d="M70 108L112 72H210L188 108" stroke="#92400e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M182 54L210 108" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Manillar y sillín -->
+                        <path d="M170 52H196" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M110 66C118 60 132 60 140 66" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'velocipedo',
+                year: '1861',
+                century: '19',
+                shortTitle: 'El Velocípedo',
+                title: '1861 - El Velocípedo',
+                subtitle: 'Primeros pedales en la rueda delantera',
+                origin: 'París, Francia',
+                inventor: 'Pierre Michaux y Pierre Lallement',
+                material: 'Hierro forjado y madera',
+                weight: '28 kg',
+                speed: '18 km/h',
+                metrics: { speed: 35, comfort: 20, safety: 50, efficiency: 45 },
+                historia: `
+                    <p>En la década de 1860 en París, el herrero <strong>Pierre Michaux</strong> (junto a su hijo Ernest y el mecánico <strong>Pierre Lallement</strong>) añadió por primera vez bielas y pedales directamente al eje de la rueda delantera de una draisina.</p>
+                    <p>Este vehículo, bautizado como <strong>Velocípedo</strong>, marcó el nacimiento comercial de la industria ciclista: por primera vez el ciclista podía desplazarse sin tocar el suelo con los pies.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Pedales de tracción directa:</strong> Cada vuelta completa de los pedales equivalía exactamente a una vuelta de la rueda delantera.</li>
+                        <li><strong>Cuadro metálico:</strong> El paso de la madera al hierro forjado dio mayor rigidez, aunque incrementó drásticamente el peso.</li>
+                        <li><strong>Freno de zapata:</strong> Se introdujeron los primeros frenos rudimentarios activados girando el manillar para presionar la rueda trasera.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>Su popularidad explotó en Francia, Reino Unido y Estados Unidos, dando origen a las primeras escuelas de ciclismo y a las primeras carreras oficiales de la historia (como la París-Ruan de 1869).</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> En inglés recibió el apodo de <em>Boneshaker</em> ("sacudehuesos") debido a las brutales vibraciones que transmitían sus ruedas de hierro sobre los adoquines urbanos.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="142" x2="260" y2="142" stroke="#64748b" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Rueda trasera ligeramente menor -->
+                        <circle cx="72" cy="112" r="28" stroke="#64748b" stroke-width="5"/>
+                        <circle cx="72" cy="112" r="20" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 5"/>
+                        <!-- Rueda delantera mayor con pedales -->
+                        <circle cx="204" cy="104" r="36" stroke="#64748b" stroke-width="5"/>
+                        <circle cx="204" cy="104" r="28" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 5"/>
+                        <!-- Cuadro diagonal de hierro -->
+                        <path d="M72 112L188 62" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M184 48L204 104" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Manillar y sillín -->
+                        <path d="M172 48H196" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M116 74H142" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Pedales en eje delantero -->
+                        <line x1="204" y1="104" x2="204" y2="122" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="196" y1="122" x2="212" y2="122" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'biciclo',
+                year: '1870',
+                century: '19',
+                shortTitle: 'El Biciclo',
+                title: '1870 - El Biciclo',
+                subtitle: 'Rueda delantera gigante y trasera pequeña',
+                origin: 'Coventry, Reino Unido',
+                inventor: 'James Starley y William Hillman',
+                material: 'Acero tubular y goma maciza',
+                weight: '16 kg',
+                speed: '28 km/h',
+                metrics: { speed: 58, comfort: 38, safety: 20, efficiency: 60 },
+                historia: `
+                    <p>Como los pedales seguían unidos directamente al eje delantero, la única manera de recorrer más distancia con cada pedalada era agrandar la rueda delantera. Así nació el icónico <strong>Biciclo</strong> (conocido en inglés como <em>Penny-Farthing</em> o <em>High-Wheeler</em>).</p>
+                    <p>Con ruedas delanteras que alcanzaban hasta 1,5 metros de diámetro y una diminuta rueda trasera para equilibrar el conjunto, se convirtió en el símbolo de la velocidad y el deporte durante la era victoriana.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Radios metálicos en tensión:</strong> James Starley perfeccionó las ruedas con radios finos de acero tensados, reduciendo drásticamente el peso.</li>
+                        <li><strong>Bandas de goma maciza:</strong> Sustituyeron el hierro en el borde de la rueda, suavizando ligeramente los impactos.</li>
+                        <li><strong>Centro de gravedad extremo:</strong> El ciclista se sentaba muy alto, justo encima del eje delantero.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>El Biciclo impulsó la creación de los primeros clubes ciclistas deportivos y demostró que una persona podía viajar más rápido que un carruaje tirado por caballos. Sin embargo, era peligroso y exclusivo para jóvenes atléticos.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> Si la rueda delantera golpeaba una piedra, el ciclista salía despedido de cabeza por encima del manillar; a ese temido accidente se le llamaba hacer un <em>"header"</em>.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="146" x2="260" y2="146" stroke="#64748b" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Rueda trasera diminuta -->
+                        <circle cx="88" cy="128" r="16" stroke="#22d3ee" stroke-width="4"/>
+                        <circle cx="88" cy="128" r="4" fill="#22d3ee"/>
+                        <!-- Rueda delantera gigante -->
+                        <circle cx="176" cy="90" r="54" stroke="#22d3ee" stroke-width="5"/>
+                        <circle cx="176" cy="90" r="46" stroke="#22d3ee" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 6"/>
+                        <circle cx="176" cy="90" r="5" fill="#22d3ee"/>
+                        <!-- Cuadro curvo -->
+                        <path d="M88 128C92 92 124 44 176 32" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M176 24L176 90" stroke="#6366f1" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Manillar y sillín -->
+                        <path d="M164 24H188" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M138 38H160" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Pedal en eje gigante -->
+                        <line x1="176" y1="90" x2="176" y2="108" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'seguridad',
+                year: '1885',
+                century: '19',
+                shortTitle: 'Bici de Seguridad',
+                title: '1885 - Bicicleta de Seguridad',
+                subtitle: 'Ruedas iguales y transmisión por cadena',
+                origin: 'Coventry, Reino Unido',
+                inventor: 'John Kemp Starley (Rover)',
+                material: 'Acero tubular en diamante',
+                weight: '17 kg',
+                speed: '26 km/h',
+                metrics: { speed: 68, comfort: 55, safety: 80, efficiency: 82 },
+                historia: `
+                    <p>En 1885, <strong>John Kemp Starley</strong> (sobrino de James Starley) presentó la <strong>Rover Safety Bicycle</strong>, considerada el punto de nacimiento de la bicicleta moderna tal como la conocemos hoy.</p>
+                    <p>Al devolver ambas ruedas a un tamaño igual y razonable, bajó el centro de gravedad y permitió al ciclista apoyar los pies en el suelo fácilmente, eliminando el peligro constante de las caídas desde grandes alturas.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Transmisión por cadena a la rueda trasera:</strong> Permitió multiplicar el giro mediante un plato delantero grande y un piñón trasero pequeño, logrando alta velocidad sin necesidad de una rueda gigante.</li>
+                        <li><strong>Cuadro en forma de diamante:</strong> Dos triángulos de acero que ofrecían la mejor relación entre ligereza y resistencia estructural de la ingeniería.</li>
+                        <li><strong>Dirección indirecta equilibrada:</strong> Separó la función de dirección (rueda delantera) de la de propulsión (rueda trasera).</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>Fue la gran democratizadora del transporte: hombres, mujeres y personas mayores pudieron desplazarse con autonomía por primera vez. Desempeñó un papel clave en la emancipación femenina y en la reforma de la vestimenta a finales del siglo XIX.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> La geometría básica del cuadro en diamante de 1885 es tan eficiente que, más de 140 años después, sigue siendo el estándar en casi todas las bicicletas actuales.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="142" x2="260" y2="142" stroke="#64748b" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Ruedas iguales -->
+                        <circle cx="74" cy="108" r="32" stroke="#10b981" stroke-width="5"/>
+                        <circle cx="74" cy="108" r="5" fill="#10b981"/>
+                        <circle cx="206" cy="108" r="32" stroke="#10b981" stroke-width="5"/>
+                        <circle cx="206" cy="108" r="5" fill="#10b981"/>
+                        <!-- Cuadro de diamante clásico -->
+                        <path d="M74 108L134 108L184 62L112 62L74 108Z" stroke="#22d3ee" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M134 108L112 62" stroke="#22d3ee" stroke-width="4.5"/>
+                        <!-- Horquilla y manillar -->
+                        <path d="M206 108L180 48H198" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M100 50H124" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Cadena y plato -->
+                        <circle cx="134" cy="108" r="11" stroke="#f59e0b" stroke-width="3"/>
+                        <line x1="74" y1="102" x2="134" y2="97" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+                        <line x1="74" y1="114" x2="134" y2="119" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'neumaticos',
+                year: '1888',
+                century: '19',
+                shortTitle: 'Neumáticos Aire',
+                title: '1888 - Neumáticos de Aire',
+                subtitle: 'Mayor comodidad y velocidad',
+                origin: 'Belfast, Irlanda del Norte',
+                inventor: 'John Boyd Dunlop',
+                material: 'Caucho vulcanizado y cámara de aire',
+                weight: '15 kg',
+                speed: '32 km/h',
+                metrics: { speed: 78, comfort: 82, safety: 86, efficiency: 88 },
+                historia: `
+                    <p>En 1888, el veterinario escocés <strong>John Boyd Dunlop</strong> quiso aliviar los dolores de cabeza que sufría su hijo de diez años al circular con su triciclo por las calles adoquinadas de Belfast.</p>
+                    <p>Envolvió las ruedas con tubos de goma hinchados con aire y los sujetó con lona. El invento transformó de inmediato la experiencia ciclista y desató la llamada <strong>Edad de Oro de la Bicicleta</strong> en la década de 1890.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Absorción de impactos:</strong> El aire comprimido actuaba como un amortiguador continuo que absorbía baches y piedras.</li>
+                        <li><strong>Menor resistencia a la rodadura:</strong> Contrario a lo que muchos pensaban inicialmente, la rueda inflada rebotaba menos y conservaba mejor la inercia, aumentando notablemente la velocidad.</li>
+                        <li><strong>Mejora de tracción:</strong> Mayor superficie de contacto adaptable al terreno, permitiendo frenadas más seguras y curvas más rápidas.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>La combinación de la <em>Bicicleta de Seguridad</em> (1885) con el <em>Neumático de Aire</em> (1888) creó una revolución global. Millones de bicicletas se fabricaron en todo el mundo y la tecnología de los neumáticos pasó poco después a la naciente industria del automóvil.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> Al principio la prensa se burló llamándolos "ruedas de salchicha", pero cuando un ciclista equipado con neumáticos Dunlop ganó todas las carreras en Belfast en 1889, las dudas desaparecieron para siempre.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="142" x2="260" y2="142" stroke="#64748b" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Ruedas con neumáticos gruesos de aire destacados -->
+                        <circle cx="74" cy="108" r="32" stroke="#0f172a" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="10"/>
+                        <circle cx="74" cy="108" r="32" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4"/>
+                        <circle cx="74" cy="108" r="5" fill="#22d3ee"/>
+                        <circle cx="206" cy="108" r="32" stroke="#0f172a" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="10"/>
+                        <circle cx="206" cy="108" r="32" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4"/>
+                        <circle cx="206" cy="108" r="5" fill="#22d3ee"/>
+                        <!-- Cuadro elegante -->
+                        <path d="M74 108L134 108L186 60L112 60L74 108Z" stroke="#6366f1" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M134 108L112 60" stroke="#6366f1" stroke-width="4.5"/>
+                        <path d="M206 108L182 46H200" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M100 48H126" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Guardabarros clásicos -->
+                        <path d="M40 96A36 36 0 0 1 102 82" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M174 82A36 36 0 0 1 238 96" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'montana',
+                year: '1970s',
+                century: '20',
+                shortTitle: 'Bici de Montaña',
+                title: '1970s - Bicicleta de Montaña',
+                subtitle: 'Cuadro resistente para terrenos difíciles',
+                origin: 'Condado de Marin, California (EE. UU.)',
+                inventor: 'Gary Fisher, Joe Breeze, Tom Ritchey',
+                material: 'Acero Cromoly / Aluminio',
+                weight: '13.5 kg',
+                speed: '35 km/h',
+                metrics: { speed: 82, comfort: 90, safety: 92, efficiency: 86 },
+                historia: `
+                    <p>A mediados de los años 70, un grupo de entusiastas en el Monte Tamalpais (California) comenzó a modificar viejas bicicletas playeras de los años 30 (<em>Klunkers</em>) para lanzarse a toda velocidad por senderos de tierra y grava.</p>
+                    <p>Pioneros como <strong>Joe Breeze</strong>, <strong>Gary Fisher</strong> y <strong>Tom Ritchey</strong> diseñaron los primeros cuadros específicos todoterreno, dando origen a la <strong>Bicicleta de Montaña (MTB)</strong> y a todo un deporte olímpico.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Neumáticos anchos con tacos:</strong> Máximo agarre sobre barro, piedras y raíces.</li>
+                        <li><strong>Cambios de marchas múltiples:</strong> Incorporación de triples platos y desviadores de amplio rango para subir pendientes pronunciadas.</li>
+                        <li><strong>Manillar plano y frenos potentes:</strong> Mayor palanca de control y frenos tipo cantilever (que luego evolucionarían a frenos de disco hidráulicos) junto con horquillas de suspensión.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>La bicicleta dejó de depender exclusivamente del asfalto. La MTB revitalizó el mercado mundial de bicicletas en los años 80 y 90, impulsando innovaciones en suspensiones, aleaciones ligeras y sistemas de frenado que beneficiaron a todos los tipos de ciclismo.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> Las primeras bajadas en California se llamaban carreras <em>Repack</em>, porque los frenos de contrapedal se calentaban tanto al descender que la grasa del buje se quemaba y había que volver a engrasarlos ("re-pack") tras cada bajada.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Terreno irregular -->
+                        <path d="M20 144Q60 138 100 144T180 144T260 140" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Ruedas con tacos -->
+                        <circle cx="72" cy="108" r="32" stroke="#f97316" stroke-width="7" stroke-dasharray="6 3"/>
+                        <circle cx="72" cy="108" r="26" stroke="#334155" stroke-width="4"/>
+                        <circle cx="72" cy="108" r="5" fill="#f97316"/>
+                        <circle cx="208" cy="108" r="32" stroke="#f97316" stroke-width="7" stroke-dasharray="6 3"/>
+                        <circle cx="208" cy="108" r="26" stroke="#334155" stroke-width="4"/>
+                        <circle cx="208" cy="108" r="5" fill="#f97316"/>
+                        <!-- Cuadro MTB inclinado (sloping) -->
+                        <path d="M72 108L134 108L182 58L114 72L72 108Z" stroke="#ea580c" stroke-width="6" stroke-linejoin="round"/>
+                        <path d="M134 108L114 72L108 56" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Horquilla de suspensión delantera -->
+                        <path d="M208 108L180 46H198" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="188" y1="68" x2="196" y2="84" stroke="#94a3b8" stroke-width="7"/>
+                        <!-- Sillín deportivo -->
+                        <path d="M96 56H122" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'electrica',
+                year: 'Siglo XXI',
+                century: '21',
+                shortTitle: 'Bici Eléctrica',
+                title: 'Siglo XXI - Bicicleta Eléctrica',
+                subtitle: 'Asistencia eléctrica y materiales ligeros',
+                origin: 'Global (Europa, Asia, América)',
+                inventor: 'Ingeniería moderna (Baterías Li-ion)',
+                material: 'Fibra de carbono y aluminio aeroespacial',
+                weight: '16 – 21 kg',
+                speed: '25 – 45 km/h',
+                metrics: { speed: 95, comfort: 96, safety: 96, efficiency: 98 },
+                historia: `
+                    <p>Aunque las primeras patentes eléctricas datan de finales del siglo XIX, fue en el <strong>Siglo XXI</strong> —gracias a las baterías compactas de iones de litio, los sensores de par y los cuadros de fibra de carbono— cuando la <strong>Bicicleta Eléctrica (E-Bike)</strong> revolucionó la movilidad urbana y deportiva.</p>
+                    <p>Hoy en día representa la vanguardia del transporte sostenible, permitiendo recorrer largas distancias y superar desniveles pronunciados con una huella de carbono mínima.</p>
+                `,
+                mecanica: `
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong>Asistencia al pedaleo inteligente:</strong> Sensores de cadencia y fuerza miden cuánto pedaleas y entregan potencia proporcional de forma suave y natural.</li>
+                        <li><strong>Baterías integradas en el cuadro:</strong> Celdas de litio de alta densidad ocultas en el tubo diagonal, con autonomías que superan los 100 km.</li>
+                        <li><strong>Conectividad y seguridad avanzada:</strong> Frenos de disco hidráulicos, cambios electrónicos inalámbricos, luces LED automáticas y telemetría GPS vía smartphone.</li>
+                    </ul>
+                `,
+                impacto: `
+                    <p>La bicicleta eléctrica está redefiniendo las ciudades modernas: sustituye millones de trayectos cortos en automóvil, reduce la congestión y permite que personas de cualquier edad o condición física disfruten del ciclismo diario.</p>
+                    <div class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-sm">
+                        <strong>Dato curioso:</strong> Una e-bike consume aproximadamente entre 50 y 100 veces menos energía por kilómetro que un coche eléctrico convencional, convirtiéndose en el vehículo motorizado más eficiente del planeta.
+                    </div>
+                `,
+                svg: `
+                    <svg viewBox="0 0 280 160" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="142" x2="260" y2="142" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Ruedas con discos de freno -->
+                        <circle cx="72" cy="108" r="32" stroke="#22d3ee" stroke-width="5"/>
+                        <circle cx="72" cy="108" r="10" stroke="#94a3b8" stroke-width="2" stroke-dasharray="2 2"/>
+                        <circle cx="208" cy="108" r="32" stroke="#22d3ee" stroke-width="5"/>
+                        <circle cx="208" cy="108" r="10" stroke="#94a3b8" stroke-width="2" stroke-dasharray="2 2"/>
+                        <!-- Cuadro integrado con batería -->
+                        <path d="M72 108L134 108L186 58L112 68L72 108Z" stroke="#10b981" stroke-width="6" stroke-linejoin="round"/>
+                        <path d="M134 108L112 68L106 52" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Tubo diagonal grueso con batería brillante -->
+                        <line x1="138" y1="104" x2="184" y2="60" stroke="#22d3ee" stroke-width="11" stroke-linecap="round"/>
+                        <!-- Motor central -->
+                        <circle cx="134" cy="108" r="13" fill="#0b1528" stroke="#10b981" stroke-width="4"/>
+                        <!-- Rayo eléctrico sobre el motor -->
+                        <path d="M135 101L130 109H135L133 115L139 107H134L135 101Z" fill="#22d3ee"/>
+                        <!-- Horquilla y manillar -->
+                        <path d="M208 108L182 46H202" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M94 52H120" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                `
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. DATOS DE PILARES DE INGENIERÍA (PESTAÑAS DEL LABORATORIO)
+         * ------------------------------------------------------------------- */
+        const TECH_PILLARS = {
+            transmision: {
+                title: 'Evolución de la Transmisión',
+                badge: 'De los pies a los cambios electrónicos',
+                body: 'La transmisión pasó del empuje directo con los pies (1817) a bielas fijas en la rueda delantera (1861), hasta el salto definitivo de 1885: la cadena de rodillos acoplada a la rueda trasera. En el siglo XX llegaron los desviadores de múltiples velocidades, permitiendo mantener una cadencia óptima tanto en subidas extremas como en descensos rápidos.',
+                highlights: ['Relación de engranajes variable (hasta 12 velocidades)', 'Eficiencia mecánica cercana al 98% en cadena lubricada', 'Cambios electrónicos inalámbricos en el siglo XXI']
+            },
+            ruedas: {
+                title: 'Ruedas y Neumáticos',
+                badge: 'Comodidad, agarre y velocidad',
+                body: 'Las primeras ruedas de madera y hierro transmitían cada irregularidad del camino. La invención de los radios en tensión (1870) aligeró la rueda, y la llegada del neumático de aire de Dunlop (1888) redujo la resistencia a la rodadura y multiplicó la comodidad. Hoy los sistemas tubeless (sin cámara) previenen pinchazos automáticamente.',
+                highlights: ['Radios metálicos en tensión que soportan cientos de kilos', 'Presión de aire adaptable según terreno (asfalto vs. montaña)', 'Compuestos de caucho multicapa con refuerzo de kevlar']
+            },
+            cuadro: {
+                title: 'Geometría y Materiales del Cuadro',
+                badge: 'Ligereza y resistencia estructural',
+                body: 'El cuadro en doble triángulo (diamante) de 1885 sigue siendo una obra maestra de la ingeniería civil aplicada al transporte. Sus materiales evolucionaron desde la madera pesada y el hierro forjado hasta el acero cromoly, el aluminio hidroformado y la fibra de carbono moldeada en túnel de viento.',
+                highlights: ['Reducción de peso: de 28 kg (1861) a menos de 7 kg en competición', 'Diseño aerodinámico optimizado por computadora', 'Geometrías específicas: ruta, gravel, montaña y urbana']
+            },
+            electrica: {
+                title: 'Revolución de la Asistencia Eléctrica',
+                badge: 'Sensores, litio y sostenibilidad',
+                body: 'Las bicicletas eléctricas modernas combinan motores sin escobillas (brushless) de alto par con sensores que leen la fuerza del pedaleo cientos de veces por segundo. Esto democratiza las cuestas, amplía el radio de desplazamiento diario y posiciona a la bicicleta como eje de la movilidad inteligente.',
+                highlights: ['Baterías de iones de litio integradas con 60–150 km de autonomía', 'Frenado regenerativo y modos de asistencia personalizables', 'Integración con aplicaciones móviles, GPS y bloqueo antirrobo']
+            }
+        };
+
+        /* -------------------------------------------------------------------
+         * 3. PREGUNTAS DEL QUIZ INTERACTIVO
+         * ------------------------------------------------------------------- */
+        const QUIZ_QUESTIONS = [
+            {
+                q: '¿Cuál era la característica principal de la Draisina de 1817 inventada por Karl von Drais?',
+                options: [
+                    'Tenía una rueda delantera gigante de 1,5 metros',
+                    'Carecía de pedales y se impulsaba con los pies contra el suelo',
+                    'Usaba cadena y neumáticos inflables de caucho',
+                    'Contaba con cambios de 18 velocidades'
+                ],
+                correct: 1,
+                explanation: 'Correcto. La Draisina (Laufmaschine) no tenía pedales ni cadena; el usuario se sentaba y corría impulsándose con los pies.'
+            },
+            {
+                q: '¿En qué año se añadieron los primeros pedales a la rueda delantera dando lugar al Velocípedo?',
+                options: ['1817', '1861', '1888', '1970'],
+                correct: 1,
+                explanation: 'En 1861, en París, Pierre Michaux y Pierre Lallement popularizaron el Velocípedo con pedales fijos en el eje delantero.'
+            },
+            {
+                q: '¿Por qué el Biciclo de 1870 tenía una rueda delantera gigantesca?',
+                options: [
+                    'Para guardar equipaje dentro de los radios',
+                    'Porque al no tener cadena, una rueda más grande permitía avanzar más distancia por cada pedalada',
+                    'Para poder circular sobre la nieve profunda',
+                    'Por pura decoración estética de la época victoriana'
+                ],
+                correct: 1,
+                explanation: 'Exacto. Con tracción directa, multiplicar la velocidad exigía incrementar el diámetro de la rueda delantera.'
+            },
+            {
+                q: '¿Qué dos innovaciones combinadas en 1885 y 1888 crearon la base de la bicicleta moderna?',
+                options: [
+                    'El cuadro de fibra de carbono y el motor eléctrico',
+                    'La bicicleta de seguridad (ruedas iguales y cadena) y los neumáticos de aire',
+                    'El manillar de madera y las ruedas de hierro forjado',
+                    'La suspensión hidráulica y el GPS integrado'
+                ],
+                correct: 1,
+                explanation: 'La Rover Safety Bicycle (1885) y los neumáticos inflables de John Boyd Dunlop (1888) revolucionaron la seguridad, velocidad y comodidad.'
+            },
+            {
+                q: '¿Qué gran innovación define a las bicicletas de los años 1970s y del Siglo XXI respectivamente?',
+                options: [
+                    'Frenos de madera en los 70s y ruedas cuadradas en el Siglo XXI',
+                    'Cuadros resistentes todoterreno (MTB) en los 70s y asistencia eléctrica con materiales ligeros en el Siglo XXI',
+                    'Pedales traseros en los 70s y ruedas de hierro en el Siglo XXI',
+                    'Tracción a vapor en los 70s y transmisión sin ruedas en el Siglo XXI'
+                ],
+                correct: 1,
+                explanation: '¡Muy bien! En los 70s nació la bicicleta de montaña para terrenos difíciles, y en el Siglo XXI la bicicleta eléctrica con asistencia y materiales ultraligeros.'
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 4. ESTADO DE LA APLICACIÓN
+         * ------------------------------------------------------------------- */
+        let currentEraIndex = 0;
+        let currentSubTab = 'historia';
+        let completedEras = new Set();
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        /* -------------------------------------------------------------------
+         * 5. SISTEMA DE NOTIFICACIONES TOAST (SIN USAR alert())
+         * ------------------------------------------------------------------- */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colorClass = type === 'success'
+                ? 'bg-emerald-600 text-white border-emerald-400/50'
+                : 'bg-navy-800 text-white border-brand-400/50';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-sm font-semibold flex items-center gap-2 animate-fade-in ${colorClass}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. RENDERIZADO DE PESTAÑAS DE ÉPOCAS Y PANEL PRINCIPAL
+         * ------------------------------------------------------------------- */
+        function renderEraTabs() {
+            const container = document.getElementById('era-tabs');
+            container.innerHTML = ERAS.map((era, idx) => {
+                const isActive = idx === currentEraIndex;
+                const isDone = completedEras.has(era.id);
+                return `
+                    <button
+                        role="tab"
+                        aria-selected="${isActive}"
+                        onclick="selectEra(${idx})"
+                        class="relative flex flex-col items-start p-3 rounded-2xl border text-left transition-all duration-200 ${
+                            isActive
+                                ? 'bg-gradient-to-br from-brand-500 to-blue-600 text-white border-brand-400 shadow-lg shadow-brand-500/25 -translate-y-0.5'
+                                : 'bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400/60 hover:bg-slate-50 dark:hover:bg-navy-800'
+                        }"
+                    >
+                        <div class="w-full flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider ${isActive ? 'text-brand-100' : 'text-brand-600 dark:text-brand-400'}">${era.year}</span>
+                            ${isDone ? `<span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${isActive ? 'bg-white text-brand-600' : 'bg-emerald-500/20 text-emerald-500'}">✓</span>` : ''}
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold mt-1 line-clamp-1">${era.shortTitle}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectEra(index) {
+            currentEraIndex = index;
+            const era = ERAS[index];
+
+            // Actualizar ficha técnica y SVG
+            document.getElementById('era-badge-year').textContent = era.year;
+            document.getElementById('era-badge-origin').textContent = era.origin;
+            document.getElementById('era-svg-container').innerHTML = era.svg;
+            document.getElementById('era-inventor').textContent = era.inventor;
+            document.getElementById('era-material').textContent = era.material;
+            document.getElementById('era-weight').textContent = era.weight;
+            document.getElementById('era-speed').textContent = era.speed;
+            document.getElementById('era-title').textContent = era.title;
+            document.getElementById('era-subtitle').textContent = era.subtitle;
+
+            // Actualizar botones anterior / siguiente
+            document.getElementById('btn-prev-era').disabled = index === 0;
+            document.getElementById('btn-next-era').disabled = index === ERAS.length - 1;
+
+            // Actualizar botón de completado
+            updateCompleteButton();
+
+            // Re-renderizar pestañas y sub-pestaña activa
+            renderEraTabs();
+            selectSubTab(currentSubTab);
+        }
+
+        function selectSubTab(tabName) {
+            currentSubTab = tabName;
+            const era = ERAS[currentEraIndex];
+
+            // Estilos de botones sub-tab
+            ['historia', 'mecanica', 'impacto'].forEach(t => {
+                const btn = document.getElementById(`subtab-${t}`);
+                if (t === tabName) {
+                    btn.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/30 transition-all';
+                } else {
+                    btn.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-navy-800 transition-all';
+                }
+            });
+
+            // Inyectar contenido con animación suave
+            const contentEl = document.getElementById('subtab-content');
+            contentEl.innerHTML = era[tabName];
+        }
+
+        function navigateEra(step) {
+            const next = currentEraIndex + step;
+            if (next >= 0 && next < ERAS.length) {
+                selectEra(next);
+            }
+        }
+
+        function jumpToEra(index) {
+            selectEra(index);
+            document.getElementById('explorador').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleCompleteCurrentEra() {
+            const era = ERAS[currentEraIndex];
+            if (completedEras.has(era.id)) {
+                completedEras.delete(era.id);
+                showToast(`"${era.shortTitle}" desmarcada.`, 'info');
+            } else {
+                completedEras.add(era.id);
+                showToast(`¡Hito "${era.shortTitle}" completado!`, 'success');
+            }
+            updateCompleteButton();
+            updateProgressUI();
+            renderEraTabs();
+        }
+
+        function updateCompleteButton() {
+            const era = ERAS[currentEraIndex];
+            const btn = document.getElementById('btn-complete-era');
+            const isDone = completedEras.has(era.id);
+            if (isDone) {
+                btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 transition-all flex items-center gap-2';
+                btn.innerHTML = '<span>✓</span><span>Lección Completada</span>';
+            } else {
+                btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 dark:bg-navy-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-2';
+                btn.innerHTML = '<span>○</span><span>Marcar como Leída</span>';
+            }
+        }
+
+        function updateProgressUI() {
+            const count = completedEras.size;
+            const total = ERAS.length;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('nav-progress-text').textContent = `${count}/${total}`;
+            document.getElementById('era-progress-pct').textContent = `${pct}%`;
+            document.getElementById('era-progress-bar').style.width = `${pct}%`;
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. LÍNEA DE TIEMPO CRONOLÓGICA CON FILTROS
+         * ------------------------------------------------------------------- */
+        function renderTimeline(filter = 'all') {
+            const container = document.getElementById('timeline-container');
+            const filtered = filter === 'all' ? ERAS : ERAS.filter(e => e.century === filter);
+
+            container.innerHTML = filtered.map((era, i) => {
+                const realIdx = ERAS.findIndex(e => e.id === era.id);
+                const isLeft = i % 2 === 0;
+                return `
+                    <div class="relative grid md:grid-cols-2 gap-4 md:gap-10 items-center animate-fade-in">
+                        <!-- Punto central en escritorio -->
+                        <div class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-navy-900 border-4 border-brand-400 z-10 shadow-md shadow-brand-500/40"></div>
+                        
+                        <div class="${isLeft ? 'md:text-right md:pr-6' : 'md:col-start-2 md:pl-6'}">
+                            <div onclick="jumpToEra(${realIdx})" class="cursor-pointer group p-5 sm:p-6 rounded-3xl bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-brand-400 transition-all hover:shadow-xl hover:-translate-y-0.5">
+                                <div class="flex items-center ${isLeft ? 'md:justify-end' : 'justify-start'} gap-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-500/15 text-brand-600 dark:text-brand-400">${era.year}</span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${era.origin}</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">${era.title}</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${era.subtitle}</p>
+                                <div class="mt-3 text-xs font-bold text-brand-600 dark:text-brand-400 inline-flex items-center gap-1">
+                                    <span>Abrir en el explorador</span><span>→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterTimeline(century) {
+            document.querySelectorAll('.timeline-filter').forEach(btn => {
+                if (btn.dataset.filter === century) {
+                    btn.className = 'timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-500/20';
+                } else {
+                    btn.className = 'timeline-filter px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-navy-700';
+                }
+            });
+            renderTimeline(century);
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. LABORATORIO TÉCNICO (COMPARADOR + PESTAÑAS DE INGENIERÍA)
+         * ------------------------------------------------------------------- */
+        function initComparisonSelects() {
+            const selA = document.getElementById('compare-a');
+            const selB = document.getElementById('compare-b');
+            const optionsHTML = ERAS.map((e, i) => `<option value="${i}">${e.year} — ${e.shortTitle}</option>`).join('');
+            selA.innerHTML = optionsHTML;
+            selB.innerHTML = optionsHTML;
+            selA.value = '0'; // Draisina 1817
+            selB.value = '6'; // Eléctrica Siglo XXI
+            updateComparison();
+        }
+
+        function updateComparison() {
+            const a = ERAS[parseInt(document.getElementById('compare-a').value, 10)];
+            const b = ERAS[parseInt(document.getElementById('compare-b').value, 10)];
+
+            const metricsConfig = [
+                { key: 'speed', label: 'Velocidad y Desempeño' },
+                { key: 'comfort', label: 'Comodidad de Marcha' },
+                { key: 'safety', label: 'Seguridad y Control' },
+                { key: 'efficiency', label: 'Eficiencia Mecánica' }
+            ];
+
+            document.getElementById('comparison-bars').innerHTML = metricsConfig.map(m => `
+                <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                        <span class="text-slate-700 dark:text-slate-200">${m.label}</span>
+                        <span class="space-x-2">
+                            <span class="text-brand-600 dark:text-brand-400">${a.metrics[m.key]}%</span>
+                            <span class="text-slate-400">vs</span>
+                            <span class="text-indigo-600 dark:text-indigo-400">${b.metrics[m.key]}%</span>
+                        </span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-navy-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-brand-500 transition-all duration-500" style="width: ${a.metrics[m.key]}%"></div>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-navy-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-indigo-500 transition-all duration-500" style="width: ${b.metrics[m.key]}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectTechTab(key) {
+            const data = TECH_PILLARS[key];
+            Object.keys(TECH_PILLARS).forEach(k => {
+                const btn = document.getElementById(`tech-btn-${k}`);
+                if (k === key) {
+                    btn.className = 'tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-md shadow-brand-500/20 transition-all';
+                } else {
+                    btn.className = 'tech-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-700 transition-all';
+                }
+            });
+
+            document.getElementById('tech-tab-content').innerHTML = `
+                <div class="animate-fade-in space-y-3">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-600 dark:text-brand-400 text-[11px] font-bold uppercase tracking-wider">${data.badge}</span>
+                    <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${data.body}</p>
+                    <ul class="pt-2 space-y-2">
+                        ${data.highlights.map(h => `
+                            <li class="flex items-start gap-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
+                                <span class="text-brand-500 font-bold">✦</span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. LÓGICA DEL QUIZ INTERACTIVO
+         * ------------------------------------------------------------------- */
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = QUIZ_QUESTIONS[currentQuizIndex];
+            document.getElementById('quiz-counter').textContent = `Pregunta ${currentQuizIndex + 1} de ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Aciertos: ${quizScore}`;
+            document.getElementById('quiz-progress').style.width = `${((currentQuizIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="answerQuiz(${idx})" class="quiz-opt w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900/70 hover:border-brand-400 hover:bg-brand-500/5 transition-all text-sm font-medium text-slate-800 dark:text-slate-200 flex items-center gap-3">
+                    <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-200 dark:bg-navy-800 flex items-center justify-center text-xs font-bold">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function answerQuiz(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = QUIZ_QUESTIONS[currentQuizIndex];
+            const buttons = document.querySelectorAll('.quiz-opt');
+            const feedback = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+                } else if (idx === selectedIdx) {
+                    btn.classList.add('border-rose-500', 'bg-rose-500/10', 'text-rose-700', 'dark:text-rose-300');
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                quizScore++;
+                document.getElementById('quiz-score-badge').textContent = `Aciertos: ${quizScore}`;
+                feedback.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200';
+                feedback.innerHTML = `<strong>¡Respuesta correcta!</strong> ${q.explanation}`;
+            } else {
+                feedback.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200';
+                feedback.innerHTML = `<strong>No exactamente.</strong> ${q.explanation}`;
+            }
+
+            feedback.classList.remove('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQuizIndex === QUIZ_QUESTIONS.length - 1 ? 'Ver Resultado Final →' : 'Siguiente Pregunta →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-body').classList.add('hidden');
+                const resEl = document.getElementById('quiz-result');
+                resEl.classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = `${quizScore}/${QUIZ_QUESTIONS.length}`;
+
+                if (quizScore === QUIZ_QUESTIONS.length) {
+                    document.getElementById('quiz-result-title').textContent = '¡Maestro de la Historia Ciclista!';
+                    document.getElementById('quiz-result-desc').textContent = 'Has respondido correctamente todas las preguntas. Dominas a la perfección los 200 años de evolución de la bicicleta.';
+                } else if (quizScore >= 3) {
+                    document.getElementById('quiz-result-title').textContent = '¡Muy buen resultado!';
+                    document.getElementById('quiz-result-desc').textContent = 'Tienes un sólido conocimiento sobre los hitos históricos de la bicicleta. Puedes repasar las pestañas superiores para alcanzar la puntuación perfecta.';
+                } else {
+                    document.getElementById('quiz-result-title').textContent = '¡Sigue pedaleando!';
+                    document.getElementById('quiz-result-desc').textContent = 'Te recomendamos revisar el Módulo 01 por pestañas y volver a intentarlo para afianzar cada época.';
+                }
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. EVENTOS GLOBALES (TEMA, MENÚ MÓVIL, PROGRESO DE LECTURA)
+         * ------------------------------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Inicializar módulos interactivos
+                selectEra(0);
+                renderTimeline('all');
+                initComparisonSelects();
+                selectTechTab('transmision');
+                renderQuizQuestion();
+                updateProgressUI();
+
+                // Cambio de tema claro/oscuro
+                const themeBtn = document.getElementById('theme-toggle');
+                themeBtn.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                });
+
+                // Menú móvil
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+
+                // Barra de progreso de lectura al hacer scroll
+                window.addEventListener('scroll', () => {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                    document.getElementById('reading-progress').style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+                }, { passive: true });
+            } catch (err) {
+                console.error('Error inicializando el tutorial:', err);
+            }
+        });
+    </script>
+</body>
+</html>
