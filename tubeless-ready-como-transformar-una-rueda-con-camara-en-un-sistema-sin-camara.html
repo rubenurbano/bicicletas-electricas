@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Tubeless Ready by Rubén Sbarsky — Tutorial Completo</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-elev: #0f172a;
+    --bg-card: #131c31;
+    --bg-card-alt: #0d1424;
+    --border: #1e3a5f;
+    --border-soft: rgba(56, 189, 248, 0.22);
+    --text: #e2e8f0;
+    --text-sec: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #00d4ff;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --radius: 14px;
+    --nav-h: 58px;
+    --font-scale: 1;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  body.light-theme {
+    --bg: #f1f5f9;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-alt: #e2e8f0;
+    --border: #cbd5e1;
+    --border-soft: rgba(2, 132, 199, 0.25);
+    --text: #0f172a;
+    --text-sec: #475569;
+    --accent: #0284c7;
+    --accent-2: #0369a1;
+    --accent-glow: rgba(2, 132, 199, 0.16);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--font-scale));
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Barra de progreso superior */
+  #read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #00d4ff, #38bdf8, #818cf8);
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+
+  /* Barra de navegación superior permanente */
+  nav#top-nav {
+    position: fixed;
+    top: 3px;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    background: rgba(10, 14, 26, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    z-index: 40;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+
+  body.light-theme nav#top-nav {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  nav#top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--border-soft);
+    cursor: pointer;
+    padding: 2px;
+  }
+
+  .chip {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+
+  .chip.active {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(56, 189, 248, 0.12));
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+
+  #mb {
+    background: linear-gradient(135deg, #1e3a5f, #0f172a);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  body.light-theme #mb {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  /* Drawer Índice */
+  #dr {
+    position: fixed;
+    top: calc(var(--nav-h) + 3px);
+    left: 0;
+    bottom: 0;
+    width: min(330px, 88vw);
+    background: #0f172a;
+    border-right: 1px solid #1e3a5f;
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    overflow-y: auto;
+    padding: 12px 10px 80px;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
+  }
+
+  body.light-theme #dr {
+    background: #ffffff;
+    border-right: 1px solid #cbd5e1;
+  }
+
+  #dr.o {
+    transform: translateX(0);
+  }
+
+  #dr-backdrop {
+    position: fixed;
+    inset: 0;
+    top: calc(var(--nav-h) + 3px);
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  #dr-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #dr a {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #e2e8f0;
+    cursor: pointer;
+    min-height: 44px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  body.light-theme #dr a {
+    color: #0f172a;
+  }
+
+  #dr a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  body.light-theme #dr a:hover {
+    background: #f1f5f9;
+  }
+
+  #dr a.on {
+    background: rgba(0, 212, 255, 0.16);
+    color: #00d4ff;
+    font-weight: 700;
+    border-left: 3px solid #00d4ff;
+  }
+
+  body.light-theme #dr a.on {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-left: 3px solid #0284c7;
+  }
+
+  /* Barra de herramientas secundaria */
+  .utility-bar {
+    margin-top: calc(var(--nav-h) + 12px);
+    padding: 8px 12px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-box {
+    flex: 1 1 210px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-box input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 36px 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-sec);
+    font-size: 1.1rem;
+    cursor: pointer;
+    min-width: 32px;
+    min-height: 32px;
+    display: none;
+  }
+
+  .tool-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .tool-btn {
+    min-height: 42px;
+    min-width: 42px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.2s;
+  }
+
+  .tool-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Resultados de búsqueda */
+  #search-results {
+    max-width: 960px;
+    margin: 0 auto 14px;
+    padding: 0 12px;
+    display: none;
+  }
+
+  .search-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .search-hit {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .search-hit:hover {
+    border-color: var(--accent);
+  }
+
+  /* Contenedor principal */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 12px 110px;
+  }
+
+  section.tab-panel {
+    display: none;
+    animation: fadeIn 0.28s ease;
+  }
+
+  section.tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero de INICIO */
+  .hero-card {
+    background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.14), transparent 55%),
+                linear-gradient(160deg, #0f172a 0%, #0a0e1a 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body.light-theme .hero-card {
+    background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%);
+  }
+
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-logo-box {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+  }
+
+  .hero-title-row h1 {
+    margin: 0;
+    font-size: clamp(1.32rem, 5vw, 2.05rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff, #38bdf8, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body.light-theme .hero-title-row h1 {
+    background: linear-gradient(90deg, #0f172a, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-subtitle {
+    margin: 0 0 14px;
+    color: var(--text-sec);
+    font-size: 0.98rem;
+  }
+
+  .svg-stage {
+    width: 100%;
+    max-width: 440px;
+    margin: 12px auto 16px;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, #111c33 0%, #070b14 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 8px;
+    box-shadow: inset 0 0 30px rgba(0, 212, 255, 0.12);
+    position: relative;
+  }
+
+  .svg-stage svg, .svg-stage img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .svg-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-sec);
+    margin: 6px 0 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-primary {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #00d4ff, #0284c7);
+    color: #04101f;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Tipografía y Tarjetas de contenido */
+  .section-header {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.28rem, 4.4vw, 1.75rem);
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 1.12rem;
+    color: var(--accent);
+  }
+
+  h4 {
+    margin: 14px 0 6px;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  ul, ol {
+    margin: 0 0 14px;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 7px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .callout {
+    border-radius: 12px;
+    padding: 14px 15px;
+    margin: 14px 0;
+    border-left: 4px solid var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .callout.warn {
+    border-left-color: var(--warn);
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: rgba(239, 68, 68, 0.1);
+  }
+
+  .callout.ok {
+    border-left-color: var(--ok);
+    background: rgba(34, 197, 94, 0.1);
+  }
+
+  /* Pasos numerados */
+  .step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #00d4ff, #0284c7);
+    color: #051120;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  /* Tablas responsivas */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 310px;
+  }
+
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: rgba(30, 58, 95, 0.55);
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  body.light-theme th {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Checklist interactivo */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    min-height: 46px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .checklist-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: #00d4ff;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .checklist-item.checked {
+    border-color: var(--ok);
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .checklist-item.checked span {
+    text-decoration: line-through;
+    color: var(--text-sec);
+  }
+
+  /* Acordeones Preguntas y Respuestas */
+  .qa-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 18px;
+    position: sticky;
+    top: calc(var(--nav-h) + 6px);
+    z-index: 20;
+    background: var(--bg);
+    padding: 8px 0;
+  }
+
+  .qa-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 14px 16px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+  }
+
+  .qa-q:hover {
+    color: var(--accent);
+  }
+
+  .qa-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    transition: transform 0.2s ease;
+  }
+
+  .qa-item.open .qa-icon {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: #06101e;
+  }
+
+  .qa-a {
+    display: none;
+    padding: 0 16px 15px;
+    color: var(--text-sec);
+    border-top: 1px solid rgba(30, 58, 95, 0.45);
+    padding-top: 12px;
+  }
+
+  .qa-item.open .qa-a {
+    display: block;
+  }
+
+  /* Tarjetas de Fuentes y Enlaces URL */
+  .source-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+
+  .url-box {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: var(--bg-elev);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    word-break: break-all;
+    margin: 8px 0 10px;
+  }
+
+  .url-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-url-open {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #00d4ff, #0284c7);
+    color: #04101f;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-copy {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-copy:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Navegación fija al final de cada pestaña */
+  .tab-footer-nav {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tab-footer-nav button {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-prev {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #00d4ff, #0284c7);
+    border: none;
+    color: #04101f;
+  }
+
+  /* Botones flotantes arrastrables (INICIO y ARRIBA) */
+  .fab-drag {
+    position: fixed;
+    z-index: 38;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-2);
+    background: rgba(15, 23, 42, 0.92);
+    color: #00d4ff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 212, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .fab-drag:active {
+    cursor: grabbing;
+    transform: scale(0.96);
+  }
+
+  body.light-theme .fab-drag {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0284c7;
+    border-color: #0284c7;
+  }
+
+  #fab-home {
+    bottom: 76px;
+    right: 12px;
+  }
+
+  #fab-top {
+    bottom: 20px;
+    right: 12px;
+  }
+
+  /* Toast notificación */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #00d4ff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 90;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  #toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Créditos */
+  .credits-hero {
+    text-align: center;
+    padding: 20px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .author-highlight {
+    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    font-weight: 900;
+    margin: 12px 0 4px;
+    background: linear-gradient(90deg, #00d4ff, #38bdf8, #a5f3fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body.light-theme .author-highlight {
+    background: linear-gradient(90deg, #0284c7, #0369a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Animaciones SVG */
+  @keyframes wheelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes wheelSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.45; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+
+  @keyframes sealantWave {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+  }
+
+  @keyframes sealSpark {
+    0%, 100% { opacity: 0.15; r: 2; }
+    50% { opacity: 1; r: 5; }
+  }
+
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -48; }
+  }
+
+  .anim-spin {
+    transform-origin: 200px 215px;
+    animation: wheelSpin 18s linear infinite;
+  }
+
+  .anim-spin-rev {
+    transform-origin: 200px 215px;
+    animation: wheelSpinReverse 26s linear infinite;
+  }
+
+  .anim-pulse {
+    transform-origin: 200px 215px;
+    animation: pulseGlow 3.2s ease-in-out infinite;
+  }
+
+  .anim-sealant {
+    transform-origin: 200px 275px;
+    animation: sealantWave 3.6s ease-in-out infinite;
+  }
+
+  .anim-spark {
+    animation: sealSpark 2.1s ease-in-out infinite;
+  }
+
+  .anim-dash {
+    stroke-dasharray: 8 8;
+    animation: dashFlow 2.5s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-spin, .anim-spin-rev, .anim-pulse, .anim-sealant, .anim-spark, .anim-dash {
+      animation: none !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Estilos de impresión / PDF */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm 12mm;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt !important;
+    }
+    #read-progress, nav#top-nav, #dr, #dr-backdrop, .utility-bar, #search-results,
+    .fab-drag, .tab-footer-nav, .qa-controls, .btn-primary, .btn-secondary, .btn-copy, #toast {
+      display: none !important;
+    }
+    main {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    section.tab-panel {
+      display: block !important;
+      opacity: 1 !important;
+      transform: none !important;
+      margin-bottom: 24px !important;
+    }
+    .hero-card, .card, .step-card, .qa-item, .source-card, .credits-hero, .svg-stage {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .hero-title-row h1, .author-highlight {
+      background: none !important;
+      -webkit-text-fill-color: #000000 !important;
+      color: #000000 !important;
+    }
+    h2, h3, h4, p, li, td, th, span {
+      color: #000000 !important;
+    }
+    .qa-a {
+      display: block !important;
+    }
+    table, pre, code {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="read-progress"></div>
+
+<!-- Plantilla SVG del Logo "IA TUTORIALES" (vectorial puro fiel al original) -->
+<template id="logo-svg-tpl">
+  <svg viewBox="0 0 120 120" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00f2fe"/>
+        <stop offset="55%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#818cf8"/>
+      </linearGradient>
+      <linearGradient id="lg-text" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#7dd3fc"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+    <!-- Escudo -->
+    <path d="M60 8 C82 8 100 16 102 24 C104 54 90 78 60 92 C30 78 16 54 18 24 C20 16 38 8 60 8 Z"
+          fill="#071124" stroke="url(#lg-shield)" stroke-width="3.5"/>
+    <!-- Hemisferio izquierdo (cerebro orgánico) -->
+    <path d="M56 26 C44 26 36 33 36 43 C33 46 33 53 37 56 C36 63 43 69 52 69 L56 69 Z"
+          fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M48 34 C43 34 41 38 44 41 M46 47 C40 47 39 52 44 54 M49 58 C44 58 44 63 49 63"
+          fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Hemisferio derecho (circuitos IA) -->
+    <path d="M64 26 C76 26 84 33 84 43 C87 46 87 53 83 56 C84 63 77 69 68 69 L64 69 Z"
+          fill="none" stroke="#818cf8" stroke-width="2.6"/>
+    <line x1="68" y1="36" x2="78" y2="36" stroke="#00f2fe" stroke-width="2"/>
+    <circle cx="79" cy="36" r="2.3" fill="#00f2fe"/>
+    <line x1="70" y1="48" x2="82" y2="48" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="83" cy="48" r="2.3" fill="#38bdf8"/>
+    <line x1="68" y1="60" x2="77" y2="60" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="78" cy="60" r="2.3" fill="#a78bfa"/>
+    <!-- Círculo central Play -->
+    <circle cx="60" cy="48" r="11" fill="#0a162b" stroke="url(#lg-shield)" stroke-width="2.5"/>
+    <polygon points="57,43 66,48 57,53" fill="#38bdf8"/>
+    <!-- Texto IA TUTORIALES -->
+    <text x="60" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="url(#lg-text)">IA</text>
+    <text x="60" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2" fill="#bae6fd">TUTORIALES</text>
+  </svg>
+</template>
+
+<!-- Plantilla única SVG HERO animado (Tubeless Ready: llanta, radios, sellador dinámico y cierre hermético) -->
+<template id="hero-svg-template">
+  <svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de una rueda de bicicleta Tubeless Ready mostrando el neumático sin cámara, la cinta hermética azul, la válvula Presta, el sellador líquido en movimiento y el sellado activo de perforaciones.">
+    <defs>
+      <radialGradient id="bg-aura-__UID__" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.28"/>
+        <stop offset="65%" stop-color="#0284c7" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="tire-grad-__UID__" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="50%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="rim-grad-__UID__" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="50%" stop-color="#00d4ff"/>
+        <stop offset="100%" stop-color="#818cf8"/>
+      </linearGradient>
+      <linearGradient id="sealant-grad-__UID__" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.95"/>
+      </linearGradient>
+      <filter id="glow-__UID__" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Fondo atmosférico y retícula tecnológica -->
+    <rect width="400" height="430" rx="14" fill="#070c18"/>
+    <circle cx="200" cy="215" r="185" fill="url(#bg-aura-__UID__)" class="anim-pulse"/>
+    <circle cx="200" cy="215" r="176" fill="none" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="200" cy="215" r="190" fill="none" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="1.2" class="anim-dash"/>
+
+    <!-- Etiquetas técnicas superiores -->
+    <g font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">
+      <rect x="20" y="16" width="132" height="24" rx="12" fill="#0f172a" stroke="#00d4ff" stroke-width="1"/>
+      <text x="86" y="32" text-anchor="middle" fill="#00d4ff">SISTEMA SIN CÁMARA</text>
+      <rect x="252" y="16" width="128" height="24" rx="12" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
+      <text x="316" y="32" text-anchor="middle" fill="#4ade80">SELLADO ACTIVO</text>
+    </g>
+
+    <!-- Grupo de radios giratorios -->
+    <g class="anim-spin" stroke="#475569" stroke-width="1.6" stroke-linecap="round">
+      <line x1="200" y1="215" x2="200" y2="105"/>
+      <line x1="200" y1="215" x2="200" y2="325"/>
+      <line x1="200" y1="215" x2="90" y2="215"/>
+      <line x1="200" y1="215" x2="310" y2="215"/>
+      <line x1="200" y1="215" x2="122" y2="137"/>
+      <line x1="200" y1="215" x2="278" y2="293"/>
+      <line x1="200" y1="215" x2="278" y2="137"/>
+      <line x1="200" y1="215" x2="122" y2="293"/>
+      <line x1="200" y1="215" x2="158" y2="113" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <line x1="200" y1="215" x2="242" y2="317" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <line x1="200" y1="215" x2="298" y2="173" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <line x1="200" y1="215" x2="102" y2="257" stroke="#38bdf8" stroke-opacity="0.45"/>
+    </g>
+
+    <!-- Cubierta / Neumático Tubeless Ready -->
+    <circle cx="200" cy="215" r="142" fill="none" stroke="url(#tire-grad-__UID__)" stroke-width="34"/>
+    <!-- Tacos exteriores animados -->
+    <circle cx="200" cy="215" r="159" fill="none" stroke="#334155" stroke-width="6" stroke-dasharray="10 14" class="anim-spin"/>
+    <!-- Línea de referencia del talón -->
+    <circle cx="200" cy="215" r="123" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+    <!-- Cámara de aire interna (fluido sellador + presión) -->
+    <circle cx="200" cy="215" r="115" fill="none" stroke="#00d4ff" stroke-opacity="0.22" stroke-width="12"/>
+    <!-- Onda de líquido sellador en el fondo de la cubierta -->
+    <path d="M 110 272 Q 155 298 200 296 Q 245 298 290 272 Q 252 325 200 326 Q 148 325 110 272 Z"
+          fill="url(#sealant-grad-__UID__)" class="anim-sealant" filter="url(#glow-__UID__)"/>
+
+    <!-- Cinta Tubeless hermética + Llanta -->
+    <circle cx="200" cy="215" r="106" fill="none" stroke="url(#rim-grad-__UID__)" stroke-width="7" filter="url(#glow-__UID__)"/>
+    <circle cx="200" cy="215" r="99" fill="none" stroke="#0f172a" stroke-width="6"/>
+
+    <!-- Válvula Tubeless Presta (parte superior) -->
+    <g filter="url(#glow-__UID__)">
+      <!-- Base de goma -->
+      <path d="M192 108 L208 108 L205 114 L195 114 Z" fill="#22c55e"/>
+      <!-- Vástago -->
+      <rect x="197" y="82" width="6" height="26" rx="1.5" fill="#e2e8f0"/>
+      <!-- Tuerca de fijación -->
+      <rect x="194" y="95" width="12" height="4" rx="1" fill="#38bdf8"/>
+      <!-- Obús superior -->
+      <rect x="198.5" y="75" width="3" height="7" fill="#00d4ff"/>
+    </g>
+
+    <!-- Buje central + disco de freno -->
+    <g class="anim-spin-rev">
+      <circle cx="200" cy="215" r="34" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="8 5"/>
+      <circle cx="200" cy="215" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="200" cy="215" r="9" fill="#00d4ff"/>
+    </g>
+
+    <!-- Destellos de micro-sellado activo en el flanco -->
+    <circle cx="84" cy="245" r="4" fill="#22c55e" class="anim-spark" filter="url(#glow-__UID__)"/>
+    <circle cx="316" cy="240" r="4" fill="#00d4ff" class="anim-spark" filter="url(#glow-__UID__)"/>
+    <circle cx="200" cy="336" r="4.5" fill="#38bdf8" class="anim-spark" filter="url(#glow-__UID__)"/>
+
+    <!-- Leyenda inferior integrada -->
+    <g font-family="system-ui, sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">
+      <text x="200" y="395" fill="#e2e8f0" font-weight="700">LLANTA TLR + CINTA HERMÉTICA + VÁLVULA + SELLADOR</text>
+      <text x="200" y="413">Estanqueidad perfecta sin cámara de aire</text>
+    </g>
+  </svg>
+</template>
+
+<!-- Barra de navegación permanente superior -->
+<nav id="top-nav" aria-label="Navegación principal de secciones">
+  <div class="nav-logo-wrap" id="nav-logo-btn" title="Ir a INICIO" role="button" tabindex="0" aria-label="Logo IA Tutoriales — Ir a Inicio"></div>
+  <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+  <button class="chip active" data-tab="0">Inicio</button>
+  <button class="chip" data-tab="1">Qué es Tubeless</button>
+  <button class="chip" data-tab="2">Componentes</button>
+  <button class="chip" data-tab="3">Materiales</button>
+  <button class="chip" data-tab="4">Pasos 1–4: Preparación</button>
+  <button class="chip" data-tab="5">Pasos 5–8: Cinta y Talón</button>
+  <button class="chip" data-tab="6">Pasos 9–12: Sellador y Presión</button>
+  <button class="chip" data-tab="7">Checklist Pre-Salida</button>
+  <button class="chip" data-tab="8">Averías y Mantenimiento</button>
+  <button class="chip" data-tab="9">Errores y Glosario</button>
+  <button class="chip" data-tab="10">33 Preguntas y Respuestas</button>
+  <button class="chip" data-tab="11">Guía Rápida Taller</button>
+  <button class="chip" data-tab="12">Fuentes Oficiales</button>
+  <button class="chip" data-tab="13">Créditos</button>
+</nav>
+
+<!-- Panel lateral ÍNDICE -->
+<div id="dr-backdrop"></div>
+<aside id="dr" aria-label="Índice completo del tutorial"></aside>
+
+<!-- Barra de utilidad (buscador, fuente, tema, PDF) -->
+<div class="utility-bar">
+  <div class="search-box">
+    <input type="search" id="search-input" placeholder="Buscar en todo el tutorial..." aria-label="Buscar contenido en el tutorial">
+    <button class="search-clear" id="search-clear" aria-label="Limpiar búsqueda">✕</button>
+  </div>
+  <div class="tool-group">
+    <button class="tool-btn" id="font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+    <button class="tool-btn" id="font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+    <button class="tool-btn" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">🌓</button>
+    <button class="tool-btn" id="print-btn" aria-label="Imprimir o guardar como PDF" title="Imprimir / PDF">🖨️ PDF</button>
+  </div>
+</div>
+
+<!-- Contenedor de resultados del buscador -->
+<div id="search-results"></div>
+
+<main id="main-content">
+
+  <!-- ==================== PESTAÑA 0: INICIO ==================== -->
+  <section class="tab-panel active" data-t="Inicio — Tubeless Ready">
+    <div class="hero-card">
+      <div class="hero-title-row">
+        <div class="hero-logo-box" id="hero-logo-slot"></div>
+        <h1>TUBELESS READY: Cómo transformar una rueda con cámara en un sistema sin cámara by Rubén Sbarsky</h1>
+      </div>
+      <p class="hero-subtitle">Tutorial práctico paso a paso, desde cero, para convertir tu rueda de bicicleta a sistema tubeless con total seguridad y rigor técnico.</p>
+
+      <div class="svg-stage" id="hero-svg-home"></div>
+      <p class="svg-caption">Esquema dinámico del sistema Tubeless Ready: cubierta sellada directamente contra la llanta mediante cinta hermética, válvula dedicada y líquido sellador.</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="go(1)">Empezar Tutorial →</button>
+        <button class="btn-secondary" id="ix">☰ Ver índice completo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="section-badge">Objetivo del tutorial</span>
+      <h2>Qué aprenderás en esta guía</h2>
+      <p>Este manual enseña a pasar una rueda de bicicleta que utiliza cámara de aire a un sistema <strong>tubeless</strong> (sin cámara), siempre que la llanta y el neumático sean compatibles. Incluye la elección de materiales, la cinta, las válvulas, el sellador, las cantidades, el montaje, el inflado, las comprobaciones y el mantenimiento.</p>
+
+      <div class="callout warn">
+        <strong>Importante: “hacerla túneles” significa convertirla a tubeless.</strong> No basta con quitar la cámara y echar líquido. La conversión exige una combinación compatible de llanta, neumático, cinta, válvula y sellador. Una conversión improvisada puede provocar pérdidas repentinas de aire o que el neumático se destalone.
+      </div>
+
+      <p>Este tutorial es general. Las instrucciones del fabricante de la bicicleta, la llanta, el neumático, la válvula y el sellador prevalecen siempre que indiquen algo distinto.</p>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-next" onclick="go(1)">Siguiente: Qué es Tubeless →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 1: QUÉ ES TUBELESS ==================== -->
+  <section class="tab-panel" data-t="Qué significa Tubeless Ready y compatibilidad">
+    <div class="section-header">
+      <span class="section-badge">Fundamentos</span>
+      <h2>1. Qué significa Tubeless Ready</h2>
+    </div>
+
+    <div class="card">
+      <p>En una rueda convencional hay tres elementos principales:</p>
+      <ol>
+        <li><strong>Llanta:</strong> la estructura metálica o de carbono de la rueda.</li>
+        <li><strong>Neumático o cubierta:</strong> la parte que toca el suelo.</li>
+        <li><strong>Cámara:</strong> el tubo de goma que contiene el aire.</li>
+      </ol>
+      <p>En un sistema tubeless se elimina la cámara. El aire queda contenido directamente entre la cubierta y la llanta. Para conseguirlo se necesita:</p>
+      <ul>
+        <li>Una llanta compatible con tubeless.</li>
+        <li>Un neumático compatible con tubeless.</li>
+        <li>Cinta tubeless que selle el interior de la llanta.</li>
+        <li>Una válvula tubeless.</li>
+        <li>Líquido sellador (también llamado <em>sellante</em>, <em>latex</em> o <em>sealant</em>).</li>
+      </ul>
+      <p>El líquido sella pequeñas fugas y perforaciones mientras la rueda gira.</p>
+    </div>
+
+    <div class="card">
+      <h3>1.1 Diferencia entre Tubeless Ready y Tubeless</h3>
+      <ul>
+        <li><strong>Tubeless Ready (TLR):</strong> preparado para funcionar sin cámara, normalmente con cinta, válvula y sellador.</li>
+        <li><strong>Tubeless / UST:</strong> diseño tubeless específico. Según el sistema, puede necesitar o no sellador para mantener el aire; muchos usuarios también lo utilizan.</li>
+        <li><strong>No tubeless:</strong> llanta o neumático convencional sin aprobación para uso sin cámara.</li>
+      </ul>
+      <div class="callout">
+        Que una cubierta sea Tubeless Ready no significa que cualquier llanta sirva. Y que una llanta sea Tubeless Ready no convierte automáticamente una cubierta convencional en compatible.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>1.2 ¿Puedo convertir mi bicicleta actual?</h3>
+      <p>Antes de comprar nada, busca en la llanta y en la cubierta estas indicaciones:</p>
+      <ul>
+        <li>Tubeless Ready</li>
+        <li>Tubeless Compatible</li>
+        <li>TLR</li>
+        <li>TLE</li>
+        <li>UST</li>
+        <li>Tubeless</li>
+      </ul>
+      <p>Consulta también el manual o la ficha técnica del fabricante.</p>
+
+      <div class="callout danger">
+        <strong>No hagas una conversión con cinta y válvula tubeless en una llanta convencional que no esté aprobada para ello.</strong> La forma del asiento del talón y el perfil de la llanta son fundamentales para retener el neumático. Una llanta tradicional puede sufrir pérdidas bruscas de aire o destalonamiento. No intentes solucionar esa incompatibilidad añadiendo más cinta o más sellador.
+      </div>
+
+      <p>La cubierta también debe estar aprobada para uso tubeless. No presupongas que una cubierta convencional será segura porque entre en la llanta.</p>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(0)">← Anterior: Inicio</button>
+      <button class="btn-next" onclick="go(2)">Siguiente: Componentes →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 2: COMPONENTES ==================== -->
+  <section class="tab-panel" data-t="Cómo funciona cada componente">
+    <div class="section-header">
+      <span class="section-badge">Anatomía del Sistema</span>
+      <h2>2. Cómo funciona cada componente</h2>
+    </div>
+
+    <div class="card">
+      <h3>2.1 La cinta tubeless</h3>
+      <p>La cinta tubeless no es una simple protección contra los radios. Es una barrera hermética que cubre los orificios de los radios y evita que el aire escape por el interior de la llanta.</p>
+      <p>Debe:</p>
+      <ul>
+        <li>Ser específica para tubeless.</li>
+        <li>Tener el ancho adecuado para el canal interno de la llanta.</li>
+        <li>Cubrir correctamente el fondo y los orificios de los radios.</li>
+        <li>Quedar lisa, sin pliegues, burbujas ni zonas levantadas.</li>
+        <li>Estar bien adherida a una superficie limpia y seca.</li>
+      </ul>
+      <p>Como orientación, Stan’s recomienda una cinta aproximadamente <strong>1–2 mm más ancha que el ancho interno de la llanta</strong>. Otros fabricantes pueden indicar medidas distintas según el perfil. Sigue la recomendación de la marca de tu llanta o del sistema de cinta.</p>
+      <div class="callout warn">
+        No uses cinta aislante, cinta americana/Gorilla Tape ni cinta de embalar como sustituto. El grosor, la porosidad, el adhesivo y la resistencia pueden ser inadecuados.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2.2 La válvula tubeless</h3>
+      <p>La válvula tubeless ocupa el agujero de la llanta por donde antes podía pasar la válvula de la cámara.</p>
+      <p>Sus partes habituales son:</p>
+      <ul>
+        <li><strong>Cuerpo o vástago:</strong> atraviesa el agujero de la llanta.</li>
+        <li><strong>Base de goma:</strong> queda dentro de la llanta y sella contra la cinta.</li>
+        <li><strong>Junta tórica u O-ring:</strong> puede ir por fuera, bajo la tuerca.</li>
+        <li><strong>Tuerca de fijación:</strong> sujeta la válvula a la llanta.</li>
+        <li><strong>Obús o núcleo de válvula:</strong> pieza interior que permite introducir aire y que normalmente se puede desenroscar.</li>
+        <li><strong>Tapón:</strong> protege de suciedad; no suele ser el elemento que mantiene la presión.</li>
+      </ul>
+
+      <h4>Tipos de válvula</h4>
+      <p>Las más habituales son:</p>
+      <ul>
+        <li><strong>Presta o fina:</strong> muy común en bicicletas de carretera, gravel y montaña.</li>
+        <li><strong>Schrader o gruesa:</strong> similar a la de muchos coches y algunas bicicletas.</li>
+      </ul>
+      <p>La válvula debe coincidir con el diámetro del agujero de la llanta. No fuerces una válvula que no encaja.</p>
+
+      <h4>Longitud de la válvula</h4>
+      <p>La válvula debe sobresalir lo suficiente para conectar la bomba o el inflador. En llantas de perfil alto se necesita una válvula más larga o una extensión compatible.</p>
+      <p>Mide la profundidad del perfil y comprueba la longitud recomendada por el fabricante. No compres una válvula únicamente por el diámetro de la rueda.</p>
+
+      <h4>Base de goma</h4>
+      <p>Algunas válvulas incluyen varias bases de goma intercambiables. Se elige la que mejor se adapta al perfil del canal de la llanta. Una base inadecuada puede dejar una vía de fuga.</p>
+      <p>La válvula debe quedar recta y asentada. Aprieta la tuerca con los dedos, sin herramientas y sin exceso de fuerza. Apretarla demasiado puede deformar la junta o dañar la cinta.</p>
+    </div>
+
+    <div class="card">
+      <h3>2.3 El líquido sellador</h3>
+      <p>El sellador es un líquido que contiene una base acuosa y partículas o componentes que ayudan a cerrar pequeñas perforaciones. Cuando el líquido llega al agujero, sus componentes se acumulan y forman un tapón.</p>
+      <p>Sirve para:</p>
+      <ul>
+        <li>Sellar pequeñas fugas entre el talón de la cubierta y la llanta.</li>
+        <li>Reducir pérdidas de aire por la carcasa de algunos neumáticos.</li>
+        <li>Cerrar perforaciones pequeñas producidas por espinas, cristales u otros objetos.</li>
+      </ul>
+      <p>No es una solución mágica. No suele reparar cortes grandes, desgarros, daños en el flanco, agujeros enormes ni una cubierta mal asentada.</p>
+      <div class="callout">
+        <strong>Agita el envase antes de medir la dosis</strong>, porque los componentes pueden depositarse en el fondo.
+      </div>
+
+      <h4>¿Cuánto sellador se pone?</h4>
+      <p>La cantidad depende del diámetro, el ancho, el volumen de la cubierta y la fórmula del producto. La tabla siguiente es una orientación inicial basada en cantidades publicadas por fabricantes; no sustituye la etiqueta del sellador que compres.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de cubierta</th>
+              <th>Cantidad orientativa por rueda</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Carretera estrecha</td><td><strong>30–60 ml</strong></td></tr>
+            <tr><td>700C gravel / ciclocross</td><td><strong>60–75 ml</strong></td></tr>
+            <tr><td>MTB 26”</td><td><strong>60–75 ml</strong></td></tr>
+            <tr><td>MTB 27,5”</td><td><strong>60–75 ml</strong></td></tr>
+            <tr><td>MTB 29” XC, cubierta de volumen medio</td><td><strong>90–140 ml</strong></td></tr>
+            <tr><td>MTB Downhill / gran volumen</td><td><strong>120–140 ml</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Atención:</strong> las marcas no dan siempre las mismas cantidades. Por ejemplo, Muc-Off indica 30–45 ml para carretera, 60–75 ml para MTB 26/27,5 y 105–140 ml para MTB 29”. Schwalbe indica 60–90 ml para neumáticos de 23–60 mm de ancho y 90–120 ml para 62–100 mm. Stan’s ofrece otras recomendaciones según volumen y uso. Por eso, la etiqueta del producto elegido es la referencia final.</p>
+      <p>Si no sabes qué medida corresponde a tu cubierta, identifica primero el tamaño escrito en el flanco (por ejemplo, 29 × 2,25” o 700 × 40C) y consulta la tabla del fabricante del sellador.</p>
+
+      <h4>¿Cada cuánto se repone?</h4>
+      <p>El sellador se seca con el tiempo. La duración depende de la marca, la temperatura, la humedad, el uso y la porosidad del neumático. Algunos fabricantes hablan de intervalos de unos pocos meses; otros productos pueden durar más.</p>
+      <p>Como rutina prudente:</p>
+      <ol>
+        <li>Comprueba el estado del sellador aproximadamente cada 2–3 meses al principio.</li>
+        <li>En climas calurosos, revisa con mayor frecuencia.</li>
+        <li>Si el fabricante indica un intervalo menor, respétalo.</li>
+        <li>Si al abrir la cubierta encuentras una masa seca, retírala antes de añadir sellador nuevo.</li>
+        <li>No mezcles fórmulas distintas sin confirmar que son compatibles.</li>
+      </ol>
+      <p>No existe un calendario universal que sirva para todas las marcas.</p>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(1)">← Anterior: Qué es Tubeless</button>
+      <button class="btn-next" onclick="go(3)">Siguiente: Materiales →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 3: MATERIALES Y HERRAMIENTAS ==================== -->
+  <section class="tab-panel" data-t="Materiales, herramientas y preparación">
+    <div class="section-header">
+      <span class="section-badge">Equipamiento</span>
+      <h2>3. Materiales y herramientas</h2>
+    </div>
+
+    <p>Prepara todo antes de desmontar la rueda.</p>
+
+    <div class="card">
+      <h3>3.1 Materiales imprescindibles</h3>
+      <ul>
+        <li>Cinta tubeless del ancho correcto.</li>
+        <li>Válvula tubeless compatible con la llanta.</li>
+        <li>Sellador tubeless.</li>
+        <li>Cubierta tubeless o Tubeless Ready compatible.</li>
+        <li>Fondo de llanta o protector específico si el fabricante lo exige.</li>
+        <li>Agua jabonosa suave o producto de montaje aprobado, si hace falta facilitar el asentamiento.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3.2 Herramientas recomendadas</h3>
+      <ul>
+        <li>Desmontables de cubierta de plástico.</li>
+        <li>Bomba de pie con depósito de aire, inflador tubeless o compresor con regulador adecuado.</li>
+        <li>Manómetro fiable.</li>
+        <li>Llave extractora del obús, si vas a introducir el sellador por la válvula.</li>
+        <li>Jeringa o inyector compatible con el sellador.</li>
+        <li>Trapo limpio sin pelusa.</li>
+        <li>Alcohol isopropílico, únicamente si el fabricante de la cinta lo recomienda para limpiar la llanta.</li>
+        <li>Guantes y gafas de protección.</li>
+        <li>Cubo o recipiente para recoger el sellador usado.</li>
+        <li>Llave adecuada para desmontar la rueda, si corresponde.</li>
+      </ul>
+      <div class="callout warn">
+        No uses herramientas metálicas para hacer palanca sobre la llanta o la cinta salvo que el fabricante lo autorice. Puedes dañar la cinta, la llanta o el talón del neumático.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.3 Preparación del lugar</h3>
+      <p>Trabaja en un lugar ventilado, iluminado y estable. Protege el suelo y la ropa: algunos selladores dejan manchas difíciles de quitar.</p>
+      <p>Si la bicicleta tiene frenos de disco:</p>
+      <ul>
+        <li>Evita que el sellador o el lubricante toque el disco o las pastillas.</li>
+        <li>No apoyes el disco sobre el suelo.</li>
+        <li>No toques la superficie de frenado con los dedos.</li>
+        <li>Si se contamina una pastilla, puede ser necesario sustituirla; no confíes en que una limpieza superficial siempre la recuperará.</li>
+      </ul>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(2)">← Anterior: Componentes</button>
+      <button class="btn-next" onclick="go(4)">Siguiente: Pasos 1–4 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 4: PASOS 1 A 4 ==================== -->
+  <section class="tab-panel" data-t="Pasos 1–4: Compatibilidad, desmontaje y limpieza">
+    <div class="section-header">
+      <span class="section-badge">Procedimiento — Fase 1</span>
+      <h2>Pasos 1 a 4: Compatibilidad, desmontaje y limpieza</h2>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">4. Paso 1</span>
+      <h3>Comprobar la compatibilidad</h3>
+      <p>Antes de desmontar la cubierta:</p>
+      <ol>
+        <li>Localiza la marca y el modelo de la llanta.</li>
+        <li>Busca en la llanta, documentación o web del fabricante la indicación Tubeless Ready o equivalente.</li>
+        <li>Localiza la marca y el modelo de la cubierta.</li>
+        <li>Comprueba que la cubierta está aprobada para uso tubeless.</li>
+        <li>Comprueba que el ancho de cubierta está permitido para esa llanta.</li>
+        <li>Comprueba la medida exacta: diámetro y ancho.</li>
+        <li>Consulta las presiones mínima y máxima de ambos fabricantes.</li>
+        <li>Comprueba que la válvula elegida es compatible con el agujero y la profundidad de la llanta.</li>
+      </ol>
+      <div class="callout danger">
+        <strong>Si no puedes confirmar que llanta y cubierta son compatibles, detén la conversión y consulta a un taller.</strong> No merece la pena arriesgar una caída por ahorrar una cámara.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">5. Paso 2</span>
+      <h3>Desmontar la rueda de la bicicleta</h3>
+      <ol>
+        <li>Coloca la bicicleta de forma estable.</li>
+        <li>Si tiene frenos de disco, evita accionar la maneta cuando la rueda esté desmontada. Si el fabricante lo recomienda, coloca un separador entre las pastillas.</li>
+        <li>Abre el cierre rápido o afloja el eje pasante siguiendo el procedimiento de la bicicleta.</li>
+        <li>En la rueda trasera, desplaza el cambio si hace falta y extrae la rueda con cuidado.</li>
+        <li>Desinfla completamente la cámara antes de desmontar la cubierta.</li>
+        <li>Si queda aire, presiona el obús o abre la válvula según el tipo.</li>
+      </ol>
+      <p>No tires de la rueda ni fuerces el cambio. Si no sabes liberar el eje o el freno, consulta el manual de la bicicleta.</p>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">6. Paso 3</span>
+      <h3>Retirar cubierta y cámara</h3>
+      <ol>
+        <li>Con la rueda fuera, coloca la válvula de la cámara en una posición accesible.</li>
+        <li>Desenrosca la tuerca de la válvula si la tiene.</li>
+        <li>Empuja ambos lados del talón de la cubierta hacia el canal central de la llanta. Esto libera tensión y facilita el desmontaje.</li>
+        <li>Introduce un desmontable de plástico bajo un talón.</li>
+        <li>Haz palanca con cuidado y libera un tramo de cubierta.</li>
+        <li>Desliza el desmontable alrededor de la llanta, si es necesario.</li>
+        <li>Extrae la cámara.</li>
+        <li>Retira el segundo talón si necesitas desmontar completamente la cubierta.</li>
+      </ol>
+      <p>No claves el desmontable contra el fondo de la llanta. Evita pellizcar o cortar el talón.</p>
+
+      <h4>6.1 Inspeccionar la cubierta</h4>
+      <p>Revisa el interior y el exterior:</p>
+      <ul>
+        <li>Busca espinas, cristales o alambres incrustados.</li>
+        <li>Comprueba que no haya cortes, bultos o deformaciones.</li>
+        <li>Revisa los flancos.</li>
+        <li>Comprueba que el talón no esté doblado, roto o deshilachado.</li>
+        <li>Retira cualquier objeto extraño con cuidado.</li>
+      </ul>
+      <p>Una cubierta dañada no debe convertirse a tubeless para intentar prolongar su vida útil.</p>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">7. Paso 4</span>
+      <h3>Retirar el fondo de llanta antiguo y limpiar</h3>
+      <ol>
+        <li>Retira la cinta o fondo de llanta convencional.</li>
+        <li>Elimina restos de adhesivo, suciedad y sellador antiguo.</li>
+        <li>Inspecciona el fondo de la llanta y los orificios de los radios.</li>
+        <li>Busca grietas, abolladuras, corrosión o daños en la zona del talón.</li>
+        <li>Limpia la superficie con el producto que recomiende el fabricante de la llanta o de la cinta.</li>
+        <li>Deja secar completamente.</li>
+      </ol>
+      <p>La superficie debe estar limpia, seca y sin grasa. No empapes una llanta de carbono con disolventes agresivos. No uses limpiadores que puedan atacar el acabado, el adhesivo o las juntas.</p>
+      <div class="callout danger">
+        Si la llanta presenta grietas, deformaciones o daños estructurales, no continúes.
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(3)">← Anterior: Materiales</button>
+      <button class="btn-next" onclick="go(5)">Siguiente: Pasos 5–8 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 5: PASOS 5 A 8 ==================== -->
+  <section class="tab-panel" data-t="Pasos 5–8: Cinta, válvula, cubierta y talón">
+    <div class="section-header">
+      <span class="section-badge">Procedimiento — Fase 2</span>
+      <h2>Pasos 5 a 8: Cinta tubeless, válvula, montaje y asentamiento</h2>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">8. Paso 5</span>
+      <h3>Colocar la cinta tubeless</h3>
+      <p>Este es uno de los pasos más importantes. Una cinta mal puesta puede hacer que la rueda pierda aire incluso aunque la cubierta y la válvula sean correctas.</p>
+
+      <h4>8.1 Elegir el ancho</h4>
+      <p>Mide el ancho interno del canal de la llanta, no el ancho exterior.</p>
+      <p>Como punto de partida, la cinta suele elegirse aproximadamente 1–2 mm más ancha que el canal interno, pero la forma de la llanta puede cambiar la medida necesaria. Comprueba la recomendación de la marca.</p>
+      <p>La cinta debe cubrir los orificios de los radios y sellar el fondo sin subirse indebidamente por las paredes laterales.</p>
+
+      <h4>8.2 Aplicación</h4>
+      <ol>
+        <li>Asegúrate de que la llanta está completamente seca.</li>
+        <li>Localiza el agujero de la válvula.</li>
+        <li>Comienza a aplicar la cinta en un punto distinto al agujero de la válvula, preferentemente en el lado opuesto.</li>
+        <li>Deja unos centímetros de margen para poder solapar el final.</li>
+        <li>Mantén la cinta tensa mientras la colocas.</li>
+        <li>Presiona con el pulgar para que se adapte al canal.</li>
+        <li>Avanza lentamente alrededor de toda la llanta.</li>
+        <li>Evita arrugas, bolsas de aire y pliegues.</li>
+        <li>Al completar la vuelta, solapa el extremo según las indicaciones del fabricante. Algunos sistemas recomiendan alrededor de 10–15 cm; otros pueden indicar otra longitud.</li>
+        <li>Presiona el solape y toda la cinta para que quede adherida.</li>
+        <li>Recorre el canal con los dedos y comprueba que no haya burbujas ni bordes levantados.</li>
+      </ol>
+      <p>No tapes el agujero de la válvula de forma descuidada ni cortes la cinta antes de completar el solape.</p>
+
+      <h4>8.3 Abrir el agujero de la válvula</h4>
+      <ol>
+        <li>Localiza exactamente el orificio de la válvula desde el interior de la llanta.</li>
+        <li>Haz una perforación pequeña y limpia en el centro con una herramienta fina adecuada.</li>
+        <li>No cortes una gran cruz ni retires un círculo grande de cinta.</li>
+        <li>Comprueba que la cinta no se ha rasgado más allá del agujero.</li>
+      </ol>
+      <div class="callout warn">
+        Un agujero demasiado grande puede permitir fugas alrededor de la válvula.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">9. Paso 6</span>
+      <h3>Instalar la válvula tubeless</h3>
+      <ol>
+        <li>Comprueba que la base de goma está limpia y corresponde al perfil de la llanta.</li>
+        <li>Retira la tuerca exterior y la junta tórica, si el diseño las lleva.</li>
+        <li>Introduce el vástago por el agujero desde el interior de la llanta hacia fuera.</li>
+        <li>Asegúrate de que la base de goma queda bien asentada contra la cinta.</li>
+        <li>Coloca la junta tórica y la tuerca por el exterior, según el diseño del fabricante.</li>
+        <li>Mantén la válvula recta.</li>
+        <li>Aprieta la tuerca con los dedos hasta que quede firme.</li>
+        <li>No uses alicates ni aprietes con fuerza excesiva.</li>
+      </ol>
+      <p>La válvula no debe moverse libremente, pero tampoco debe deformar la goma o hundirse en la cinta.</p>
+
+      <h4>9.1 Comprobar la válvula</h4>
+      <ul>
+        <li>Comprueba que no está inclinada.</li>
+        <li>Comprueba que la base está asentada.</li>
+        <li>Comprueba que el obús está correctamente colocado.</li>
+        <li>Verifica que puedes conectar la bomba.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">10. Paso 7</span>
+      <h3>Montar la cubierta sin cámara</h3>
+      <p>Antes de montar, verifica una vez más que la cubierta es tubeless compatible y que su sentido de giro coincide con la flecha del flanco, si la tiene.</p>
+      <ol>
+        <li>Comprueba que la cinta y la válvula siguen en su sitio.</li>
+        <li>Introduce un primer talón dentro de la llanta.</li>
+        <li>Comienza por un punto opuesto a la válvula y avanza alrededor de la rueda.</li>
+        <li>Introduce el segundo talón.</li>
+        <li>Deja para el final la zona cercana a la válvula, si facilita el montaje.</li>
+        <li>Mantén el talón ya montado dentro del canal central de la llanta para ganar holgura.</li>
+        <li>Evita usar desmontables si puedes montar la cubierta con las manos.</li>
+        <li>Si necesitas un desmontable, usa uno de plástico y extrema el cuidado para no cortar la cinta ni dañar el talón.</li>
+      </ol>
+      <p>El talón debe quedar dentro de la llanta de forma uniforme. No debe estar pellizcado ni retorcido.</p>
+
+      <h4>10.1 ¿Pongo el sellador ahora o después?</h4>
+      <p>Hay dos métodos:</p>
+      <p><strong>Método A: introducirlo por el talón antes de inflar.</strong> Se deja una sección del segundo talón sin montar, se vierte la dosis dentro de la cubierta y se termina de montar. Es sencillo, pero hay que evitar derramarlo y mantener la rueda en una posición estable.</p>
+      <p><strong>Método B: introducirlo por la válvula después de asentar la cubierta.</strong> Se monta e infla primero la cubierta para que el talón se asiente. Después se desinfla, se retira el obús y se inyecta el sellador por la válvula con una jeringa o botella compatible. Es un método limpio y permite añadir el líquido sin abrir el talón.</p>
+      <div class="callout ok">
+        Para una primera conversión, el <strong>método B</strong> suele ser más controlable si el obús es desmontable y el sellador puede pasar por el inyector. Algunos selladores con partículas grandes no deben pasar por una válvula o inyector estrecho. Comprueba la etiqueta.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">11. Paso 8</span>
+      <h3>Asentar el talón e inflar la cubierta</h3>
+      <p>El talón es el borde reforzado de la cubierta que encaja en el asiento de la llanta. Debe quedar colocado uniformemente en todo el perímetro.</p>
+      <ol>
+        <li>Comprueba que ambos talones están dentro de la llanta.</li>
+        <li>Aplica, si el fabricante lo permite, una pequeña cantidad de agua jabonosa o líquido de montaje en la zona del talón. No uses aceites ni lubricantes.</li>
+        <li>Conecta una bomba tubeless o un inflador adecuado.</li>
+        <li>Introduce aire de forma controlada.</li>
+        <li>Observa la línea de referencia del flanco: debe quedar a una distancia uniforme del borde de la llanta.</li>
+        <li>Puede oírse uno o varios chasquidos al encajar el talón. El sonido no sustituye a la inspección visual.</li>
+        <li>Comprueba todo el perímetro por ambos lados.</li>
+      </ol>
+
+      <div class="callout danger">
+        <strong>Nunca superes la presión máxima permitida por la llanta ni por la cubierta. Se aplica siempre el límite más bajo.</strong> No intentes asentar el talón aumentando la presión por encima de ese límite.
+      </div>
+
+      <p>Si el talón no asienta:</p>
+      <ul>
+        <li>Desinfla.</li>
+        <li>Comprueba que no está pellizcado.</li>
+        <li>Revisa que la cubierta y la llanta son compatibles.</li>
+        <li>Comprueba que la válvula no impide el paso de aire.</li>
+        <li>Revisa la técnica de inflado y el equipo.</li>
+        <li>Solicita ayuda a un taller si no se asienta con una presión segura.</li>
+      </ul>
+      <p>No acerques la cara a la cubierta durante el inflado. No uses un compresor sin regulador ni un depósito improvisado. Sigue las instrucciones del inflador.</p>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(4)">← Anterior: Pasos 1–4</button>
+      <button class="btn-next" onclick="go(6)">Siguiente: Pasos 9–12 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 6: PASOS 9 A 12 ==================== -->
+  <section class="tab-panel" data-t="Pasos 9–12: Sellador, distribución, montaje y presión">
+    <div class="section-header">
+      <span class="section-badge">Procedimiento — Fase 3</span>
+      <h2>Pasos 9 a 12: Sellador, distribución, montaje final y presión</h2>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">12. Paso 9</span>
+      <h3>Introducir el sellador</h3>
+      <p>La cubierta ya está montada y el talón se ha asentado. Ahora se añade la cantidad indicada para el tamaño de neumático y la marca del sellador.</p>
+
+      <h4>12.1 Método recomendado: por la válvula</h4>
+      <p>Este método solo sirve si el obús se puede retirar y el sellador es compatible con la inyección por válvula.</p>
+      <ol>
+        <li>Coloca la rueda de modo que la válvula quede en una posición accesible.</li>
+        <li>Desinfla completamente la cubierta.</li>
+        <li>Desenrosca el obús con la herramienta extractora.</li>
+        <li>Agita enérgicamente el envase del sellador.</li>
+        <li>Mide la dosis exacta con una jeringa o recipiente graduado.</li>
+        <li>Conecta el inyector a la válvula.</li>
+        <li>Introduce el sellador lentamente.</li>
+        <li>Evita que el líquido se derrame sobre el disco de freno, las pastillas o la superficie de frenado.</li>
+        <li>Retira el inyector.</li>
+        <li>Limpia la zona de la válvula.</li>
+        <li>Vuelve a instalar el obús.</li>
+        <li>Apriétalo correctamente, sin forzarlo.</li>
+      </ol>
+      <p>Si el sellador tiene partículas grandes o el fabricante prohíbe introducirlo por la válvula, utiliza el método por el talón.</p>
+
+      <h4>12.2 Método alternativo: por el talón</h4>
+      <ol>
+        <li>Desinfla y libera con cuidado una pequeña sección del talón.</li>
+        <li>Separa el talón solo lo necesario para crear una abertura.</li>
+        <li>Mantén la rueda en posición para que el líquido no se derrame.</li>
+        <li>Agita el envase.</li>
+        <li>Mide la dosis.</li>
+        <li>Vierte el sellador dentro de la cubierta.</li>
+        <li>Evita que caiga sobre el disco o las pastillas.</li>
+        <li>Vuelve a colocar el talón con las manos, sin dañar la cinta.</li>
+        <li>Comprueba que el talón está correctamente colocado.</li>
+      </ol>
+      <p>No viertas una cantidad “a ojo”. Usa la dosis recomendada para tu cubierta y producto.</p>
+
+      <h4>12.3 ¿Qué cantidad pongo exactamente?</h4>
+      <p>Ejemplo orientativo:</p>
+      <ul>
+        <li>Cubierta de carretera estrecha: comprueba la etiqueta; muchos productos recomiendan aproximadamente 30–60 ml.</li>
+        <li>Cubierta gravel 700 × 40C: puede requerir aproximadamente 60–75 ml según el sellador.</li>
+        <li>MTB 29 × 2,25”: puede requerir alrededor de 90–140 ml según la marca y el volumen.</li>
+      </ul>
+      <p>No tomes estos ejemplos como una dosis universal. Si la etiqueta de tu sellador indica 60 ml, no pongas 120 ml porque otra marca lo recomiende para una cubierta parecida.</p>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">13. Paso 10</span>
+      <h3>Distribuir el sellador</h3>
+      <p>Después de introducir el líquido:</p>
+      <ol>
+        <li>Infla la cubierta hasta la presión de trabajo adecuada, sin superar los límites del conjunto.</li>
+        <li>Desconecta la bomba.</li>
+        <li>Gira lentamente la rueda.</li>
+        <li>Inclina la rueda a ambos lados para que el sellador moje la zona interior de los flancos y el talón.</li>
+        <li>Hazla girar varias veces.</li>
+        <li>Puedes hacer rebotar suavemente la rueda mientras la giras, sin golpearla.</li>
+        <li>Inspecciona el perímetro buscando pequeñas fugas.</li>
+        <li>Si aparecen burbujas, gira la zona afectada hacia abajo para que el sellador llegue al punto.</li>
+        <li>Repite la distribución si hace falta.</li>
+      </ol>
+      <p>Un poco de líquido en la unión entre cubierta y llanta durante el primer sellado puede ser normal. Una fuga continua o abundante no lo es.</p>
+
+      <h4>13.1 Reposo y nueva comprobación</h4>
+      <ul>
+        <li>Deja la rueda reposar según las instrucciones del fabricante.</li>
+        <li>Comprueba la presión después de unas horas y de nuevo al día siguiente.</li>
+        <li>Schwalbe indica volver a inflar después de 24 horas en su procedimiento de montaje.</li>
+        <li>Si la presión cae mucho, busca la causa antes de salir a rodar.</li>
+      </ul>
+      <p>No des por terminado el trabajo solo porque la rueda haya mantenido el aire durante unos minutos.</p>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">14. Paso 11</span>
+      <h3>Volver a montar la rueda en la bicicleta</h3>
+      <ol>
+        <li>Comprueba que el neumático está asentado en todo el perímetro.</li>
+        <li>Comprueba que no hay fugas importantes.</li>
+        <li>Coloca la rueda en la bicicleta.</li>
+        <li>En la rueda trasera, asegúrate de que la cadena queda correctamente situada en el cassette.</li>
+        <li>Cierra el eje pasante o cierre rápido siguiendo el par o procedimiento indicado por el fabricante.</li>
+        <li>Comprueba que la rueda gira libremente.</li>
+        <li>Comprueba que el disco no roza y que el freno funciona.</li>
+        <li>Comprueba que el cambio funciona correctamente.</li>
+        <li>Revisa que no has contaminado disco ni pastillas con sellador.</li>
+      </ol>
+      <div class="callout danger">
+        No circules si el eje no está correctamente fijado, el freno no funciona o el neumático presenta una fuga importante.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">15. Paso 12</span>
+      <h3>Elegir la presión correcta</h3>
+      <p>No hay una presión única para todas las bicicletas.</p>
+      <p>Depende de:</p>
+      <ul>
+        <li>Ancho y volumen de la cubierta.</li>
+        <li>Peso total de ciclista y bicicleta.</li>
+        <li>Tipo de llanta.</li>
+        <li>Terreno.</li>
+        <li>Carcasa y modelo del neumático.</li>
+        <li>Uso: carretera, gravel, XC, trail o descenso.</li>
+        <li>Presiones mínima y máxima indicadas por el fabricante.</li>
+      </ul>
+      <p>El tubeless puede permitir presiones inferiores a las usadas con cámara en determinadas condiciones, porque elimina los pinchazos por pellizco de la cámara. Pero bajar demasiado la presión puede causar golpes de llanta, destalonamientos, inestabilidad o daños en la cubierta.</p>
+      <div class="callout warn">
+        <strong>Regla de seguridad:</strong> nunca excedas el límite más bajo indicado por la cubierta o la llanta y nunca uses una presión inferior a la mínima autorizada por el fabricante del sistema. Usa un calculador de presión fiable como punto de partida y ajusta gradualmente.
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(5)">← Anterior: Pasos 5–8</button>
+      <button class="btn-next" onclick="go(7)">Siguiente: Checklist Pre-Salida →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 7: CHECKLIST PRE-SALIDA ==================== -->
+  <section class="tab-panel" data-t="Comprobaciones antes de la primera salida">
+    <div class="section-header">
+      <span class="section-badge">Verificación de Seguridad</span>
+      <h2>16. Comprobaciones antes de la primera salida</h2>
+    </div>
+
+    <div class="card">
+      <p>Haz esta lista sin saltarte pasos (puedes marcar cada punto y tu progreso quedará guardado):</p>
+
+      <div id="pre-ride-checklist">
+        <label class="checklist-item"><input type="checkbox" data-chk="0"><span>Llanta aprobada para tubeless.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="1"><span>Cubierta aprobada para tubeless.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="2"><span>Ancho de cubierta permitido por la llanta.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="3"><span>Cinta tubeless correcta, sin pliegues ni burbujas.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="4"><span>Solape de cinta correcto.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="5"><span>Válvula compatible y bien asentada.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="6"><span>Obús apretado.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="7"><span>Talón asentado uniformemente por ambos lados.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="8"><span>Cantidad correcta de sellador.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="9"><span>Presión dentro de los límites.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="10"><span>No hay fugas persistentes.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="11"><span>Eje bien fijado.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="12"><span>Frenos limpios y operativos.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="13"><span>Presión comprobada después del reposo.</span></label>
+      </div>
+
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="checklist-status" style="font-weight:700; color:var(--accent);">Progreso: 0 / 14 verificados</span>
+        <button class="btn-secondary" id="reset-checklist" style="min-height:38px; padding:6px 12px; font-size:0.82rem;">Reiniciar lista</button>
+      </div>
+
+      <div class="callout ok" style="margin-top:16px;">
+        La primera salida debe ser corta y cerca de casa. Lleva una cámara de repuesto, desmontables y una bomba. Tubeless no significa que nunca puedas sufrir un pinchazo.
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(6)">← Anterior: Pasos 9–12</button>
+      <button class="btn-next" onclick="go(8)">Siguiente: Averías y Mantenimiento →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 8: AVERÍAS Y MANTENIMIENTO ==================== -->
+  <section class="tab-panel" data-t="Qué hacer si algo falla y mantenimiento">
+    <div class="section-header">
+      <span class="section-badge">Diagnóstico y Cuidado</span>
+      <h2>17. Qué hacer si algo falla y 18. Mantenimiento</h2>
+    </div>
+
+    <div class="card">
+      <h3>17.1 La rueda no retiene aire</h3>
+      <p><strong>Posibles causas:</strong></p>
+      <ul>
+        <li>Cinta mal colocada o dañada.</li>
+        <li>Válvula mal asentada.</li>
+        <li>Obús flojo.</li>
+        <li>Talón que no ha encajado.</li>
+        <li>Cubierta incompatible o dañada.</li>
+        <li>Sellador insuficiente o seco.</li>
+        <li>Fuga por un orificio de radio.</li>
+      </ul>
+      <p><strong>Qué hacer:</strong></p>
+      <ol>
+        <li>No salgas a rodar.</li>
+        <li>Comprueba primero el obús y la válvula.</li>
+        <li>Busca burbujas con agua jabonosa suave.</li>
+        <li>Comprueba el talón alrededor de toda la rueda.</li>
+        <li>Si la fuga procede de la cinta, desmonta y vuelve a encintar; no confíes en un parche improvisado sobre una cinta dañada.</li>
+        <li>Si no encuentras la causa, acude a un taller.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>17.2 Sale líquido por los flancos</h3>
+      <p>Una pequeña filtración inicial puede ocurrir con algunas cubiertas nuevas. Gira la rueda para distribuir el sellador y déjala reposar.</p>
+      <p>Si la pérdida continúa:</p>
+      <ul>
+        <li>Comprueba la compatibilidad de cubierta y llanta.</li>
+        <li>Comprueba la dosis y el estado del sellador.</li>
+        <li>Busca cortes o daños.</li>
+        <li>No sigas inflando por encima de la presión permitida.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>17.3 El sellador no pasa por la válvula</h3>
+      <p>Puede tener partículas grandes, el obús puede estar obstruido o el inyector no ser compatible.</p>
+      <ul>
+        <li>No fuerces el líquido.</li>
+        <li>Retira y limpia el obús si procede.</li>
+        <li>Comprueba las instrucciones del fabricante.</li>
+        <li>Añade el sellador por el talón si el producto lo permite.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>17.4 Pinchazo durante la marcha</h3>
+      <ol>
+        <li>Detente en un lugar seguro.</li>
+        <li>Localiza el pinchazo.</li>
+        <li>Gira la rueda para que el sellador alcance la perforación.</li>
+        <li>Espera unos instantes.</li>
+        <li>Si pierde presión, utiliza una bomba para recuperar la presión dentro de los límites.</li>
+        <li>Si el agujero no se sella, usa un tapón tubeless específico si sabes instalarlo.</li>
+        <li>Si el daño es grande o el neumático no retiene aire, instala una cámara de repuesto si la cubierta y la situación lo permiten.</li>
+      </ol>
+      <p>Al instalar una cámara, busca y retira el objeto que causó el pinchazo. Comprueba que no hay restos dentro de la cubierta y protege la válvula tubeless o retírala según corresponda.</p>
+    </div>
+
+    <div class="card">
+      <h2>18. Mantenimiento del sistema tubeless</h2>
+
+      <h4>Antes de cada salida</h4>
+      <ul>
+        <li>Comprueba la presión.</li>
+        <li>Observa si hay cortes o bultos.</li>
+        <li>Revisa que la válvula no esté floja.</li>
+        <li>Comprueba que no hay pérdida evidente de sellador.</li>
+      </ul>
+
+      <h4>Cada pocas semanas</h4>
+      <ul>
+        <li>Comprueba la presión con un manómetro.</li>
+        <li>Revisa el estado de la cubierta y el talón.</li>
+        <li>Si la válvula pierde aire, comprueba el obús y límpialo si está obstruido.</li>
+      </ul>
+
+      <h4>Cada 2–3 meses al principio</h4>
+      <ul>
+        <li>Comprueba el estado y la cantidad de sellador.</li>
+        <li>Añade lo necesario según el fabricante.</li>
+        <li>Ajusta la frecuencia a la temperatura y al uso.</li>
+      </ul>
+
+      <h4>Cuando cambies de cubierta</h4>
+      <ul>
+        <li>Retira el sellador seco acumulado.</li>
+        <li>Inspecciona la cinta.</li>
+        <li>Sustituye la cinta si está cortada, levantada, contaminada o dañada.</li>
+        <li>Comprueba la válvula y sus juntas.</li>
+        <li>Limpia el interior de la cubierta según las indicaciones de su fabricante.</li>
+      </ul>
+
+      <div class="callout warn">
+        No mezcles selladores sin confirmar compatibilidad. Algunos productos con base de látex, fibras o partículas pueden reaccionar o atascar válvulas cuando se mezclan.
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(7)">← Anterior: Checklist Pre-Salida</button>
+      <button class="btn-next" onclick="go(9)">Siguiente: Errores y Glosario →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 9: ERRORES Y GLOSARIO ==================== -->
+  <section class="tab-panel" data-t="Errores frecuentes y glosario básico">
+    <div class="section-header">
+      <span class="section-badge">Prevención y Terminología</span>
+      <h2>19. Errores frecuentes y 20. Glosario básico</h2>
+    </div>
+
+    <div class="card">
+      <h3>19. Errores frecuentes que debes evitar</h3>
+      <ol>
+        <li>Convertir una llanta convencional que no está aprobada para tubeless.</li>
+        <li>Usar una cubierta que no es tubeless compatible.</li>
+        <li>Comprar cinta demasiado estrecha o demasiado ancha.</li>
+        <li>Poner la cinta sobre una llanta húmeda, sucia o grasienta.</li>
+        <li>Dejar arrugas o burbujas.</li>
+        <li>Hacer un agujero enorme para la válvula.</li>
+        <li>Elegir una válvula demasiado corta.</li>
+        <li>Apretar la tuerca de la válvula con alicates.</li>
+        <li>Dañar la cinta con un desmontable.</li>
+        <li>No comprobar el asentamiento del talón.</li>
+        <li>Inflar por encima de la presión máxima.</li>
+        <li>Usar un compresor sin control de presión.</li>
+        <li>Añadir sellador sin agitarlo.</li>
+        <li>Poner una dosis arbitraria.</li>
+        <li>Introducir por la válvula un sellador que no es compatible con el inyector.</li>
+        <li>Dejar que el sellador alcance el disco o las pastillas.</li>
+        <li>No revisar el sellador durante meses.</li>
+        <li>Salir a rodar sin comprobar la presión al día siguiente.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>20. Glosario básico</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Término</th>
+              <th>Significado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tubeless</strong></td><td>Sistema de neumático sin cámara.</td></tr>
+            <tr><td><strong>Tubeless Ready</strong></td><td>Componente preparado para funcionar sin cámara con los elementos necesarios.</td></tr>
+            <tr><td><strong>Llanta</strong></td><td>Estructura circular de la rueda donde se monta la cubierta.</td></tr>
+            <tr><td><strong>Cubierta / neumático</strong></td><td>Elemento de goma que contacta con el suelo.</td></tr>
+            <tr><td><strong>Cámara</strong></td><td>Tubo interior que contiene el aire en un sistema convencional.</td></tr>
+            <tr><td><strong>Talón</strong></td><td>Borde reforzado de la cubierta que encaja en la llanta.</td></tr>
+            <tr><td><strong>Canal central</strong></td><td>Zona hundida del centro de la llanta que facilita el montaje.</td></tr>
+            <tr><td><strong>Cinta tubeless</strong></td><td>Cinta hermética que sella el fondo de la llanta.</td></tr>
+            <tr><td><strong>Válvula tubeless</strong></td><td>Válvula que permite inflar el sistema sin cámara.</td></tr>
+            <tr><td><strong>Obús / núcleo</strong></td><td>Mecanismo interior extraíble de algunas válvulas.</td></tr>
+            <tr><td><strong>O-ring</strong></td><td>Junta tórica de goma que ayuda a sellar.</td></tr>
+            <tr><td><strong>Sellador</strong></td><td>Líquido que sella pequeñas fugas y perforaciones.</td></tr>
+            <tr><td><strong>Destalonar</strong></td><td>Que el talón deja de estar correctamente asentado en la llanta.</td></tr>
+            <tr><td><strong>Burping</strong></td><td>Pérdida repentina de aire por la unión entre cubierta y llanta.</td></tr>
+            <tr><td><strong>ml</strong></td><td>Mililitro, unidad de volumen.</td></tr>
+            <tr><td><strong>PSI</strong></td><td>Unidad de presión, libras por pulgada cuadrada.</td></tr>
+            <tr><td><strong>Bar</strong></td><td>Unidad de presión. 1 bar equivale aproximadamente a 14,5 PSI.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(8)">← Anterior: Averías y Mantenimiento</button>
+      <button class="btn-next" onclick="go(10)">Siguiente: 33 Preguntas y Respuestas →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 10: 33 PREGUNTAS Y RESPUESTAS ==================== -->
+  <section class="tab-panel" data-t="Treinta y tres preguntas y respuestas">
+    <div class="section-header">
+      <span class="section-badge">Autoevaluación Progresiva</span>
+      <h2>21. Treinta y tres preguntas y respuestas</h2>
+    </div>
+
+    <p>Las preguntas están ordenadas de menor a mayor dificultad. Sirven para repasar el tutorial y comprobar que puedes explicar el procedimiento con tus propias palabras.</p>
+
+    <div class="qa-controls">
+      <button class="btn-primary" id="expand-all-qa" style="min-height:42px; font-size:0.86rem;">+ Desplegar todas las respuestas</button>
+      <button class="btn-secondary" id="collapse-all-qa" style="min-height:42px; font-size:0.86rem;">- Plegar todas las respuestas</button>
+    </div>
+
+    <h3>Nivel 1 — Principiante</h3>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>1. ¿Qué significa Tubeless?</span><span class="qa-icon">+</span></button><div class="qa-a">Significa que la cubierta funciona sin una cámara de aire interior. El aire queda retenido directamente entre la cubierta y la llanta, con ayuda de una cinta hermética, una válvula y, normalmente, sellador.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>2. ¿Qué diferencia hay entre una rueda con cámara y una tubeless?</span><span class="qa-icon">+</span></button><div class="qa-a">En la rueda convencional, la cámara contiene el aire. En tubeless, el propio neumático y la llanta forman el recipiente de aire. El sellador ayuda a cerrar pequeñas fugas.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>3. ¿Puedo convertir cualquier bicicleta a tubeless?</span><span class="qa-icon">+</span></button><div class="qa-a">No. La llanta y la cubierta deben estar aprobadas para uso tubeless. No basta con retirar la cámara y colocar cinta y líquido.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>4. ¿Qué significa Tubeless Ready?</span><span class="qa-icon">+</span></button><div class="qa-a">Que el componente está preparado para formar parte de un sistema sin cámara, utilizando los elementos adicionales que indique el fabricante.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>5. ¿Para qué sirve la cinta tubeless?</span><span class="qa-icon">+</span></button><div class="qa-a">Para crear una barrera hermética en el fondo de la llanta y cubrir los orificios de los radios. La cinta convencional que protege una cámara no necesariamente sirve para tubeless.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>6. ¿Para qué sirve la válvula tubeless?</span><span class="qa-icon">+</span></button><div class="qa-a">Permite introducir aire y mantenerlo dentro de la rueda. Su base de goma sella el agujero de la llanta.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>7. ¿Qué es el sellador?</span><span class="qa-icon">+</span></button><div class="qa-a">Es un líquido que se distribuye por el interior de la cubierta y ayuda a cerrar pequeñas perforaciones y fugas.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>8. ¿Tubeless significa que nunca tendré pinchazos?</span><span class="qa-icon">+</span></button><div class="qa-a">No. Reduce ciertos tipos de pinchazo y puede sellar perforaciones pequeñas, pero no evita cortes grandes, daños en los flancos ni todos los pinchazos.</div></div>
+
+    <h3>Nivel 2 — Básico práctico</h3>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>9. ¿Qué debo comprobar antes de empezar?</span><span class="qa-icon">+</span></button><div class="qa-a">Que la llanta y la cubierta son tubeless compatibles, que sus medidas son compatibles entre sí y que conoces los límites de presión de ambos fabricantes.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>10. ¿Qué herramientas necesito?</span><span class="qa-icon">+</span></button><div class="qa-a">Desmontables de plástico, cinta tubeless, válvulas, sellador, bomba o inflador adecuado, manómetro y, si vas a inyectar por la válvula, extractor de obús e inyector compatible.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>11. ¿Por qué debo quitar la cámara?</span><span class="qa-icon">+</span></button><div class="qa-a">Porque el sistema tubeless no utiliza cámara. El aire se mantiene directamente en el conjunto cubierta-llanta.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>12. ¿Por qué hay que limpiar la llanta?</span><span class="qa-icon">+</span></button><div class="qa-a">La suciedad, la grasa y la humedad impiden que la cinta se adhiera bien. Una cinta mal adherida puede dejar escapar aire.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>13. ¿Cómo sé qué ancho de cinta comprar?</span><span class="qa-icon">+</span></button><div class="qa-a">Mide el ancho interno del canal y consulta al fabricante. Como orientación, Stan’s recomienda una cinta 1–2 mm más ancha que el ancho interno, pero el perfil concreto puede exigir otra medida.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>14. ¿Por qué la cinta debe quedar sin arrugas?</span><span class="qa-icon">+</span></button><div class="qa-a">Porque una arruga o una burbuja puede crear un camino por el que escape el aire. También puede dificultar el asiento de la válvula o del talón.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>15. ¿Cuánto debe solaparse la cinta?</span><span class="qa-icon">+</span></button><div class="qa-a">Depende del fabricante. Algunas guías indican alrededor de 10–15 cm; otras recomiendan medidas diferentes. Sigue la instrucción del producto que utilizas.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>16. ¿Cómo se hace el agujero para la válvula?</span><span class="qa-icon">+</span></button><div class="qa-a">Se localiza el orificio original y se perfora la cinta de forma pequeña y centrada. No se debe cortar una gran abertura porque puede perjudicar el sellado.</div></div>
+
+    <h3>Nivel 3 — Intermedio</h3>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>17. ¿Cómo se instala correctamente la válvula?</span><span class="qa-icon">+</span></button><div class="qa-a">Se introduce desde el interior de la llanta, se asienta la base de goma contra la cinta y se coloca por fuera la junta y la tuerca que correspondan. Se aprieta con los dedos, sin exceso.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>18. ¿Qué ocurre si la válvula es demasiado corta?</span><span class="qa-icon">+</span></button><div class="qa-a">Puede no sobresalir lo suficiente para conectar la bomba o el inflador. En llantas de perfil alto hay que elegir una válvula más larga o una extensión compatible.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>19. ¿Qué es el obús y por qué se retira?</span><span class="qa-icon">+</span></button><div class="qa-a">Es el mecanismo interior de la válvula. Si es desmontable, se puede retirar para introducir sellador por el conducto con un inyector. No todos los selladores pueden pasar por él.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>20. ¿Puedo echar el sellador antes de inflar?</span><span class="qa-icon">+</span></button><div class="qa-a">Sí. Puedes introducirlo por una abertura del talón antes de terminar de montar la cubierta. También puedes asentar primero la cubierta y añadirlo después por la válvula, si el producto lo permite.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>21. ¿Cómo sé cuánto sellador utilizar?</span><span class="qa-icon">+</span></button><div class="qa-a">Identifica el tamaño y volumen de la cubierta y consulta la tabla de la marca del sellador. Las dosis cambian entre fabricantes; no hay una cantidad universal.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>22. ¿Cómo se introduce el sellador por la válvula?</span><span class="qa-icon">+</span></button><div class="qa-a">Se desinfla la cubierta, se retira el obús, se agita el sellador, se mide la dosis, se inyecta lentamente con un inyector compatible y se vuelve a instalar el obús.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>23. ¿Por qué hay que agitar el sellador?</span><span class="qa-icon">+</span></button><div class="qa-a">Porque algunos componentes pueden depositarse en el fondo del envase. Agitarlo distribuye de nuevo las partículas y permite dosificar una mezcla homogénea.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>24. ¿Cómo se asienta el talón?</span><span class="qa-icon">+</span></button><div class="qa-a">Se infla de forma controlada hasta que el talón encaje en su asiento. Hay que observar la línea de referencia del neumático en todo el perímetro. Nunca se debe superar la presión máxima permitida.</div></div>
+
+    <h3>Nivel 4 — Avanzado</h3>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>25. ¿Por qué no debo confiar únicamente en el sonido de los chasquidos?</span><span class="qa-icon">+</span></button><div class="qa-a">Porque el sonido no demuestra que el talón esté asentado de forma uniforme. Hay que inspeccionar visualmente ambos lados de la cubierta en toda la circunferencia.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>26. ¿Qué hago si la rueda pierde aire por la válvula?</span><span class="qa-icon">+</span></button><div class="qa-a">Comprueba que el obús está apretado, que no está obstruido y que la base de goma y la junta están correctamente asentadas. Si la fuga procede del agujero o de la cinta, desmonta y corrige el montaje.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>27. ¿Qué hago si pierde aire por los orificios de los radios?</span><span class="qa-icon">+</span></button><div class="qa-a">La cinta puede estar mal colocada, dañada o no ser adecuada. Desmonta la cubierta, retira la cinta afectada, limpia y vuelve a encintar. No confíes en una reparación improvisada de una cinta dañada.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>28. ¿Qué hago si el sellador no atraviesa la válvula?</span><span class="qa-icon">+</span></button><div class="qa-a">No lo fuerces. Puede tener partículas demasiado grandes o el obús puede estar obstruido. Consulta la etiqueta y, si está permitido, introdúcelo por el talón.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>29. ¿Por qué no debo superar la presión máxima de la cubierta o de la llanta?</span><span class="qa-icon">+</span></button><div class="qa-a">Porque el exceso de presión puede dañar el neumático o la llanta y provocar una salida violenta del talón. Siempre se respeta el límite más bajo de los dos componentes.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>30. ¿Por qué el sellador puede secarse antes de lo esperado?</span><span class="qa-icon">+</span></button><div class="qa-a">La temperatura, la humedad, la frecuencia de uso, la porosidad de la cubierta y la fórmula influyen. En climas cálidos puede ser necesario revisar y reponer con más frecuencia.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>31. ¿Puedo mezclar selladores de distintas marcas?</span><span class="qa-icon">+</span></button><div class="qa-a">No sin confirmación expresa de compatibilidad. Algunas fórmulas pueden reaccionar, formar grumos o atascar la válvula.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>32. ¿Qué hago si el sellador no consigue cerrar un pinchazo?</span><span class="qa-icon">+</span></button><div class="qa-a">Detente, localiza el daño y comprueba si el sellador puede llegar a la perforación. Si no cierra, puedes usar un tapón tubeless apropiado o instalar una cámara de repuesto si el daño y la cubierta lo permiten. Un corte grande o un flanco dañado exige reparación o sustitución segura.</div></div>
+    <div class="qa-item"><button class="qa-q" aria-expanded="false"><span>33. ¿Cómo sé que la conversión está realmente terminada y es segura?</span><span class="qa-icon">+</span></button><div class="qa-a">Cuando has confirmado la compatibilidad de llanta y cubierta, la cinta está hermética y sin daños, la válvula está bien instalada, el talón está asentado uniformemente, el sellador está en la dosis correcta, la presión respeta los límites y la rueda mantiene el aire tras el reposo. Además, eje y frenos deben funcionar correctamente. Si hay dudas, no circules hasta resolverlas.</div></div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(9)">← Anterior: Errores y Glosario</button>
+      <button class="btn-next" onclick="go(11)">Siguiente: Guía Rápida Taller →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 11: GUÍA RÁPIDA TALLER ==================== -->
+  <section class="tab-panel" data-t="Procedimiento resumido para el taller">
+    <div class="section-header">
+      <span class="section-badge">Hoja de Ruta de 21 Pasos</span>
+      <h2>22. Procedimiento resumido para tener en el taller</h2>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+        <button class="btn-copy" id="copy-workshop-btn">📋 Copiar los 21 pasos</button>
+      </div>
+      <ol id="workshop-steps-list">
+        <li>Confirmar que llanta y cubierta son tubeless compatibles.</li>
+        <li>Desmontar la rueda.</li>
+        <li>Desinflar y retirar cubierta y cámara.</li>
+        <li>Inspeccionar cubierta y llanta.</li>
+        <li>Retirar el fondo antiguo.</li>
+        <li>Limpiar y secar el canal.</li>
+        <li>Elegir la cinta del ancho correcto.</li>
+        <li>Aplicar cinta tensa, lisa y con el solape indicado.</li>
+        <li>Perforar el agujero de válvula de forma pequeña y centrada.</li>
+        <li>Instalar la válvula con su base y junta correctas.</li>
+        <li>Montar la cubierta sin dañar la cinta.</li>
+        <li>Asentar el talón con inflado controlado y seguro.</li>
+        <li>Desinflar y retirar el obús, si se usará la inyección por válvula.</li>
+        <li>Agitar y medir el sellador según la cubierta y la marca.</li>
+        <li>Introducir el sellador por válvula o talón.</li>
+        <li>Reinstalar el obús e inflar a presión adecuada.</li>
+        <li>Girar e inclinar la rueda para distribuir el sellador.</li>
+        <li>Comprobar fugas y dejar reposar.</li>
+        <li>Revisar la presión al cabo de unas horas y al día siguiente.</li>
+        <li>Montar la rueda y comprobar eje y frenos.</li>
+        <li>Hacer una primera salida corta llevando cámara y bomba.</li>
+      </ol>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(10)">← Anterior: 33 Preguntas y Respuestas</button>
+      <button class="btn-next" onclick="go(12)">Siguiente: Fuentes Oficiales →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 12: FUENTES TÉCNICAS ==================== -->
+  <section class="tab-panel" data-t="Fuentes técnicas y lecturas recomendadas">
+    <div class="section-header">
+      <span class="section-badge">Documentación de Fabricantes</span>
+      <h2>23. Fuentes técnicas y lecturas recomendadas</h2>
+    </div>
+
+    <p>Las siguientes guías de fabricantes se han utilizado para contrastar el procedimiento, el montaje de cinta y válvula, y las cantidades orientativas de sellador. Consulta siempre la versión vigente de las instrucciones del producto concreto.</p>
+
+    <div class="source-card">
+      <h4>1. Schwalbe — Tubeless</h4>
+      <p>Incluye el procedimiento de montaje, la distribución del sellador, advertencias de presión y cantidades orientativas según ancho de cubierta.</p>
+      <code class="url-box">https://www.schwalbe.com/en/technology-faq/tubeless/</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://www.schwalbe.com/en/technology-faq/tubeless/" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://www.schwalbe.com/en/technology-faq/tubeless/">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <h4>2. Schwalbe — Tubeless sealant: cantidades y reposición</h4>
+      <p>Explica cantidades, llenado por válvula y mantenimiento del líquido.</p>
+      <code class="url-box">https://schwalbetires.crisp.help/en-us/article/tubeless-sealant-how-much-how-to-fill-when-to-refresh-1vhovi8/</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://schwalbetires.crisp.help/en-us/article/tubeless-sealant-how-much-how-to-fill-when-to-refresh-1vhovi8/" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://schwalbetires.crisp.help/en-us/article/tubeless-sealant-how-much-how-to-fill-when-to-refresh-1vhovi8/">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <h4>3. Stan’s NoTubes — Tape &amp; Valves Support</h4>
+      <p>Explica el ancho de cinta, el sellado, la instalación y por qué no se debe convertir una llanta convencional solo con cinta y válvula.</p>
+      <code class="url-box">https://stans.com/pages/tape-valves-support</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://stans.com/pages/tape-valves-support" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://stans.com/pages/tape-valves-support">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <h4>4. Stan’s NoTubes — Tubeless Guide</h4>
+      <p>Información sobre cinta hermética, sellador, cantidades y mantenimiento.</p>
+      <code class="url-box">https://stans.com/pages/tubeless-guide</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://stans.com/pages/tubeless-guide" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://stans.com/pages/tubeless-guide">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <h4>5. Muc-Off — Tubeless Sealant</h4>
+      <p>Incluye dosis orientativas por tipo y tamaño de cubierta y pasos de montaje.</p>
+      <code class="url-box">https://eu.muc-off.com/products/mtb-tubeless-sealant</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://eu.muc-off.com/products/mtb-tubeless-sealant" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://eu.muc-off.com/products/mtb-tubeless-sealant">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <h4>6. Muc-Off — Ultimate Tubeless Setup Kit</h4>
+      <p>Detalla la aplicación de cinta, válvula, asentamiento del neumático e introducción del sellador.</p>
+      <code class="url-box">https://muc-off.com/pages/tubeless-sealant-kit</code>
+      <div class="url-actions">
+        <a class="btn-url-open" href="https://muc-off.com/pages/tubeless-sealant-kit" target="_blank" rel="noopener noreferrer">Abrir en otra Ventana ↗</a>
+        <button class="btn-copy" data-copy="https://muc-off.com/pages/tubeless-sealant-kit">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(11)">← Anterior: Guía Rápida Taller</button>
+      <button class="btn-next" onclick="go(13)">Siguiente: Créditos →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 13: CRÉDITOS ==================== -->
+  <section class="tab-panel" data-t="Créditos">
+    <div class="credits-hero">
+      <span class="section-badge">Autoría y Edición</span>
+      <h2>Créditos del Tutorial</h2>
+
+      <div class="svg-stage" id="hero-svg-credits"></div>
+      <p class="svg-caption">Ilustración técnica animada compartida del sistema Tubeless Ready (estanqueidad, válvula Presta y sellado activo).</p>
+
+      <div class="author-highlight">Rubén Sbarsky</div>
+      <p style="font-weight:700; color:var(--accent); margin-bottom:14px;">Autor del tutorial</p>
+
+      <div class="callout" style="text-align:left; max-width:640px; margin:14px auto;">
+        <p style="margin-bottom:8px;"><strong>TUBELESS READY — by Rubén Sbarsky</strong></p>
+        <p style="margin-bottom:8px;">Material didáctico para aprendizaje autónomo. Las cantidades de sellador son orientativas y dependen del producto. Las especificaciones y límites publicados por los fabricantes de la bicicleta, llanta, cubierta, válvula y sellador tienen prioridad.</p>
+        <p style="margin-bottom:0;"><strong>Principio fundamental:</strong> una conversión tubeless segura empieza por la compatibilidad. No se debe improvisar con componentes que no han sido diseñados para trabajar juntos.</p>
+      </div>
+
+      <p style="font-size:0.95rem; font-weight:700; margin-top:16px;">
+        Fecha 📆: 07/12/2026 &nbsp;|&nbsp; Hora 🕰: 12:15:21
+      </p>
+      <p style="font-size:0.84rem; color:var(--text-sec);">
+        Versión del documento: <strong>V001</strong> (<code>tutorial_tubeless_ready_V001.html</code>)
+      </p>
+    </div>
+
+    <div class="tab-footer-nav">
+      <button class="btn-prev" onclick="go(12)">← Anterior: Fuentes Oficiales</button>
+      <button class="btn-next" onclick="go(0)">Volver a Inicio ⌂</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Botones flotantes arrastrables -->
+<button class="fab-drag" id="fab-home" aria-label="Ir a la pestaña de Inicio" title="Arrastra para mover o pulsa para ir a INICIO">⌂ INICIO</button>
+<button class="fab-drag" id="fab-top" aria-label="Volver al comienzo de la pestaña actual" title="Arrastra para mover o pulsa para ir ARRIBA">↑ ARRIBA</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* 1. Montaje del Logo SVG vectorial en barra superior e INICIO */
+  const logoTpl = document.getElementById('logo-svg-tpl');
+  if (logoTpl) {
+    const navLogo = document.getElementById('nav-logo-btn');
+    const heroLogo = document.getElementById('hero-logo-slot');
+    if (navLogo) {
+      navLogo.innerHTML = logoTpl.innerHTML;
+      const s1 = navLogo.querySelector('svg');
+      if (s1) { s1.setAttribute('width', '32'); s1.setAttribute('height', '32'); }
+    }
+    if (heroLogo) {
+      heroLogo.innerHTML = logoTpl.innerHTML;
+      const s2 = heroLogo.querySelector('svg');
+      if (s2) { s2.setAttribute('width', '44'); s2.setAttribute('height', '44'); }
+    }
+  }
+
+  /* 2. Plantilla única SVG HERO compartida en INICIO y CRÉDITOS */
+  const heroTplEl = document.getElementById('hero-svg-template');
+  const heroRawTemplate = heroTplEl ? heroTplEl.innerHTML : '';
+  if (heroTplEl) heroTplEl.remove();
+
+  function buildSvgInstance(uid) {
+    return heroRawTemplate.replace(/__UID__/g, uid);
+  }
+
+  function buildDataUriFallback(uid) {
+    const raw = buildSvgInstance(uid);
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw);
+  }
+
+  function mountSvgInContainer(containerId, uid) {
+    const el = document.getElementById(containerId);
+    if (!el || !heroRawTemplate) return;
+    el.innerHTML = buildSvgInstance(uid);
+    const svg = el.querySelector('svg');
+    if (!svg || typeof svg.createSVGPoint !== 'function') {
+      el.innerHTML = '<img src="' + buildDataUriFallback(uid) + '" alt="Ilustración Tubeless Ready">';
+    }
+  }
+
+  /* 3. Sistema de Pestañas SPA y Barra Superior Auto-centrada */
+  const nav = document.getElementById('top-nav');
+  const chips = Array.from(nav.querySelectorAll('.chip[data-tab]'));
+  const secs = Array.from(document.querySelectorAll('section.tab-panel'));
+  const dr = document.getElementById('dr');
+  const drBackdrop = document.getElementById('dr-backdrop');
+  const mb = document.getElementById('mb');
+  let currentTab = 0;
+
+  function centerActiveChip(chipEl) {
+    if (!chipEl || !nav) return;
+    const navRect = nav.getBoundingClientRect();
+    const chipRect = chipEl.getBoundingClientRect();
+    const offset = (chipRect.left - navRect.left) - (navRect.width / 2) + (chipRect.width / 2);
+    nav.scrollBy({ left: offset, behavior: 'smooth' });
+  }
+
+  function ensureVisibleSvgs() {
+    if (currentTab === 0) {
+      const homeSlot = document.getElementById('hero-svg-home');
+      if (homeSlot && !homeSlot.querySelector('svg, img')) {
+        mountSvgInContainer('hero-svg-home', 'home');
+      }
+    } else if (currentTab === secs.length - 1) {
+      const credSlot = document.getElementById('hero-svg-credits');
+      if (credSlot && !credSlot.querySelector('svg, img')) {
+        mountSvgInContainer('hero-svg-credits', 'credits');
+      }
+    }
+  }
+
+  window.go = function(idx) {
+    const target = Math.max(0, Math.min(secs.length - 1, Number(idx) || 0));
+    currentTab = target;
+
+    secs.forEach((sec, i) => {
+      sec.classList.toggle('active', i === target);
+    });
+
+    chips.forEach((ch, i) => {
+      const isAct = i === target;
+      ch.classList.toggle('active', isAct);
+      ch.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      if (isAct) centerActiveChip(ch);
+    });
+
+    Array.from(dr.children).forEach((a, j) => {
+      a.classList.toggle('on', j === target);
+    });
+
+    if (target === 0) mountSvgInContainer('hero-svg-home', 'home');
+    if (target === secs.length - 1) mountSvgInContainer('hero-svg-credits', 'credits');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateReadProgress();
+    try { localStorage.setItem('tubeless_active_tab', String(target)); } catch (e) {}
+  };
+
+  /* 4. Generación dinámica del Índice en el panel lateral */
+  function toggleDrawer(forceState) {
+    const willOpen = typeof forceState === 'boolean' ? forceState : !dr.classList.contains('o');
+    dr.classList.toggle('o', willOpen);
+    drBackdrop.classList.toggle('show', willOpen);
+    mb.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+
+  secs.forEach((s, i) => {
+    const a = document.createElement('a');
+    const titleText = s.dataset.t || (s.querySelector('h2') ? s.querySelector('h2').textContent : 'Sección ' + i);
+    a.textContent = (i ? i + '. ' : '') + titleText;
+    a.setAttribute('role', 'button');
+    a.setAttribute('tabindex', '0');
+    a.onclick = () => {
+      window.go(i);
+      toggleDrawer(false);
+    };
+    a.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.go(i);
+        toggleDrawer(false);
+      }
+    };
+    dr.appendChild(a);
+  });
+
+  chips.forEach((ch) => {
+    ch.addEventListener('click', () => window.go(Number(ch.dataset.tab)));
+  });
+
+  document.getElementById('nav-logo-btn').addEventListener('click', () => window.go(0));
+  mb.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleDrawer();
+  });
+
+  const homeIxBtn = document.getElementById('ix');
+  if (homeIxBtn) {
+    homeIxBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDrawer(true);
+    });
+  }
+
+  drBackdrop.addEventListener('click', () => toggleDrawer(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleDrawer(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#dr, #mb, #ix')) toggleDrawer(false);
+  });
+
+  /* Vigilancia periódica de montaje SVG */
+  setInterval(ensureVisibleSvgs, 1500);
+
+  /* 5. Preguntas y Respuestas: Plegadas por defecto + botones Desplegar/Plegar todas */
+  const qaItems = Array.from(document.querySelectorAll('.qa-item'));
+  function setAllQa(openState) {
+    qaItems.forEach((item) => {
+      item.classList.toggle('open', openState);
+      const btn = item.querySelector('.qa-q');
+      if (btn) btn.setAttribute('aria-expanded', openState ? 'true' : 'false');
+    });
+  }
+  // Default: "- Plegar todas las respuestas"
+  setAllQa(false);
+
+  qaItems.forEach((item) => {
+    const btn = item.querySelector('.qa-q');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = !item.classList.contains('open');
+        item.classList.toggle('open', next);
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      });
+    }
+  });
+
+  document.getElementById('expand-all-qa').addEventListener('click', () => setAllQa(true));
+  document.getElementById('collapse-all-qa').addEventListener('click', () => setAllQa(false));
+
+  /* 6. Checklist Pre-Salida con persistencia segura */
+  const chkInputs = Array.from(document.querySelectorAll('#pre-ride-checklist input[type="checkbox"]'));
+  const chkStatus = document.getElementById('checklist-status');
+
+  function updateChecklistUI() {
+    let done = 0;
+    chkInputs.forEach((inp) => {
+      const wrap = inp.closest('.checklist-item');
+      if (inp.checked) {
+        done++;
+        if (wrap) wrap.classList.add('checked');
+      } else {
+        if (wrap) wrap.classList.remove('checked');
+      }
+    });
+    if (chkStatus) chkStatus.textContent = 'Progreso: ' + done + ' / ' + chkInputs.length + ' verificados';
+  }
+
+  function saveChecklist() {
+    try {
+      const state = chkInputs.map((i) => i.checked ? 1 : 0);
+      localStorage.setItem('tubeless_checklist', JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  try {
+    const savedChk = JSON.parse(localStorage.getItem('tubeless_checklist') || '[]');
+    chkInputs.forEach((inp, idx) => {
+      if (savedChk[idx]) inp.checked = true;
+    });
+  } catch (e) {}
+  updateChecklistUI();
+
+  chkInputs.forEach((inp) => {
+    inp.addEventListener('change', () => {
+      updateChecklistUI();
+      saveChecklist();
+    });
+  });
+
+  document.getElementById('reset-checklist').addEventListener('click', () => {
+    chkInputs.forEach((i) => { i.checked = false; });
+    updateChecklistUI();
+    saveChecklist();
+    showToast('Lista de comprobación reiniciada');
+  });
+
+  /* 7. Toast y Utilidades de Copiado */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copiado al portapapeles');
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copiado al portapapeles');
+    } catch (e) {
+      showToast('No se pudo copiar automáticamente. Selecciona el texto manualmente.');
+    }
+  }
+
+  document.querySelectorAll('.btn-copy[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => copyTextSafe(btn.getAttribute('data-copy')));
+  });
+
+  document.getElementById('copy-workshop-btn').addEventListener('click', () => {
+    const items = Array.from(document.querySelectorAll('#workshop-steps-list li'))
+      .map((li, i) => (i + 1) + '. ' + li.textContent.trim())
+      .join('\n');
+    copyTextSafe(items);
+  });
+
+  /* 8. Buscador interno en tiempo real */
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const searchResults = document.getElementById('search-results');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'block' : 'none';
+    if (q.length < 2) {
+      searchResults.style.display = 'none';
+      searchResults.innerHTML = '';
+      return;
+    }
+    const hits = [];
+    secs.forEach((sec, idx) => {
+      const title = sec.dataset.t || 'Sección ' + idx;
+      const text = sec.textContent.replace(/\s+/g, ' ').trim();
+      const pos = text.toLowerCase().indexOf(q);
+      if (pos !== -1) {
+        const start = Math.max(0, pos - 45);
+        const end = Math.min(text.length, pos + q.length + 75);
+        const snippet = (start > 0 ? '...' : '') + text.slice(start, end) + (end < text.length ? '...' : '');
+        hits.push({ idx, title, snippet });
+      }
+    });
+
+    searchResults.style.display = 'block';
+    if (!hits.length) {
+      searchResults.innerHTML = '<div class="search-panel">No se encontraron coincidencias para "<strong>' + q.replace(/</g, '&lt;') + '</strong>".</div>';
+      return;
+    }
+    let html = '<div class="search-panel"><strong>Resultados encontrados (' + hits.length + ' secciones):</strong>';
+    hits.forEach((h) => {
+      html += '<div class="search-hit" data-goto="' + h.idx + '"><div style="font-weight:700; color:var(--accent);">' + h.title + '</div><div style="font-size:0.84rem; color:var(--text-sec);">' + h.snippet.replace(/</g, '&lt;') + '</div></div>';
+    });
+    html += '</div>';
+    searchResults.innerHTML = html;
+
+    searchResults.querySelectorAll('.search-hit').forEach((el) => {
+      el.addEventListener('click', () => {
+        window.go(Number(el.dataset.goto));
+        searchResults.style.display = 'none';
+      });
+    });
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.style.display = 'none';
+    searchResults.style.display = 'none';
+    searchResults.innerHTML = '';
+  });
+
+  /* 9. Tamaño de fuente, Tema y Barra de Progreso */
+  let fontScale = 1;
+  try {
+    const savedScale = parseFloat(localStorage.getItem('tubeless_font_scale'));
+    if (savedScale >= 0.85 && savedScale <= 1.35) fontScale = savedScale;
+  } catch (e) {}
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  document.getElementById('font-inc').addEventListener('click', () => {
+    fontScale = Math.min(1.35, +(fontScale + 0.08).toFixed(2));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    try { localStorage.setItem('tubeless_font_scale', String(fontScale)); } catch (e) {}
+    showToast('Tamaño de letra: ' + Math.round(fontScale * 100) + '%');
+  });
+
+  document.getElementById('font-dec').addEventListener('click', () => {
+    fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    try { localStorage.setItem('tubeless_font_scale', String(fontScale)); } catch (e) {}
+    showToast('Tamaño de letra: ' + Math.round(fontScale * 100) + '%');
+  });
+
+  try {
+    if (localStorage.getItem('tubeless_theme') === 'light') {
+      document.body.classList.add('light-theme');
+    }
+  } catch (e) {}
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-theme');
+    try { localStorage.setItem('tubeless_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+    showToast(isLight ? 'Tema claro activado' : 'Tema oscuro activado');
+  });
+
+  const progressEl = document.getElementById('read-progress');
+  function updateReadProgress() {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 100;
+    if (progressEl) progressEl.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateReadProgress, { passive: true });
+
+  /* 10. Impresión / PDF con apertura temporal de acordeones y montaje de ambos SVG */
+  let closedQaBeforePrint = [];
+  window.addEventListener('beforeprint', () => {
+    mountSvgInContainer('hero-svg-home', 'home');
+    mountSvgInContainer('hero-svg-credits', 'credits');
+    closedQaBeforePrint = qaItems.filter((item) => !item.classList.contains('open'));
+    setAllQa(true);
+  });
+
+  window.addEventListener('afterprint', () => {
+    closedQaBeforePrint.forEach((item) => {
+      item.classList.remove('open');
+      const btn = item.querySelector('.qa-q');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+    ensureVisibleSvgs();
+  });
+
+  document.getElementById('print-btn').addEventListener('click', () => {
+    try {
+      window.print();
+    } catch (e) {
+      showToast('Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P');
+    }
+  });
+
+  /* 11. Botones flotantes arrastrables (INICIO y ARRIBA) con puntero táctil/ratón */
+  function makeDraggableFab(el, onTapAction) {
+    if (!el) return;
+    let isDragging = false;
+    let moved = false;
+    let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    el.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      moved = false;
+      const rect = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+      el.style.left = origLeft + 'px';
+      el.style.top = origTop + 'px';
+      el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+      if (!moved) return;
+      const maxLeft = window.innerWidth - el.offsetWidth - 6;
+      const maxTop = window.innerHeight - el.offsetHeight - 6;
+      const nextLeft = Math.max(6, Math.min(maxLeft, origLeft + dx));
+      const nextTop = Math.max(64, Math.min(maxTop, origTop + dy));
+      el.style.left = nextLeft + 'px';
+      el.style.top = nextTop + 'px';
+    });
+
+    el.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!moved) onTapAction();
+    });
+  }
+
+  makeDraggableFab(document.getElementById('fab-home'), () => window.go(0));
+  makeDraggableFab(document.getElementById('fab-top'), () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const activeSec = secs[currentTab];
+    if (activeSec) activeSec.scrollTop = 0;
+  });
+
+  /* 12. Inicialización */
+  mountSvgInContainer('hero-svg-home', 'home');
+  updateReadProgress();
+})();
+</script>
+</body>
+</html>
