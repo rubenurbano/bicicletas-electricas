@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Simulación Interactiva de Bicicleta Eléctrica — Rubén Sbarsky</title>
+<style>
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO Y ESTILOS BASE (Autónomo, Mobile-First, Sin CDN)
+   ========================================================================== */
+:root {
+  --bg-dark: #070b14;
+  --bg-panel: #0f172a;
+  --bg-panel-alt: #162238;
+  --border-color: #1e3a5f;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-cyan: #38bdf8;
+  --accent-green: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-purple: #818cf8;
+  --accent-red: #ef4444;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   2. CABECERA Y CRÉDITOS
+   ========================================================================== */
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-block h1 {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  letter-spacing: -0.01em;
+}
+
+.title-block p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.credits-badge {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--accent-cyan);
+  color: #e0f2fe;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   3. REJILLA PRINCIPAL DE SIMULACIÓN
+   ========================================================================== */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 960px) {
+  .sim-grid {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   4. LIENZO SVG INTERACTIVO DE LA BICICLETA Y FLUJO ELECTRÓNICO
+   ========================================================================== */
+.svg-stage {
+  width: 100%;
+  background: #060a13;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.comp-hotspot {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.comp-hotspot:hover {
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   5. CONTROLES INTERACTIVOS DEL CICLISTA Y DEL SISTEMA
+   ========================================================================== */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.control-card {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.control-val {
+  color: var(--accent-cyan);
+  font-family: monospace;
+  font-size: 0.92rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+  height: 28px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #0f172a;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.btn:hover {
+  border-color: var(--accent-cyan);
+}
+
+.btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn-danger.active, .btn-danger:active {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: var(--accent-red);
+  color: #fca5a5;
+}
+
+.btn-amber.active {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: var(--accent-amber);
+  color: #fcd34d;
+}
+
+/* ==========================================================================
+   6. TELEMETRÍA EN TIEMPO REAL Y OSCILOSCOPIO TRIFÁSICO
+   ========================================================================== */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 480px) {
+  .telemetry-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metric-box {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metric-value {
+  font-size: 1.18rem;
+  font-weight: 800;
+  font-family: monospace;
+  color: var(--accent-cyan);
+  margin-top: 2px;
+}
+
+.metric-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.scope-wrap {
+  background: #050811;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+canvas#phaseScope {
+  width: 100%;
+  height: 130px;
+  display: block;
+}
+
+/* ==========================================================================
+   7. INSPECTOR DE COMPONENTES Y DIAGNÓSTICO DE FALLOS
+   ========================================================================== */
+.inspector-box {
+  background: var(--bg-panel-alt);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+.inspector-box h3 {
+  font-size: 0.96rem;
+  color: var(--accent-cyan);
+  margin-bottom: 4px;
+}
+
+.status-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--accent-green);
+  color: #6ee7b7;
+}
+
+.status-banner.cutoff {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--accent-amber);
+  color: #fcd34d;
+}
+
+.status-banner.fault {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: var(--accent-red);
+  color: #fca5a5;
+}
+
+footer {
+  margin-top: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- CABECERA PRINCIPAL -->
+  <header>
+    <div class="title-block">
+      <h1>Simulación Interactiva de Bicicleta Eléctrica (EPAC) — Rubén Sbarsky</h1>
+      <p>Laboratorio virtual de electrónica de potencia, batería BMS, controlador trifásico, sensores y motor BLDC</p>
+    </div>
+    <div class="credits-badge">
+      CRÉDITOS: RUBÉN SBARSKY. &nbsp;FECHA 📆 : 08/12/2026. HORA 🕰: 06:49:32. VALENCIA
+    </div>
+  </header>
+
+  <div class="sim-grid">
+    <!-- ====================================================================
+         COLUMNA IZQUIERDA: ESQUEMA INTERACTIVO EN VIVO Y CONTROLES
+         ==================================================================== -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. Arquitectura Eléctrica y Mecánica en Tiempo Real</span>
+        <span style="font-size:0.76rem; color:var(--text-muted);">Pulsa cualquier bloque para inspeccionar</span>
+      </div>
+
+      <!-- DIAGRAMA SVG ANIMADO INTERACTIVO -->
+      <div class="svg-stage">
+        <svg id="ebikeSvg" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulación interactiva de bicicleta eléctrica">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#050914"/>
+              <stop offset="100%" stop-color="#0c182e"/>
+            </linearGradient>
+            <linearGradient id="frameMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Fondo y cuadrícula técnica -->
+          <rect width="760" height="440" fill="url(#skyGrad)"/>
+          <g stroke="#162844" stroke-width="0.8">
+            <line x1="0" y1="60" x2="760" y2="60"/>
+            <line x1="0" y1="120" x2="760" y2="120"/>
+            <line x1="0" y1="180" x2="760" y2="180"/>
+            <line x1="0" y1="240" x2="760" y2="240"/>
+            <line x1="0" y1="300" x2="760" y2="300"/>
+            <line x1="120" y1="0" x2="120" y2="360"/>
+            <line x1="240" y1="0" x2="240" y2="360"/>
+            <line x1="360" y1="0" x2="360" y2="360"/>
+            <line x1="480" y1="0" x2="480" y2="360"/>
+            <line x1="600" y1="0" x2="600" y2="360"/>
+          </g>
+
+          <!-- Indicador de pendiente del terreno -->
+          <g id="roadGroup">
+            <line id="roadBase" x1="20" y1="322" x2="740" y2="322" stroke="#334155" stroke-width="6"/>
+            <line id="roadDashes" x1="20" y1="322" x2="740" y2="322" stroke="#38bdf8" stroke-width="2" stroke-dasharray="18 14"/>
+          </g>
+
+          <!-- Rueda Trasera + Sensor de Velocidad -->
+          <g id="rearWheelGroup" transform="translate(190, 250)">
+            <circle cx="0" cy="0" r="68" fill="none" stroke="#1e293b" stroke-width="10"/>
+            <circle cx="0" cy="0" r="62" fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <g id="rearSpokes">
+              <line x1="-60" y1="0" x2="60" y2="0" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="0" y1="-60" x2="0" y2="60" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="-42" y1="-42" x2="42" y2="42" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="-42" y1="42" x2="42" y2="-42" stroke="#64748b" stroke-width="1.5"/>
+              <!-- Imán en radio -->
+              <rect id="speedMagnet" x="32" y="-5" width="10" height="10" rx="2" fill="#f59e0b"/>
+            </g>
+            <!-- Buje trasero (se ilumina si se selecciona motor de buje) -->
+            <circle id="rearHubCircle" cx="0" cy="0" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+          </g>
+
+          <!-- Sensor de velocidad en la vaina -->
+          <g class="comp-hotspot" data-comp="speedSensor">
+            <rect x="225" y="238" width="16" height="12" rx="3" fill="#f59e0b" stroke="#fff" stroke-width="1"/>
+            <circle id="speedPulseLed" cx="233" cy="244" r="3" fill="#ffffff"/>
+          </g>
+
+          <!-- Rueda Delantera -->
+          <g id="frontWheelGroup" transform="translate(555, 250)">
+            <circle cx="0" cy="0" r="68" fill="none" stroke="#1e293b" stroke-width="10"/>
+            <circle cx="0" cy="0" r="62" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <g id="frontSpokes">
+              <line x1="-60" y1="0" x2="60" y2="0" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="0" y1="-60" x2="0" y2="60" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="-42" y1="-42" x2="42" y2="42" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="-42" y1="42" x2="42" y2="-42" stroke="#64748b" stroke-width="1.5"/>
+            </g>
+            <circle cx="0" cy="0" r="14" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+          </g>
+
+          <!-- Cuadro de la Bicicleta -->
+          <g stroke="url(#frameMetal)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- Vainas -->
+            <line x1="190" y1="250" x2="355" y2="250"/>
+            <!-- Tirantes -->
+            <line x1="190" y1="250" x2="285" y2="125"/>
+            <!-- Tubo del sillín -->
+            <line x1="355" y1="250" x2="278" y2="102"/>
+            <!-- Tubo superior -->
+            <line x1="285" y1="125" x2="480" y2="112"/>
+            <!-- Tubo diagonal (alojamiento batería) -->
+            <line x1="355" y1="250" x2="486" y2="128" stroke-width="16" stroke="#1e3a5f"/>
+            <!-- Pipa de dirección y horquilla -->
+            <line x1="476" y1="90" x2="555" y2="250"/>
+          </g>
+
+          <!-- Sillín y Manillar -->
+          <rect x="255" y="94" width="48" height="10" rx="5" fill="#e2e8f0"/>
+          <path d="M 476 90 L 456 72 L 494 70" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+          <!-- BLOQUE 1: BATERÍA ION-LITIO + BMS (Hotspot) -->
+          <g class="comp-hotspot" data-comp="battery" transform="translate(422, 186) rotate(-44)">
+            <rect x="-54" y="-15" width="108" height="30" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+            <rect id="battFillBar" x="-48" y="-9" width="96" height="18" rx="3" fill="#10b981"/>
+            <text x="0" y="4" fill="#ffffff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">BATERÍA + BMS</text>
+          </g>
+
+          <!-- BLOQUE 2: CONTROLADOR INVERSOR TRIFÁSICO (Hotspot) -->
+          <g class="comp-hotspot" data-comp="controller" transform="translate(310, 195)">
+            <rect x="-36" y="-18" width="72" height="36" rx="7" fill="#0f172a" stroke="#818cf8" stroke-width="2.2"/>
+            <text x="0" y="-2" fill="#818cf8" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">CONTROLADOR</text>
+            <text id="ctrlModeSvg" x="0" y="10" fill="#e2e8f0" font-family="monospace" font-size="8.5" text-anchor="middle">FOC 3-FASE</text>
+          </g>
+
+          <!-- BLOQUE 3: MOTOR CENTRAL / PEDALIER + SENSOR PAR/CADENCIA (Hotspot) -->
+          <g class="comp-hotspot" data-comp="motor" transform="translate(355, 250)">
+            <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+            <!-- Rotor interno giratorio con 3 bobinas A, B, C -->
+            <g id="motorRotorSvg">
+              <circle cx="0" cy="-16" r="5" fill="#ef4444"/>
+              <circle cx="14" cy="8" r="5" fill="#10b981"/>
+              <circle cx="-14" cy="8" r="5" fill="#38bdf8"/>
+              <line x1="0" y1="0" x2="0" y2="-16" stroke="#ef4444" stroke-width="2"/>
+              <line x1="0" y1="0" x2="14" y2="8" stroke="#10b981" stroke-width="2"/>
+              <line x1="0" y1="0" x2="-14" y2="8" stroke="#38bdf8" stroke-width="2"/>
+            </g>
+            <!-- Biela y pedal -->
+            <g id="crankGroup">
+              <line x1="0" y1="0" x2="0" y2="38" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="-9" y="34" width="18" height="6" rx="2" fill="#f59e0b"/>
+            </g>
+          </g>
+
+          <!-- BLOQUE 4: DISPLAY Y MANDO EN MANILLAR (Hotspot) -->
+          <g class="comp-hotspot" data-comp="display" transform="translate(462, 54)">
+            <rect x="-34" y="-14" width="68" height="26" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+            <text id="dispSpeedSvg" x="0" y="3" fill="#22d3ee" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">0.0 km/h</text>
+          </g>
+
+          <!-- BLOQUE 5: MANETA DE FRENO CON SENSOR DE CORTE (Hotspot) -->
+          <g class="comp-hotspot" data-comp="brakeSensor" transform="translate(514, 72)">
+            <circle cx="0" cy="0" r="9" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+            <text x="0" y="3.5" fill="#ef4444" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">F</text>
+          </g>
+
+          <!-- CABLES DE POTENCIA Y SEÑAL ANIMADOS -->
+          <!-- Batería -> Controlador (DC Bus) -->
+          <line id="wireBattCtrl" x1="385" y1="186" x2="346" y2="195" stroke="#10b981" stroke-width="3.5" stroke-dasharray="6 6"/>
+          <!-- Controlador -> Motor (3 Fases A, B, C) -->
+          <line id="wireCtrlMotor" x1="318" y1="213" x2="342" y2="226" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 6"/>
+          <!-- Controlador -> Motor Buje (si se elige buje) -->
+          <line id="wireCtrlHub" x1="274" y1="205" x2="205" y2="242" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.2"/>
+          <!-- Display <-> Controlador (Bus datos) -->
+          <line id="wireDispCtrl" x1="450" y1="68" x2="330" y2="177" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <!-- Freno -> Controlador -->
+          <line id="wireBrakeCtrl" x1="506" y1="78" x2="342" y2="182" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 4"/>
+
+          <!-- BARRA INFERIOR DE BLOQUES INTERACTIVOS -->
+          <g font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">
+            <g class="comp-hotspot" data-comp="battery" transform="translate(82, 385)">
+              <rect x="-66" y="-26" width="132" height="52" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+              <text x="0" y="-4" fill="#10b981">1. BATERÍA Y BMS</text>
+              <text id="badgeBatt" x="0" y="13" fill="#94a3b8" font-size="9.5">36V · 14Ah (504Wh)</text>
+            </g>
+
+            <g class="comp-hotspot" data-comp="controller" transform="translate(232, 385)">
+              <rect x="-66" y="-26" width="132" height="52" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="0" y="-4" fill="#818cf8">2. CONTROLADOR</text>
+              <text id="badgeCtrl" x="0" y="13" fill="#94a3b8" font-size="9.5">Inversor MOSFET</text>
+            </g>
+
+            <g class="comp-hotspot" data-comp="motor" transform="translate(382, 385)">
+              <rect x="-66" y="-26" width="132" height="52" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="0" y="-4" fill="#38bdf8">3. MOTOR BLDC</text>
+              <text id="badgeMotor" x="0" y="13" fill="#94a3b8" font-size="9.5">Central · 3 Fases</text>
+            </g>
+
+            <g class="comp-hotspot" data-comp="sensors" transform="translate(532, 385)">
+              <rect x="-66" y="-26" width="132" height="52" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="0" y="-4" fill="#f59e0b">4. SENSORES</text>
+              <text id="badgeSensor" x="0" y="13" fill="#94a3b8" font-size="9.5">Par + Cadencia + Vel</text>
+            </g>
+
+            <g class="comp-hotspot" data-comp="display" transform="translate(682, 385)">
+              <rect x="-66" y="-26" width="132" height="52" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+              <text x="0" y="-4" fill="#22d3ee">5. DISPLAY Y MANDO</text>
+              <text id="badgeDisp" x="0" y="13" fill="#94a3b8" font-size="9.5">Nivel: TOUR</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- CONTROLES DEL CICLISTA Y CONFIGURACIÓN ELECTRÓNICA -->
+      <div class="controls-grid">
+        <!-- Control de Cadencia -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>🚴 Cadencia de Pedaleo</span>
+            <span class="control-val" id="valCadence">65 rpm</span>
+          </div>
+          <input type="range" id="inputCadence" min="0" max="110" value="65">
+        </div>
+
+        <!-- Control de Fuerza / Par Humano -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>🦵 Fuerza en Pedales (Par)</span>
+            <span class="control-val" id="valHumanTorque">28 Nm</span>
+          </div>
+          <input type="range" id="inputHumanTorque" min="0" max="70" value="28">
+        </div>
+
+        <!-- Control de Pendiente -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>⛰️ Pendiente del Terreno</span>
+            <span class="control-val" id="valSlope">2 %</span>
+          </div>
+          <input type="range" id="inputSlope" min="-5" max="15" value="2">
+        </div>
+
+        <!-- Control de Carga de Batería -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>🔋 Estado de Carga (SOC)</span>
+            <span class="control-val" id="valSoc">85 %</span>
+          </div>
+          <input type="range" id="inputSoc" min="0" max="100" value="85">
+        </div>
+
+        <!-- Nivel de Asistencia -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>🎛️ Mando: Nivel de Asistencia</span>
+          </div>
+          <div class="btn-group" id="assistButtons">
+            <button class="btn" data-level="0">OFF</button>
+            <button class="btn" data-level="1">ECO</button>
+            <button class="btn active" data-level="2">TOUR</button>
+            <button class="btn" data-level="3">SPORT</button>
+            <button class="btn" data-level="4">TURBO</button>
+          </div>
+        </div>
+
+        <!-- Freno, Walk Assist y Límite EPAC -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>🛑 Seguridad y Normativa</span>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-danger" id="btnBrake">🛑 Frenar (Corte)</button>
+            <button class="btn btn-amber" id="btnWalk">🚶 Walk 6 km/h</button>
+            <button class="btn active" id="btnEpacLimit">⚖️ EPAC 25 km/h</button>
+          </div>
+        </div>
+
+        <!-- Arquitectura de Motor y Sensor -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>⚙️ Topología Motor / Sensor</span>
+          </div>
+          <div class="btn-group">
+            <button class="btn active" id="btnMotorMid">Motor Central</button>
+            <button class="btn" id="btnMotorHub">Motor Buje</button>
+            <button class="btn active" id="btnSensorTorque">Sensor Par</button>
+            <button class="btn" id="btnSensorCad">Cadencia PAS</button>
+          </div>
+        </div>
+
+        <!-- Batería y Conmutación del Controlador -->
+        <div class="control-card">
+          <div class="control-header">
+            <span>⚡ Pack Batería y Conmutación</span>
+          </div>
+          <div class="btn-group">
+            <button class="btn active" id="btnBatt36">36V (10S)</button>
+            <button class="btn" id="btnBatt48">48V (13S)</button>
+            <button class="btn active" id="btnCommFoc">FOC</button>
+            <button class="btn" id="btnCommSin">Senoidal</button>
+            <button class="btn" id="btnCommTrap">Trapezoidal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         COLUMNA DERECHA: TELEMETRÍA, OSCILOSCOPIO TRIFÁSICO E INSPECTOR
+         ==================================================================== -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>2. Telemetría Electrónica en Vivo</span>
+        <span id="statusChip" style="font-size:0.78rem; color:var(--accent-green);">● SISTEMA ACTIVO</span>
+      </div>
+
+      <div id="systemStatusBanner" class="status-banner">
+        Asistencia activa: el controlador conmuta corriente trifásica proporcional al pedaleo.
+      </div>
+
+      <!-- MÉTRICAS EN TIEMPO REAL -->
+      <div class="telemetry-grid">
+        <div class="metric-box">
+          <div class="metric-label">Velocidad</div>
+          <div class="metric-value" id="telSpeed">18.4 km/h</div>
+          <div class="metric-sub" id="telLimitNote">Corte legal: 25 km/h</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Potencia Motor</div>
+          <div class="metric-value" id="telPower">215 W</div>
+          <div class="metric-sub" id="telPeakNote">Nominal: 250 W</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Corriente Batería</div>
+          <div class="metric-value" id="telCurrent">5.8 A</div>
+          <div class="metric-sub" id="telVoltage">37.2 V reales</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Par en Eje</div>
+          <div class="metric-value" id="telTorque">44 Nm</div>
+          <div class="metric-sub" id="telEfficiency">Eficiencia: 89%</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Consumo</div>
+          <div class="metric-value" id="telWhKm">11.6 Wh/km</div>
+          <div class="metric-sub" id="telEnergyLeft">428 Wh disponibles</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Autonomía Est.</div>
+          <div class="metric-value" id="telRange">37 km</div>
+          <div class="metric-sub" id="telTemp">Temp Motor/BMS: 34°C</div>
+        </div>
+      </div>
+
+      <!-- OSCILOSCOPIO DE CORRIENTES TRIFÁSICAS (FASES A, B, C) Y SENSORES HALL -->
+      <div class="panel-title" style="margin-top:6px;">
+        <span>3. Osciloscopio: 3 Fases del Motor (A, B, C) y Señal Hall</span>
+        <span id="scopeModeLabel" style="font-size:0.75rem; color:var(--accent-purple);">Modo: FOC</span>
+      </div>
+      <div class="scope-wrap">
+        <canvas id="phaseScope"></canvas>
+      </div>
+
+      <!-- INSPECTOR TÉCNICO DE COMPONENTES -->
+      <div class="panel-title">
+        <span>4. Inspector Técnico de Componentes</span>
+        <span style="font-size:0.74rem; color:var(--text-muted);">Haz clic en la bici</span>
+      </div>
+      <div class="inspector-box" id="inspectorPanel">
+        <h3>Selecciona cualquier componente en el esquema</h3>
+        <p>Pulsa sobre la <strong>Batería + BMS</strong>, el <strong>Controlador MOSFET</strong>, el <strong>Motor BLDC</strong>, los <strong>Sensores (Par, Cadencia, Velocidad, Freno)</strong> o el <strong>Display</strong> para ver su función exacta y su estado eléctrico actual.</p>
+      </div>
+
+      <!-- SIMULADOR DE AVERÍAS TÍPICAS -->
+      <div class="panel-title">
+        <span>5. Simulador de Fallos Eléctricos (Diagnóstico)</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn active" id="faultNone">✅ Sin Averías</button>
+        <button class="btn" id="faultBrake">⚠️ Sensor Freno Atascado</button>
+        <button class="btn" id="faultMagnet">⚠️ Imán Velocidad Movido</button>
+        <button class="btn" id="faultTemp">🔥 Sobrecalentamiento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA CON CRÉDITOS OBLIGATORIOS -->
+  <footer>
+    CRÉDITOS: RUBÉN SBARSKY. &nbsp;FECHA 📆 : 08/12/2026. HORA 🕰: 06:49:32. VALENCIA
+  </footer>
+</div>
+
+<script>
+/* ==========================================================================
+   MOTOR DE SIMULACIÓN FÍSICA, ELÉCTRICA Y ELECTRÓNICA DE BICICLETA ELÉCTRICA
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // Estado central de la simulación
+  const sim = {
+    cadence: 65,            // rpm
+    humanTorque: 28,        // Nm
+    slope: 2,               // %
+    soc: 85,                // % batería
+    assistLevel: 2,         // 0=OFF, 1=ECO, 2=TOUR, 3=SPORT, 4=TURBO
+    braking: false,
+    walkAssist: false,
+    epacLimit: true,        // true = corte 25 km/h; false = modo circuito sin límite
+    motorType: "mid",       // "mid" (central) o "hub" (buje)
+    sensorType: "torque",   // "torque" (par) o "cadence" (PAS)
+    battNominalV: 36,       // 36V (10S) o 48V (13S)
+    battAh: 14,             // 14Ah -> 504Wh (36V) o 672Wh (48V)
+    commutation: "FOC",     // "FOC", "Sinoidal", "Trapezoidal"
+    fault: "none",          // "none", "brake", "magnet", "temp"
+    speedKmh: 0,
+    motorPowerW: 0,
+    battCurrentA: 0,
+    battRealV: 37.2,
+    motorTorqueNm: 0,
+    tempC: 28,
+    wheelAngle: 0,
+    rotorAngle: 0,
+    crankAngle: 0,
+    dashOffset: 0
+  };
+
+  const ASSIST_FACTORS = [0, 0.55, 1.15, 1.9, 2.75];
+  const ASSIST_NAMES = ["OFF", "ECO", "TOUR", "SPORT", "TURBO"];
+
+  const COMPONENT_DOCS = {
+    battery: {
+      title: "🔋 Batería de Ion-Litio + BMS (Battery Management System)",
+      desc: "Almacena la energía en celdas cilíndricas (18650 o 21700) conectadas en serie (10S para 36 V o 13S para 48 V) y paralelo. El BMS interno vigila cada grupo contra sobrecarga, sobredescarga (LVC), cortocircuito y temperatura, equilibrando las celdas."
+    },
+    controller: {
+      title: "🧠 Controlador Inversor Trifásico (MCU + Gate Driver + 6 MOSFET)",
+      desc: "Es el cerebro y músculo electrónico. Convierte la corriente continua (DC) de la batería en corriente alterna de 3 fases (A, B, C) mediante un puente de transistores MOSFET. En modo FOC orienta el vector de corriente al campo magnético del rotor para máxima eficiencia y silencio."
+    },
+    motor: {
+      title: "⚙️ Motor BLDC (Brushless DC) — Estator, Rotor y Sensores Hall",
+      desc: "Motor sin escobillas con estator fijo de bobinas trifásicas y rotor con imanes permanentes. Los 3 sensores Hall informan la posición exacta del rotor al controlador. El motor central aprovecha las marchas de la bicicleta; el de buje impulsa directamente la rueda."
+    },
+    sensors: {
+      title: "📡 Red de Sensores (Par, Cadencia PAS, Velocidad y Freno)",
+      desc: "El sensor de par mide con galgas extensométricas cuánta fuerza aplicas en los pedales (asistencia natural). El sensor de cadencia detecta giro mediante disco magnético. El sensor de velocidad lee el imán del radio trasero para ejecutar el corte legal a 25 km/h."
+    },
+    speedSensor: {
+      title: "🧲 Sensor de Velocidad (Imán en radio + Sensor Hall/Reed en vaina)",
+      desc: "Cada vuelta de rueda envía un pulso al controlador. Si el imán se desalinea o se mueve, el controlador pierde la lectura de velocidad, muestra error o corta la asistencia por seguridad."
+    },
+    brakeSensor: {
+      title: "🛑 Sensor de Corte en Maneta de Freno",
+      desc: "Interruptor magnético que envía señal inmediata al controlador al pulsar la maneta, interrumpiendo al instante la corriente hacia las fases del motor."
+    },
+    display: {
+      title: "🖥️ Display y Unidad de Mando en Manillar",
+      desc: "Interfaz hombre-máquina conectada por bus serie/CAN. Permite seleccionar niveles (Off, Eco, Tour, Sport, Turbo), activar la ayuda al empuje (Walk Assist a 6 km/h) y visualizar velocidad, SOC de batería y códigos de error."
+    }
+  };
+
+  // Referencias DOM
+  const el = {
+    inputCadence: document.getElementById("inputCadence"),
+    inputHumanTorque: document.getElementById("inputHumanTorque"),
+    inputSlope: document.getElementById("inputSlope"),
+    inputSoc: document.getElementById("inputSoc"),
+    valCadence: document.getElementById("valCadence"),
+    valHumanTorque: document.getElementById("valHumanTorque"),
+    valSlope: document.getElementById("valSlope"),
+    valSoc: document.getElementById("valSoc"),
+    btnBrake: document.getElementById("btnBrake"),
+    btnWalk: document.getElementById("btnWalk"),
+    btnEpacLimit: document.getElementById("btnEpacLimit"),
+    btnMotorMid: document.getElementById("btnMotorMid"),
+    btnMotorHub: document.getElementById("btnMotorHub"),
+    btnSensorTorque: document.getElementById("btnSensorTorque"),
+    btnSensorCad: document.getElementById("btnSensorCad"),
+    btnBatt36: document.getElementById("btnBatt36"),
+    btnBatt48: document.getElementById("btnBatt48"),
+    btnCommFoc: document.getElementById("btnCommFoc"),
+    btnCommSin: document.getElementById("btnCommSin"),
+    btnCommTrap: document.getElementById("btnCommTrap"),
+    faultNone: document.getElementById("faultNone"),
+    faultBrake: document.getElementById("faultBrake"),
+    faultMagnet: document.getElementById("faultMagnet"),
+    faultTemp: document.getElementById("faultTemp"),
+    telSpeed: document.getElementById("telSpeed"),
+    telLimitNote: document.getElementById("telLimitNote"),
+    telPower: document.getElementById("telPower"),
+    telPeakNote: document.getElementById("telPeakNote"),
+    telCurrent: document.getElementById("telCurrent"),
+    telVoltage: document.getElementById("telVoltage"),
+    telTorque: document.getElementById("telTorque"),
+    telEfficiency: document.getElementById("telEfficiency"),
+    telWhKm: document.getElementById("telWhKm"),
+    telEnergyLeft: document.getElementById("telEnergyLeft"),
+    telRange: document.getElementById("telRange"),
+    telTemp: document.getElementById("telTemp"),
+    statusBanner: document.getElementById("systemStatusBanner"),
+    statusChip: document.getElementById("statusChip"),
+    scopeModeLabel: document.getElementById("scopeModeLabel"),
+    inspectorPanel: document.getElementById("inspectorPanel"),
+    canvas: document.getElementById("phaseScope")
+  };
+
+  /* ------------------------------------------------------------------------
+     2. EVENTOS DE CONTROLES E INTERACCIÓN
+     ------------------------------------------------------------------------ */
+  el.inputCadence.addEventListener("input", (e) => {
+    sim.cadence = Number(e.target.value);
+    el.valCadence.textContent = `${sim.cadence} rpm`;
+  });
+
+  el.inputHumanTorque.addEventListener("input", (e) => {
+    sim.humanTorque = Number(e.target.value);
+    el.valHumanTorque.textContent = `${sim.humanTorque} Nm`;
+  });
+
+  el.inputSlope.addEventListener("input", (e) => {
+    sim.slope = Number(e.target.value);
+    el.valSlope.textContent = `${sim.slope} %`;
+  });
+
+  el.inputSoc.addEventListener("input", (e) => {
+    sim.soc = Number(e.target.value);
+    el.valSoc.textContent = `${sim.soc} %`;
+  });
+
+  document.querySelectorAll("#assistButtons .btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#assistButtons .btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      sim.assistLevel = Number(btn.dataset.level);
+      document.getElementById("badgeDisp").textContent = `Nivel: ${ASSIST_NAMES[sim.assistLevel]}`;
+    });
+  });
+
+  el.btnBrake.addEventListener("click", () => {
+    sim.braking = !sim.braking;
+    el.btnBrake.classList.toggle("active", sim.braking);
+  });
+
+  el.btnWalk.addEventListener("click", () => {
+    sim.walkAssist = !sim.walkAssist;
+    el.btnWalk.classList.toggle("active", sim.walkAssist);
+  });
+
+  el.btnEpacLimit.addEventListener("click", () => {
+    sim.epacLimit = !sim.epacLimit;
+    el.btnEpacLimit.classList.toggle("active", sim.epacLimit);
+    el.btnEpacLimit.textContent = sim.epacLimit ? "⚖️ EPAC 25 km/h" : "⚡ Sin límite (45 km/h)";
+    el.telLimitNote.textContent = sim.epacLimit ? "Corte legal: 25 km/h" : "Modo Speed: 45 km/h";
+  });
+
+  function setMotorType(type) {
+    sim.motorType = type;
+    el.btnMotorMid.classList.toggle("active", type === "mid");
+    el.btnMotorHub.classList.toggle("active", type === "hub");
+    document.getElementById("badgeMotor").textContent = type === "mid" ? "Central · 3 Fases" : "Buje Trasero · BLDC";
+    document.getElementById("wireCtrlHub").setAttribute("opacity", type === "hub" ? "1" : "0.2");
+    document.getElementById("rearHubCircle").setAttribute("stroke", type === "hub" ? "#38bdf8" : "#64748b");
+  }
+  el.btnMotorMid.addEventListener("click", () => setMotorType("mid"));
+  el.btnMotorHub.addEventListener("click", () => setMotorType("hub"));
+
+  function setSensorType(type) {
+    sim.sensorType = type;
+    el.btnSensorTorque.classList.toggle("active", type === "torque");
+    el.btnSensorCad.classList.toggle("active", type === "cadence");
+    document.getElementById("badgeSensor").textContent = type === "torque" ? "Par + Cadencia + Vel" : "Cadencia PAS + Vel";
+  }
+  el.btnSensorTorque.addEventListener("click", () => setSensorType("torque"));
+  el.btnSensorCad.addEventListener("click", () => setSensorType("cadence"));
+
+  function setBatteryVoltage(volts) {
+    sim.battNominalV = volts;
+    el.btnBatt36.classList.toggle("active", volts === 36);
+    el.btnBatt48.classList.toggle("active", volts === 48);
+    const totalWh = volts * sim.battAh;
+    const seriesLabel = volts === 36 ? "10S" : "13S";
+    document.getElementById("badgeBatt").textContent = `${volts}V (${seriesLabel}) · ${totalWh}Wh`;
+  }
+  el.btnBatt36.addEventListener("click", () => setBatteryVoltage(36));
+  el.btnBatt48.addEventListener("click", () => setBatteryVoltage(48));
+
+  function setCommutation(mode) {
+    sim.commutation = mode;
+    el.btnCommFoc.classList.toggle("active", mode === "FOC");
+    el.btnCommSin.classList.toggle("active", mode === "Sinoidal");
+    el.btnCommTrap.classList.toggle("active", mode === "Trapezoidal");
+    el.scopeModeLabel.textContent = `Modo: ${mode}`;
+    document.getElementById("ctrlModeSvg").textContent = `${mode.toUpperCase()} 3-FASE`;
+  }
+  el.btnCommFoc.addEventListener("click", () => setCommutation("FOC"));
+  el.btnCommSin.addEventListener("click", () => setCommutation("Sinoidal"));
+  el.btnCommTrap.addEventListener("click", () => setCommutation("Trapezoidal"));
+
+  function setFault(faultCode) {
+    sim.fault = faultCode;
+    [el.faultNone, el.faultBrake, el.faultMagnet, el.faultTemp].forEach((b) => b.classList.remove("active"));
+    if (faultCode === "none") el.faultNone.classList.add("active");
+    if (faultCode === "brake") el.faultBrake.classList.add("active");
+    if (faultCode === "magnet") el.faultMagnet.classList.add("active");
+    if (faultCode === "temp") el.faultTemp.classList.add("active");
+  }
+  el.faultNone.addEventListener("click", () => setFault("none"));
+  el.faultBrake.addEventListener("click", () => setFault("brake"));
+  el.faultMagnet.addEventListener("click", () => setFault("magnet"));
+  el.faultTemp.addEventListener("click", () => setFault("temp"));
+
+  // Hotspots del diagrama SVG
+  document.querySelectorAll(".comp-hotspot").forEach((node) => {
+    node.addEventListener("click", () => {
+      const key = node.dataset.comp;
+      const doc = COMPONENT_DOCS[key];
+      if (doc) {
+        el.inspectorPanel.innerHTML = `<h3>${doc.title}</h3><p>${doc.desc}</p>`;
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     3. MODELO FÍSICO Y ELECTRÓNICO POR FOTOGRAMA
+     ------------------------------------------------------------------------ */
+  function updatePhysics(dt) {
+    const seriesCells = sim.battNominalV === 36 ? 10 : 13;
+    const minV = seriesCells * 3.1;
+    const maxV = seriesCells * 4.2;
+    const openCircuitV = minV + (maxV - minV) * (sim.soc / 100);
+
+    const maxAllowedKmh = sim.epacLimit ? 25.0 : 45.0;
+    const efficiency = sim.commutation === "FOC" ? 0.91 : (sim.commutation === "Sinoidal" ? 0.86 : 0.80);
+
+    let requestedMotorTorque = 0;
+    let statusText = "";
+    let statusClass = "status-banner";
+
+    // Evaluación de condiciones de corte y protecciones del controlador / BMS
+    if (sim.soc <= 2) {
+      statusText = "CORTE LVC (Low Voltage Cutoff): El BMS protege las celdas contra sobredescarga.";
+      statusClass = "status-banner fault";
+    } else if (sim.braking || sim.fault === "brake") {
+      statusText = sim.fault === "brake"
+        ? "ERROR E03: Sensor de corte de freno activado/atascado. Controlador bloquea potencia."
+        : "CORTE POR FRENO: Maneta accionada; el controlador interrumpe la asistencia al instante.";
+      statusClass = sim.fault === "brake" ? "status-banner fault" : "status-banner cutoff";
+    } else if (sim.fault === "magnet") {
+      statusText = "ERROR E02: Sin pulsos del sensor de velocidad (imán desalineado). Asistencia limitada por seguridad.";
+      statusClass = "status-banner fault";
+    } else if (sim.walkAssist) {
+      requestedMotorTorque = 18;
+      statusText = "WALK ASSIST ACTIVO: Ayuda al empuje a paso de persona (máx. 6 km/h) sin pedalear.";
+      statusClass = "status-banner cutoff";
+    } else if (sim.assistLevel === 0) {
+      statusText = "SISTEMA EN OFF: Sin asistencia eléctrica. Pedaleas solo con la fuerza de tus piernas.";
+      statusClass = "status-banner cutoff";
+    } else if (sim.cadence < 5) {
+      statusText = "EN ESPERA DE PEDALEO: El sensor de cadencia/par no detecta giro de bielas.";
+      statusClass = "status-banner cutoff";
+    } else if (sim.speedKmh >= maxAllowedKmh) {
+      statusText = `CORTE POR VELOCIDAD (${maxAllowedKmh} km/h): El controlador reduce progresivamente y corta el motor.`;
+      statusClass = "status-banner cutoff";
+    } else {
+      const factor = ASSIST_FACTORS[sim.assistLevel];
+      if (sim.sensorType === "torque") {
+        // Sensor de par: proporcional a la fuerza del ciclista
+        requestedMotorTorque = sim.humanTorque * factor * 0.85;
+      } else {
+        // Sensor de cadencia PAS: entrega potencia fija según nivel elegido
+        requestedMotorTorque = 24 * factor;
+      }
+
+      // Reducción progresiva cerca del límite legal (23 a 25 km/h)
+      if (sim.speedKmh > maxAllowedKmh - 2.5) {
+        const taper = Math.max(0, (maxAllowedKmh - sim.speedKmh) / 2.5);
+        requestedMotorTorque *= taper;
+      }
+
+      // Ventaja del motor central en subida fuerte
+      if (sim.motorType === "mid" && sim.slope > 5) {
+        requestedMotorTorque *= 1.15;
+      } else if (sim.motorType === "hub" && sim.slope > 7) {
+        requestedMotorTorque *= 0.85;
+      }
+
+      // Derating térmico si hay sobrecalentamiento
+      if (sim.fault === "temp" || sim.tempC > 75) {
+        requestedMotorTorque *= 0.45;
+        statusText = "PROTECCIÓN TÉRMICA ACTIVA: Temperatura elevada en motor/MOSFET; potencia reducida.";
+        statusClass = "status-banner fault";
+      } else {
+        statusText = `ASISTENCIA ACTIVA (${ASSIST_NAMES[sim.assistLevel]}): Conmutación ${sim.commutation} enviando 3 fases al motor ${sim.motorType === "mid" ? "central" : "de buje"}.`;
+      }
+    }
+
+    const maxMotorNm = sim.motorType === "mid" ? 85 : 45;
+    sim.motorTorqueNm = Math.min(maxMotorNm, Math.max(0, requestedMotorTorque));
+
+    // Dinámica de velocidad de la bicicleta
+    const humanPowerW = (sim.humanTorque * (2 * Math.PI * sim.cadence / 60));
+    const angularVel = Math.max(2.5, (2 * Math.PI * (sim.cadence || 30) / 60));
+    const mechMotorPowerW = sim.walkAssist ? 95 : Math.min(520, sim.motorTorqueNm * angularVel * 0.72);
+
+    const totalPropulsionW = (sim.braking ? 0 : humanPowerW + mechMotorPowerW);
+    const slopeDragW = sim.slope * 22 * Math.max(1, sim.speedKmh / 10);
+    const aeroRollingW = 0.42 * Math.pow(sim.speedKmh, 2) + 18;
+    const brakeDragW = sim.braking ? 1400 : 0;
+
+    const netForceFactor = (totalPropulsionW - slopeDragW - aeroRollingW - brakeDragW) * 0.012;
+    sim.speedKmh = Math.max(0, Math.min(55, sim.speedKmh + netForceFactor * dt));
+
+    if (sim.walkAssist && sim.speedKmh > 6.0) {
+      sim.speedKmh = 6.0;
+    }
+
+    // Potencia eléctrica consumida de la batería
+    sim.motorPowerW = mechMotorPowerW > 0 ? Math.round(mechMotorPowerW / efficiency) : 0;
+    sim.battCurrentA = sim.motorPowerW > 0 ? (sim.motorPowerW / openCircuitV) : 0.12;
+    // Caída de tensión interna bajo carga (sag)
+    sim.battRealV = Math.max(minV, openCircuitV - sim.battCurrentA * 0.14);
+
+    // Evolución térmica realista
+    const targetTemp = sim.fault === "temp" ? 84 : (26 + (sim.motorPowerW / 500) * 34);
+    sim.tempC += (targetTemp - sim.tempC) * dt * 0.6;
+
+    // Actualizar ángulos visuales
+    sim.wheelAngle = (sim.wheelAngle + sim.speedKmh * 14 * dt) % 360;
+    sim.crankAngle = (sim.crankAngle + sim.cadence * 6 * dt) % 360;
+    sim.rotorAngle = (sim.rotorAngle + (sim.motorPowerW > 0 ? sim.speedKmh * 38 + 180 : sim.speedKmh * 14) * dt) % 360;
+    sim.dashOffset = (sim.dashOffset - (sim.motorPowerW > 0 ? 45 : 0) * dt) % 48;
+
+    // Actualizar UI
+    el.statusBanner.textContent = statusText;
+    el.statusBanner.className = statusClass;
+    el.statusChip.textContent = sim.motorPowerW > 0 ? "● ENTREGANDO PAR" : "● EN REPOSO / CORTE";
+    el.statusChip.style.color = sim.motorPowerW > 0 ? "var(--accent-green)" : "var(--accent-amber)";
+
+    el.telSpeed.textContent = `${sim.speedKmh.toFixed(1)} km/h`;
+    el.telPower.textContent = `${sim.motorPowerW} W`;
+    el.telPeakNote.textContent = sim.motorPowerW > 250 ? "Pico dinámico (>250W)" : "Nominal: 250 W";
+    el.telCurrent.textContent = `${sim.battCurrentA.toFixed(1)} A`;
+    el.telVoltage.textContent = `${sim.battRealV.toFixed(1)} V reales`;
+    el.telTorque.textContent = `${Math.round(sim.motorTorqueNm)} Nm`;
+    el.telEfficiency.textContent = `Eficiencia: ${Math.round(efficiency * 100)}%`;
+
+    const totalWh = sim.battNominalV * sim.battAh;
+    const availWh = Math.round(totalWh * (sim.soc / 100));
+    const whPerKm = sim.speedKmh > 2 && sim.motorPowerW > 0
+      ? Math.max(4, Math.min(35, sim.motorPowerW / sim.speedKmh))
+      : 9.5;
+    const estRange = Math.round(availWh / whPerKm);
+
+    el.telWhKm.textContent = `${whPerKm.toFixed(1)} Wh/km`;
+    el.telEnergyLeft.textContent = `${availWh} Wh disponibles`;
+    el.telRange.textContent = `${estRange} km`;
+    el.telTemp.textContent = `Temp Motor/BMS: ${Math.round(sim.tempC)}°C`;
+
+    // Actualizar elementos del SVG
+    document.getElementById("dispSpeedSvg").textContent = `${sim.speedKmh.toFixed(1)} km/h`;
+    document.getElementById("rearSpokes").setAttribute("transform", `rotate(${sim.wheelAngle})`);
+    document.getElementById("frontSpokes").setAttribute("transform", `rotate(${sim.wheelAngle})`);
+    document.getElementById("crankGroup").setAttribute("transform", `rotate(${sim.crankAngle})`);
+    document.getElementById("motorRotorSvg").setAttribute("transform", `rotate(${sim.rotorAngle})`);
+
+    const battWidth = Math.max(4, Math.round(96 * (sim.soc / 100)));
+    const battBar = document.getElementById("battFillBar");
+    battBar.setAttribute("width", String(battWidth));
+    battBar.setAttribute("fill", sim.soc > 25 ? "#10b981" : (sim.soc > 10 ? "#f59e0b" : "#ef4444"));
+
+    const wireDash = sim.motorPowerW > 0 ? String(sim.dashOffset) : "0";
+    document.getElementById("wireBattCtrl").setAttribute("stroke-dashoffset", wireDash);
+    document.getElementById("wireCtrlMotor").setAttribute("stroke-dashoffset", wireDash);
+    document.getElementById("wireCtrlHub").setAttribute("stroke-dashoffset", wireDash);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. OSCILOSCOPIO DE CORRIENTES TRIFÁSICAS (A, B, C)
+     ------------------------------------------------------------------------ */
+  let phaseShift = 0;
+
+  function drawThreePhaseScope(dt) {
+    const canvas = el.canvas;
+    const rect = canvas.getBoundingClientRect();
+    if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+      canvas.width = Math.max(280, Math.floor(rect.width));
+      canvas.height = Math.max(120, Math.floor(rect.height));
+    }
+
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const midY = h / 2;
+
+    ctx.fillStyle = "#050811";
+    ctx.fillRect(0, 0, w, h);
+
+    // Rejilla del osciloscopio
+    ctx.strokeStyle = "#16243d";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, midY);
+    ctx.lineTo(w, midY);
+    ctx.stroke();
+
+    const ampFactor = sim.motorPowerW > 0 ? Math.min(1, 0.25 + sim.motorPowerW / 420) : 0.04;
+    const maxAmp = (h * 0.38) * ampFactor;
+    const freqSpeed = sim.motorPowerW > 0 ? (4 + sim.speedKmh * 0.45) : 0.6;
+    phaseShift += freqSpeed * dt;
+
+    const phases = [
+      { offset: 0, color: "#ef4444", label: "Fase A" },
+      { offset: (2 * Math.PI) / 3, color: "#10b981", label: "Fase B" },
+      { offset: (4 * Math.PI) / 3, color: "#38bdf8", label: "Fase C" }
+    ];
+
+    phases.forEach((ph) => {
+      ctx.strokeStyle = ph.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+
+      for (let x = 0; x < w; x += 3) {
+        const theta = (x / w) * Math.PI * 4 + phaseShift + ph.offset;
+        let waveVal = 0;
+
+        if (sim.commutation === "FOC") {
+          waveVal = Math.sin(theta);
+        } else if (sim.commutation === "Sinoidal") {
+          waveVal = Math.sin(theta) + 0.14 * Math.sin(3 * theta);
+        } else {
+          // Conmutación Trapezoidal (6 pasos)
+          const s = Math.sin(theta);
+          waveVal = s > 0.35 ? 0.92 : (s < -0.35 ? -0.92 : s * 2.4);
+        }
+
+        const y = midY - waveVal * maxAmp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Leyenda superior en el osciloscopio
+    ctx.font = "bold 11px monospace";
+    ctx.fillStyle = "#ef4444";
+    ctx.fillText("● FASE A", 10, 16);
+    ctx.fillStyle = "#10b981";
+    ctx.fillText("● FASE B", 82, 16);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("● FASE C", 154, 16);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. BUCLE DE ANIMACIÓN PRINCIPAL
+     ------------------------------------------------------------------------ */
+  let lastTime = performance.now();
+
+  function animationLoop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    updatePhysics(dt);
+    drawThreePhaseScope(dt);
+
+    requestAnimationFrame(animationLoop);
+  }
+
+  window.onload = function () {
+    setMotorType("mid");
+    setSensorType("torque");
+    setBatteryVoltage(36);
+    setCommutation("FOC");
+    requestAnimationFrame(animationLoop);
+  };
+})();
+</script>
+</body>
+</html>
