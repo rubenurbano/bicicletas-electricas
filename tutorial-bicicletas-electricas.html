@@ -1,0 +1,3370 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>BICICLETAS ELÉCTRICAS by Rubén Sbarsky — Tutorial Interactivo V001</title>
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & THEME VARIABLES (Clean Code & Mobile-First 360px)
+   ========================================================================== */
+:root {
+  --bg-page: #0a0e1a;
+  --bg-card: #0f172a;
+  --bg-card-alt: #131d33;
+  --bg-blue-accent: #1e3a5f;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.22);
+  --accent-secondary: #22d3ee;
+  --border-color: #1e3a5f;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --font-size-base: 16px;
+  --nav-height: 58px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f8fafc;
+  --bg-blue-accent: #e0f2fe;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-glow: rgba(2, 132, 199, 0.14);
+  --accent-secondary: #0369a1;
+  --border-color: #cbd5e1;
+  --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  padding-top: calc(var(--nav-height) + 12px);
+  padding-bottom: 90px;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ==========================================================================
+   2. READING PROGRESS BAR & TOP FIXED NAVIGATION BAR
+   ========================================================================== */
+#readingProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  z-index: 60;
+  transition: width 0.15s ease-out;
+}
+
+.top-nav {
+  position: fixed;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  z-index: 40;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.nav-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #071122;
+  border: 1px solid var(--accent);
+  overflow: hidden;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card-alt);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.chip:hover, .chip:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chip.active {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  flex: 1;
+  padding: 4px 2px;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   3. SLIDE-OUT INDEX DRAWER (#dr)
+   ========================================================================== */
+#dr {
+  position: fixed;
+  top: calc(var(--nav-height) + 3px);
+  left: 0;
+  bottom: 0;
+  width: min(330px, 88vw);
+  background: #0f172a;
+  border-right: 1px solid #1e3a5f;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+  z-index: 45;
+  overflow-y: auto;
+  padding: 10px;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.55);
+}
+
+#dr.o {
+  transform: translateX(0);
+}
+
+#dr a {
+  display: flex;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#dr a:hover, #dr a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: 2px solid #38bdf8;
+}
+
+#dr a.on {
+  background: rgba(0, 212, 255, 0.16);
+  color: #38bdf8;
+  font-weight: 700;
+  border-left: 3px solid #38bdf8;
+}
+
+/* ==========================================================================
+   4. UTILITY TOOLBAR (Search, Font Size, Theme, Print)
+   ========================================================================== */
+.utility-bar {
+  max-width: 960px;
+  margin: 0 auto 14px auto;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex: 1 1 210px;
+  gap: 6px;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.search-box input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.tool-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-tool {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card-alt);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-tool:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#searchResultsBox {
+  max-width: 960px;
+  margin: 0 auto 14px auto;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  display: none;
+}
+
+.search-hit {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.search-hit:hover {
+  background: var(--accent-glow);
+}
+
+.search-hit:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   5. MAIN CONTAINER, SECTIONS & TYPOGRAPHY
+   ========================================================================== */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.tab-section {
+  display: none;
+  animation: fadeInTab 0.25s ease;
+}
+
+.tab-section.active {
+  display: block;
+}
+
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.home-title-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.home-title-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #071122;
+  border: 1.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 1.48rem;
+  line-height: 1.25;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+h3 {
+  font-size: 1.12rem;
+  color: var(--text-main);
+  margin: 18px 0 10px 0;
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1rem;
+  color: var(--accent-secondary);
+  margin: 14px 0 8px 0;
+  font-weight: 700;
+}
+
+p {
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+ul, ol {
+  margin: 0 0 14px 20px;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+blockquote, .callout {
+  background: var(--bg-blue-accent);
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+  font-size: 0.95rem;
+}
+
+.callout-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-left: 4px solid var(--danger);
+}
+
+.callout-warning {
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid var(--warning);
+}
+
+/* ==========================================================================
+   6. HERO SVG CONTAINER & ANIMATIONS
+   ========================================================================== */
+.hero-svg-frame {
+  width: 100%;
+  max-width: 480px;
+  margin: 14px auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: #060b16;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+.hero-svg-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-controls-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseEnergy {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.svg-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinWheel 5s linear infinite;
+}
+
+.svg-wheel-spin-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinWheel 2.8s linear infinite;
+}
+
+.svg-energy-flow {
+  stroke-dasharray: 8 8;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseEnergy 2.4s ease-in-out infinite;
+}
+
+.svg-float {
+  animation: floatBadge 3.5s ease-in-out infinite;
+}
+
+.svg-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-wheel-spin,
+  .svg-wheel-spin-fast,
+  .svg-energy-flow,
+  .svg-pulse,
+  .svg-float {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   7. RESPONSIVE TABLES (Mobile Samsung Galaxy A02s 360px friendly)
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 300px;
+}
+
+th, td {
+  padding: 10px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-blue-accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================================
+   8. CODE / ASCII DIAGRAMS / PROMPTS & COPY BUTTONS
+   ========================================================================== */
+.code-block-wrap {
+  background: #060a14;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #111b2e;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: #94a3b8;
+  gap: 8px;
+}
+
+pre {
+  padding: 12px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+  white-space: pre;
+}
+
+.prompt-card {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.prompt-text {
+  background: #060a14;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 8px 0;
+  border: 1px solid #1e3a5f;
+}
+
+.btn-copy {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-copy:hover {
+  background: var(--accent);
+  color: #0a0e1a;
+}
+
+/* ==========================================================================
+   9. URL SOURCE CARDS WITH MANDATORY "Abrir enlace en nueva ventana" BUTTON
+   ========================================================================== */
+.source-item {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.source-url-text {
+  display: block;
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  word-break: break-all;
+  margin: 6px 0 8px 0;
+}
+
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-ext-link {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0a0e1a;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-ext-link:hover {
+  filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   10. ACCORDION (33 Q&A & EXERCISES) & CHECKLISTS
+   ========================================================================== */
+.qa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-qa-toggle {
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--bg-blue-accent);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-qa-toggle:hover {
+  background: var(--accent);
+  color: #0a0e1a;
+}
+
+details.qa-item {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+details.qa-item summary {
+  padding: 13px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 46px;
+  color: var(--text-main);
+}
+
+details.qa-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.qa-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+details.qa-item[open] summary::after {
+  content: "−";
+}
+
+details.qa-item[open] summary {
+  border-bottom: 1px solid var(--border-color);
+  background: var(--accent-glow);
+}
+
+.qa-answer {
+  padding: 13px 14px;
+  color: var(--text-main);
+  font-size: 0.94rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   11. BOTTOM TAB NAVIGATION (PREVIOUS / NEXT) & DRAGGABLE FLOATING BUTTONS
+   ========================================================================== */
+.tab-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-nav-step {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: var(--bg-blue-accent);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 48%;
+}
+
+.btn-nav-step:hover {
+  background: var(--accent);
+  color: #0a0e1a;
+}
+
+.floating-drag-btn {
+  position: fixed;
+  z-index: 50;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: #0f172a;
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.floating-drag-btn:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+#btnFloatHome {
+  bottom: 18px;
+  left: 14px;
+}
+
+#btnFloatTop {
+  bottom: 18px;
+  right: 14px;
+}
+
+/* Toast message box (Never use alert()) */
+#toastMsg {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  z-index: 80;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  display: none;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* ==========================================================================
+   12. CREDITS STYLING
+   ========================================================================== */
+.author-highlight {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  margin: 12px 0 4px 0;
+  line-height: 1.2;
+}
+
+.author-subtitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   13. PRINT STYLES (A4 Portrait, 14mm top/bottom, 12mm left/right)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 14mm 12mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    font-size: 11pt !important;
+  }
+
+  .top-nav,
+  #dr,
+  .utility-bar,
+  #searchResultsBox,
+  .floating-drag-btn,
+  .tab-footer-nav,
+  .qa-controls,
+  .svg-controls-row,
+  .btn-copy,
+  #toastMsg,
+  #readingProgress {
+    display: none !important;
+  }
+
+  .tab-section {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-bottom: 18pt !important;
+  }
+
+  .card, .source-item, .prompt-card, details.qa-item, blockquote, .callout {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #999999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, p, li, td, th, summary, .author-highlight {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+
+  th {
+    background: #eeeeee !important;
+  }
+
+  pre, .prompt-text {
+    background: #f8f8f8 !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .hero-svg-frame {
+    background: #0a0e1a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    max-width: 340px !important;
+  }
+
+  .btn-ext-link {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    padding: 2px 6px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="readingProgress"></div>
+<div id="toastMsg" role="status" aria-live="polite"></div>
+
+<!-- ========================================================================
+     SINGLE HIDDEN MASTER SVG TEMPLATE (Cloned to INICIO & CRÉDITOS)
+     ======================================================================== -->
+<template id="masterHeroSvgTemplate">
+  <svg viewBox="0 0 400 500" width="400" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica animada de una bicicleta eléctrica EPAC mostrando flujo de energía desde la batería al controlador, sensores y motor eléctrico">
+    <defs>
+      <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#070d1d"/>
+        <stop offset="50%" stop-color="#0d1b36"/>
+        <stop offset="100%" stop-color="#061224"/>
+      </linearGradient>
+      <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="50%" stop-color="#22d3ee"/>
+        <stop offset="100%" stop-color="#818cf8"/>
+      </linearGradient>
+      <linearGradient id="battGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#059669"/>
+      </linearGradient>
+      <radialGradient id="motorGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+        <stop offset="70%" stop-color="#0284c7" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="neonBlur" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background Layer -->
+    <rect width="400" height="500" fill="url(#bgGrad)"/>
+    
+    <!-- Subtle Tech Grid -->
+    <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.45">
+      <line x1="0" y1="80" x2="400" y2="80"/>
+      <line x1="0" y1="160" x2="400" y2="160"/>
+      <line x1="0" y1="240" x2="400" y2="240"/>
+      <line x1="0" y1="320" x2="400" y2="320"/>
+      <line x1="0" y1="400" x2="400" y2="400"/>
+      <line x1="80" y1="0" x2="80" y2="500"/>
+      <line x1="160" y1="0" x2="160" y2="500"/>
+      <line x1="240" y1="0" x2="240" y2="500"/>
+      <line x1="320" y1="0" x2="320" y2="500"/>
+    </g>
+
+    <!-- Top Telemetry HUD -->
+    <g class="svg-float">
+      <rect x="24" y="22" width="352" height="58" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="40" y="45" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">EPAC EN 15194 · PEDALEO ASISTIDO</text>
+      <text x="40" y="65" fill="#e2e8f0" font-family="monospace" font-size="11">250W NOMINAL · CORTE 25 KM/H · 36V/48V</text>
+      <circle cx="352" cy="51" r="8" fill="#10b981" class="svg-pulse"/>
+    </g>
+
+    <!-- Motor Energy Halo -->
+    <circle cx="195" cy="335" r="56" fill="url(#motorGlow)" class="svg-pulse"/>
+
+    <!-- Rear Wheel -->
+    <g transform="translate(95, 335)">
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#334155" stroke-width="8"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <g class="svg-wheel-spin">
+        <line x1="-55" y1="0" x2="55" y2="0" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="0" y1="-55" x2="0" y2="55" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="-39" y1="-39" x2="39" y2="39" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="-39" y1="39" x2="39" y2="-39" stroke="#64748b" stroke-width="1.5"/>
+        <!-- Speed Sensor Magnet -->
+        <rect x="24" y="-4" width="8" height="8" rx="2" fill="#f59e0b"/>
+      </g>
+      <circle cx="0" cy="0" r="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    </g>
+
+    <!-- Front Wheel -->
+    <g transform="translate(305, 335)">
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#334155" stroke-width="8"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <g class="svg-wheel-spin">
+        <line x1="-55" y1="0" x2="55" y2="0" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="0" y1="-55" x2="0" y2="55" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="-39" y1="-39" x2="39" y2="39" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="-39" y1="39" x2="39" y2="-39" stroke="#64748b" stroke-width="1.5"/>
+      </g>
+      <circle cx="0" cy="0" r="12" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+    </g>
+
+    <!-- E-Bike Diamond Frame -->
+    <g stroke="url(#frameGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#neonBlur)">
+      <!-- Chainstays -->
+      <line x1="95" y1="335" x2="195" y2="335"/>
+      <!-- Seatstays -->
+      <line x1="95" y1="335" x2="152" y2="225"/>
+      <!-- Seat tube -->
+      <line x1="195" y1="335" x2="146" y2="205"/>
+      <!-- Top tube -->
+      <line x1="152" y1="225" x2="262" y2="215"/>
+      <!-- Down tube (Battery housing) -->
+      <line x1="195" y1="335" x2="266" y2="228" stroke-width="14" stroke="#1e3a5f"/>
+      <!-- Head tube & Fork -->
+      <line x1="258" y1="192" x2="305" y2="335"/>
+    </g>
+
+    <!-- Integrated Lithium-Ion Battery Pack on Down Tube -->
+    <g transform="translate(232, 276) rotate(-57)">
+      <rect x="-38" y="-11" width="76" height="22" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+      <rect x="-32" y="-6" width="14" height="12" rx="2" fill="url(#battGrad)" class="svg-pulse"/>
+      <rect x="-15" y="-6" width="14" height="12" rx="2" fill="url(#battGrad)" class="svg-pulse"/>
+      <rect x="2" y="-6" width="14" height="12" rx="2" fill="url(#battGrad)" class="svg-pulse"/>
+      <rect x="19" y="-6" width="14" height="12" rx="2" fill="#38bdf8" class="svg-pulse"/>
+    </g>
+
+    <!-- Energy Flow Lines (Battery -> Controller -> Motor -> Sensors) -->
+    <path d="M 225 280 L 195 335" stroke="#10b981" stroke-width="3" fill="none" class="svg-energy-flow"/>
+    <path d="M 195 335 L 95 335" stroke="#38bdf8" stroke-width="2.5" fill="none" class="svg-energy-flow"/>
+    <path d="M 262 215 L 252 178" stroke="#f59e0b" stroke-width="2" fill="none" class="svg-energy-flow"/>
+
+    <!-- Mid-Drive Motor + Controller Unit -->
+    <g transform="translate(195, 335)">
+      <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+      <g class="svg-wheel-spin-fast">
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <circle cx="0" cy="-14" r="3" fill="#38bdf8"/>
+        <circle cx="12" cy="7" r="3" fill="#10b981"/>
+        <circle cx="-12" cy="7" r="3" fill="#818cf8"/>
+      </g>
+      <circle cx="0" cy="0" r="5" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Saddle & Handlebar + Display -->
+    <rect x="128" y="198" width="38" height="9" rx="4.5" fill="#e2e8f0"/>
+    <path d="M 258 192 L 245 178 L 268 176" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="242" y="164" width="22" height="12" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <!-- Road Line -->
+    <line x1="20" y1="401" x2="380" y2="401" stroke="#38bdf8" stroke-width="2" stroke-dasharray="14 10" class="svg-energy-flow"/>
+
+    <!-- Bottom 5-Block Architecture Badges -->
+    <g font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">
+      <rect x="20" y="422" width="66" height="54" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+      <text x="53" y="445" fill="#10b981">1. BATERÍA</text>
+      <text x="53" y="462" fill="#94a3b8" font-size="8.5">Celdas + BMS</text>
+
+      <rect x="93" y="422" width="68" height="54" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="127" y="445" fill="#38bdf8">2. MOTOR</text>
+      <text x="127" y="462" fill="#94a3b8" font-size="8.5">BLDC 3 Fases</text>
+
+      <rect x="168" y="422" width="68" height="54" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.2"/>
+      <text x="202" y="445" fill="#818cf8">3. CONTROL</text>
+      <text x="202" y="462" fill="#94a3b8" font-size="8.5">MCU + FOC</text>
+
+      <rect x="243" y="422" width="68" height="54" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="277" y="445" fill="#f59e0b">4. SENSORES</text>
+      <text x="277" y="462" fill="#94a3b8" font-size="8.5">Par/Cadencia</text>
+
+      <rect x="318" y="422" width="64" height="54" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+      <text x="350" y="445" fill="#22d3ee">5. DISPLAY</text>
+      <text x="350" y="462" fill="#94a3b8" font-size="8.5">Mando + App</text>
+    </g>
+  </svg>
+</template>
+
+<!-- ========================================================================
+     FIXED TOP NAVIGATION BAR WITH LOGO, HAMBURGER INDEX & CONTENT TABS
+     ======================================================================== -->
+<nav class="top-nav" aria-label="Navegación principal del tutorial">
+  <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+  
+  <!-- Integrated SVG Logo ("logo tutoriales IA.jpeg" vector emblem) -->
+  <div class="nav-logo-wrap" title="Logo Tutoriales IA">
+    <svg viewBox="0 0 100 100" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+      <defs>
+        <linearGradient id="logoShieldGradNav" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 6 L88 22 V52 C88 74 71 88 50 95 C29 88 12 74 12 52 V22 Z" fill="#081226" stroke="url(#logoShieldGradNav)" stroke-width="5"/>
+      <path d="M47 26 C34 26 27 36 27 47 C27 58 34 67 47 67" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M53 26 L68 35 M53 46 L72 46 M53 66 L68 57" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="69" cy="35" r="3.5" fill="#38bdf8"/>
+      <circle cx="73" cy="46" r="3.5" fill="#22d3ee"/>
+      <circle cx="69" cy="57" r="3.5" fill="#818cf8"/>
+      <polygon points="45,39 58,47 45,55" fill="#38bdf8"/>
+    </svg>
+  </div>
+
+  <div class="tabs-scroll" id="tabsBar" role="tablist"></div>
+</nav>
+
+<!-- Slide-out Index Drawer -->
+<div id="dr" role="navigation" aria-label="Índice completo de secciones"></div>
+
+<!-- ========================================================================
+     UTILITY BAR (SEARCH, FONT SIZE, LIGHT/DARK THEME, PRINT PDF)
+     ======================================================================== -->
+<div class="utility-bar">
+  <div class="search-box">
+    <input type="search" id="searchInput" placeholder="Buscar en el tutorial (ej. BMS, FOC, 250 W, buje)..." aria-label="Buscar en el tutorial">
+    <button class="btn-tool" id="btnClearSearch" title="Limpiar búsqueda">✕</button>
+  </div>
+  <div class="tool-buttons">
+    <button class="btn-tool" id="btnFontDown" aria-label="Reducir tamaño de letra">A−</button>
+    <button class="btn-tool" id="btnFontUp" aria-label="Aumentar tamaño de letra">A+</button>
+    <button class="btn-tool" id="btnThemeToggle" aria-label="Cambiar tema claro u oscuro">☀️ / 🌙</button>
+    <button class="btn-tool" id="btnPrintPdf" aria-label="Imprimir o guardar en PDF">🖨️ PDF</button>
+  </div>
+</div>
+
+<div id="searchResultsBox" role="region" aria-label="Resultados de búsqueda"></div>
+
+<!-- ========================================================================
+     MAIN CONTENT AREA (ALL TUTORIAL TABS)
+     ======================================================================== -->
+<main id="mainContent">
+
+  <!-- TAB 0: INICIO -->
+  <section class="tab-section active" data-t="INICIO" data-tab-label="INICIO" id="sec-inicio">
+    <div class="card">
+      <div class="home-title-header">
+        <div class="home-title-logo" title="Logo Tutoriales IA">
+          <svg viewBox="0 0 100 100" width="42" height="42" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+            <defs>
+              <linearGradient id="logoShieldGradMain" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 6 L88 22 V52 C88 74 71 88 50 95 C29 88 12 74 12 52 V22 Z" fill="#081226" stroke="url(#logoShieldGradMain)" stroke-width="5"/>
+            <path d="M47 26 C34 26 27 36 27 47 C27 58 34 67 47 67" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M53 26 L68 35 M53 46 L72 46 M53 66 L68 57" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="69" cy="35" r="3.5" fill="#38bdf8"/>
+            <circle cx="73" cy="46" r="3.5" fill="#22d3ee"/>
+            <circle cx="69" cy="57" r="3.5" fill="#818cf8"/>
+            <polygon points="45,39 58,47 45,55" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>BICICLETAS ELÉCTRICAS by Rubén Sbarsky</h1>
+          <p style="margin:4px 0 0 0; color:var(--accent); font-weight:700;">Tutorial paso a paso para aprender de forma autónoma · Versión 1.0 · 8 de diciembre de 2026</p>
+        </div>
+      </div>
+
+      <!-- Shared Animated Hero SVG Instance 1 -->
+      <div class="hero-svg-frame" id="heroSvgHome"></div>
+      <div class="svg-controls-row">
+        <button class="btn-tool" id="btnToggleAnimHome">⏸ Pausar / Reanudar animación</button>
+        <button class="chip" id="ix">☰ Ver índice</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Parte 0. Cómo usar este tutorial</h2>
+      <p>Este tutorial está escrito para alguien que nunca ha abierto una bicicleta eléctrica y quiere acabar entendiendo qué es cada pieza, cómo se llama, para qué sirve y cómo se comunica con las demás. No hace falta saber de electricidad ni de mecánica. Cada concepto nuevo se explica antes de usarlo.</p>
+
+      <h3>Qué sabrás hacer al terminar</h3>
+      <ul>
+        <li>Nombrar y explicar cada pieza mecánica, eléctrica y electrónica de una bici eléctrica.</li>
+        <li>Leer la etiqueta de una batería y calcular su energía y su autonomía aproximada.</li>
+        <li>Distinguir un motor de buje de un motor central y saber qué ventajas tiene cada uno.</li>
+        <li>Explicar qué hacen el controlador, los sensores y el display, y cómo se pasan la información.</li>
+        <li>Saber si una bici es legal en España y en la Unión Europea.</li>
+        <li>Hacer el mantenimiento básico, cargar y guardar la batería con seguridad y reconocer una avería típica.</li>
+      </ul>
+
+      <h3>Ruta de estudio recomendada</h3>
+      <ol>
+        <li>Lee las partes 1 y 2 de una sentada. Son el mapa general.</li>
+        <li>Estudia la parte 3 (mecánica) con una bici delante, aunque no sea eléctrica. Señala cada pieza con el dedo.</li>
+        <li>Dedica más tiempo a la parte 4 (eléctrica y electrónica). Es el centro del tutorial.</li>
+        <li>Lee las partes 5 a 8 para entender cómo funciona el conjunto y cómo elegir.</li>
+        <li>Haz las partes 9 a 13 con tu bici o con la de un amigo: uso, carga, mantenimiento, averías y seguridad.</li>
+        <li>Resuelve los ejercicios (parte 15) y después las 33 preguntas (parte 16). Intenta responder sin mirar y comprueba después.</li>
+      </ol>
+
+      <div class="callout callout-danger">
+        <strong>Un aviso de seguridad antes de empezar:</strong> La batería de una bici eléctrica guarda mucha energía en poco espacio. Este tutorial explica cómo está hecha por dentro para que entiendas cómo funciona, no para que la abras. No abras baterías, no repares celdas y no manipules el sistema de potencia sin formación. Para eso existen los servicios técnicos.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: CONCEPTOS Y SISTEMAS -->
+  <section class="tab-section" data-t="Conceptos y Sistemas" data-tab-label="Conceptos y Sistemas" id="sec-conceptos">
+    <div class="card">
+      <h2>Parte 1. Qué es una bicicleta eléctrica y cómo se clasifica</h2>
+
+      <h3>1.1 Definición</h3>
+      <p>Una bicicleta eléctrica es una bicicleta con pedales y un motor eléctrico auxiliar que ayuda a pedalear. La idea clave es esa: ayuda, no sustituye. En la versión legal más común en Europa, el motor solo empuja mientras tú pedaleas.</p>
+      <p>Su nombre técnico es <strong>EPAC</strong> (siglas inglesas de <em>Electrically Power Assisted Cycle</em>, ciclo de pedaleo asistido) o <strong>pedelec</strong> (de <em>pedal electric cycle</em>). En España se dice bicicleta de pedaleo asistido.</p>
+      <p>La norma europea que define estas bicicletas es la <strong>EN 15194</strong>. Según su ficha, cubre bicicletas con una potencia nominal continua máxima de 0,25 kW (250 W), cuya asistencia se reduce progresivamente y se corta al llegar a 25 km/h, o antes si el ciclista deja de pedalear.</p>
+
+      <p>Tres condiciones, por tanto:</p>
+      <ol>
+        <li>Motor de 250 W de potencia nominal continua como máximo.</li>
+        <li>La ayuda se corta a 25 km/h.</li>
+        <li>La ayuda se corta si dejas de pedalear.</li>
+      </ol>
+      <p>Si una bici cumple las tres, la ley la trata como una bicicleta. Si se sale de alguna, pasa a ser otro tipo de vehículo (ver 1.3 y parte 7).</p>
+
+      <h3>1.2 Los cinco bloques de cualquier sistema eléctrico de bici</h3>
+      <p>Da igual la marca. Un sistema de asistencia se puede resumir en cinco bloques:</p>
+      <ol>
+        <li><strong>Batería</strong>: guarda la energía.</li>
+        <li><strong>Motor</strong> (unidad de accionamiento): convierte la electricidad en fuerza para mover la bici.</li>
+        <li><strong>Controlador</strong>: decide cuánta corriente recibe el motor en cada instante.</li>
+        <li><strong>Sensores</strong>: le dicen al controlador si pedaleas, cuánto aprietas y a qué velocidad vas.</li>
+        <li><strong>Mando y display</strong>: es tu interfaz; eliges el nivel de ayuda y ves los datos.</li>
+      </ol>
+      <p>Bosch lo resume así en su web: el motor, la pantalla con su unidad de mando y la batería son los componentes de una eBike, complementados por una aplicación. El resto de fabricantes organiza el sistema igual, con otros nombres comerciales.</p>
+
+      <div class="code-block-wrap">
+        <div class="code-header">
+          <span>Esquema mínimo de bloques</span>
+          <button class="btn-copy" data-copy-target="asciiEsquemaMinimo">📋 COPIAR</button>
+        </div>
+        <pre id="asciiEsquemaMinimo">        +-----------+        energía         +---------------+
+        |  BATERÍA  |----------------------->|  CONTROLADOR  |
+        | (celdas + |                        | (electrónica  |
+        |   BMS)    |                        |  de potencia) |
+        +-----------+                        +-------+-------+
+                                                     |
+              señales                                | corriente
+   +-------------------------+                       | en 3 fases
+   | SENSORES: cadencia,     |-------> controlador   v
+   | par, velocidad, freno   |                +--------------+
+   +-------------------------+                |    MOTOR     |
+                                              +------+-------+
+   +-------------------------+                       |
+   | MANDO + DISPLAY         |<----> controlador     v
+   | (nivel de ayuda, datos) |                 fuerza hacia la rueda
+   +-------------------------+                 o hacia la cadena</pre>
+      </div>
+
+      <h3>1.3 Familias de bicicletas con motor eléctrico</h3>
+      <p>No todo lo que lleva pedales y motor es una bicicleta eléctrica en sentido legal. Conviene distinguir cuatro situaciones:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Motor</th>
+              <th>Cuándo ayuda</th>
+              <th>Velocidad máxima asistida</th>
+              <th>Trato legal en España</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EPAC / pedelec</strong></td>
+              <td>hasta 250 W nominales</td>
+              <td>solo si pedaleas</td>
+              <td>25 km/h</td>
+              <td>Se asimila a una bicicleta</td>
+            </tr>
+            <tr>
+              <td><strong>Bici con acelerador (power bike, L1e-A)</strong></td>
+              <td>entre 250 W y 1.000 W</td>
+              <td>puede ir sin pedalear</td>
+              <td>25 km/h</td>
+              <td>Ciclomotor: matrícula y seguro</td>
+            </tr>
+            <tr>
+              <td><strong>Speed pedelec (S-pedelec, L1e-B)</strong></td>
+              <td>hasta 4.000 W</td>
+              <td>solo si pedaleas</td>
+              <td>45 km/h</td>
+              <td>Ciclomotor: matrícula, seguro, casco, licencia</td>
+            </tr>
+            <tr>
+              <td><strong>Patinete eléctrico (VMP)</strong></td>
+              <td>hasta unos 1.000 W</td>
+              <td>acelerador</td>
+              <td>25 km/h</td>
+              <td>No es bicicleta: reglas propias de la DGT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hay una confusión muy común: una bici eléctrica de pedaleo asistido <strong>no</strong> es un patinete eléctrico (VMP) y sus normas no tienen nada que ver.</p>
+      <blockquote>Importante: las cifras exactas de las categorías L y las obligaciones concretas (seguro, casco, carnet) pueden cambiar. En la parte 7 verás qué dicen las fuentes consultadas y dónde comprobarlo.</blockquote>
+
+      <h3>1.4 Por qué se llama «pedaleo asistido» y no «motocicleta»</h3>
+      <p>El fabricante Cannondale lo explica en el manual de sus modelos: el sistema de pedaleo asistido consiste en una unidad de accionamiento, una batería, un sistema de control informático y distintos componentes electrónicos (cables, sensores e interruptores). En cuanto dejas de pedalear, la asistencia se desactiva. Al llegar a 25 km/h, la potencia se reduce progresivamente hasta interrumpirse, y el sistema se reactiva cuando la velocidad baja de 25 km/h siempre que los pedales sigan girando.</p>
+    </div>
+
+    <div class="card">
+      <h2>Parte 2. Visión de conjunto: los ocho sistemas</h2>
+      <p>Para no perderte, piensa en la bicicleta eléctrica como ocho sistemas. Los cuatro primeros son los de cualquier bicicleta. Los cuatro últimos son el añadido eléctrico.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Sistema</th>
+              <th>Qué hace</th>
+              <th>Piezas principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Cuadro y dirección</td><td>Sostiene todo y permite girar</td><td>Cuadro, horquilla, juego de dirección, potencia, manillar</td></tr>
+            <tr><td>2</td><td>Ruedas</td><td>Apoyan en el suelo y ruedan</td><td>Llanta, radios, buje, neumático, cámara, válvula</td></tr>
+            <tr><td>3</td><td>Frenos</td><td>Detienen la bici</td><td>Manetas, pinzas, pastillas, discos, latiguillos</td></tr>
+            <tr><td>4</td><td>Transmisión</td><td>Lleva tu pedaleo a la rueda</td><td>Pedales, bielas, platos, cadena, piñones, cambio</td></tr>
+            <tr><td>5</td><td>Energía</td><td>Guarda y gestiona la electricidad</td><td>Batería, BMS, cargador, soporte, puerto de carga</td></tr>
+            <tr><td>6</td><td>Propulsión</td><td>Genera la fuerza eléctrica</td><td>Motor, reductor, controlador</td></tr>
+            <tr><td>7</td><td>Sensores</td><td>Informan al sistema</td><td>Cadencia, par, velocidad, freno, temperatura</td></tr>
+            <tr><td>8</td><td>Interfaz y extras</td><td>Te comunican con el sistema</td><td>Mando, display, acelerador, luces, app, cableado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>En la parte 3 recorremos los sistemas 1 a 4. En la parte 4, los sistemas 5 a 8.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: MECÁNICA BASE -->
+  <section class="tab-section" data-t="Mecánica Base" data-tab-label="Mecánica Base" id="sec-mecanica">
+    <div class="card">
+      <h2>Parte 3. La bicicleta base: todas las piezas mecánicas</h2>
+      <p>Una bici eléctrica sigue siendo una bicicleta. Si no conoces la parte mecánica, no podrás entender dónde van el motor, la batería ni los cables. Cada tabla incluye el nombre en inglés porque los manuales y los repuestos suelen usarlo.</p>
+
+      <h3>3.1 El cuadro</h3>
+      <p>El cuadro es el esqueleto. En una e-bike suele ser más robusto que en una bici normal y lleva puntos especiales: soporte del motor, alojamiento de la batería y pasos internos de cable.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Tubo superior</td><td>Top tube</td><td>Une el tubo de dirección con el tubo del sillín. Marca el largo del cuadro.</td></tr>
+            <tr><td>Tubo diagonal o inferior</td><td>Down tube</td><td>Va del tubo de dirección a la caja del pedalier. Muchas e-bikes llevan aquí la batería integrada.</td></tr>
+            <tr><td>Tubo del sillín</td><td>Seat tube</td><td>Aloja la tija del sillín.</td></tr>
+            <tr><td>Tubo de dirección</td><td>Head tube</td><td>Aloja el juego de dirección y la horquilla.</td></tr>
+            <tr><td>Vainas</td><td>Chainstays</td><td>Dos tubos que van de la caja del pedalier al eje de la rueda trasera.</td></tr>
+            <tr><td>Tirantes</td><td>Seatstays</td><td>Dos tubos que van del tubo del sillín al eje de la rueda trasera.</td></tr>
+            <tr><td>Caja del pedalier</td><td>Bottom bracket shell</td><td>Alojamiento del eje de pedalier. En las e-bikes con motor central, aquí se fija el motor.</td></tr>
+            <tr><td>Punteras</td><td>Dropouts</td><td>Ranuras o agujeros donde se sujeta el eje de la rueda.</td></tr>
+            <tr><td>Soporte del motor</td><td>Motor mount</td><td>Anclajes reforzados del motor central.</td></tr>
+            <tr><td>Raíl o base de batería</td><td>Battery dock / rail</td><td>Fija la batería y le da contacto eléctrico.</td></tr>
+            <tr><td>Pasos de cable internos</td><td>Internal cable routing</td><td>Orificios para que los cables vayan por dentro de los tubos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 Horquilla y dirección</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Horquilla</td><td>Fork</td><td>Sujeta la rueda delantera. Puede ser rígida o con suspensión.</td></tr>
+            <tr><td>Tubo de la horquilla</td><td>Steerer tube</td><td>Parte que entra en el tubo de dirección del cuadro.</td></tr>
+            <tr><td>Juego de dirección</td><td>Headset</td><td>Rodamientos que permiten girar la horquilla dentro del tubo de dirección.</td></tr>
+            <tr><td>Potencia</td><td>Stem</td><td>Une el manillar con el tubo de la horquilla.</td></tr>
+            <tr><td>Manillar</td><td>Handlebar</td><td>Sirve para dirigir. Lleva las manetas, los mandos y el display.</td></tr>
+            <tr><td>Puños</td><td>Grips</td><td>Zona de agarre.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.3 Sillín y tija</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Sillín</td><td>Saddle</td><td>Soporta tu peso.</td></tr>
+            <tr><td>Tija</td><td>Seatpost</td><td>Tubo que une el sillín con el cuadro y permite regular la altura.</td></tr>
+            <tr><td>Abrazadera de tija</td><td>Seat clamp</td><td>Aprieta la tija a la altura elegida.</td></tr>
+            <tr><td>Tija telescópica (opcional)</td><td>Dropper post</td><td>Sube y baja el sillín con un mando, típica en e-MTB.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.4 Ruedas</h3>
+      <p>Las ruedas de una e-bike aguantan más peso y más par que las de una bici sin motor. Por eso suelen llevar llantas y radios más resistentes.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Llanta</td><td>Rim</td><td>Aro metálico donde se monta el neumático.</td></tr>
+            <tr><td>Radios</td><td>Spokes</td><td>Varillas que unen el buje con la llanta.</td></tr>
+            <tr><td>Nipples</td><td>Nipples</td><td>Piezas roscadas que tensan cada radio.</td></tr>
+            <tr><td>Buje</td><td>Hub</td><td>Pieza central que gira sobre el eje. En motores de buje, aquí está el motor.</td></tr>
+            <tr><td>Eje</td><td>Axle</td><td>Varilla que une el buje con el cuadro o la horquilla.</td></tr>
+            <tr><td>Cierre rápido o eje pasante</td><td>Quick release / thru-axle</td><td>Sistema para sujetar y soltar la rueda.</td></tr>
+            <tr><td>Neumático</td><td>Tire</td><td>Cubierta de goma que toca el suelo.</td></tr>
+            <tr><td>Cámara</td><td>Inner tube</td><td>Tubo de goma con aire dentro del neumático (si no es tubeless).</td></tr>
+            <tr><td>Válvula</td><td>Valve</td><td>Por donde se infla. Hay Presta (fina), Schrader (como la de coche) y Dunlop.</td></tr>
+            <tr><td>Cinta de llanta</td><td>Rim tape</td><td>Protege la cámara de los extremos de los radios.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El neumático lleva impresa en el lateral la presión mínima y máxima. Úsala. Un neumático bajo de presión aumenta el consumo y reduce la autonomía.</p>
+
+      <h3>3.5 Frenos</h3>
+      <p>Las e-bikes pesan más y alcanzan velocidades sostenidas mayores. Por eso la mayoría lleva frenos de disco.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Maneta de freno</td><td>Brake lever</td><td>Lo que accionas con la mano.</td></tr>
+            <tr><td>Latiguillo o cable</td><td>Hydraulic hose / cable</td><td>Transmite la fuerza de la maneta a la pinza.</td></tr>
+            <tr><td>Pinza</td><td>Caliper</td><td>Aprieta las pastillas contra el disco.</td></tr>
+            <tr><td>Pastillas</td><td>Brake pads</td><td>Material de fricción que frena. Se desgastan.</td></tr>
+            <tr><td>Disco</td><td>Rotor</td><td>Disco metálico fijado al buje. Es lo que se frena.</td></tr>
+            <tr><td>Líquido de frenos</td><td>Brake fluid</td><td>En frenos hidráulicos, transmite la presión. Puede ser aceite mineral o DOT, según el modelo. No se mezclan.</td></tr>
+            <tr><td>Sensor de corte de motor</td><td>Brake cut-off sensor</td><td>Avisa al controlador de que frenas para que corte la asistencia (no todas las bicis lo llevan).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Frenos hidráulicos y mecánicos: en los hidráulicos va líquido por un tubo y se nota más modulación con menos esfuerzo. En los mecánicos va un cable de acero. Si tu bici es de uso diario, revisa las pastillas con frecuencia: es la pieza de desgaste más importante para tu seguridad.</p>
+
+      <h3>3.6 Transmisión</h3>
+      <p>La transmisión lleva tu fuerza de las piernas hasta la rueda. En una e-bike con motor central, el motor se suma justo en el pedalier.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Pedales</td><td>Pedals</td><td>Donde apoyas los pies.</td></tr>
+            <tr><td>Bielas</td><td>Crank arms</td><td>Brazos que unen los pedales con el eje del pedalier.</td></tr>
+            <tr><td>Eje del pedalier</td><td>Bottom bracket spindle</td><td>Eje que gira dentro de la caja del pedalier. En motor central lo sustituye o integra el motor.</td></tr>
+            <tr><td>Pedalier (rodamientos)</td><td>Bottom bracket</td><td>Conjunto de rodamientos del eje de pedalier.</td></tr>
+            <tr><td>Plato</td><td>Chainring</td><td>Rueda dentada delantera que mueve la cadena. En e-bikes suele haber uno solo.</td></tr>
+            <tr><td>Cadena</td><td>Chain</td><td>Une el plato con los piñones.</td></tr>
+            <tr><td>Piñones o cassette</td><td>Cassette / sprockets</td><td>Ruedas dentadas traseras.</td></tr>
+            <tr><td>Cambio trasero</td><td>Rear derailleur</td><td>Mueve la cadena entre piñones.</td></tr>
+            <tr><td>Mando de cambio</td><td>Shifter</td><td>Lo que accionas para cambiar de marcha.</td></tr>
+            <tr><td>Desviador delantero</td><td>Front derailleur</td><td>Solo si hay varios platos; es raro en e-bikes.</td></tr>
+            <tr><td>Cambio de buje</td><td>Internal gear hub</td><td>Mecanismo de marchas dentro del buje trasero. Muy usado en bicis urbanas.</td></tr>
+            <tr><td>Correa</td><td>Belt drive</td><td>Alternativa a la cadena en algunas bicis urbanas.</td></tr>
+            <tr><td>Cambio electrónico (opcional)</td><td>eShift / Di2</td><td>Cambio de marchas accionado con un pequeño motor y cableado eléctrico.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.7 Accesorios y seguridad pasiva</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Inglés</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Guardabarros</td><td>Fenders</td><td>Evitan salpicaduras.</td></tr>
+            <tr><td>Portaequipajes</td><td>Rack</td><td>Lleva carga. Mira su límite de peso, que se suma al tuyo y al de la bici.</td></tr>
+            <tr><td>Caballete</td><td>Kickstand</td><td>Mantiene la bici de pie.</td></tr>
+            <tr><td>Luz delantera y trasera</td><td>Lights</td><td>Visibilidad. Muchas e-bikes se alimentan de la batería principal.</td></tr>
+            <tr><td>Timbre</td><td>Bell</td><td>Avisa a peatones.</td></tr>
+            <tr><td>Reflectantes</td><td>Reflectors</td><td>Visibilidad pasiva.</td></tr>
+            <tr><td>Antirrobo</td><td>Lock</td><td>Siempre aparte de la bici.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.8 Qué cambia respecto a una bicicleta sin motor</h3>
+      <ul>
+        <li>Más peso, por la batería y el motor. Afecta a los frenos, a los neumáticos y a cómo maniobras.</li>
+        <li>Más par transmitido a la cadena y los piñones, que se desgastan antes.</li>
+        <li>Cuadros, ruedas y horquillas reforzados y con anclajes específicos.</li>
+        <li>Cableado interno y conectores estancos.</li>
+        <li>Un montaje que no se hace igual. Para sacar una rueda con motor de buje hay que desconectar un cable antes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: SISTEMA ELÉCTRICO -->
+  <section class="tab-section" data-t="Sistema Eléctrico" data-tab-label="Sistema Eléctrico" id="sec-electrico">
+    <div class="card">
+      <h2>Parte 4. El sistema eléctrico y electrónico al detalle</h2>
+      <p>Esta es la parte central. Vamos de lo general a lo concreto: primero un mapa de todos los componentes, después los conceptos eléctricos mínimos y, por último, cada componente por separado.</p>
+
+      <h3>4.1 Mapa de componentes eléctricos y electrónicos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Componente</th><th>Inglés</th><th>Función</th><th>Dónde está</th></tr></thead>
+          <tbody>
+            <tr><td>Batería (pack)</td><td>Battery pack</td><td>Almacena la energía</td><td>Tubo diagonal, portaequipajes o integrada en el cuadro</td></tr>
+            <tr><td>Celdas</td><td>Cells</td><td>Elementos que guardan la energía, normalmente de ion-litio</td><td>Dentro de la batería</td></tr>
+            <tr><td>BMS</td><td>Battery Management System</td><td>Vigila y protege las celdas</td><td>Dentro de la batería</td></tr>
+            <tr><td>Puerto de carga</td><td>Charging port</td><td>Entrada del cargador</td><td>En la batería o en el cuadro</td></tr>
+            <tr><td>Cerradura de batería</td><td>Battery lock</td><td>Fija la batería y la bloquea</td><td>Soporte de la batería</td></tr>
+            <tr><td>Soporte de batería</td><td>Battery dock</td><td>Une mecánica y eléctricamente la batería con el cuadro</td><td>Cuadro</td></tr>
+            <tr><td>Cargador</td><td>Charger</td><td>Convierte la corriente de la casa en corriente de carga</td><td>Se queda en casa</td></tr>
+            <tr><td>Motor</td><td>Motor / drive unit</td><td>Genera la fuerza</td><td>Buje trasero, buje delantero o pedalier</td></tr>
+            <tr><td>Estator</td><td>Stator</td><td>Parte fija del motor, con bobinas</td><td>Dentro del motor</td></tr>
+            <tr><td>Rotor</td><td>Rotor</td><td>Parte giratoria, con imanes</td><td>Dentro del motor</td></tr>
+            <tr><td>Sensores Hall del motor</td><td>Hall sensors</td><td>Dicen al controlador en qué posición está el rotor</td><td>Dentro del motor</td></tr>
+            <tr><td>Reductor</td><td>Reduction gear</td><td>Reduce la velocidad del motor y multiplica su par</td><td>Dentro del motor (no en todos)</td></tr>
+            <tr><td>Embrague unidireccional</td><td>One-way clutch</td><td>Deja girar la rueda libremente sin que arrastre el motor</td><td>Motor</td></tr>
+            <tr><td>Controlador</td><td>Controller</td><td>Gobierna la corriente que va al motor</td><td>Caja externa o dentro del motor</td></tr>
+            <tr><td>Sensor de cadencia (PAS)</td><td>Pedal assist sensor</td><td>Detecta que pedaleas y a qué ritmo</td><td>Cerca del pedalier</td></tr>
+            <tr><td>Sensor de par</td><td>Torque sensor</td><td>Mide con cuánta fuerza pedaleas</td><td>Eje del pedalier, bielas o buje</td></tr>
+            <tr><td>Sensor de velocidad</td><td>Speed sensor</td><td>Mide la velocidad de la bici</td><td>Vaina trasera con un imán en un radio</td></tr>
+            <tr><td>Sensores de freno</td><td>Brake sensors</td><td>Cortan la asistencia al frenar</td><td>Manetas</td></tr>
+            <tr><td>Sensor de temperatura</td><td>Temperature sensor</td><td>Protege motor y batería del sobrecalentamiento</td><td>Motor y batería</td></tr>
+            <tr><td>Mando</td><td>Remote / control unit</td><td>Sube o baja el nivel de asistencia</td><td>Manillar</td></tr>
+            <tr><td>Display</td><td>Display / on-board computer</td><td>Muestra velocidad, batería, nivel de asistencia</td><td>Manillar o cuadro</td></tr>
+            <tr><td>Interruptor principal</td><td>Power switch</td><td>Enciende y apaga el sistema</td><td>Batería, display o mando</td></tr>
+            <tr><td>Acelerador (opcional)</td><td>Throttle</td><td>Da corriente al motor sin pedalear</td><td>Manillar</td></tr>
+            <tr><td>Mazo de cables</td><td>Wiring harness</td><td>Une todos los componentes</td><td>Cuadro</td></tr>
+            <tr><td>Conectores</td><td>Connectors</td><td>Permiten desmontar partes sin cortar cables</td><td>Todo el sistema</td></tr>
+            <tr><td>Fusible</td><td>Fuse</td><td>Corta la corriente si hay un cortocircuito</td><td>Batería o cable principal</td></tr>
+            <tr><td>Convertidor DC-DC</td><td>DC-DC converter</td><td>Baja la tensión de la batería a la que necesitan luces o USB</td><td>Controlador o batería</td></tr>
+            <tr><td>Luces</td><td>Lights</td><td>Iluminación</td><td>Delante y detrás</td></tr>
+            <tr><td>Puerto USB</td><td>USB port</td><td>Carga el móvil con la batería de la bici</td><td>Display o cuadro</td></tr>
+            <tr><td>Módulo Bluetooth / app</td><td>Bluetooth / app</td><td>Configuración y datos en el móvil</td><td>Display o motor</td></tr>
+            <tr><td>ABS (en algunos modelos)</td><td>ABS</td><td>Evita el bloqueo de la rueda delantera al frenar</td><td>Delante</td></tr>
+            <tr><td>Cambio electrónico (opcional)</td><td>Electronic shifting</td><td>Cambia de marcha con un pulsador</td><td>Cambio, mando y empalmes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.2 Conceptos eléctricos mínimos</h3>
+      <p>No hace falta ser ingeniero. Con seis magnitudes se entiende casi todo.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Magnitud</th><th>Símbolo</th><th>Unidad</th><th>Cómo imaginarla</th></tr></thead>
+          <tbody>
+            <tr><td>Tensión</td><td>V</td><td>voltio (V)</td><td>La presión del agua en una tubería</td></tr>
+            <tr><td>Corriente</td><td>I</td><td>amperio (A)</td><td>El caudal que circula</td></tr>
+            <tr><td>Potencia</td><td>P</td><td>vatio (W)</td><td>Cuánto trabajo hace cada segundo</td></tr>
+            <tr><td>Energía</td><td>E</td><td>vatio-hora (Wh)</td><td>Cuánto trabajo puedes hacer en total</td></tr>
+            <tr><td>Capacidad de carga</td><td>Q</td><td>amperio-hora (Ah)</td><td>Cuánta carga guarda la batería</td></tr>
+            <tr><td>Par</td><td>T</td><td>newton-metro (Nm)</td><td>La fuerza de giro</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Las tres fórmulas que usarás todo el tiempo:</p>
+      <ul>
+        <li><strong>Potencia = tensión × corriente</strong>, es decir, P = V × I. Un motor que toma 10 A de una batería de 36 V consume 360 W.</li>
+        <li><strong>Energía = tensión × capacidad</strong>, es decir, Wh = V × Ah. Una batería de 36 V y 14 Ah guarda 504 Wh.</li>
+        <li><strong>Potencia mecánica = par × velocidad angular</strong>, es decir, P = T × ω, con ω en radianes por segundo (ω = 2π × rpm / 60).</li>
+      </ul>
+      <p>Un ejemplo con la tercera fórmula: un motor central que da 60 Nm en el eje del pedalier mientras ese eje gira a 80 rpm aporta 60 × (2π × 80 / 60) ≈ 60 × 8,4 ≈ 503 W mecánicos en ese instante. Eso es mayor que 250 W. No hay contradicción: los 250 W de la normativa son la potencia <strong>nominal continua</strong>. En picos cortos, el motor puede dar más. Por eso el dato «250 W» no te dice cuánto empuja el motor en una subida.</p>
+      <p>El Wh es el número que sirve para comparar baterías. Una batería de 24 V y 20 Ah y otra de 48 V y 10 Ah tienen aspecto diferente en la etiqueta, pero guardan casi la misma energía.</p>
+
+      <h3>4.3 La batería</h3>
+      <h4>4.3.1 Qué es</h4>
+      <p>Una batería de e-bike es un pack de muchas celdas pequeñas de ion-litio conectadas entre sí, con una placa electrónica que las protege (el BMS) y una carcasa. La energía se mide en Wh.</p>
+      <p>Las celdas más habituales son cilíndricas, de formato <strong>18650</strong> (18 mm de diámetro, 65 mm de largo) o <strong>21700</strong>. Cada celda de ion-litio tiene una tensión nominal de unos 3,6 o 3,7 V y llega a unos 4,2 V cuando está llena.</p>
+
+      <h4>4.3.2 Serie y paralelo</h4>
+      <p>Se combinan celdas de dos maneras a la vez:</p>
+      <ul>
+        <li><strong>En serie</strong>, las tensiones se suman. Sirve para subir la tensión del pack.</li>
+        <li><strong>En paralelo</strong>, la tensión se mantiene y las capacidades se suman. Sirve para aumentar la capacidad y repartir la corriente.</li>
+      </ul>
+      <p>La etiqueta de configuración se escribe así: <strong>13S4P</strong> significa 13 grupos en serie y 4 celdas en paralelo dentro de cada grupo, es decir, 52 celdas. Un ejemplo de un fabricante: una batería de 48 V y 16,5 Ah se construye con 13 en serie y 5 en paralelo, 65 celdas en total.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre comercial</th><th>Celdas en serie</th><th>Tensión nominal aprox.</th><th>Tensión a plena carga aprox.</th></tr></thead>
+          <tbody>
+            <tr><td>36 V</td><td>10S</td><td>36 V</td><td>42 V</td></tr>
+            <tr><td>48 V</td><td>13S</td><td>48 V</td><td>54,6 V</td></tr>
+            <tr><td>52 V</td><td>14S</td><td>52 V</td><td>58,8 V</td></tr>
+            <tr><td>72 V</td><td>20S</td><td>72 V</td><td>84 V</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.3.3 Cómo leer la etiqueta</h4>
+      <p>Imagina una etiqueta que dice: <strong>36 V · 14 Ah · 504 Wh</strong>.</p>
+      <ol>
+        <li>Tensión nominal: 36 V (10 celdas en serie).</li>
+        <li>Capacidad: 14 Ah.</li>
+        <li>Energía: 36 × 14 = 504 Wh.</li>
+      </ol>
+      <p>Si la etiqueta solo da V y Ah, multiplica. Si solo da Wh y V, divide para saber los Ah. A igualdad de Wh, la autonomía será similar; lo que cambia es cómo se reparte la corriente.</p>
+      <p>Un dato práctico: un Ah grande con tensión baja no es lo mismo que un Ah menor con tensión alta. Compara siempre en Wh.</p>
+
+      <h4>4.3.4 El BMS (Battery Management System)</h4>
+      <p>El BMS es una placa electrónica dentro de la batería. Se conecta a cada grupo de celdas en serie y vigila su tensión. Sus funciones principales:</p>
+      <ul>
+        <li><strong>Protección contra sobrecarga</strong>: corta la carga si una celda sube demasiado.</li>
+        <li><strong>Protección contra sobredescarga</strong>: corta la salida si una celda baja demasiado.</li>
+        <li><strong>Protección contra sobrecorriente y cortocircuito</strong>: corta si el consumo es excesivo.</li>
+        <li><strong>Protección térmica</strong>: lee la temperatura y limita o corta si es muy alta o muy baja.</li>
+        <li><strong>Equilibrado de celdas</strong> (<em>cell balancing</em>): evita que unas celdas queden más llenas que otras.</li>
+        <li><strong>Medidor de estado de carga</strong>: calcula el porcentaje que ves en el display.</li>
+        <li><strong>Comunicación</strong>: en sistemas modernos, habla con el controlador y el cargador por un bus de datos.</li>
+      </ul>
+      <p>Sin BMS, una celda más débil se degradaría y podría ser peligrosa. Por eso no se debe puentear ni modificar.</p>
+
+      <h4>4.3.5 Química</h4>
+      <p>Casi todas las e-bikes actuales usan ion-litio, con variantes de química (NMC, NCA o LiFePO4). Las de LiFePO4 duran más ciclos, pero pesan más para la misma energía. Lo normal en bicis es NMC o similar. No hace falta que lo elijas tú, pero conviene saber que existen.</p>
+
+      <h4>4.3.6 Vida útil y cuidado</h4>
+      <ul>
+        <li>Un <strong>ciclo</strong> es una carga completa equivalente (por ejemplo, dos medias cargas). Las baterías de e-bike suelen declarar entre 500 y 1.000 ciclos antes de bajar por debajo del 80 % de su capacidad original, según fabricantes. Es un orden de magnitud, no una garantía.</li>
+        <li>Para el uso diario, mantener la carga entre el 20 % y el 80 % reduce el desgaste. Cargar al 100 % solo cuando necesites toda la autonomía.</li>
+        <li>Para guardarla semanas o meses, se recomienda una carga media: los fabricantes hablan de entre 30 % y 80 %, o alrededor del 60 %. Mira siempre el manual de tu batería.</li>
+        <li>Guárdala en un lugar fresco y seco. Un rango habitual es de 10 a 20 °C. Evita el calor y la helada.</li>
+        <li>Evita dejarla vacía mucho tiempo. Una descarga profunda puede dañarla.</li>
+      </ul>
+      <p>Más detalles en la parte 10.</p>
+
+      <h4>4.3.7 Tipos de montaje</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Dónde va</th><th>Ventajas</th><th>Inconvenientes</th></tr></thead>
+          <tbody>
+            <tr><td>Integrada en el tubo diagonal</td><td>Dentro del cuadro</td><td>Estética limpia, centro de gravedad bajo</td><td>Más difícil de sacar y de cambiar</td></tr>
+            <tr><td>Sobre el tubo diagonal</td><td>Encima del tubo</td><td>Fácil de sacar</td><td>Más visible</td></tr>
+            <tr><td>De portaequipajes</td><td>Detrás, sobre la rueda</td><td>Facilita subir en bicis de cuadro bajo</td><td>Eleva el peso hacia atrás</td></tr>
+            <tr><td>De bidón</td><td>Imita un bidón de agua</td><td>Ligera, discreta</td><td>Poca capacidad</td></tr>
+            <tr><td>Externa auxiliar (range extender)</td><td>Se conecta a la principal</td><td>Aumenta la autonomía</td><td>Más peso y complejidad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Bosch ofrece, por ejemplo, baterías de portaequipajes de distintas capacidades, y baterías integradas en el tubo, en versiones de varios tamaños.</p>
+
+      <h3>4.4 El cargador</h3>
+      <p>El cargador convierte la corriente alterna de casa (230 V en España) en la corriente continua que necesita tu batería. Casi todos usan el método <strong>CC/CV</strong> (<em>constant current / constant voltage</em>):</p>
+      <ol>
+        <li><strong>Corriente constante</strong>: al principio mete una corriente fija y la tensión sube poco a poco.</li>
+        <li><strong>Tensión constante</strong>: cuando se alcanza la tensión máxima (por ejemplo, 54,6 V en un pack 13S), la mantiene y la corriente baja hasta casi cero.</li>
+        <li><strong>Fin de carga</strong>: el cargador se desconecta o se queda en espera.</li>
+      </ol>
+      <p>Reglas:</p>
+      <ul>
+        <li>Usa <strong>solo el cargador original</strong> o uno de especificaciones idénticas aprobado por el fabricante. El cargador y el BMS se hablan; uno equivocado puede dañar la batería o ser peligroso.</li>
+        <li>Mira la <strong>corriente del cargador</strong>: 2 A tarda más que 4 A. Para aproximar, tiempo de carga ≈ Wh de la batería ÷ (tensión × corriente del cargador), más un margen por la fase final.</li>
+        <li>Carga en un lugar seco y ventilado, sobre una superficie no inflamable, y con la batería a temperatura ambiente.</li>
+      </ul>
+
+      <h3>4.5 El motor</h3>
+      <h4>4.5.1 El principio: el motor sin escobillas (BLDC)</h4>
+      <p>Casi todos los motores de e-bike son <strong>motores de corriente continua sin escobillas</strong> (BLDC, <em>brushless DC</em>), aunque se alimentan con corriente alterna de tres fases generada por el controlador. Se componen de dos partes:</p>
+      <ul>
+        <li><strong>Estator</strong>: parte fija. Tiene bobinas de cobre repartidas en tres grupos o fases (A, B y C).</li>
+        <li><strong>Rotor</strong>: parte que gira. Lleva imanes permanentes.</li>
+      </ul>
+      <p>Cómo funciona, paso a paso:</p>
+      <ol>
+        <li>El controlador envía corriente a una de las fases. La bobina se convierte en un electroimán.</li>
+        <li>Ese electroimán atrae o repele los imanes del rotor y lo hace girar un poco.</li>
+        <li>En cuanto el rotor avanza, el controlador pasa corriente a la siguiente fase, y a la siguiente.</li>
+        <li>Al encadenar las fases en el orden correcto, el campo magnético «gira» y arrastra al rotor.</li>
+        <li>Para acertar el momento de cada cambio, el controlador necesita saber dónde está el rotor. Lo averigua con <strong>sensores Hall</strong> situados en el motor, o sin ellos midiendo la tensión que genera el propio motor al girar.</li>
+      </ol>
+      <p>El par que da el motor depende sobre todo de la <strong>corriente</strong>. La velocidad depende sobre todo de la <strong>tensión</strong>. Por eso un controlador que limita la corriente limita el par, y por eso una batería de más tensión permite más velocidad de giro.</p>
+
+      <h4>4.5.2 Los dos grandes tipos: motor de buje y motor central</h4>
+      <p><strong>Motor de buje</strong> (<em>hub motor</em>): va dentro del buje de la rueda trasera o delantera.</p>
+      <ul>
+        <li>Mueve la rueda directamente, sin pasar por la cadena ni por las marchas.</li>
+        <li>Es habitual en bicis más económicas y urbanas.</li>
+        <li>Se puede montar fácilmente sobre bicis normales (kits de conversión).</li>
+      </ul>
+      <p>Hay dos variantes:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variante</th><th>Cómo funciona</th><th>Pros</th><th>Contras</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Direct drive</strong></td><td>El rotor es la propia rueda. No lleva engranajes.</td><td>Muy silencioso, pocos desgastes, puede recuperar algo de energía al frenar</td><td>Pesado, arrastra cuando va sin motor</td></tr>
+            <tr><td><strong>Geared hub</strong> (con engranajes)</td><td>Lleva un reductor planetario y un embrague unidireccional</td><td>Más ligero, más par a baja velocidad, no arrastra al ir sin motor</td><td>Algo de ruido, más piezas que se desgastan</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Motor central</strong> (<em>mid-drive</em>): va en el pedalier, entre los pedales.</p>
+      <ul>
+        <li>Mueve el plato, así que su fuerza pasa por la cadena y por las marchas de la bici.</li>
+        <li>Eso significa que puede aprovechar las marchas: en subida, si bajas de marcha, el motor trabaja a un régimen más eficiente.</li>
+        <li>Es más caro y más habitual en gamas medias y altas.</li>
+        <li>Reparte mejor el peso, al estar en el centro y abajo.</li>
+      </ul>
+      <p>Una comparación resumida:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Motor de buje</th><th>Motor central</th></tr></thead>
+          <tbody>
+            <tr><td>Posición</td><td>Rueda</td><td>Pedalier</td></tr>
+            <tr><td>Usa las marchas de la bici</td><td>No</td><td>Sí</td></tr>
+            <tr><td>Sensor habitual</td><td>Cadencia (los baratos) o par</td><td>Par</td></tr>
+            <tr><td>Comportamiento en subida fuerte</td><td>Correcto si es de calidad</td><td>Mejor, si usas la marcha adecuada</td></tr>
+            <tr><td>Cambiar un pinchazo</td><td>Rueda con cable que desconectar (trasera)</td><td>Igual que una bici normal</td></tr>
+            <tr><td>Desgaste de cadena</td><td>Normal</td><td>Mayor, por el par extra</td></tr>
+            <tr><td>Peso en la bici</td><td>Concentrado en una rueda</td><td>Centrado y bajo</td></tr>
+            <tr><td>Precio</td><td>Menor</td><td>Mayor</td></tr>
+            <tr><td>Sensación</td><td>Más «empujada»</td><td>Más natural</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Estas diferencias son generales. Un buje con buen sensor de par puede sentirse más natural que un central mal ajustado. Prueba siempre la bici.</p>
+
+      <h4>4.5.3 Piezas internas de un motor de buje</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Función</th></tr></thead>
+          <tbody>
+            <tr><td>Carcasa</td><td>Protege el interior y forma el buje</td></tr>
+            <tr><td>Estator con bobinas</td><td>Genera el campo magnético</td></tr>
+            <tr><td>Rotor con imanes</td><td>Gira empujado por el campo</td></tr>
+            <tr><td>Engranajes planetarios (si los hay)</td><td>Reducen la velocidad y aumentan el par</td></tr>
+            <tr><td>Embrague unidireccional (freewheel)</td><td>Desacopla el motor cuando la rueda gira más rápido que él</td></tr>
+            <tr><td>Eje fijo</td><td>Sujeta el motor al cuadro o a la horquilla</td></tr>
+            <tr><td>Sensores Hall</td><td>Informan de la posición del rotor</td></tr>
+            <tr><td>Sensor de temperatura</td><td>Protege el motor</td></tr>
+            <tr><td>Cable de fase y de señal con conector</td><td>Une el motor con el controlador</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.5.4 Piezas internas de un motor central</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Función</th></tr></thead>
+          <tbody>
+            <tr><td>Carcasa de aluminio o magnesio</td><td>Aloja todo y se fija al cuadro</td></tr>
+            <tr><td>Motor eléctrico (estator y rotor)</td><td>Genera la fuerza</td></tr>
+            <tr><td>Reducción de engranajes</td><td>Multiplica el par y baja el régimen</td></tr>
+            <tr><td>Eje de salida</td><td>Mueve el plato</td></tr>
+            <tr><td>Eje del pedalier</td><td>Recibe tu pedaleo</td></tr>
+            <tr><td>Embrague unidireccional</td><td>Permite pedalear sin que gire el motor</td></tr>
+            <tr><td>Sensor de par y sensor de cadencia</td><td>Miden cómo pedaleas</td></tr>
+            <tr><td>Controlador</td><td>Suele ir dentro de la misma carcasa</td></tr>
+            <tr><td>Conector de batería y de periféricos</td><td>Alimentan y comunican el motor</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.5.5 Los números de un motor</h4>
+      <ul>
+        <li><strong>Potencia nominal</strong>: 250 W para una EPAC.</li>
+        <li><strong>Par máximo</strong> (Nm): se mide en el eje de la rueda (buje) o en el pedalier (central). No son comparables entre sí. Los motores centrales de gama alta anuncian del orden de 85 Nm; los motores de buje y los centrales ligeros, bastante menos. Estos números dependen del fabricante y de cómo se mida.</li>
+        <li><strong>Tensión de trabajo</strong>: 36 V o 48 V son las más comunes, aunque hay otros valores.</li>
+        <li><strong>Peso</strong>: varía de unos 2 kg en motores ligeros a unos 4 kg o más en motores de potencia.</li>
+        <li><strong>Ruido</strong>: el central de engranajes suena algo más; el buje direct drive es casi silencioso.</li>
+      </ul>
+      <p>Una advertencia: las cifras de par no se miden igual en todos los sistemas, así que la mejor comparación es probar la bici en una cuesta.</p>
+
+      <h4>4.5.6 Frenada regenerativa</h4>
+      <p>Algunos motores, sobre todo los direct drive, pueden recuperar un poco de energía al frenar. La ganancia es pequeña, y casi ninguna bici de pedaleo asistido lo hace. No cuentes con ella para ampliar la autonomía.</p>
+
+      <h3>4.6 El controlador</h3>
+      <h4>4.6.1 Qué hace</h4>
+      <p>El controlador es el cerebro y el músculo eléctrico del sistema. Recibe las señales de los sensores y del mando, decide cuánta corriente necesita el motor y se la envía en tres fases. Funciona como un variador de velocidad.</p>
+      <p>Su arquitectura típica tiene una unidad de control (microcontrolador), un controlador de puerta (<em>gate driver</em>) y un puente de transistores MOSFET que forma un inversor trifásico. Convierte la corriente continua de la batería en una corriente de tres fases para el motor. Tiene sensores de corriente (con resistencia <em>shunt</em> o sensores Hall de corriente) y lee la posición del rotor con sensores Hall u otros sensores.</p>
+
+      <h4>4.6.2 Piezas del controlador</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Función</th></tr></thead>
+          <tbody>
+            <tr><td>Microcontrolador (MCU)</td><td>Ejecuta el algoritmo de control</td></tr>
+            <tr><td>Gate driver</td><td>Da la señal adecuada a los transistores</td></tr>
+            <tr><td>MOSFET (6 en el puente trifásico, o varios en paralelo)</td><td>Interruptores de potencia que dan la corriente a cada fase</td></tr>
+            <tr><td>Resistencia shunt o sensor Hall de corriente</td><td>Mide la corriente</td></tr>
+            <tr><td>Condensadores</td><td>Suavizan la tensión de la batería</td></tr>
+            <tr><td>Disipador</td><td>Evita el sobrecalentamiento</td></tr>
+            <tr><td>Regulador de tensión</td><td>Alimenta la electrónica de baja tensión</td></tr>
+            <tr><td>Conectores</td><td>Entradas y salidas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.6.3 Entradas y salidas</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Cable o señal</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Entrada de potencia</td><td>Positivo y negativo de la batería</td><td>Alimentación</td></tr>
+            <tr><td>Salida al motor</td><td>3 cables gruesos de fase (A, B, C)</td><td>Dan la corriente al motor</td></tr>
+            <tr><td>Señales del motor</td><td>5 cables finos (+5 V, masa y 3 señales Hall)</td><td>Posición del rotor</td></tr>
+            <tr><td>Sensor de cadencia o par</td><td>Cables de señal</td><td>Detecta el pedaleo</td></tr>
+            <tr><td>Sensor de velocidad</td><td>Cable de señal</td><td>Mide la velocidad</td></tr>
+            <tr><td>Corte de freno</td><td>Cable de señal</td><td>Corta la asistencia</td></tr>
+            <tr><td>Acelerador (opcional)</td><td>3 cables</td><td>Pide corriente sin pedalear</td></tr>
+            <tr><td>Display y mando</td><td>Comunicación (serie o bus)</td><td>Información y configuración</td></tr>
+            <tr><td>Luces</td><td>Salida de baja tensión</td><td>Alimentan luces</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los colores de los cables no están estandarizados. Mira siempre el esquema de tu modelo.</p>
+
+      <h4>4.6.4 Cómo conmuta: trapezoidal, senoidal y FOC</h4>
+      <p>Hay tres formas de controlar el motor:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Método</th><th>Cómo es la corriente</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Trapezoidal (seis pasos)</strong></td><td>Pulsos en bloque, un paso cada 60° eléctricos</td><td>Simple y barato, algo más de ruido y vibración</td></tr>
+            <tr><td><strong>Senoidal</strong></td><td>Corriente de forma de seno</td><td>Más suave y silencioso</td></tr>
+            <tr><td><strong>FOC (Field-Oriented Control)</strong></td><td>Controla la corriente como un vector orientado al campo del rotor</td><td>El más eficiente y silencioso, pero exige un controlador más potente y ajustado al motor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El FOC necesita datos de las corrientes de fase, la posición del rotor y la tensión de la batería. Un controlador FOC se ajusta a un motor concreto: no se puede conectar a un motor cualquiera y esperar que funcione bien.</p>
+
+      <h4>4.6.5 Protecciones del controlador</h4>
+      <ul>
+        <li><strong>Límite de corriente</strong>: evita quemar el motor o el controlador.</li>
+        <li><strong>Corte por baja tensión (LVC)</strong>: apaga el motor si la batería está casi vacía.</li>
+        <li><strong>Corte por sobretensión</strong>.</li>
+        <li><strong>Protección térmica</strong>: reduce o corta la potencia si el controlador o el motor se calientan.</li>
+        <li><strong>Corte por freno</strong>.</li>
+        <li><strong>Límite de velocidad</strong>: corta la asistencia a 25 km/h en una EPAC.</li>
+        <li><strong>Detección de manipulación</strong>: algunos sistemas detectan si alguien intenta modificar la velocidad máxima o la potencia, y muestran un código de error. Shimano lo incluye en su sistema STEPS.</li>
+      </ul>
+
+      <h3>4.7 Los sensores</h3>
+      <p>Sin sensores, el motor no sabría cuándo ayudar.</p>
+
+      <h4>4.7.1 Sensor de cadencia (PAS, Pedal Assist Sensor)</h4>
+      <p>Detecta que los pedales giran y a qué ritmo. Suele ser un disco con imanes pegado a la biela o al eje, y un sensor Hall que detecta cada imán al pasar. Cuantos más imanes, antes detecta el sistema que empiezas a pedalear.</p>
+      <p>Es el sensor más sencillo y barato. Con un sensor de cadencia, la asistencia funciona casi como un interruptor: si pedaleas, el motor da la potencia que corresponde al nivel elegido, con independencia de lo fuerte que pedalees. La sensación es de «piloto automático».</p>
+
+      <h4>4.7.2 Sensor de par (torque sensor)</h4>
+      <p>Mide cuánta fuerza haces con las piernas. Lo hace con galgas extensométricas (que cambian su resistencia al deformarse un poco) o con otros métodos magnéticos. Se coloca en el eje del pedalier, en las bielas, en el buje o en el pedal.</p>
+      <p>Con un sensor de par, la asistencia es proporcional a tu esfuerzo. La sensación es la de unas piernas más fuertes. La respuesta es más rápida y natural. Los motores centrales suelen incluirlo.</p>
+      <p>Muchas e-bikes de gama media y alta combinan varios sensores: par, cadencia y a veces ángulo o aceleración, para ajustar mejor la ayuda en subida.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Sensor de cadencia</th><th>Sensor de par</th></tr></thead>
+          <tbody>
+            <tr><td>Qué mide</td><td>Que pedaleas y a qué ritmo</td><td>Con qué fuerza pedaleas</td></tr>
+            <tr><td>Sensación</td><td>Más brusca, como un interruptor</td><td>Más natural, proporcional</td></tr>
+            <tr><td>Respuesta</td><td>Algo más lenta</td><td>Más rápida</td></tr>
+            <tr><td>Coste</td><td>Bajo</td><td>Mayor</td></tr>
+            <tr><td>Uso típico</td><td>Bicis económicas con motor de buje</td><td>Motores centrales y gamas altas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.7.3 Sensor de velocidad</h4>
+      <p>Normalmente es un pequeño imán fijado a un radio y un sensor (de efecto Hall o de láminas <em>reed</em>) en la vaina trasera. Cada vez que el imán pasa por delante, el sensor da un pulso. El controlador cuenta los pulsos y, sabiendo la circunferencia de la rueda, calcula la velocidad.</p>
+      <p>Dos consecuencias prácticas:</p>
+      <ul>
+        <li>Si cambias el tamaño de rueda sin avisar al sistema, la velocidad mostrada y el corte a 25 km/h pueden no ser correctos.</li>
+        <li>Si el imán o el sensor se mueven, el sistema puede mostrar fallos o cortar la asistencia.</li>
+      </ul>
+      <p>Algunos motores de buje calculan la velocidad con sus propios sensores Hall.</p>
+
+      <h4>4.7.4 Sensores de freno</h4>
+      <p>Son interruptores o sensores magnéticos en las manetas. Cuando frenas, avisan al controlador para que corte la asistencia al instante.</p>
+
+      <h4>4.7.5 Sensores de temperatura</h4>
+      <p>Hay en el motor, el controlador y la batería. Si una temperatura sube demasiado, el sistema reduce la potencia para protegerse.</p>
+
+      <h4>4.7.6 Otros sensores</h4>
+      <ul>
+        <li><strong>Sensores de corriente y tensión</strong>: miden lo que pasa por el controlador y la batería.</li>
+        <li><strong>Sensores de inclinación o acelerómetro</strong> (en algunos modelos): detectan la pendiente.</li>
+        <li><strong>Sensor de luz ambiente</strong>: ajusta el brillo del display y enciende luces automáticamente en algunos sistemas.</li>
+        <li><strong>Sensores del ABS</strong> (en modelos con ABS).</li>
+      </ul>
+
+      <h3>4.8 El mando y el display</h3>
+      <h4>4.8.1 El mando (unidad de control)</h4>
+      <p>Es la botonera que tienes bajo el pulgar. Sirve para:</p>
+      <ul>
+        <li>Subir y bajar el <strong>nivel de asistencia</strong>.</li>
+        <li>Encender las luces.</li>
+        <li>Activar la ayuda al empuje.</li>
+        <li>Navegar por menús del display.</li>
+      </ul>
+
+      <h4>4.8.2 Niveles de asistencia</h4>
+      <p>Los nombres cambian según la marca. Un ejemplo habitual:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nivel</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td>Off</td><td>El sistema está apagado: pedaleas como en una bici normal, solo cargando con el peso extra</td></tr>
+            <tr><td>Eco</td><td>Asistencia baja, máxima autonomía</td></tr>
+            <tr><td>Tour o Normal</td><td>Asistencia media</td></tr>
+            <tr><td>Sport o Trail</td><td>Asistencia alta</td></tr>
+            <tr><td>Turbo o Boost</td><td>Máxima asistencia, menor autonomía</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La asistencia sigue limitada: nunca pasa de los 25 km/h en una EPAC.</p>
+
+      <h4>4.8.3 El display</h4>
+      <p>Es la pantalla del manillar. Muestra, según el modelo:</p>
+      <ul>
+        <li>Velocidad actual, máxima y media.</li>
+        <li>Estado de la batería (barras o porcentaje).</li>
+        <li>Nivel de asistencia.</li>
+        <li>Distancia del viaje y total (cuentakilómetros).</li>
+        <li>Autonomía estimada.</li>
+        <li>Cadencia y potencia.</li>
+        <li>Códigos de error.</li>
+      </ul>
+      <p>Hay pantallas muy sencillas, solo con unos pocos indicadores, y ordenadores de a bordo a color con navegación. Bosch, por ejemplo, ofrece desde una unidad de mando sencilla hasta pantallas a color y soluciones que usan el móvil como pantalla. Algunos displays tienen un puerto USB-C para cargar un móvil o una luz y un sensor de luz que adapta el brillo.</p>
+
+      <h4>4.8.4 Conexión con el móvil y actualizaciones</h4>
+      <p>Muchos sistemas se conectan al teléfono por Bluetooth LE. La app sirve para ver los datos del viaje, planificar rutas, ajustar el comportamiento de la asistencia y actualizar el software. Shimano usa la aplicación <strong>E-TUBE PROJECT</strong> (para móvil, o para ordenador con un adaptador) para personalizar componentes o actualizar el firmware. Bosch usa la aplicación <strong>eBike Flow</strong>.</p>
+      <p><em>Firmware</em> es el programa interno de cada componente. Mantenerlo actualizado corrige fallos y mejora el funcionamiento. Hazlo con el taller o siguiendo el manual de tu marca.</p>
+
+      <h3>4.9 El acelerador y la ayuda al empuje</h3>
+      <p>El <strong>acelerador</strong> (<em>throttle</em>) da corriente al motor sin necesidad de pedalear. Puede ser de pulgar o de puño giratorio.</p>
+      <ul>
+        <li>En una EPAC, el acelerador como tal no es lo normal: la asistencia solo funciona al pedalear. Algunas fuentes señalan que el acelerador solo se admite para asistir por debajo de 6 km/h (por ejemplo, para empujar la bici a mano).</li>
+        <li>Una bici con acelerador que sigue empujando por encima de 6 km/h, o con motor de más de 250 W, deja de ser una bicicleta en sentido legal.</li>
+      </ul>
+      <p>La <strong>ayuda al empuje</strong> (<em>walk assist</em>) es una función útil: manteniendo pulsado un botón, el motor mueve la bici a paso de persona. Sirve para subir una rampa a pie, para sacarla de un garaje o para empujarla cargada. Revisa el manual de tu modelo: la función exacta y su velocidad máxima dependen del fabricante.</p>
+
+      <h3>4.10 Cableado, conectores y protecciones</h3>
+      <h4>4.10.1 Tipos de cables</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cable</th><th>Qué lleva</th><th>Grosor</th></tr></thead>
+          <tbody>
+            <tr><td>Alimentación principal</td><td>Corriente de la batería al controlador</td><td>Grueso</td></tr>
+            <tr><td>Fases del motor</td><td>Corriente de potencia a cada bobina</td><td>Grueso</td></tr>
+            <tr><td>Señales del motor (Hall, temperatura)</td><td>Señales de baja tensión</td><td>Fino</td></tr>
+            <tr><td>Sensores (cadencia, par, velocidad, freno)</td><td>Señales de baja tensión</td><td>Fino</td></tr>
+            <tr><td>Comunicación con el display y el mando</td><td>Datos</td><td>Fino</td></tr>
+            <tr><td>Luces</td><td>Baja tensión</td><td>Fino</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>4.10.2 Conectores</h4>
+      <p>Unen las piezas sin cortar cables. Los hay de potencia (para altas corrientes, como los tipos XT60 o XT90 en kits) y de señal (de varios pines). En las bicis comerciales, los conectores del motor y del display suelen estar sellados contra el agua. Son una de las causas más comunes de averías: humedad, óxido o un pin doblado.</p>
+      <p>Reglas:</p>
+      <ul>
+        <li>Desconecta siempre la batería antes de tocar un conector de potencia.</li>
+        <li>No tires del cable: agarra el conector.</li>
+        <li>Mira que los pines no estén doblados ni sulfatados.</li>
+        <li>No dejes entrar agua en los puertos de datos.</li>
+      </ul>
+
+      <h4>4.10.3 Protecciones eléctricas</h4>
+      <ul>
+        <li><strong>Fusible</strong>: corta si hay un cortocircuito. Puede estar en la batería o en el cable principal.</li>
+        <li><strong>BMS</strong>: ya visto.</li>
+        <li><strong>Aislamiento y sellado IP</strong>: la clasificación IP indica la protección contra polvo y agua. Los componentes resisten la lluvia, pero no están hechos para sumergirse. Los fabricantes advierten de no meter en agua el sistema.</li>
+        <li><strong>Interruptor principal</strong>: corta el sistema.</li>
+      </ul>
+
+      <h4>4.10.4 Seguridad eléctrica: el 60 V</h4>
+      <p>Las baterías de e-bike llegan, como mucho, a unos 58-60 V en la mayoría de los casos. Una tensión continua tan baja no suele dar una descarga peligrosa al tocarla. Pero <strong>la corriente que puede entregar un pack es enorme</strong>. Un cortocircuito con una herramienta o con un anillo puede calentar el metal al rojo y provocar quemaduras o fuego. Quítate anillos y relojes si trabajas cerca de la batería, y no la abras.</p>
+
+      <h3>4.11 Otros componentes electrónicos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Componente</th><th>Función</th></tr></thead>
+          <tbody>
+            <tr><td>Luces alimentadas por la batería</td><td>Ahorran pilas y se encienden desde el mando</td></tr>
+            <tr><td>Convertidor DC-DC</td><td>Baja la tensión del pack a 6 V u otra tensión para luces y USB</td></tr>
+            <tr><td>Puerto USB</td><td>Carga el móvil durante el viaje</td></tr>
+            <tr><td>Cambio electrónico</td><td>Cambio de marchas por pulsador, con cables o inalámbrico</td></tr>
+            <tr><td>ABS para e-bike</td><td>Evita el bloqueo de la rueda delantera al frenar fuerte (Bosch lo ofrece en algunos modelos y no se puede reequipar)</td></tr>
+            <tr><td>Llave electrónica / bloqueo del sistema</td><td>Impide arrancar el motor sin autorización</td></tr>
+            <tr><td>GPS y antirrobo</td><td>Localizan la bici y envían alertas al móvil</td></tr>
+            <tr><td>Cerradura de la batería</td><td>Evita que se la lleven y fija la batería al cuadro</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.12 Esquema completo de conexiones</h3>
+      <div class="code-block-wrap">
+        <div class="code-header">
+          <span>Esquema completo de conexiones</span>
+          <button class="btn-copy" data-copy-target="asciiEsquemaCompleto">📋 COPIAR</button>
+        </div>
+        <pre id="asciiEsquemaCompleto">                      +------------------------------+
+                      |           BATERÍA            |
+                      |  celdas (13S4P, por ejemplo) |
+                      |  BMS + fusible + sensor T    |
+                      +--------------+---------------+
+                                     |
+                      positivo (+) y negativo (-)
+                                     |
+   +-------------+                   v                   +--------------+
+   |   MANDO     |<----datos---->+---------+<---datos--->|   DISPLAY    |
+   +-------------+               |CONTROLA-|              +--------------+
+                                 |  DOR    |
+   +-------------+               |         |              +--------------+
+   | CADENCIA/PAR|--señal------->|         |----luces---->|   LUCES      |
+   +-------------+               |         |              +--------------+
+   +-------------+               |         |
+   | VELOCIDAD   |--señal------->|         |<--señal------+--------------+
+   +-------------+               |         |              | FRENO (corte)|
+   +-------------+               |         |              +--------------+
+   | ACELERADOR  |--señal------->|         |
+   +-------------+               +----+----+
+                                      |
+                       3 fases (A, B, C) + 5 cables Hall/temperatura
+                                      |
+                                      v
+                                +-----------+
+                                |   MOTOR   |
+                                +-----+-----+
+                                      |
+                                      v
+                            rueda trasera o plato</pre>
+      </div>
+      <p>Si sabes leer este esquema, ya entiendes casi cualquier sistema comercial, aunque las marcas lo integren de otro modo. En un motor central, por ejemplo, el controlador y los sensores de par y cadencia van dentro de la misma carcasa.</p>
+    </div>
+  </section>
+
+  <!-- TAB 4: FUNCIONAMIENTO Y TIPOS -->
+  <section class="tab-section" data-t="Funcionamiento y Tipos" data-tab-label="Funcionamiento y Tipos" id="sec-funcionamiento">
+    <div class="card">
+      <h2>Parte 5. Cómo trabaja todo junto, paso a paso</h2>
+      <p>Seguimos lo que pasa desde que enciendes la bici hasta que llegas a 25 km/h.</p>
+      <ol>
+        <li><strong>Enciendes el sistema.</strong> Pulsas el botón de la batería, del display o del mando. El controlador arranca, hace un chequeo y el display muestra el estado de la batería y el nivel de asistencia.</li>
+        <li><strong>Eliges un nivel.</strong> Por ejemplo, Tour. Ese nivel es un porcentaje: cuánta ayuda quiere el sistema dar en relación con lo que tú haces.</li>
+        <li><strong>Empiezas a pedalear.</strong> El sensor de cadencia detecta que giras los pedales. Si hay sensor de par, además mide con qué fuerza empujas.</li>
+        <li><strong>El controlador calcula.</strong> Con tu cadencia o tu par, el nivel elegido, la velocidad de la bici y las temperaturas, decide cuánta corriente necesita el motor.</li>
+        <li><strong>El controlador conmuta.</strong> Los transistores MOSFET envían corriente en secuencia a las tres fases del motor, siguiendo la posición del rotor que dan los sensores Hall.</li>
+        <li><strong>El motor da par.</strong> En un buje, mueve la rueda directamente. En un central, aprieta el plato junto a tus piernas.</li>
+        <li><strong>Aceleras y la velocidad sube.</strong> El sensor de velocidad informa. El controlador sigue ajustando.</li>
+        <li><strong>Te acercas a 25 km/h.</strong> La ayuda baja progresivamente y se corta al alcanzar esa velocidad. Puedes seguir más rápido con tus piernas (por ejemplo, en bajada), pero el motor ya no empuja.</li>
+        <li><strong>Frenas o dejas de pedalear.</strong> El sensor de freno o el de cadencia avisan. El controlador corta la asistencia.</li>
+        <li><strong>Vuelves a bajar de 25 km/h.</strong> Si sigues pedaleando, la asistencia vuelve.</li>
+      </ol>
+      <p>Mientras tanto, el BMS vigila la batería, y el display te muestra datos en tiempo real.</p>
+
+      <h3>Por qué importa el nivel de asistencia</h3>
+      <p>Cada nivel gasta más energía que el anterior. Si subes un puerto con Turbo y vas despacio, el motor puede pedir picos de potencia altos durante varios minutos. La batería baja rápido y el motor se calienta. Si tienes una subida larga y quieres llegar con batería, usa un nivel moderado y una marcha corta con cadencia ágil.</p>
+
+      <h3>La autonomía</h3>
+      <p>La autonomía depende de muchos factores a la vez: la energía de la batería, el peso del ciclista y de la carga, el viento, las cuestas, el nivel de asistencia, la presión de los neumáticos, la temperatura y la forma de pedalear. Un cálculo orientativo es:</p>
+      <div class="callout">
+        <strong>Autonomía (km) ≈ Energía de la batería (Wh) ÷ consumo medio (Wh/km)</strong>
+      </div>
+      <p>Ejemplo con una batería de 504 Wh: si el consumo medio fuera de 10 Wh/km, daría unos 50 km; con 6 Wh/km, unos 84 km; con 15 Wh/km, unos 34 km. Son ejemplos ilustrativos. Cada bici y cada ruta darán su propio número, que podrás aprender anotando tus recorridos.</p>
+      <p>Bosch, en su guía, advierte además que pedalear con una cadencia baja en marchas largas reduce la autonomía, y que un ritmo de pedaleo más alto con la marcha adecuada ahorra energía.</p>
+    </div>
+
+    <div class="card">
+      <h2>Parte 6. Tipos de bicicleta eléctrica según el uso</h2>
+      <p>El tipo de bici no cambia los principios de la parte 4. Cambia qué motor, batería y neumáticos conviene elegir.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Uso</th><th>Motor habitual</th><th>Batería orientativa</th><th>Rasgos</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Urbana</strong></td><td>Ciudad, trayectos cortos y medios</td><td>Buje trasero o central ligero</td><td>Baja o media</td><td>Guardabarros, luces, portaequipajes, cuadro bajo</td></tr>
+            <tr><td><strong>Trekking o híbrida</strong></td><td>Ciudad y carretera, viajes mixtos</td><td>Central</td><td>Media a alta</td><td>Más marchas, neumáticos mixtos, accesorios</td></tr>
+            <tr><td><strong>E-MTB</strong></td><td>Montaña</td><td>Central de más par</td><td>Media a alta</td><td>Suspensión, neumáticos anchos, frenos potentes</td></tr>
+            <tr><td><strong>Plegable</strong></td><td>Combinar con transporte público o guardar en espacios pequeños</td><td>Buje o motor ligero</td><td>Baja</td><td>Ruedas pequeñas, bisagra, muy compacta</td></tr>
+            <tr><td><strong>Cargo</strong></td><td>Transporte de carga o niños</td><td>Central potente</td><td>Alta</td><td>Cuadro largo, frenos de gran capacidad</td></tr>
+            <tr><td><strong>Gravel o carretera eléctrica</strong></td><td>Rodar rápido con ayuda ligera</td><td>Motor ligero (buje o central pequeño)</td><td>Baja o media</td><td>Aspecto de bici normal, poco peso</td></tr>
+            <tr><td><strong>Speed pedelec</strong></td><td>Tráfico a 45 km/h</td><td>Central potente</td><td>Alta</td><td>Es un ciclomotor: ver parte 7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Una advertencia que se repite en la literatura técnica: «e-bike» se usa hoy casi como sinónimo de pedelec, porque en el mercado la inmensa mayoría de modelos tiene motor que ayuda al pedaleo.</p>
+    </div>
+  </section>
+
+  <!-- TAB 5: NORMATIVA Y COMPRA -->
+  <section class="tab-section" data-t="Normativa y Compra" data-tab-label="Normativa y Compra" id="sec-normativa">
+    <div class="card">
+      <h2>Parte 7. Normativa en España y en la Unión Europea</h2>
+      <blockquote>
+        Esta parte resume lo que dicen las fuentes consultadas a fecha de diciembre de 2026. Las normas pueden cambiar. Antes de comprar, circular por una ciudad concreta o hacer un trámite, comprueba el texto vigente en la web de la DGT (<span style="font-family:monospace;">https://www.dgt.es</span>) o en tu ayuntamiento. Este tutorial no es asesoramiento jurídico.
+        <div class="source-actions" style="margin-top:8px;">
+          <a href="https://www.dgt.es" target="_blank" rel="noopener noreferrer" class="btn-ext-link">Abrir enlace en nueva ventana</a>
+        </div>
+      </blockquote>
+
+      <h3>7.1 La definición legal de EPAC</h3>
+      <p>Una bicicleta de pedaleo asistido es un ciclo con un motor eléctrico auxiliar de potencia nominal continua máxima de 250 W, cuya potencia se reduce progresivamente y se interrumpe antes de que la velocidad alcance 25 km/h o si el ciclista deja de pedalear. Las EPAC quedan fuera del ámbito del Reglamento (UE) 168/2013 (el de los vehículos de dos y tres ruedas con motor), y se asimilan a las bicicletas.</p>
+
+      <h3>7.2 La norma técnica EN 15194</h3>
+      <p>La <strong>EN 15194</strong> (en España, <strong>UNE-EN 15194</strong>) es la norma de seguridad y de ensayo de las bicicletas de pedaleo asistido. Existen varias ediciones (2009, 2017 y posteriores). Las bicicletas deben llevar marcado CE y fabricarse conforme a la edición vigente.</p>
+      <p>La Comisión Europea publicó en 2023 una decisión en el Diario Oficial que limita la presunción de conformidad de la EN 15194:2017 respecto a ciertos requisitos de seguridad de la Directiva de Máquinas. Entre los motivos, que la norma remite a la EN 62133 y a la EN 50604-1 para probar baterías, pero no aborda a fondo la integración de la batería en la bicicleta. Esto muestra que la seguridad de la batería es un tema vivo.</p>
+
+      <h3>7.3 Norma de baterías: EN 50604-1</h3>
+      <p>La <strong>EN 50604-1</strong> (en España, UNE-EN 50604-1) es una norma de baterías secundarias de litio para vehículos eléctricos ligeros. Fija requisitos de seguridad generales y métodos de ensayo. Existe una versión con una modificación de 2021 (A1). Un fabricante serio puede indicar que su batería cumple esta norma o la EN 62133. Pregúntalo antes de comprar una batería de repuesto.</p>
+
+      <h3>7.4 Qué exige España a una EPAC</h3>
+      <p>Si tu bici cumple los tres requisitos (250 W, 25 km/h, solo al pedalear):</p>
+      <ul>
+        <li>No necesita matrícula.</li>
+        <li>No necesita seguro obligatorio.</li>
+        <li>No necesita ITV.</li>
+        <li>No necesita permiso de conducir.</li>
+        <li>Circula con los derechos y deberes de una bicicleta, incluido el uso del carril bici cuando lo hay.</li>
+        <li>No tiene edad mínima legal propia: se rige por las normas de la bicicleta.</li>
+      </ul>
+      <p><strong>Casco.</strong> Según las fuentes de 2026 consultadas, el casco es obligatorio en vías interurbanas y para menores de 16 años en cualquier vía. En ciudad y mayores de 16 años, no es obligatorio, pero se recomienda siempre. Comprueba la norma vigente.</p>
+      <p><strong>Qué pasa si te sales de los límites.</strong> Si la bici supera 250 W, o la asistencia pasa de 25 km/h, o puede avanzar sin pedalear más allá de los márgenes de la norma, deja de ser una bicicleta y pasa a ser un vehículo de categoría L, con requisitos de homologación, matrícula, seguro, casco y permiso. Circular sin matrícula con un vehículo así puede suponer sanciones.</p>
+
+      <h3>7.5 Las categorías L relacionadas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Categoría</th><th>Qué es</th><th>Potencia</th><th>Velocidad máxima</th><th>Obligaciones habituales</th></tr></thead>
+          <tbody>
+            <tr><td>EPAC</td><td>Bicicleta de pedaleo asistido</td><td>hasta 250 W</td><td>25 km/h</td><td>Ninguna especial</td></tr>
+            <tr><td>L1e-A</td><td>Ciclo de motor o power bike</td><td>de 250 W hasta 1.000 W</td><td>25 km/h</td><td>Homologación, matrícula, seguro</td></tr>
+            <tr><td>L1e-B</td><td>Ciclomotor de dos ruedas, speed pedelec</td><td>hasta 4.000 W</td><td>45 km/h</td><td>Matrícula, seguro, casco, licencia (AM o B), ITV según caso</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los L1e-B no pueden circular por el carril bici: van por la calzada.</p>
+
+      <h3>7.6 Y los patinetes</h3>
+      <p>Los patinetes eléctricos son vehículos de movilidad personal (VMP) y tienen su propia regulación de la DGT (certificado, velocidad entre 6 y 25 km/h, etc.). No son bicicletas, y una bici eléctrica no es un VMP.</p>
+
+      <h3>7.7 Reglas del sistema anti-manipulación</h3>
+      <p>Algunos fabricantes, como Shimano, detectan si alguien modifica la velocidad máxima de asistencia o la potencia de salida y muestran un código de error. Modificar el sistema para saltarse los límites hace que la bicicleta ya no sea legal como EPAC, puede anular la garantía y un seguro, y puede provocar accidentes.</p>
+    </div>
+
+    <div class="card">
+      <h2>Parte 8. Cómo elegir una bicicleta eléctrica</h2>
+      <p>Responde primero a estas preguntas, por este orden. Después, mira el catálogo.</p>
+      <ol>
+        <li><strong>¿Para qué la usaré?</strong> Ciudad, trabajo, montaña, carga, viajes. Define el tipo (parte 6).</li>
+        <li><strong>¿Qué recorrido y desnivel tengo?</strong> Las cuestas largas piden más par y más batería. Una ciudad plana con trayectos de 10 km no necesita lo mismo.</li>
+        <li><strong>¿Dónde la guardo y la cargo?</strong> Si vives en un piso y la subes por escaleras, el peso importa. Si la dejas en un trastero, la batería extraíble es práctica.</li>
+        <li><strong>¿Cuánto peso llevaré?</strong> Tú más equipaje, niños o compra. Mira la carga máxima de la bici.</li>
+        <li><strong>¿Qué presupuesto tengo?</strong> Y cuánto servicio técnico tengo cerca.</li>
+      </ol>
+
+      <h3>Lista de comprobación interactiva antes de comprar</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">Marca cada punto conforme lo verifiques (tu progreso se guarda automáticamente):</p>
+      <div id="checklistCompra">
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_1"> <span><strong>Normativa:</strong> Que sea EPAC, con marcado CE y conforme a la UNE-EN 15194. Que lo indique el manual o la etiqueta.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_2"> <span><strong>Motor:</strong> Tipo (buje o central), marca, par, y si hay servicio técnico y repuestos.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_3"> <span><strong>Sensor:</strong> Par o cadencia; con par, la ayuda es más natural.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_4"> <span><strong>Batería:</strong> Wh, tipo de montaje, extraíble o no, garantía y disponibilidad de repuesto, cumplimiento de EN 50604-1 o similar.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_5"> <span><strong>Cargador:</strong> Original, con la corriente adecuada.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_6"> <span><strong>Display:</strong> Fácil de leer al sol, resistente al agua, con nivel de asistencia claro.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_7"> <span><strong>Frenos:</strong> Disco, preferiblemente hidráulico.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_8"> <span><strong>Peso:</strong> El total de la bici con batería.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_9"> <span><strong>Talla y ergonomía:</strong> Prueba la talla; un cuadro mal elegido arruina la experiencia.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_10"> <span><strong>Accesorios:</strong> Luces integradas, guardabarros, portaequipajes si los vas a usar.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_11"> <span><strong>Garantía:</strong> Qué cubre (motor, batería, electrónica) y cuánto tiempo.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_12"> <span><strong>Servicio:</strong> Taller cercano capaz de diagnosticar el sistema (Bosch, Shimano, Yamaha, Brose, etc., o genérico).</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="buy_13"> <span><strong>Prueba:</strong> Pruébala en una cuesta y en un tramo con paradas.</span></label>
+      </div>
+
+      <p>Como orientación general, no como regla: cuanto más desnivel, más tráfico con paradas y más peso, más conviene un motor con buen par y una batería con margen. Y una bicicleta ligera y cómoda con una batería pequeña es mejor que una bicicleta pesada con una batería enorme que no usas.</p>
+
+      <div class="callout callout-warning">
+        <strong>Un consejo de realismo:</strong> Desconfía de las ofertas con motores «de 1.000 W» o «de 2.000 W» anunciados como bicicletas eléctricas legales. Si superan los 250 W nominales, no son EPAC en España. Si una tienda te dice lo contrario, pídele por escrito la homologación.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: USO, CARGA Y MANTENIMIENTO -->
+  <section class="tab-section" data-t="Uso, Carga y Mantenimiento" data-tab-label="Uso y Mantenimiento" id="sec-mantenimiento">
+    <div class="card">
+      <h2>Parte 9. Primer uso, paso a paso</h2>
+      <h3>9.1 Antes de salir: revisión rápida (2 minutos)</h3>
+      <p>Hazla cada vez, al menos durante las primeras semanas.</p>
+      <div id="checklistSalida">
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_1"> <span><strong>1. Batería:</strong> está bien encajada y bloqueada con su cerradura. Mira el nivel de carga.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_2"> <span><strong>2. Neumáticos:</strong> presión en el rango del lateral. Sin grietas ni cuerpos clavados.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_3"> <span><strong>3. Frenos:</strong> acciona las manetas con la bici parada. Deben dar un tacto firme, sin tocar el manillar. Empuja la bici y frena: debe detenerse.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_4"> <span><strong>4. Ruedas:</strong> gíralas y comprueba que no rozan en los frenos ni en los guardabarros, y que están bien sujetas (cierre rápido o eje pasante).</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_5"> <span><strong>5. Dirección:</strong> gira el manillar, que no tenga holguras, y que la potencia y el manillar no se muevan.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_6"> <span><strong>6. Luces y timbre:</strong> si vas a salir al atardecer o con poca visibilidad, comprueba que funcionan.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_7"> <span><strong>7. Cadena:</strong> limpia y con un poco de lubricante.</span></label>
+        <label class="checklist-item"><input type="checkbox" data-chk="ride_8"> <span><strong>8. Sistema eléctrico:</strong> enciende y comprueba que el display no muestra errores.</span></label>
+      </div>
+
+      <h3>9.2 Primera salida</h3>
+      <ol>
+        <li>Elige un lugar llano y sin tráfico, como un parque o una calle tranquila.</li>
+        <li>Con el sistema en <strong>Off</strong> o en el nivel más bajo, súbete y pedalea unos metros para sentir el peso.</li>
+        <li>Sube a un nivel de asistencia bajo. Arranca con suavidad: la ayuda llega rápido y, al principio, sorprende.</li>
+        <li>Practica las salidas, las paradas, los giros y el frenado. Con la bici cargada, frenarás en más distancia que en una bici normal.</li>
+        <li>Aprende la <strong>ayuda al empuje</strong> en un sitio seguro.</li>
+        <li>Practica a cambiar de nivel con el mando sin mirar al display.</li>
+        <li>Practica a cambiar de marcha: reduce la presión de los pedales justo antes de cambiar, sobre todo en motor central, para no forzar cadena y piñones.</li>
+      </ol>
+
+      <h3>9.3 Pautas de conducción</h3>
+      <ul>
+        <li><strong>Anticipa</strong>: el motor responde rápido. No arranques con una marcha muy larga y evita acelerar de golpe junto a peatones.</li>
+        <li><strong>Frena con las dos manetas</strong> y con progresividad. Si hay lluvia, aumenta la distancia de seguridad.</li>
+        <li><strong>En cuesta</strong>, baja la marcha antes de parar a mitad de subida. Arrancar parado en una pendiente con una marcha larga exige mucho al motor y a la cadena.</li>
+        <li><strong>Con lluvia</strong>: las zonas con pintura, las alcantarillas y las hojas húmedas resbalan más. Frenar con cuidado.</li>
+        <li><strong>Convive</strong> con peatones en carriles compartidos y respeta las señales.</li>
+        <li>Usa <strong>casco</strong>, aunque no sea obligatorio en tu caso.</li>
+        <li><strong>De noche</strong>, luces delantera y trasera encendidas y ropa visible.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Parte 10. Carga y cuidado de la batería</h2>
+      <h3>10.1 Carga paso a paso</h3>
+      <ol>
+        <li>Apaga el sistema.</li>
+        <li>Elige un lugar seco, ventilado y con temperatura ambiente. Bosch recomienda además tener un detector de humos en el lugar de carga.</li>
+        <li>Conecta primero el cargador a la batería (puerto de carga) y después a la red. Algunos fabricantes recomiendan este orden; sigue el de tu manual.</li>
+        <li>Comprueba la luz del cargador: normalmente indica que está cargando.</li>
+        <li>No la dejes cargando indefinidamente: calcula cuánto tarda (parte 4.4) y estate pendiente de la hora.</li>
+        <li>Cuando termine, desconecta primero de la red y luego de la batería.</li>
+        <li>Guarda el cargador en un lugar seco.</li>
+      </ol>
+
+      <h3>10.2 Reglas de cuidado</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Regla</th><th>Por qué</th></tr></thead>
+          <tbody>
+            <tr><td>Usa solo el cargador original</td><td>El cargador y la batería se comunican; uno incompatible puede dañarla</td></tr>
+            <tr><td>No cargues una batería dañada, hinchada o mojada</td><td>Riesgo de incendio</td></tr>
+            <tr><td>No cargues junto a materiales inflamables</td><td>Lo mismo</td></tr>
+            <tr><td>Carga a temperatura ambiente</td><td>El ion-litio se carga mal con frío extremo o calor</td></tr>
+            <tr><td>Si la dejas en la bici, que esté al abrigo</td><td>Idem</td></tr>
+            <tr><td>En uso diario, evita llegar siempre a 0 % o a 100 %</td><td>Alarga la vida útil</td></tr>
+            <tr><td>Para guardar semanas, deja un nivel medio</td><td>Evita el desgaste por almacenamiento</td></tr>
+            <tr><td>Revisa la batería cada cierto tiempo si está guardada</td><td>Si cae a 0, se puede dañar</td></tr>
+            <tr><td>Guarda en lugar fresco y seco</td><td>Rango habitual de 10 a 20 °C</td></tr>
+            <tr><td>Si cae al suelo con fuerza, no la uses sin revisarla</td><td>Puede tener daños internos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>10.3 Después de unos años</h3>
+      <p>La capacidad baja con el tiempo. Una batería con el 80 % de su capacidad original sigue funcionando, pero da menos autonomía. Cuando la autonomía deja de ser suficiente, consulta con el servicio técnico: puede ser una celda debilitada, un BMS que limita, o el momento de reemplazarla.</p>
+
+      <h3>10.4 Reciclaje</h3>
+      <p>Una batería de litio no va a la basura normal. Llévala a un punto limpio o a la tienda donde compres la nueva, que normalmente se encarga de recogerla. Pregunta antes.</p>
+    </div>
+
+    <div class="card">
+      <h2>Parte 11. Mantenimiento</h2>
+      <p>El mantenimiento de una e-bike combina la mecánica de la bicicleta con el cuidado del sistema eléctrico.</p>
+
+      <h3>11.1 Calendario</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Frecuencia</th><th>Tarea</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Antes de cada salida</strong></td><td>Revisión rápida (parte 9.1)</td></tr>
+            <tr><td><strong>Cada semana de uso intenso</strong></td><td>Presión de neumáticos. Limpiar la cadena y lubricar. Mirar el desgaste de pastillas</td></tr>
+            <tr><td><strong>Cada mes</strong></td><td>Limpieza general con paño húmedo. Revisar tornillos de potencia, manillar, sillín, ruedas y portaequipajes. Comprobar el juego de dirección. Comprobar los conectores visibles</td></tr>
+            <tr><td><strong>Cada 3 a 6 meses</strong></td><td>Medir el desgaste de la cadena. Revisar el tacto de los frenos y, si es necesario, purgarlos. Comprobar el estado de los cables y fundas. Revisar el imán del sensor de velocidad</td></tr>
+            <tr><td><strong>Cada año</strong></td><td>Revisión completa en taller: motor, batería, firmware, juego de dirección, rodamientos, radios. Cambio de líquido de frenos si es hidráulico (según fabricante)</td></tr>
+            <tr><td><strong>Fuera de temporada</strong></td><td>Batería a nivel medio, guardada en lugar fresco. Cadena lubricada. Presión de neumáticos revisada de vez en cuando</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>11.2 Limpieza</h3>
+      <ul>
+        <li>Usa un paño húmedo, agua con un jabón suave y un cepillo.</li>
+        <li><strong>No uses chorro de agua a presión</strong> sobre el motor, el display, los conectores ni los rodamientos. El agua a presión se cuela donde no debe.</li>
+        <li>No uses disolventes sobre displays o plásticos: pueden dañar la superficie.</li>
+        <li>Antes de limpiar, saca la batería si es extraíble.</li>
+        <li>Seca y lubrica la cadena después.</li>
+      </ul>
+
+      <h3>11.3 La transmisión</h3>
+      <p>En una e-bike, la cadena y los piñones sufren más. Sigue estas pautas:</p>
+      <ul>
+        <li>Lubrica la cadena con aceite específico y limpia el exceso.</li>
+        <li>Mide el desgaste con un medidor de cadena. Cambia la cadena antes de que se alargue demasiado, para no estropear los piñones y el plato.</li>
+        <li>Cambia de marcha sin presionar a tope los pedales.</li>
+        <li>Revisa que el cambio trasero esté bien ajustado.</li>
+      </ul>
+
+      <h3>11.4 Frenos</h3>
+      <ul>
+        <li>Pastillas: cámbialas cuando tengan poco grosor. Si las dejas gastar hasta el soporte metálico, dañarás el disco.</li>
+        <li>Discos: límpialos con un producto específico; no los toques con los dedos grasientos.</li>
+        <li>Si la maneta llega al manillar o el tacto es esponjoso, hay aire en el circuito o desgaste. Acude a un taller.</li>
+      </ul>
+
+      <h3>11.5 Neumáticos y ruedas</h3>
+      <ul>
+        <li>Presión correcta según el lateral y tu peso.</li>
+        <li>Cambia los neumáticos cuando el dibujo esté muy gastado o aparezcan grietas.</li>
+        <li>Radios tensos y uniformes: si hay alguno suelto, repáralo cuanto antes.</li>
+      </ul>
+
+      <h3>11.6 Tornillería</h3>
+      <p>Usa una llave dinamométrica con los pares que marque el fabricante, sobre todo en la potencia, el manillar, la tija, los pedales, el disco y el motor. Apretar de más puede rajar piezas de carbono o aluminio; apretar de menos es peligroso.</p>
+
+      <h3>11.7 Qué NO hacer</h3>
+      <ul>
+        <li>No abrir la batería ni el motor.</li>
+        <li>No cambiar el controlador o el display por piezas no compatibles.</li>
+        <li>No quitar el sensor de velocidad ni mover su imán sin ajustar.</li>
+        <li>No modificar la bicicleta para superar los límites legales.</li>
+      </ul>
+
+      <h3>11.8 Herramientas básicas</h3>
+      <p>Una llave dinamométrica pequeña, juego de llaves Allen, una bomba con manómetro, desmontables de neumáticos, parches, un medidor de desgaste de cadena, una llave de pedales, lubricante de cadena, paño y guantes. Park Tool tiene una lista detallada de herramientas por nivel de dificultad en su web.</p>
+    </div>
+  </section>
+
+  <!-- TAB 7: 33 PREGUNTAS (Q&A) — MANDATORY POSITION BEFORE ERRORES -->
+  <section class="tab-section" data-t="33 Preguntas (Q&A)" data-tab-label="33 Preguntas (Q&A)" id="sec-qa">
+    <div class="card">
+      <h2>Parte 16. 33 preguntas y respuestas por nivel de dificultad</h2>
+      <p>Intenta contestar sin mirar. Las preguntas van de menos a más difícil. Entre paréntesis, la parte donde se explica.</p>
+
+      <div class="qa-controls">
+        <button class="btn-qa-toggle" id="btnExpandAllQa">+ Desplegar todas respuestas</button>
+        <button class="btn-qa-toggle" id="btnCollapseAllQa">- Plegar todas las respuestas</button>
+      </div>
+
+      <h3>Nivel 1. Básico (preguntas 1 a 11)</h3>
+      <details class="qa-item"><summary>1. ¿Qué es una EPAC y qué tres condiciones debe cumplir? (Parte 1)</summary><div class="qa-answer">Es una bicicleta de pedaleo asistido. Debe tener un motor de potencia nominal continua máxima de 250 W, la ayuda debe cortarse al llegar a 25 km/h y también debe cortarse si dejas de pedalear.</div></details>
+      <details class="qa-item"><summary>2. ¿Cuáles son los cinco bloques de un sistema de asistencia? (Parte 1)</summary><div class="qa-answer">Batería, motor, controlador, sensores, y mando con display.</div></details>
+      <details class="qa-item"><summary>3. ¿Es lo mismo una bicicleta eléctrica de pedaleo asistido que un patinete eléctrico? (Partes 1 y 7)</summary><div class="qa-answer">No. El patinete es un vehículo de movilidad personal (VMP) con su propia regulación. La bicicleta de pedaleo asistido se asimila a una bicicleta.</div></details>
+      <details class="qa-item"><summary>4. ¿Para qué sirve la potencia o nivel de asistencia que eliges en el mando? (Parte 4.8)</summary><div class="qa-answer">Para decidir cuánta ayuda recibes. Los niveles altos dan más ayuda y gastan más batería.</div></details>
+      <details class="qa-item"><summary>5. ¿Qué es un Wh y cómo se calcula? (Parte 4.2)</summary><div class="qa-answer">Es la unidad de energía de una batería. Se calcula multiplicando la tensión en voltios por la capacidad en amperios-hora (Wh = V × Ah).</div></details>
+      <details class="qa-item"><summary>6. ¿Qué hace el BMS? (Parte 4.3)</summary><div class="qa-answer">Protege la batería: evita sobrecargas, descargas excesivas, sobrecorrientes y temperaturas peligrosas, equilibra las celdas y calcula el nivel de carga.</div></details>
+      <details class="qa-item"><summary>7. ¿Qué mide el sensor de velocidad y dónde suele ir? (Parte 4.7)</summary><div class="qa-answer">Mide la velocidad de giro de la rueda. Suele ser un imán en un radio y un sensor en la vaina trasera.</div></details>
+      <details class="qa-item"><summary>8. ¿Por qué no debo limpiar la bici con agua a presión? (Parte 11)</summary><div class="qa-answer">Porque el agua puede entrar en el motor, los conectores, el display y los rodamientos y causar averías.</div></details>
+      <details class="qa-item"><summary>9. ¿Qué cargador debo usar? (Parte 10)</summary><div class="qa-answer">El cargador original de la batería, o uno compatible aprobado por el fabricante. Uno incorrecto puede dañar la batería o ser peligroso.</div></details>
+      <details class="qa-item"><summary>10. ¿Qué es la ayuda al empuje y cuándo se usa? (Parte 4.9)</summary><div class="qa-answer">Es una función que mueve la bici a paso de persona mientras mantienes pulsado un botón. Se usa para subir rampas a pie, sacar la bici de un garaje o empujarla cargada.</div></details>
+      <details class="qa-item"><summary>11. ¿Necesita matrícula, seguro e ITV una EPAC? (Parte 7)</summary><div class="qa-answer">No, si cumple los límites de 250 W, 25 km/h y asistencia solo al pedalear.</div></details>
+
+      <h3>Nivel 2. Intermedio (preguntas 12 a 22)</h3>
+      <details class="qa-item"><summary>12. Una batería es de 48 V y 13 Ah. ¿Cuántos Wh tiene? (Partes 4.2 y 4.3)</summary><div class="qa-answer">48 × 13 = 624 Wh.</div></details>
+      <details class="qa-item"><summary>13. ¿Qué significa 13S4P y cuántas celdas tiene esa batería? (Parte 4.3)</summary><div class="qa-answer">13 grupos en serie y 4 celdas en paralelo en cada grupo. En total 13 × 4 = 52 celdas.</div></details>
+      <details class="qa-item"><summary>14. ¿Qué diferencias hay entre un motor de buje y un motor central? (Parte 4.5)</summary><div class="qa-answer">El de buje va en la rueda y mueve la rueda directamente. El central va en el pedalier y mueve el plato, por lo que usa las marchas de la bici, reparte mejor el peso y suele sentirse más natural. El central es más caro y desgasta más la cadena.</div></details>
+      <details class="qa-item"><summary>15. ¿En qué se diferencia un sensor de cadencia de uno de par? (Parte 4.7)</summary><div class="qa-answer">El de cadencia detecta que pedaleas y a qué ritmo, con una respuesta tipo interruptor. El de par mide con cuánta fuerza pedaleas, y la ayuda es proporcional a tu esfuerzo.</div></details>
+      <details class="qa-item"><summary>16. ¿Qué son las tres fases del motor y para qué sirven los sensores Hall? (Parte 4.5)</summary><div class="qa-answer">Son tres grupos de bobinas (A, B y C) a los que el controlador envía corriente en secuencia. Los sensores Hall indican la posición del rotor para acertar el momento de cada cambio.</div></details>
+      <details class="qa-item"><summary>17. ¿Qué hace el controlador y qué componentes tiene? (Parte 4.6)</summary><div class="qa-answer">Decide cuánta corriente recibe el motor y se la envía en tres fases. Tiene un microcontrolador, un gate driver, transistores MOSFET, sensores de corriente, condensadores, regulador de tensión y disipador.</div></details>
+      <details class="qa-item"><summary>18. Si el motor es de 250 W nominales, ¿por qué puede dar picos mayores? (Parte 4.2)</summary><div class="qa-answer">Porque los 250 W son la potencia nominal continua. En ráfagas cortas, el motor puede dar más potencia sin sobrecalentarse.</div></details>
+      <details class="qa-item"><summary>19. ¿Cómo alargar la vida de una batería y cómo guardarla meses? (Parte 10)</summary><div class="qa-answer">En uso diario, evitar llegar siempre al 0 % y al 100 %. Para guardarla, dejarla a un nivel medio, en un lugar fresco y seco, y revisarla de vez en cuando.</div></details>
+      <details class="qa-item"><summary>20. ¿Qué diferencia hay entre un motor direct drive y uno con engranajes? (Parte 4.5)</summary><div class="qa-answer">El direct drive no tiene engranajes: es silencioso, duradero y puede recuperar algo de energía, pero pesa más y arrastra al ir sin potencia. El de engranajes es más ligero, tiene más par a baja velocidad y no arrastra gracias a su embrague, pero hace algo más de ruido y tiene más piezas de desgaste.</div></details>
+      <details class="qa-item"><summary>21. ¿Qué es una speed pedelec y qué exige en España? (Parte 7)</summary><div class="qa-answer">Es una bici con asistencia hasta 45 km/h y motor de hasta unos 4.000 W. Se trata como ciclomotor (L1e-B): matrícula, seguro, casco y licencia, y no puede circular por el carril bici.</div></details>
+      <details class="qa-item"><summary>22. ¿Qué debo revisar antes de cada salida? (Parte 9)</summary><div class="qa-answer">Batería bien encajada y con carga, presión de neumáticos, frenos, ruedas, dirección, luces, cadena y que el display no dé errores.</div></details>
+
+      <h3>Nivel 3. Avanzado (preguntas 23 a 33)</h3>
+      <details class="qa-item"><summary>23. Una batería de 504 Wh con un consumo medio de 9 Wh/km, ¿qué autonomía aproximada da? (Parte 5)</summary><div class="qa-answer">504 ÷ 9 = 56 km. Es una estimación: depende de las cuestas, el viento, el peso, el nivel y la temperatura.</div></details>
+      <details class="qa-item"><summary>24. ¿Qué tensión aproximada tiene a plena carga un pack 10S, uno 13S y uno 14S? (Parte 4.3)</summary><div class="qa-answer">10S: unos 42 V. 13S: unos 54,6 V. 14S: unos 58,8 V (a 4,2 V por celda).</div></details>
+      <details class="qa-item"><summary>25. Explica el método de carga CC/CV. (Parte 4.4)</summary><div class="qa-answer">Primero el cargador entrega una corriente constante mientras la tensión sube. Al llegar a la tensión máxima, la mantiene fija y la corriente baja hasta casi cero. Al final, la carga se da por terminada.</div></details>
+      <details class="qa-item"><summary>26. ¿Qué diferencia hay entre control trapezoidal, senoidal y FOC? (Parte 4.6)</summary><div class="qa-answer">El trapezoidal conmuta en seis pasos con pulsos en bloque: es sencillo, con más ruido. El senoidal usa una forma de seno: es más suave. El FOC controla la corriente como un vector orientado al campo del rotor y es el más eficiente y silencioso.</div></details>
+      <details class="qa-item"><summary>27. ¿Por qué un controlador FOC debe ajustarse al motor concreto? (Parte 4.6)</summary><div class="qa-answer">Porque necesita conocer las características del motor y la posición del rotor para calcular bien las corrientes. Si no se ajusta, no funcionará con buen rendimiento.</div></details>
+      <details class="qa-item"><summary>28. Un motor da 50 Nm en el eje del pedalier y este gira a 90 rpm. ¿Qué potencia mecánica aporta en ese instante? (Parte 4.2)</summary><div class="qa-answer">ω = 2π × 90 / 60 ≈ 9,42 rad/s. P = 50 × 9,42 ≈ 471 W.</div></details>
+      <details class="qa-item"><summary>29. La asistencia se corta a veces mientras pedaleas. ¿Qué causas revisarías, y en qué orden? (Parte 12)</summary><div class="qa-answer">Primero lo sencillo y seguro: nivel de batería, nivel de asistencia y que no haya una maneta de freno pulsada. Después, el sensor de velocidad (imán desalineado) y los conectores visibles por si hay humedad. Por último, la temperatura del motor y el display por si da un código de error. Si sigue, taller.</div></details>
+      <details class="qa-item"><summary>30. ¿Por qué un motor central desgasta más la cadena y cómo reducirlo? (Partes 4.5 y 11)</summary><div class="qa-answer">Porque la fuerza del motor se suma a la tuya y pasa por la cadena, los piñones y el plato. Se reduce cambiando de marcha sin presionar a fondo los pedales, evitando arrancar en marchas largas, lubricando la cadena y midiendo su desgaste para cambiarla a tiempo.</div></details>
+      <details class="qa-item"><summary>31. ¿Qué es el firmware y qué es la función anti-manipulación? (Partes 4.6 y 4.8)</summary><div class="qa-answer">El firmware es el programa interno de cada componente. Actualizarlo corrige fallos. La función anti-manipulación detecta si alguien modifica la velocidad máxima o la potencia y muestra un código de error.</div></details>
+      <details class="qa-item"><summary>32. ¿Por qué se mencionan la EN 15194 y la EN 50604-1, y qué cubre cada una? (Parte 7)</summary><div class="qa-answer">La EN 15194 es la norma de bicicletas de pedaleo asistido (límite de potencia y velocidad, requisitos de seguridad). La EN 50604-1 es la norma de baterías de litio para vehículos eléctricos ligeros (requisitos de seguridad y ensayos). Una decisión de la UE en 2023 recordó que la integración de la batería en la bici no está tratada en detalle por la EN 15194.</div></details>
+      <details class="qa-item"><summary>33. Caso integrador. Enciendes el display, pedaleas y la bici no te ayuda. Describe la lista de comprobación, de lo más simple a lo más técnico. (Partes 4, 9 y 12)</summary><div class="qa-answer">1) Mira el nivel de asistencia: que no sea Off. 2) Mira la batería: nivel de carga, bien encajada y bloqueada. 3) Mira el display por si hay un código de error. 4) Comprueba que ninguna maneta de freno esté pulsada y que su sensor no está activado. 5) Revisa visualmente el sensor de cadencia o par y el sensor de velocidad (imán y sensor alineados). 6) Mira los conectores visibles por humedad o pines doblados, sin forzar. 7) Si el motor está muy caliente, deja que se enfríe. 8) Si no se resuelve, lleva la bici a un taller con herramienta de diagnóstico del fabricante.</div></details>
+    </div>
+  </section>
+
+  <!-- TAB 8: ERRORES Y SEGURIDAD -->
+  <section class="tab-section" data-t="Errores y Seguridad" data-tab-label="ERRORES" id="sec-errores">
+    <div class="card">
+      <h2>Parte 12. Diagnóstico de averías</h2>
+      <p>Antes de nada: si tienes duda, no sigas. Un taller con herramienta de diagnóstico puede leer los códigos de error de la mayoría de sistemas.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Síntoma</th><th>Causas posibles</th><th>Qué hacer</th></tr></thead>
+          <tbody>
+            <tr><td>El sistema no enciende</td><td>Batería descargada o mal encajada. Fusible. Conector suelto. Cerradura sin cerrar</td><td>Carga la batería, reencaja y bloquea. Mira si hay luz en el cargador</td></tr>
+            <tr><td>Enciende pero no ayuda</td><td>Nivel Off. Sensor de cadencia o par mal conectado. Freno pulsado o sensor de freno activado. Error en pantalla</td><td>Mira el nivel, el display, los conectores visibles, la maneta de freno</td></tr>
+            <tr><td>Ayuda a golpes o se corta</td><td>Conector con humedad. Sensor de velocidad desalineado. Batería baja. Motor muy caliente</td><td>Revisa el sensor de velocidad y su imán, baja el nivel, deja enfriar</td></tr>
+            <tr><td>No pasa de cierta velocidad</td><td>Sistema limitado a 25 km/h (es normal). Error en el sensor de velocidad</td><td>Comprueba si es el límite legal. Si baja de 25 km/h sin explicación, llévala a revisión</td></tr>
+            <tr><td>Display con código de error</td><td>Cada marca tiene su lista</td><td>Consulta el manual o la web del fabricante. Shimano, por ejemplo, tiene una página de códigos de error</td></tr>
+            <tr><td>Autonomía muy baja</td><td>Neumáticos con poco aire, frío, nivel muy alto, batería envejecida, frenos rozando</td><td>Presión, nivel, temperatura. Mide cuántos km hace con distinto nivel. Si sigue baja, revisa la batería en taller</td></tr>
+            <tr><td>Cargador sin luz o no carga</td><td>Cable o enchufe, cargador estropeado, puerto de carga sucio o dañado, protección del BMS activa</td><td>Prueba con otro enchufe. Revisa el puerto. No fuerces nada. Taller</td></tr>
+            <tr><td>Batería caliente al cargar</td><td>Es normal que se caliente un poco. Si quema, huele raro o se hincha, para</td><td>Desconecta, sácala a un lugar seguro y llama al servicio técnico</td></tr>
+            <tr><td>Ruido en el pedalier</td><td>Pedalier flojo, biela suelta, pedal seco, cadena sucia</td><td>Limpiar y lubricar; si persiste, taller</td></tr>
+            <tr><td>Ruido agudo en el motor</td><td>Engranajes desgastados o sin lubricar</td><td>Taller</td></tr>
+            <tr><td>La rueda con motor arrastra al ir sin potencia</td><td>Es normal en un direct drive</td><td>No es avería</td></tr>
+            <tr><td>Display apagado, resto funciona</td><td>Conector del display suelto o mojado</td><td>Revisa el conector; secar y reconectar si es seguro</td></tr>
+            <tr><td>Pinchazo en rueda trasera con motor de buje</td><td>Hay que desconectar el cable del motor antes de sacar la rueda</td><td>Desconecta con cuidado, sigue el manual, y si no te ves capaz, taller</td></tr>
+            <tr><td>La velocidad mostrada es incorrecta</td><td>Imán del sensor de velocidad movido o tamaño de rueda mal configurado</td><td>Alinea el imán o configura el diámetro de rueda</td></tr>
+            <tr><td>Luces no funcionan</td><td>Bombilla o LED, cable, conector, DC-DC</td><td>Revisa los conectores y el ajuste en el display</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-danger">
+        <h3>Cuándo parar y llamar a un profesional</h3>
+        <ul>
+          <li>Olor a quemado o plástico fundido.</li>
+          <li>Batería hinchada, deformada, con humedad o con golpes fuertes.</li>
+          <li>Humo o chispas.</li>
+          <li>Cables pelados o conectores quemados.</li>
+          <li>Cualquier error persistente que no entiendes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Parte 13. Seguridad</h2>
+      <h3>13.1 Seguridad de la batería</h3>
+      <p>Las baterías de ion-litio son muy eficientes, y precisamente por eso, si se estropean o se usan mal, pueden calentarse y arder. Es un riesgo bajo en términos estadísticos (la Comunidad de Madrid habla, para baterías de litio en general, de aproximadamente 1 caso por cada 10 millones), pero aumenta con el número de dispositivos y se concentra, sobre todo, en la carga y en baterías sin garantías.</p>
+      <p>Reglas de oro:</p>
+      <ol>
+        <li>Compra bicicletas y baterías de marcas y tiendas con servicio técnico y garantía, y que cumplan las normas aplicables. Hay normas como la EN 50604-1 (Europa) o la UL 2849 (Estados Unidos) que evalúan la seguridad de baterías y sistemas.</li>
+        <li>Usa el cargador original.</li>
+        <li>Carga en un lugar seco, ventilado y lejos de salidas, vías de escape y cosas inflamables. Un detector de humos cerca ayuda.</li>
+        <li>No cargues una batería con daños visibles.</li>
+        <li>No dejes la batería al sol dentro de un coche ni junto a una fuente de calor.</li>
+        <li>No la mojes: sumergir o mojar una batería sin protección puede causar un cortocircuito.</li>
+        <li>No modifiques el pack ni uses celdas de reciclaje.</li>
+      </ol>
+
+      <h3>13.2 Si una batería empieza a arder</h3>
+      <ul>
+        <li>No intentes apagar el fuego con las manos ni te acerques si ya hay llamas importantes.</li>
+        <li>Sal del lugar, avisa a los demás y llama al <strong>112</strong>.</li>
+        <li>Un incendio de batería de litio emite gases tóxicos y las llamas son muy calientes. Sigue las indicaciones de los servicios de emergencia.</li>
+      </ul>
+
+      <h3>13.3 Seguridad en la conducción</h3>
+      <ul>
+        <li>Casco homologado.</li>
+        <li>Luces y elementos reflectantes de noche.</li>
+        <li>No llevar auriculares con volumen alto.</li>
+        <li>Respetar las normas de circulación y los carriles.</li>
+        <li>Cuidado con los peatones: la bici eléctrica es silenciosa y pocos peatones, sobre todo personas con discapacidad visual, la oyen venir.</li>
+        <li>Más distancia de frenado con carga o con lluvia.</li>
+      </ul>
+
+      <h3>13.4 Transporte</h3>
+      <ul>
+        <li>Las baterías en buen estado pueden transportarse por carretera por usuarios particulares sin requisitos adicionales, según el manual de Shimano. Para transportes por terceros (mensajería, aerolíneas), hay normas de mercancías peligrosas y limitaciones. Consulta con la compañía.</li>
+        <li>En el coche, sujeta la bici bien y saca la batería si es posible.</li>
+        <li>En transporte público, mira las normas de cada operador.</li>
+      </ul>
+
+      <h3>13.5 Modificaciones y «tuning»</h3>
+      <p>Alterar los límites de velocidad o potencia convierte la bicicleta en un vehículo sin homologar. Aparte de lo legal, el sistema (motor, frenos, cuadro, neumáticos) no está diseñado para esos esfuerzos.</p>
+    </div>
+  </section>
+
+  <!-- TAB 9: 10 CASOS PRÁCTICOS -->
+  <section class="tab-section" data-t="10 Casos Prácticos" data-tab-label="10 Casos Prácticos" id="sec-casos">
+    <div class="card">
+      <h2>Parte 15. Ejercicios y 10 Casos Prácticos</h2>
+      <p>Hazlos con papel y bolígrafo. Después compara con las soluciones incluidas en cada ejercicio.</p>
+
+      <h3>Ejercicio 1. Nombra las piezas</h3>
+      <p>Haz una foto o dibuja una bicicleta. Marca 25 piezas con su nombre y escribe en una frase para qué sirve cada una. Después, repite el ejercicio solo con las piezas eléctricas y electrónicas (mínimo 15).</p>
+
+      <h3>Ejercicio 2. Lee una etiqueta</h3>
+      <p>Una batería dice: 36 V, 10,4 Ah. Calcula su energía en Wh.</p>
+      <div class="callout"><em>Solución:</em> 36 × 10,4 = 374,4 Wh.</div>
+
+      <h3>Ejercicio 3. Serie y paralelo</h3>
+      <p>Una batería es 14S3P. ¿Cuántas celdas tiene? ¿Qué tensión nominal y qué tensión a plena carga tiene aproximadamente?</p>
+      <div class="callout"><em>Solución:</em> 14 × 3 = 42 celdas. Nominal aproximada: 52 V. A plena carga: 14 × 4,2 = 58,8 V.</div>
+
+      <h3>Ejercicio 4. Identifica el motor</h3>
+      <p>Busca tres e-bikes en una web de un fabricante y averigua si usan motor de buje o central, qué sensor llevan, qué par declaran y en qué Wh va su batería. Haz una tabla.</p>
+
+      <h3>Ejercicio 5. Sigue el cable</h3>
+      <p>Con la bici apagada y la batería extraída, recorre con la vista cada cable visible desde el display hasta el motor. Dibuja el recorrido y escribe qué lleva cada uno (potencia, señal, datos).</p>
+
+      <h3>Ejercicio 6. Autonomía teórica y real</h3>
+      <ol>
+        <li>Calcula la autonomía teórica de tu bici con un consumo de 8, 10 y 12 Wh/km.</li>
+        <li>Durante cinco salidas, apunta kilómetros hechos y porcentaje de batería gastado.</li>
+        <li>Calcula tus Wh/km reales: (porcentaje gastado × Wh de la batería) ÷ km.</li>
+        <li>Compara con lo teórico.</li>
+      </ol>
+
+      <h3>Ejercicio 7. Compara niveles</h3>
+      <p>En una misma cuesta corta y segura, sube con Eco y luego con Turbo. Anota cuánto baja la batería y cuánto tardas. ¿Qué nivel es más eficiente?</p>
+
+      <h3>Ejercicio 8. La revisión de dos minutos</h3>
+      <p>Cronometra tu revisión de la parte 9.1. Repítela cada día durante una semana hasta hacerla sin pensar.</p>
+
+      <h3>Ejercicio 9. Mantenimiento de la cadena</h3>
+      <p>Limpia, seca y lubrica la cadena siguiendo la parte 11.3. Anota la fecha y el kilometraje.</p>
+
+      <h3>Ejercicio 10. Clasifica estos casos</h3>
+      <p>¿EPAC, L1e-A, L1e-B o VMP? Justifica.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Caso</th><th>Datos</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Motor 250 W, asistencia hasta 25 km/h, solo si pedaleas</td></tr>
+            <tr><td>B</td><td>Motor 500 W con acelerador, hasta 25 km/h</td></tr>
+            <tr><td>C</td><td>Motor de 3.000 W, asistencia hasta 45 km/h</td></tr>
+            <tr><td>D</td><td>Patinete con sillín, 6 a 25 km/h</td></tr>
+            <tr><td>E</td><td>Motor de 250 W, asistencia hasta 32 km/h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><em>Soluciones:</em> A es EPAC. B es L1e-A (más de 250 W y acelerador). C es L1e-B (speed pedelec). D es VMP. E no es EPAC, porque pasa de 25 km/h: según el reglamento, entraría en otra categoría y necesitaría homologación.</div>
+    </div>
+  </section>
+
+  <!-- TAB 10: 10 PROYECTOS -->
+  <section class="tab-section" data-t="10 Proyectos" data-tab-label="10 Proyectos" id="sec-proyectos">
+    <div class="card">
+      <h2>10 Proyectos Aplicados de Estudio y Taller</h2>
+      <p>Estos diez proyectos estructurados aplican paso a paso los conceptos documentados en las partes 1 a 15 del tutorial para consolidar tu aprendizaje autónomo sin manipular componentes peligrosos:</p>
+
+      <h3>Proyecto 1. Auditoría de Etiqueta y Ficha Técnica EPAC (Partes 1, 4.3 y 7)</h3>
+      <p><strong>Objetivo:</strong> Verificar el cumplimiento legal (EN 15194, 250 W, 25 km/h) y energético (Wh, V, Ah, configuración S/P) de una bicicleta eléctrica real o de catálogo, generando su ficha de conformidad.</p>
+
+      <h3>Proyecto 2. Mapa Físico de los 8 Sistemas sobre Bicicleta Real (Partes 2 y 3)</h3>
+      <p><strong>Objetivo:</strong> Identificar y etiquetar físicamente las piezas de cuadro, dirección, ruedas, frenos y transmisión, diferenciando las refuerzos estructurales propios de una e-bike frente a una bicicleta convencional.</p>
+
+      <h3>Proyecto 3. Trazado del Mazo de Cables y Conectores (Partes 4.10 y 4.12)</h3>
+      <p><strong>Objetivo:</strong> Con la batería extraída, documentar el recorrido de cables de potencia (batería y 3 fases) frente a cables de señal (Hall, cadencia/par, velocidad, freno y bus de display) sin desconectar elementos bajo tensión.</p>
+
+      <h3>Proyecto 4. Bitácora Empírica de Consumo en Wh/km (Parte 5 y Ejercicio 6)</h3>
+      <p><strong>Objetivo:</strong> Registrar 5 recorridos reales anotando kilómetros, porcentaje consumido, nivel de asistencia (Eco, Tour, Sport, Turbo) y presión de neumáticos para calcular el consumo real en Wh/km frente al teórico.</p>
+
+      <h3>Proyecto 5. Comparativa Técnica Buje vs. Motor Central (Parte 4.5)</h3>
+      <p><strong>Objetivo:</strong> Evaluar dos modelos comerciales (uno de buje y otro central) analizando aprovechamiento de marchas, tipo de sensor (cadencia vs. par), reparto de masas, desmontaje de rueda trasera y desgaste de transmisión.</p>
+
+      <h3>Proyecto 6. Protocolo Cronometrado de Inspección Pre-Salida (Parte 9.1)</h3>
+      <p><strong>Objetivo:</strong> Ejecutar y registrar durante 7 salidas consecutivas los 8 puntos de seguridad (cerradura de batería, presión lateral del neumático, tacto de frenos, giro de ruedas, dirección, luces, cadena y chequeo de display) en menos de 2 minutos.</p>
+
+      <h3>Proyecto 7. Estación Segura de Carga y Almacenamiento (Partes 4.4 y 10)</h3>
+      <p><strong>Objetivo:</strong> Acondicionar un punto de carga doméstico ventilado, sobre superficie no inflamable, lejos de vías de escape, con detector de humos, aplicando la secuencia correcta de conexión (batería primero, red después) y el rango 20 %–80 %.</p>
+
+      <h3>Proyecto 8. Plan Anual de Mantenimiento Preventivo (Parte 11)</h3>
+      <p><strong>Objetivo:</strong> Crear una hoja de registro de taller personal con frecuencias semanal, mensual, semestral y anual, controlando elongación de cadena con galga medidora, grosor de pastillas y pares de apriete con llave dinamométrica.</p>
+
+      <h3>Proyecto 9. Árbol de Diagnóstico de Fallos sin Riesgo (Parte 12)</h3>
+      <p><strong>Objetivo:</strong> Aplicar la secuencia lógica de descartes ante síntomas habituales (no enciende, enciende pero no asiste, cortes intermitentes, lectura errónea de velocidad por imán movido) antes de acudir al servicio técnico.</p>
+
+      <h3>Proyecto 10. Matriz de Decisión de Compra Personalizada (Partes 6 y 8)</h3>
+      <p><strong>Objetivo:</strong> Ponderar tus respuestas a las 5 preguntas clave (uso, desnivel, almacenamiento/peso, carga total y servicio técnico cercano) para seleccionar la categoría adecuada (Urbana, Trekking, E-MTB, Plegable, Cargo o Gravel).</p>
+    </div>
+  </section>
+
+  <!-- TAB 11: PROMPTS -->
+  <section class="tab-section" data-t="PROMPTS" data-tab-label="PROMPTS" id="sec-prompts">
+    <div class="card">
+      <h2>PROMPTS Reutilizables de Estudio y Diagnóstico</h2>
+      <p>En el material fuente de este tutorial se incluyen preguntas de evaluación, guías de estudio y consultas técnicas que puedes copiar y emplear directamente con un asistente de IA o en tu cuaderno de estudio. Aquí tienes todos los prompts listos para copiar junto con una breve descripción de dónde se emplean en el tutorial:</p>
+
+      <div class="prompt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Prompt 1 · Verificación Legal EPAC vs. Categorías L y VMP</strong>
+          <button class="btn-copy" data-copy-target="promptTxt1">📋 COPIAR</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><em>Dónde se emplea:</em> Partes 1.3, 7 y 8 (Comprobación normativa en España/UE antes de comprar o circular).</p>
+        <div class="prompt-text" id="promptTxt1">Analiza las siguientes especificaciones de una bicicleta con motor eléctrico: [POTENCIA NOMINAL EN W], [VELOCIDAD MÁXIMA DE ASISTENCIA EN KM/H], [¿TIENE ACELERADOR POR ENCIMA DE 6 KM/H?: SÍ/NO]. Indica si cumple los tres requisitos de la norma UNE-EN 15194 para ser considerada EPAC (bicicleta de pedaleo asistido) en España y la UE, o si entra en categoría L1e-A, L1e-B o VMP, detallando si requiere matrícula, seguro, ITV o permiso.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Prompt 2 · Calculadora de Energía (Wh), Celdas (S/P) y Autonomía</strong>
+          <button class="btn-copy" data-copy-target="promptTxt2">📋 COPIAR</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><em>Dónde se emplea:</em> Partes 4.2, 4.3, 4.4 y 5 (Lectura de etiquetas de batería, tiempos de carga CC/CV y cálculo de Wh/km).</p>
+        <div class="prompt-text" id="promptTxt2">Tengo una batería de bicicleta eléctrica con tensión nominal de [V] voltios, capacidad de [Ah] amperios-hora y configuración [ejemplo: 13S4P], con un cargador de [A] amperios. Calcula: 1) Energía total en Wh (V × Ah). 2) Número total de celdas y tensión aproximada a plena carga (4,2 V por celda en serie). 3) Tiempo aproximado de carga. 4) Autonomía estimada en km para consumos medios de 6 Wh/km, 10 Wh/km y 15 Wh/km.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Prompt 3 · Elección Personalizada de Bicicleta Eléctrica (5 Preguntas)</strong>
+          <button class="btn-copy" data-copy-target="promptTxt3">📋 COPIAR</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><em>Dónde se emplea:</em> Partes 6 y 8 (Cuestionario previo de compra para definir tipo de bici, motor de buje o central y sensor).</p>
+        <div class="prompt-text" id="promptTxt3">Ayúdame a elegir una bicicleta eléctrica EPAC según estas 5 respuestas:
+1. Uso principal: [ciudad / trabajo / montaña / carga / viajes]
+2. Recorrido y desnivel habitual: [km y pendientes]
+3. Lugar de guardado y carga (necesidad de subir escaleras o batería extraíble): [detalles]
+4. Peso total a transportar (ciclista + equipaje/niños): [kg]
+5. Presupuesto y talleres de servicio técnico cercanos: [detalles]
+Recomienda el tipo de bicicleta (urbana, trekking, e-MTB, plegable, cargo o gravel), tipo de motor (buje o central), tipo de sensor (cadencia o par) y capacidad mínima recomendada en Wh.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Prompt 4 · Diagnóstico Seguro de Averías Paso a Paso</strong>
+          <button class="btn-copy" data-copy-target="promptTxt4">📋 COPIAR</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><em>Dónde se emplea:</em> Parte 12 y Pregunta 33 (Lista de comprobación ordenada de lo más simple a lo más técnico sin abrir batería ni motor).</p>
+        <div class="prompt-text" id="promptTxt4">Mi bicicleta eléctrica EPAC presenta este síntoma: [DESCRIBE EL SÍNTOMA O CÓDIGO DE ERROR]. Ordéname una lista de comprobación segura, de lo más simple a lo más técnico (nivel de asistencia, encaje de batería, manetas de freno, alineación del imán del sensor de velocidad, conectores visibles y temperatura), indicándome claramente qué señales exigen detener el uso y acudir a un taller especializado sin abrir la batería ni el motor.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>Prompt 5 · Autoevaluación con las 33 Preguntas del Tutorial</strong>
+          <button class="btn-copy" data-copy-target="promptTxt5">📋 COPIAR</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><em>Dónde se emplea:</em> Parte 16 (Entrenamiento progresivo por niveles 1 Básico, 2 Intermedio y 3 Avanzado).</p>
+        <div class="prompt-text" id="promptTxt5">Actúa como instructor técnico de bicicletas eléctricas EPAC. Hazme una a una preguntas de nivel [1 Básico / 2 Intermedio / 3 Avanzado] sobre los 8 sistemas de la e-bike, batería y BMS, motores BLDC (buje y central), controlador (trapezoidal, senoidal y FOC), sensores y normativa EN 15194. Espera mi respuesta antes de corregir y explicarme la solución paso a paso.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 12: GLOSARIO -->
+  <section class="tab-section" data-t="Glosario" data-tab-label="Glosario" id="sec-glosario">
+    <div class="card">
+      <h2>Parte 14. Glosario</h2>
+      <p>Todos los términos técnicos esenciales del tutorial ordenados alfabéticamente:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Término</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ah (amperio-hora)</strong></td><td>Unidad de capacidad de carga de una batería. Por sí sola no dice cuánta energía hay: hay que multiplicarla por la tensión.</td></tr>
+            <tr><td><strong>BLDC</strong></td><td>Motor de corriente continua sin escobillas (<em>brushless DC</em>). Es el tipo de motor de casi todas las e-bikes.</td></tr>
+            <tr><td><strong>BMS</strong></td><td>Sistema de gestión de la batería. Placa que protege y equilibra las celdas.</td></tr>
+            <tr><td><strong>Buje (hub)</strong></td><td>Pieza central de la rueda. En algunos modelos, contiene el motor.</td></tr>
+            <tr><td><strong>Cadencia</strong></td><td>Número de vueltas de pedal por minuto.</td></tr>
+            <tr><td><strong>CC/CV</strong></td><td>Método de carga: primero corriente constante, luego tensión constante.</td></tr>
+            <tr><td><strong>Celda</strong></td><td>Unidad básica de una batería. Las de e-bike son de ion-litio.</td></tr>
+            <tr><td><strong>Ciclo de carga</strong></td><td>Una carga completa equivalente de la batería.</td></tr>
+            <tr><td><strong>Controlador</strong></td><td>Electrónica que reparte la corriente al motor.</td></tr>
+            <tr><td><strong>Display</strong></td><td>Pantalla del manillar.</td></tr>
+            <tr><td><strong>Direct drive</strong></td><td>Motor de buje sin engranajes.</td></tr>
+            <tr><td><strong>EPAC</strong></td><td>Ciclo de pedaleo asistido eléctricamente. Bicicleta con motor hasta 250 W y asistencia hasta 25 km/h.</td></tr>
+            <tr><td><strong>Estator</strong></td><td>Parte fija del motor, con bobinas.</td></tr>
+            <tr><td><strong>FOC</strong></td><td>Control orientado al campo. Método avanzado y eficiente de controlar el motor.</td></tr>
+            <tr><td><strong>Firmware</strong></td><td>Programa interno de un componente electrónico.</td></tr>
+            <tr><td><strong>Geared hub</strong></td><td>Motor de buje con engranajes reductores.</td></tr>
+            <tr><td><strong>Hall (sensor)</strong></td><td>Sensor que detecta imanes. Se usa en el motor, en el sensor de cadencia y en el de velocidad.</td></tr>
+            <tr><td><strong>IP</strong></td><td>Código que indica la protección contra polvo y agua de un componente.</td></tr>
+            <tr><td><strong>Ion-litio (Li-ion)</strong></td><td>Tecnología de las baterías actuales de e-bike.</td></tr>
+            <tr><td><strong>Latiguillo</strong></td><td>Tubo flexible del freno hidráulico.</td></tr>
+            <tr><td><strong>LVC</strong></td><td>Corte por baja tensión. Protege la batería de una descarga excesiva.</td></tr>
+            <tr><td><strong>MOSFET</strong></td><td>Transistor de potencia que actúa como interruptor en el controlador.</td></tr>
+            <tr><td><strong>Motor central (mid-drive)</strong></td><td>Motor situado en el pedalier.</td></tr>
+            <tr><td><strong>Nm (newton-metro)</strong></td><td>Unidad de par.</td></tr>
+            <tr><td><strong>Nominal</strong></td><td>Valor de referencia de un componente, no el máximo ni el mínimo.</td></tr>
+            <tr><td><strong>Par (torque)</strong></td><td>Fuerza de giro del motor o de tus piernas.</td></tr>
+            <tr><td><strong>PAS</strong></td><td>Sensor de asistencia al pedaleo, normalmente de cadencia.</td></tr>
+            <tr><td><strong>Pedelec</strong></td><td>Bicicleta que ayuda solo mientras pedaleas.</td></tr>
+            <tr><td><strong>Pedalier</strong></td><td>Conjunto del eje y los rodamientos sobre los que giran las bielas.</td></tr>
+            <tr><td><strong>Piñón / cassette</strong></td><td>Ruedas dentadas traseras.</td></tr>
+            <tr><td><strong>Plato</strong></td><td>Rueda dentada delantera, con las bielas.</td></tr>
+            <tr><td><strong>Potencia</strong></td><td>Trabajo por unidad de tiempo, en vatios.</td></tr>
+            <tr><td><strong>PWM</strong></td><td>Modulación por ancho de pulso. Técnica para controlar la corriente con transistores.</td></tr>
+            <tr><td><strong>Regeneración</strong></td><td>Recuperar energía al frenar.</td></tr>
+            <tr><td><strong>Rotor</strong></td><td>Parte giratoria del motor, con imanes.</td></tr>
+            <tr><td><strong>S-pedelec</strong></td><td>Speed pedelec. Pedelec que ayuda hasta 45 km/h y se considera ciclomotor.</td></tr>
+            <tr><td><strong>SOC (estado de carga)</strong></td><td>Porcentaje de energía que queda en la batería.</td></tr>
+            <tr><td><strong>Tensión (V)</strong></td><td>Magnitud eléctrica que mide la «presión» de la corriente.</td></tr>
+            <tr><td><strong>Throttle</strong></td><td>Acelerador.</td></tr>
+            <tr><td><strong>VMP</strong></td><td>Vehículo de movilidad personal (patinete). No es una bicicleta.</td></tr>
+            <tr><td><strong>Wh (vatio-hora)</strong></td><td>Unidad de energía. Se calcula como V × Ah.</td></tr>
+            <tr><td><strong>Walk assist</strong></td><td>Ayuda al empuje a paso de persona.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 13: FUENTES -->
+  <section class="tab-section" data-t="FUENTES" data-tab-label="FUENTES" id="sec-fuentes">
+    <div class="card">
+      <h2>Parte 17. Fuentes</h2>
+      <p>Estas son las fuentes consultadas para preparar el tutorial, con la URL y para qué se han usado. Las páginas web pueden cambiar o desaparecer. Las normas EN de pago se han conocido por sus fichas oficiales y por documentos que las citan, no por su texto completo.</p>
+      
+      <!-- Rendered dynamically from complete 51-source dataset + DGT reference to guarantee 100% fidelity & "Abrir enlace en nueva ventana" button on every URL -->
+      <div id="sourcesContainer"></div>
+
+      <h3>Qué parte del contenido no sale de una fuente concreta</h3>
+      <p>Hay explicaciones que son conocimiento técnico general del sector y no una cita literal: la analogía de la tensión y la corriente, la fórmula de la potencia mecánica, las listas de piezas internas de motor y controlador, la lista de piezas de la bicicleta base, la tabla de averías, los calendarios de mantenimiento y los consejos de manejo. Las cifras de ciclos, de par o de peso de motores son órdenes de magnitud. Comprueba siempre el manual y los datos de tu modelo y de tu fabricante.</p>
+    </div>
+  </section>
+
+  <!-- TAB 14: CRÉDITOS -->
+  <section class="tab-section" data-t="CRÉDITOS" data-tab-label="CRÉDITOS" id="sec-creditos">
+    <div class="card">
+      <h2>Parte 18. Créditos</h2>
+
+      <!-- Shared Animated Hero SVG Instance 2 -->
+      <div class="hero-svg-frame" id="heroSvgCredits"></div>
+      <div class="svg-controls-row">
+        <button class="btn-tool" id="btnToggleAnimCredits">⏸ Pausar / Reanudar animación</button>
+      </div>
+
+      <p style="margin-top:14px; font-size:0.92rem; color:var(--text-muted);">
+        <em>Ilustración técnica vectorial:</em> Esquema animado de una bicicleta eléctrica EPAC (EN 15194) que representa el flujo energético desde la batería de ion-litio con BMS hacia el controlador trifásico, los sensores de par/cadencia/velocidad y el motor BLDC.
+      </p>
+
+      <div class="author-highlight">Rubén Sbarsky</div>
+      <div class="author-subtitle">Autor del tutorial</div>
+
+      <p><strong>BICICLETAS ELÉCTRICAS by Rubén Sbarsky</strong> — Tutorial paso a paso para aprender de forma autónoma.</p>
+      <p>Pensado para estudiar de forma autónoma y como material de apoyo para un curso. Puedes recorrerlo en orden o saltar a la parte que necesites: el índice del principio te lleva a cada una.</p>
+
+      <div class="callout">
+        <p style="margin-bottom:4px;"><strong>Versión del archivo:</strong> V001 (Versión 1.0)</p>
+        <p style="margin-bottom:0;"><strong>Fecha y hora de creación:</strong> 08/12/2026 — 06:39:05</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================================================
+     DRAGGABLE FLOATING BUTTONS ("INICIO" AND "ARRIBA")
+     ======================================================================== -->
+<button id="btnFloatHome" class="floating-drag-btn" aria-label="Ir a Inicio (arrastrable)">🏠 INICIO</button>
+<button id="btnFloatTop" class="floating-drag-btn" aria-label="Volver arriba de esta pestaña (arrastrable)">⬆️ ARRIBA</button>
+
+<script>
+/* ==========================================================================
+   CLEAN CODE ARCHITECTURE — MODULAR JAVASCRIPT CONTROLLER
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "ebike_tutorial_v001_state";
+
+  /* ------------------------------------------------------------------------
+     1. COMPLETE 51 SOURCES DATA (100% EXACT URLS & DESCRIPTIONS)
+     ------------------------------------------------------------------------ */
+  const SOURCES_DATA = [
+    {
+      category: "Normativa y reglamentos",
+      items: [
+        { num: 1, desc: "BSI Knowledge. Cycles. Electrically power assisted cycles (EPAC) Bicycles (ficha de la norma EN 15194). Definición de EPAC: 0,25 kW, corte a 25 km/h o antes si se deja de pedalear.", url: "https://knowledge.bsigroup.com/products/cycles-electrically-power-assisted-cycles-epac-bicycles/standard" },
+        { num: 2, desc: "AFNOR. NF EN 15194+A1. Cycles à assistance électrique, bicyclettes EPAC (ficha). Mismos límites de potencia y velocidad.", url: "https://www.boutique.afnor.org/fr-fr/norme/nf-en-15194-a1/cycles-cycles-a-assistance-electrique-bicyclettes-vae/fa206501/351229" },
+        { num: 3, desc: "Boletín Oficial de las Illes Balears, 2021, n.º 64. Definición de bicicleta de pedaleo asistido, diferencia con ciclos de motor y L1e-B, referencia a UNE-EN 15194:2018.", url: "https://intranet.caib.es/eboibfront/pdf/es/2021/64/1088670" },
+        { num: 4, desc: "Unión Europea, vía BOE (Diario Oficial de la UE, 2023). Decisión sobre la norma armonizada EN 15194:2017: limitaciones de presunción de conformidad y referencias a EN 62133 y EN 50604-1.", url: "https://boe.es/doue/2023/007/L00027-00029.pdf" },
+        { num: 5, desc: "Ayuntamiento de A Coruña. Presentación sobre VMP y EPAC (condiciones técnicas, EPAC fuera del Reglamento 168/2013, marcado CE y UNE-EN 15194).", url: "https://dacoruna.gal/index.php/download_file/view/50892" },
+        { num: 6, desc: "Euskadi.eus, Boletín Oficial del País Vasco, 2024. Texto con los requisitos UNE-EN 15194:2009 (250 W, corte a 25 km/h y al dejar de pedalear) para ayudas.", url: "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2024/06/2402678a.epub" },
+        { num: 7, desc: "En-standard.eu / AENOR. UNE EN 50604-1:2016. Baterías de litio para aplicaciones de vehículo eléctrico ligero. Parte 1: requisitos generales de seguridad y métodos de ensayo (ficha).", url: "https://www.en-standard.eu/une-en-50604-1-2016-secondary-lithium-batteries-for-light-ev-electric-vehicle-applications-part-1-general-safety-requirements-and-test-methods-endorsed-by-aenor-in-december-of-2016" },
+        { num: 8, desc: "DIN Media. BS EN 50604-1+A1 (ficha de la norma en su versión con modificación).", url: "https://din.de/en/wdc-beuth:din21:262391640" }
+      ]
+    },
+    {
+      category: "Normativa de circulación en España (divulgación y entidades del sector)",
+      items: [
+        { num: 9, desc: "RACE. Matricular bicicleta eléctrica (categorías EPAC, L1e-A y L1e-B, matrícula y seguro).", url: "https://www.race.es/matricular-bicicleta-electrica" },
+        { num: 10, desc: "Motor.es. Bicicletas eléctricas en España: qué es legal, cuándo llevar casco y qué multas evitar en 2026.", url: "https://www.motor.es/movilidad/normativa-bicicletas-electricas-espana-casco-seguro-multas-2026114924.html" },
+        { num: 11, desc: "WWWhatsnew. Bicicleta eléctrica en España: qué la separa de un ciclomotor y qué te exige la DGT (19 de noviembre de 2026).", url: "https://wwwhatsnew.com/2026/11/19/bicicleta-electrica-epac-ley-espana-dgt-seguro-casco/" },
+        { num: 12, desc: "Diariomotor. Normativa de bicicletas eléctricas.", url: "https://www.diariomotor.com/electricos/movilidad/normativa-bicicletas-electricas/" },
+        { num: 13, desc: "OKDiario Motor. Las únicas bicicletas que tienen prohibido usar el carril bici en España (speed e-bikes, VMP, EPAC).", url: "https://okdiario.com/motor/parece-surrealista-pero-estas-son-unicas-bicicletas-que-tienen-prohibido-usar-carril-bici-espana-16546314" },
+        { num: 14, desc: "C&A. Bicis eléctricas y de carga (resumen de requisitos de casco y circulación).", url: "https://www.c-and-a.com/es/es/shop/bicicletas-electricas-y-de-carga" },
+        { num: 15, desc: "Fundación MAPFRE / CESVIMAP. El perito frente a la bicicleta eléctrica (EPAC como ayuda al pedaleo y componentes).", url: "https://documentacion.fundacionmapfre.org/documentacion/en/media/group/1088651.do" },
+        { num: 16, desc: "Federación Española de Municipios y Provincias, presentación en la DGT (recomendaciones sobre bicicleta con pedaleo asistido y silencio de los vehículos eléctricos para personas con discapacidad visual).", url: "https://revista.dgt.es/images/Ponencia-FEMP-Miguel-Angel-Bonet-Granizo.pdf" },
+        { num: "DGT", desc: "Dirección General de Tráfico — Portal oficial para comprobar normas vigentes.", url: "https://www.dgt.es" }
+      ]
+    },
+    {
+      category: "Motores, sensores y controladores",
+      items: [
+        { num: 17, desc: "The Next Web (SHIFT Basics). Hub motor vs mid-drive. Diferencias de motores y sensores.", url: "https://thenextweb.com/news/hub-vs-mid-drive-motors-on-ebikes" },
+        { num: 18, desc: "road.cc. Hub motor or mid-motor, what's the difference?", url: "https://road.cc/content/feature/hub-motor-or-mid-motor-whats-difference-305723" },
+        { num: 19, desc: "road.cc. Sobre el par de los motores y por qué no es comparable entre buje y central.", url: "https://road.cc/?p=1149647" },
+        { num: 20, desc: "Electrek. Torque sensors vs. cadence sensors for electric bikes.", url: "https://electrek.co/2023/10/16/torque-sensors-vs-cadence-sensors-for-electric-bikes/?extended-comments=1" },
+        { num: 21, desc: "ASME. The E-Bike Revolution is Altering the Bicycle Market (tipos de motor, papel del controlador y de los sensores).", url: "https://www.asme.org/topics-resources/content/the-e-bike-revolution-is-altering-the-bicycle-market" },
+        { num: 22, desc: "DigiKey / Microchip. E-bike Tech Q&A: What is the scheme architecture of an E-Bike? (MCU, driver, MOSFET, sensores de corriente y posición, FOC).", url: "https://forum.digikey.com/t/microchip-e-bike-tech-q-a-what-is-the-scheme-architecture-of-an-e-bike/59881" },
+        { num: 23, desc: "DigiKey Maker.io. Another Ambassador Moment: BLDC Motor Control (controlador BLDC, sensores Hall, FOC).", url: "https://www.digikey.com/en/maker/projects/another-ambassador-moment-bldc-motor-control/84ab0fb1d5c14267968cc22ad659c494" },
+        { num: 24, desc: "ebikes.ca. Phaserunner Controller User Manual (controlador FOC, cables de fase y de Hall).", url: "https://ebikes.ca/documents/PhaserunnerDraft.pdf" },
+        { num: 25, desc: "ebikes.ca. Grinfineon Controllers (modo senoidal y trapezoidal, sensores Hall y modo sin sensores).", url: "https://ebikes.ca/product-info/retired/grinfineon.html" }
+      ]
+    },
+    {
+      category: "Baterías y carga",
+      items: [
+        { num: 26, desc: "EM3EV. How Do eBike Batteries Work? Voltage, Cells, Wh & BMS Explained (serie y paralelo, tabla 10S/13S/14S/20S).", url: "https://em3ev.com/?p=37978" },
+        { num: 27, desc: "Grepow. How does an e-bike battery management system work? (celdas 18650, ejemplo 13S5P, función del BMS).", url: "https://www.grepow.com/blog/how-does-an-e-bike-battery-management-system-work.html" },
+        { num: 28, desc: "Electric Bike Report. E-Bike Batteries: Volts, Amps, & Watt Hours Explained.", url: "https://electricbikereport.com/volts-amps-and-watt-hours-battery-numbers-explained/" },
+        { num: 29, desc: "Electric Bike Report. Electric bike battery basics: what are these volts, amp hours? (Wh como medida comparable).", url: "https://electricbikereport.com/electric-bike-battery-basics-what-are-these-volts-amp-hours/" },
+        { num: 30, desc: "BIKE Magazin. Battery knowledge to brag about: 14 facts and 5 myths about the e-bike battery (Wh, envejecimiento, almacenamiento).", url: "https://www.bike-magazin.de/en/components/battery-or-chargers/battery-knowledge-to-brag-about-14-facts-and-5-myths-about-the-e-bike-battery/" },
+        { num: 31, desc: "ebikes.ca. Batteries (series de celdas y paquetes de 36 V y 48 V).", url: "https://ebikes.ca/learn/batteries.html" },
+        { num: 32, desc: "Texas Instruments. Power to the Pedal: Achieving Longer-lasting 13S, 48-V Lithium-ion Battery Packs for E-bikes and E-scooters.", url: "https://ti.com/lit/pdf/sszt520" },
+        { num: 33, desc: "Fiido. E-bike battery: everything to know (ciclos, rango de carga del 20 % al 80 %, almacenamiento). Fuente de fabricante, a contrastar con el manual de tu batería.", url: "https://fiido.com/blogs/news/e-bike-battery-everything-to-know" }
+      ]
+    },
+    {
+      category: "Sistemas de fabricantes y manuales",
+      items: [
+        { num: 34, desc: "Bosch eBike Systems. Sistema Bosch eBike 2 (unidad de accionamiento, display, unidad de mando y batería).", url: "https://www.bosch-ebike.com/es/productos/sistema-bosch-ebike-2" },
+        { num: 35, desc: "Bosch eBike Systems. Product brochure MY24 (componentes del sistema, ABS, eShift, baterías y cargadores).", url: "https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/Broschueren/MY2024/Bosch-eBike-Product-brochureMY24-ES.pdf" },
+        { num: 36, desc: "Bosch eBike Systems. eBike Guide MY2023 (carga, recomendaciones de uso, cadencia y autonomía).", url: "https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/Broschueren/MY2023/Bosch-eBike-Guide-MY2023-ES.pdf" },
+        { num: 37, desc: "KTM / Bosch. Manual de instrucciones del sistema Bosch BES3 2022 (nombres de componentes: Drive Unit, Power Pack, ordenador de a bordo).", url: "https://www.ktm-bikes.at/fileadmin/user_upload/Documents/2022_Bosch_BES3/043_ORIGINAL_BETRIEBSANLEITUNG_BOSCH_BES3_2022_ES_web.pdf" },
+        { num: 38, desc: "Shimano. Manual del distribuidor, series EP801 y EP600 (nombres de piezas, sensor de velocidad).", url: "https://si.shimano.com/es/pdfs/dm/DUE001/DM-DUE001-02-SPA.pdf" },
+        { num: 39, desc: "Shimano STEPS. Manual del usuario, serie E5100/E5000 (función antimanipulación, E-TUBE PROJECT). Copia alojada fuera de Shimano; los manuales oficiales están en https://si.shimano.com.", url: "https://carrarobisiklet.com/shimano_steps_e5100-e5000_um-79h0b-001_spa.pdf" },
+        { num: "39b", desc: "Shimano Manuales Oficiales (Portal SI).", url: "https://si.shimano.com" },
+        { num: 40, desc: "Shimano. Manual del usuario del ciclocomputador, sistema de alimentación eléctrica total (E-TUBE PROJECT, firmware, cuidado).", url: "https://si.shimano.com/es/pdfs/um/7HU0C/UM-7HU0C.pdf" },
+        { num: 41, desc: "Shimano. Manual del usuario, baterías (transporte de baterías por usuarios particulares).", url: "https://si.shimano.com/es/pdfs/um/70F5A/UM-70F5A.pdf" },
+        { num: 42, desc: "Cannondale. Manual del propietario, bicicletas E-Series (uso previsto EPAC, 250 W, 25 km/h, componentes del sistema).", url: "https://www.cannondale.com/-/media/files/manual-uploads/manuals/133082%20CONTROE%20OMS%200415_ES_Screen.pdf" }
+      ]
+    },
+    {
+      category: "Mecánica de la bicicleta y mantenimiento",
+      items: [
+        { num: 43, desc: "Sheldon Brown. Bicycle Glossary.", url: "https://www.sheldonbrown.com/glossary.html" },
+        { num: 44, desc: "Park Tool. Repair Help.", url: "https://www.parktool.com/blog/repair-help" },
+        { num: 45, desc: "Park Tool. Intermediate tool list (herramientas para mantenimiento).", url: "https://www.parktool.com/blog/repair-help/intermediate_tool_list" },
+        { num: 46, desc: "BikeRadar. Bike components explained: a jargon buster.", url: "https://www.bikeradar.com/bikeradar-news-feed/bike-components" },
+        { num: 47, desc: "BikeTips. Parts of a bicycle explained.", url: "https://biketips.com/parts-of-a-bicycle-explained/" },
+        { num: 48, desc: "Schwinn. Anatomy of a bike.", url: "https://schwinnbikes.com/pages/anatomy-of-a-bike" }
+      ]
+    },
+    {
+      category: "Seguridad",
+      items: [
+        { num: 49, desc: "Tern Bicycles. What You Need to Know About E-bike Battery Safety (UL 2849 y seguridad de baterías).", url: "https://www.ternbicycles.com/ar/explore/what-you-need-know-about-e-bike-battery-safety" },
+        { num: 50, desc: "Comunidad de Madrid. Baterías seguras (riesgo de incendio y consejos).", url: "https://www.comunidad.madrid/node/75380" },
+        { num: 51, desc: "NFPA, vía Montgomery County Fire and Rescue. Seguridad en bicicletas eléctricas y scooters eléctricos (carga y almacenamiento).", url: "https://www.montgomerycountymd.gov/mcfrs-info/Resources/Files/TipSheets/E-Bike%2C%20E-Scooter%20Safety_Spanish.pdf" }
+      ]
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+     2. STATE PERSISTENCE (Safe localStorage Wrapper)
+     ------------------------------------------------------------------------ */
+  function loadAppState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { tabIndex: 0, fontSize: 16, theme: "dark", checks: {} };
+    } catch (err) {
+      return { tabIndex: 0, fontSize: 16, theme: "dark", checks: {} };
+    }
+  }
+
+  function saveAppState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Storage blocked in sandboxed iframe; ignore gracefully
+    }
+  }
+
+  const appState = loadAppState();
+
+  function showToast(message) {
+    const toast = document.getElementById("toastMsg");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.display = "none";
+    }, 3200);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. SINGLE-TEMPLATE SHARED ANIMATED SVG ENGINE (HOME & CREDITS)
+     ------------------------------------------------------------------------ */
+  let masterSvgMarkup = "";
+
+  function extractMasterSvgTemplate() {
+    const tpl = document.getElementById("masterHeroSvgTemplate");
+    if (!tpl) return;
+    masterSvgMarkup = tpl.innerHTML.trim();
+    tpl.remove();
+  }
+
+  function buildUniqueSvgInstance(suffix) {
+    if (!masterSvgMarkup) return "";
+    const idsToScope = ["bgGrad", "frameGrad", "battGrad", "motorGlow", "neonBlur"];
+    let scoped = masterSvgMarkup;
+    idsToScope.forEach((id) => {
+      const idAttr = new RegExp(`id="${id}"`, "g");
+      const urlRef = new RegExp(`url\\(#${id}\\)`, "g");
+      scoped = scoped.replace(idAttr, `id="${id}_${suffix}"`);
+      scoped = scoped.replace(urlRef, `url(#${id}_${suffix})`);
+    });
+    return scoped;
+  }
+
+  function mountSvgContainer(containerId, suffix) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    try {
+      container.innerHTML = buildUniqueSvgInstance(suffix);
+      if (!container.querySelector("svg")) {
+        throw new Error("SVG mount empty");
+      }
+    } catch (e) {
+      const fallbackSvg = encodeURIComponent(buildUniqueSvgInstance(suffix));
+      container.innerHTML = `<img src="data:image/svg+xml;utf8,${fallbackSvg}" alt="Ilustración bicicleta eléctrica EPAC" style="width:100%;display:block;">`;
+    }
+  }
+
+  function ensureSvgsHealthy() {
+    const homeBox = document.getElementById("heroSvgHome");
+    const credBox = document.getElementById("heroSvgCredits");
+    if (homeBox && !homeBox.querySelector("svg, img")) {
+      mountSvgContainer("heroSvgHome", "home");
+    }
+    if (credBox && !credBox.querySelector("svg, img")) {
+      mountSvgContainer("heroSvgCredits", "credits");
+    }
+  }
+
+  function toggleSvgAnimation(containerId) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.classList.toggle("svg-paused");
+    const paused = box.classList.contains("svg-paused");
+    showToast(paused ? "Animación pausada" : "Animación reanudada");
+  }
+
+  /* ------------------------------------------------------------------------
+     4. SPA TABS, INDEX DRAWER (#dr), AND BOTTOM PREV/NEXT NAVIGATION
+     ------------------------------------------------------------------------ */
+  const sections = Array.from(document.querySelectorAll(".tab-section"));
+  const tabsBar = document.getElementById("tabsBar");
+  const drawer = document.getElementById("dr");
+  const menuBtn = document.getElementById("mb");
+  let currentTabIndex = 0;
+
+  function toggleDrawer(forceState) {
+    const isOpen = typeof forceState === "boolean"
+      ? forceState
+      : !drawer.classList.contains("o");
+    drawer.classList.toggle("o", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function go(index, skipScroll) {
+    if (index < 0 || index >= sections.length) return;
+    currentTabIndex = index;
+    appState.tabIndex = index;
+    saveAppState(appState);
+
+    sections.forEach((sec, idx) => {
+      sec.classList.toggle("active", idx === index);
+    });
+
+    Array.from(tabsBar.children).forEach((chip, idx) => {
+      chip.classList.toggle("active", idx === index);
+      chip.setAttribute("aria-selected", String(idx === index));
+      if (idx === index) {
+        chip.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    });
+
+    Array.from(drawer.children).forEach((link, idx) => {
+      link.classList.toggle("on", idx === index);
+    });
+
+    if (index === 0) mountSvgContainer("heroSvgHome", "home");
+    if (index === sections.length - 1) mountSvgContainer("heroSvgCredits", "credits");
+
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    updateReadingProgress();
+  }
+
+  function buildNavigationAndFooters() {
+    sections.forEach((sec, idx) => {
+      const label = sec.dataset.tabLabel || sec.dataset.t || sec.querySelector("h2").textContent;
+      const drawerTitle = sec.dataset.t || sec.querySelector("h2").textContent;
+
+      // Top Navigation Chip
+      const chip = document.createElement("button");
+      chip.className = "chip";
+      chip.setAttribute("role", "tab");
+      chip.textContent = label;
+      chip.onclick = () => go(idx);
+      tabsBar.appendChild(chip);
+
+      // Slide-out Index Drawer Entry
+      const drawerLink = document.createElement("a");
+      drawerLink.href = `#${sec.id}`;
+      drawerLink.textContent = (idx ? `${idx}. ` : "") + drawerTitle;
+      drawerLink.onclick = (e) => {
+        e.preventDefault();
+        go(idx);
+        toggleDrawer(false);
+      };
+      drawer.appendChild(drawerLink);
+
+      // Fixed Bottom Previous / Next Buttons inside each tab
+      const footerNav = document.createElement("div");
+      footerNav.className = "tab-footer-nav";
+
+      if (idx > 0) {
+        const prevTitle = sections[idx - 1].dataset.tabLabel || sections[idx - 1].dataset.t;
+        const btnPrev = document.createElement("button");
+        btnPrev.className = "btn-nav-step";
+        btnPrev.textContent = `← ${prevTitle}`;
+        btnPrev.onclick = () => go(idx - 1);
+        footerNav.appendChild(btnPrev);
+      } else {
+        footerNav.appendChild(document.createElement("span"));
+      }
+
+      if (idx < sections.length - 1) {
+        const nextTitle = sections[idx + 1].dataset.tabLabel || sections[idx + 1].dataset.t;
+        const btnNext = document.createElement("button");
+        btnNext.className = "btn-nav-step";
+        btnNext.textContent = `${nextTitle} →`;
+        btnNext.onclick = () => go(idx + 1);
+        footerNav.appendChild(btnNext);
+      }
+
+      sec.appendChild(footerNav);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. RENDER 51 SOURCES WITH "Abrir enlace en nueva ventana" BUTTONS
+     ------------------------------------------------------------------------ */
+  function renderSourcesList() {
+    const container = document.getElementById("sourcesContainer");
+    if (!container) return;
+
+    SOURCES_DATA.forEach((group) => {
+      const heading = document.createElement("h3");
+      heading.textContent = group.category;
+      container.appendChild(heading);
+
+      group.items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "source-item";
+
+        const descP = document.createElement("p");
+        descP.style.marginBottom = "4px";
+        descP.innerHTML = `<strong>${item.num}.</strong> ${item.desc}`;
+
+        const urlSpan = document.createElement("span");
+        urlSpan.className = "source-url-text";
+        urlSpan.textContent = item.url;
+
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "source-actions";
+
+        const openLink = document.createElement("a");
+        openLink.className = "btn-ext-link";
+        openLink.href = item.url;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = "Abrir enlace en nueva ventana";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn-copy";
+        copyBtn.textContent = "📋 COPIAR URL";
+        copyBtn.onclick = () => copyPlainText(item.url);
+
+        actionsDiv.appendChild(openLink);
+        actionsDiv.appendChild(copyBtn);
+
+        card.appendChild(descP);
+        card.appendChild(urlSpan);
+        card.appendChild(actionsDiv);
+        container.appendChild(card);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. CLIPBOARD COPY HELPER (Safe for iFrames via execCommand fallback)
+     ------------------------------------------------------------------------ */
+  function copyPlainText(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      const ok = document.execCommand("copy");
+      if (ok) {
+        showToast("✓ Contenido copiado al portapapeles");
+      } else {
+        throw new Error("Copy failed");
+      }
+    } catch (err) {
+      showToast("Selecciona el texto manualmente y pulsa Ctrl+C / Copiar");
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  function wireCopyButtons() {
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetEl = document.getElementById(btn.dataset.copyTarget);
+        if (targetEl) {
+          copyPlainText(targetEl.textContent);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. 33 Q&A EXPAND / COLLAPSE ALL CONTROLS (Default: Collapsed)
+     ------------------------------------------------------------------------ */
+  function setAllQaOpen(isOpen) {
+    document.querySelectorAll("#sec-qa details.qa-item").forEach((det) => {
+      det.open = isOpen;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. CHECKLIST PERSISTENCE
+     ------------------------------------------------------------------------ */
+  function initChecklists() {
+    document.querySelectorAll("input[type='checkbox'][data-chk]").forEach((box) => {
+      const key = box.dataset.chk;
+      box.checked = Boolean(appState.checks && appState.checks[key]);
+      box.addEventListener("change", () => {
+        if (!appState.checks) appState.checks = {};
+        appState.checks[key] = box.checked;
+        saveAppState(appState);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. INTERNAL SEARCH ENGINE ACROSS ALL TABS
+     ------------------------------------------------------------------------ */
+  function executeSearch(query) {
+    const box = document.getElementById("searchResultsBox");
+    const trimmed = query.trim().toLowerCase();
+    if (trimmed.length < 2) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+
+    const hits = [];
+    sections.forEach((sec, idx) => {
+      const title = sec.dataset.t || sec.dataset.tabLabel;
+      const text = sec.textContent.replace(/\s+/g, " ");
+      const pos = text.toLowerCase().indexOf(trimmed);
+      if (pos !== -1) {
+        const start = Math.max(0, pos - 45);
+        const end = Math.min(text.length, pos + trimmed.length + 75);
+        const snippet = (start > 0 ? "..." : "") + text.slice(start, end) + (end < text.length ? "..." : "");
+        hits.push({ idx, title, snippet });
+      }
+    });
+
+    box.innerHTML = `<strong>Resultados encontrados (${hits.length}):</strong>`;
+    if (hits.length === 0) {
+      const empty = document.createElement("p");
+      empty.style.marginTop = "8px";
+      empty.textContent = "No se encontraron coincidencias para esa búsqueda.";
+      box.appendChild(empty);
+    } else {
+      hits.forEach((hit) => {
+        const row = document.createElement("div");
+        row.className = "search-hit";
+        row.innerHTML = `<div style="color:var(--accent);font-weight:700;">Pestaña: ${hit.title}</div><div style="font-size:0.85rem;">${hit.snippet}</div>`;
+        row.onclick = () => {
+          go(hit.idx);
+          box.style.display = "none";
+        };
+        box.appendChild(row);
+      });
+    }
+    box.style.display = "block";
+  }
+
+  /* ------------------------------------------------------------------------
+     10. DRAGGABLE FLOATING BUTTONS ("INICIO" & "ARRIBA")
+     ------------------------------------------------------------------------ */
+  function makeDraggableFloatingButton(btn, onClickAction) {
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0;
+    let startY = 0;
+    let origLeft = 0;
+    let origTop = 0;
+
+    function onPointerDown(clientX, clientY) {
+      isDragging = true;
+      hasMoved = false;
+      const rect = btn.getBoundingClientRect();
+      startX = clientX;
+      startY = clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      btn.style.bottom = "auto";
+      btn.style.right = "auto";
+      btn.style.left = `${origLeft}px`;
+      btn.style.top = `${origTop}px`;
+    }
+
+    function onPointerMove(clientX, clientY) {
+      if (!isDragging) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        hasMoved = true;
+      }
+      const maxLeft = window.innerWidth - btn.offsetWidth - 6;
+      const maxTop = window.innerHeight - btn.offsetHeight - 6;
+      const nextLeft = Math.max(6, Math.min(maxLeft, origLeft + dx));
+      const nextTop = Math.max(64, Math.min(maxTop, origTop + dy));
+      btn.style.left = `${nextLeft}px`;
+      btn.style.top = `${nextTop}px`;
+    }
+
+    function onPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!hasMoved) {
+        onClickAction();
+      }
+    }
+
+    btn.addEventListener("mousedown", (e) => {
+      onPointerDown(e.clientX, e.clientY);
+    });
+    window.addEventListener("mousemove", (e) => {
+      onPointerMove(e.clientX, e.clientY);
+    });
+    window.addEventListener("mouseup", onPointerUp);
+
+    btn.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (isDragging && e.touches.length === 1) {
+        onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    window.addEventListener("touchend", onPointerUp);
+  }
+
+  /* ------------------------------------------------------------------------
+     11. FONT SIZE, THEME, PRINT & READING PROGRESS
+     ------------------------------------------------------------------------ */
+  function applyFontSize(size) {
+    const clamped = Math.max(13, Math.min(22, size));
+    document.documentElement.style.setProperty("--font-size-base", `${clamped}px`);
+    appState.fontSize = clamped;
+    saveAppState(appState);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    appState.theme = theme;
+    saveAppState(appState);
+  }
+
+  function updateReadingProgress() {
+    const bar = document.getElementById("readingProgress");
+    if (!bar) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 100;
+    bar.style.width = `${pct}%`;
+  }
+
+  function handleSafePrint() {
+    try {
+      mountSvgContainer("heroSvgHome", "home");
+      mountSvgContainer("heroSvgCredits", "credits");
+      const closedDetails = [];
+      document.querySelectorAll("details").forEach((det) => {
+        if (!det.open) {
+          closedDetails.push(det);
+          det.open = true;
+        }
+      });
+
+      window.print();
+
+      setTimeout(() => {
+        closedDetails.forEach((det) => { det.open = false; });
+      }, 600);
+    } catch (err) {
+      showToast("Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     12. INITIALIZATION ON DOMContentLoaded
+     ------------------------------------------------------------------------ */
+  window.addEventListener("DOMContentLoaded", () => {
+    extractMasterSvgTemplate();
+    buildNavigationAndFooters();
+    renderSourcesList();
+    wireCopyButtons();
+    initChecklists();
+
+    // Default Q&A state: collapsed ("- Plegar todas las respuestas")
+    setAllQaOpen(false);
+
+    // Apply saved preferences
+    applyFontSize(appState.fontSize || 16);
+    applyTheme(appState.theme || "dark");
+
+    // Mount both SVGs initially so print or direct access never finds empty containers
+    mountSvgContainer("heroSvgHome", "home");
+    mountSvgContainer("heroSvgCredits", "credits");
+
+    // Restore active tab or default to 0 (INICIO)
+    const startTab = typeof appState.tabIndex === "number" && appState.tabIndex < sections.length
+      ? appState.tabIndex
+      : 0;
+    go(startTab, true);
+
+    // Drawer events
+    menuBtn.addEventListener("click", () => toggleDrawer());
+    const homeIdxBtn = document.getElementById("ix");
+    if (homeIdxBtn) homeIdxBtn.addEventListener("click", () => toggleDrawer(true));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleDrawer(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#dr, #mb, #ix")) {
+        toggleDrawer(false);
+      }
+    });
+
+    // Q&A Expand/Collapse buttons
+    document.getElementById("btnExpandAllQa").addEventListener("click", () => setAllQaOpen(true));
+    document.getElementById("btnCollapseAllQa").addEventListener("click", () => setAllQaOpen(false));
+
+    // SVG animation toggles
+    document.getElementById("btnToggleAnimHome").addEventListener("click", () => toggleSvgAnimation("heroSvgHome"));
+    document.getElementById("btnToggleAnimCredits").addEventListener("click", () => toggleSvgAnimation("heroSvgCredits"));
+
+    // Toolbar controls
+    document.getElementById("btnFontDown").addEventListener("click", () => applyFontSize((appState.fontSize || 16) - 1));
+    document.getElementById("btnFontUp").addEventListener("click", () => applyFontSize((appState.fontSize || 16) + 1));
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      applyTheme(appState.theme === "dark" ? "light" : "dark");
+    });
+    document.getElementById("btnPrintPdf").addEventListener("click", handleSafePrint);
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", (e) => executeSearch(e.target.value));
+    document.getElementById("btnClearSearch").addEventListener("click", () => {
+      searchInput.value = "";
+      executeSearch("");
+    });
+
+    // Draggable Floating Buttons: INICIO and ARRIBA
+    makeDraggableFloatingButton(document.getElementById("btnFloatHome"), () => go(0));
+    makeDraggableFloatingButton(document.getElementById("btnFloatTop"), () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Scroll progress & periodic SVG self-heal check
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    setInterval(ensureSvgsHealthy, 2500);
+  });
+})();
+</script>
+</body>
+</html>
