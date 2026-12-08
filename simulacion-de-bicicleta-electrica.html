@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Simulación de Bicicleta Eléctrica by Rubén Sbarsky</title>
+<style>
+:root{--bg:#07090f;--cd:#0e1320;--ln:#1f2842;--tx:#e8ecf6;--mu:#8893b0;--ac:#35e0a1;--bl:#4aa8ff;--wa:#ffb340;--bd:#ff5d6c;--pw:#ff8a4c;--vi:#b48cff}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#16264a 0,transparent 60%),var(--bg);color:var(--tx);min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ln)}
+h1{font-size:clamp(17px,3.4vw,25px);letter-spacing:-.02em}h1 span{color:var(--ac)}
+header p{color:var(--mu);font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--tx);background:#141b2e;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#34426b}button.on{background:linear-gradient(135deg,#1c6b52,#17435f);border-color:var(--ac)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.card{background:linear-gradient(180deg,#111830,var(--cd));border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--mu);margin-bottom:8px}
+h2{font-size:17px;margin-bottom:4px}
+svg{width:100%;height:auto;display:block}
+.nt{font:600 11px system-ui;fill:#e8ecf6}.nv{font:9.5px ui-monospace,Menlo,monospace;fill:#8893b0}
+.nd{cursor:pointer}.nd rect{fill:#0d1430;stroke:#2a3558}.nd:hover rect{stroke:#4a5c94}.nd.sel rect{stroke:#35e0a1;stroke-width:1.8}
+.st{fill:#4a5578}.st.act{fill:#35e0a1}.st.warn{fill:#ffb340}.st.bad{fill:#ff5d6c}
+.w{fill:none;stroke-linecap:round}.pw{stroke:var(--pw);stroke-width:3;stroke-dasharray:8 6}.ph{stroke:var(--ac);stroke-width:4;stroke-dasharray:10 5}.sg{stroke:var(--bl);stroke-width:1.6;stroke-dasharray:3 6}.dt{stroke:var(--vi);stroke-width:1.6;stroke-dasharray:2 5}
+.bn{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px 12px;border-radius:10px;background:#0b1226;border:1px solid var(--ln);font-size:13px}
+.bn i{width:9px;height:9px;border-radius:50%;background:var(--ac);flex:none}.bn.w i{background:var(--wa)}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mu);margin-top:8px}.lg b{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.tele{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tl{background:linear-gradient(180deg,#121a33,#0d1324);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}
+.tl small{display:block;color:var(--mu);font-size:10px}.tl b{font:600 19px ui-monospace,Menlo,monospace}.tl i{font-style:normal;color:var(--mu);font-size:10px;margin-left:3px}
+#insp p{color:#b9c2dc;margin:4px 0 10px}.lv{font:12px ui-monospace,Menlo,monospace;color:var(--ac);background:#0a1020;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:38px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;align-items:end}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:5px}label b{color:var(--tx);float:right}
+.sg{display:flex;gap:4px;flex-wrap:wrap}.sg button{padding:7px 9px;font-size:13px}
+input[type=range]{width:100%;accent-color:#35e0a1}
+#brk.on{background:#5a1c27;border-color:var(--bd)}
+canvas{width:100%;height:170px;display:block;background:#0a1020;border:1px solid var(--ln);border-radius:12px}
+.cells{display:flex;gap:5px;align-items:flex-end;height:110px}.cl{flex:1;text-align:center;font-size:9px;color:var(--mu)}
+.cl u{display:block;height:84px;background:#0a1020;border:1px solid var(--ln);border-radius:5px;position:relative;overflow:hidden;text-decoration:none}
+.cl i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#1c8f6b,#35e0a1)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.chips span{font-size:11px;padding:3px 8px;border-radius:99px;background:#0f2a24;border:1px solid #1c6b52;color:var(--ac)}.chips span.x{background:#2a0f16;border-color:#7a2433;color:var(--bd)}.chips span.m{background:#2a2410;border-color:#7a6224;color:var(--wa)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.cmp .card{margin:0}.cmp p{color:#b9c2dc;font-size:13px}
+.cr{text-align:center;padding:40px 16px}.cr h2{font-size:clamp(16px,3.2vw,26px);line-height:1.5;letter-spacing:.02em}.cr p{color:var(--mu);margin-top:14px;font-size:13px}
+footer{text-align:center;color:var(--mu);font-size:11px;padding:10px 16px 26px}
+@media(max-width:860px){.grid,.g2{grid-template-columns:1fr}.tele{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><div><h1>Simulación de Bicicleta Eléctrica <span>by Rubén Sbarsky</span></h1><p>Sistema eléctrico y electrónico en tiempo real: batería, BMS, controlador, motor, sensores y display</p></div>
+<nav id="tabs"><button data-t="sim" class="on">Simulador</button><button data-t="cmp">Componentes</button><button data-t="cre">Créditos</button></nav></header>
+<main>
+<section id="sim" class="tab on">
+<div class="grid"><div>
+<div class="card"><h3>Esquema vivo · toca un componente</h3><svg id="svg" viewBox="0 0 640 330" role="img" aria-label="Esquema eléctrico de una bicicleta eléctrica"></svg>
+<div id="bn" class="bn"><i></i><span id="bt"></span></div>
+<div class="lg"><span><b style="background:var(--pw)"></b>Potencia (batería)</span><span><b style="background:var(--ac)"></b>3 fases al motor</span><span><b style="background:var(--bl)"></b>Sensores</span><span><b style="background:var(--vi)"></b>Datos</span></div></div>
+</div><div><div class="tele" id="tele"></div><div class="card" id="insp"></div></div></div>
+<div class="card"><h3>Controles</h3><div class="cg">
+<div><label>Sistema</label><div class="sg"><button id="pw" class="on">Encendido</button><button id="lux">Luces: off</button><button id="chg">Conectar cargador</button></div></div>
+<div><label>Nivel de asistencia</label><div class="sg" id="lvs"></div></div>
+<div><label>Tipo de motor y sensor</label><div class="sg"><button data-m="hub" class="on">Buje · cadencia</button><button data-m="mid">Central · par</button></div></div>
+<div><label>Esfuerzo del ciclista <b id="o_eff">150 W</b></label><input type="range" id="eff" min="0" max="300" value="150"></div>
+<div><label>Cadencia <b id="o_cad">70 rpm</b></label><input type="range" id="cad" min="40" max="110" value="70"></div>
+<div><label>Pendiente <b id="o_slope">0 %</b></label><input type="range" id="slope" min="-5" max="15" value="0"></div>
+<div><label>Velocidad de simulación</label><div class="sg" id="tss"></div></div>
+<div><label>Acciones</label><div class="sg"><button id="brk">Mantener: frenar</button><button id="rst">Reiniciar</button></div></div>
+</div></div>
+<div class="g2"><div class="card"><h3>Osciloscopio · corrientes de fase A, B, C y sensores Hall H1, H2, H3</h3><canvas id="scope"></canvas></div>
+<div class="card"><h3>BMS · tensión por celda (10S)</h3><div class="cells" id="cells"></div><div class="chips" id="chips"></div></div></div>
+</section>
+<section id="cmp" class="tab"><div class="cmp" id="cmpg"></div></section>
+<section id="cre" class="tab"><div class="card cr"><h2>CRÉDITOS: RUBÉN SBARSKY. FECHA 📆 : 08/12/2026. HORA 🕰: 06:49:32. VALENCIA</h2><p>Simulación de Bicicleta Eléctrica by Rubén Sbarsky. Modelo didáctico simplificado: no sustituye los datos de un fabricante concreto.</p></div></section>
+</main>
+<footer>CRÉDITOS: RUBÉN SBARSKY. FECHA 📆 : 08/12/2026. HORA 🕰: 06:49:32. VALENCIA</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LV=['Off','Eco','Tour','Sport','Turbo'],LF=[0,.5,1,1.75,3],R=.34;
+const S={on:1,lv:2,eff:150,cad:70,slope:0,mt:'hub',brake:0,lux:0,chg:0,ts:1,v:0,soc:.8,T:25,odo:0,whkm:8,wa:0,ca:0,th:0,amp:0,fv:.5,Pm:0,Pr:0,cd:0,Pb:0,I:0,V:38,Tq:0,Pc:0,Ic:0,sel:'mot'};
+const OFF=[...Array(10)].map(()=>(Math.random()-.5)*.05);
+const CMP=[
+['bat','Batería (pack Li-ion 10S4P)','Almacena la energía. 40 celdas: 10 en serie por 4 en paralelo dan 36 V nominales, 42 V a plena carga y 504 Wh.'],
+['bms','BMS (Battery Management System)','Vigila cada grupo de celdas: corta por sobrecarga, sobredescarga, sobrecorriente y temperatura. Equilibra las celdas y calcula el % de carga.'],
+['chg','Cargador y puerto de carga','Convierte 230 V en corriente continua con el método CC/CV: primero corriente constante y, al acercarse a 42 V, tensión constante.'],
+['fus','Interruptor principal y fusible','Conecta la batería con el sistema y corta la corriente si hay un cortocircuito.'],
+['ctl','Controlador','Microcontrolador, gate driver y 6 transistores MOSFET que convierten la continua en tres fases para el motor. Limita corriente, potencia y velocidad (25 km/h).'],
+['mot','Motor BLDC (sin escobillas)','Estator con bobinas en 3 fases y rotor con imanes. El controlador activa las fases en secuencia, guiado por los sensores Hall. 250 W nominales.'],
+['hall','Sensores Hall del motor','Tres sensores que indican en qué posición está el rotor para conmutar las fases en el instante justo.'],
+['pas','Sensor de cadencia o de par','Cadencia: imanes y sensor Hall cuentan el giro del pedal. Par: galgas que miden la fuerza de tus piernas, y la ayuda es proporcional.'],
+['spd','Sensor de velocidad','Un imán en un radio y un sensor Hall en la vaina dan un pulso por vuelta. Con él el controlador corta la ayuda a 25 km/h.'],
+['brk','Sensor de freno','Interruptor en la maneta: al frenar corta la asistencia al instante.'],
+['dsp','Display y mando','Elige el nivel de asistencia y muestra velocidad, batería y errores. Habla con el controlador por un bus de datos.'],
+['lux','Convertidor DC-DC y luces','Baja los 36 V de la batería a 6 V para luces y puerto USB.'],
+['thr','Acelerador / ayuda al empuje','Opcional. Da corriente sin pedalear; en una bici de pedaleo asistido solo se admite a paso de persona (hasta unos 6 km/h).'],
+['tmp','Sensores de temperatura','En motor, controlador y batería. Si suben demasiado, el sistema reduce la potencia o corta.'],
+['can','Cableado y conectores','Cables gruesos de potencia y de fase, cables finos de señal y datos. Los conectores estancos son una causa habitual de averías.']];
+const POS={dsp:[505,70],brk:[395,60],lux:[572,165],bat:[335,150],bms:[335,196],fus:[235,100],chg:[445,150],ctl:[225,176],mot:[130,226],pas:[415,268],spd:[200,302]};
+const NL={dsp:'Display',brk:'Freno',lux:'DC-DC + luces',bat:'Batería',bms:'BMS',fus:'Fusible',chg:'Cargador',ctl:'Controlador',mot:'Motor',pas:'Sensor cadencia',spd:'Sensor veloc.'};
+// --- SVG
+let h='<g opacity=".5" fill="none" stroke="#3a4770" stroke-linecap="round">';
+for(const [id,cx] of [['wr',130],['wf',500]]){h+='<g id="'+id+'"><circle cx="'+cx+'" cy="220" r="78" stroke-width="6"/><circle cx="'+cx+'" cy="220" r="70" stroke-width="1"/>';
+for(let i=0;i<12;i++){const a=i*Math.PI/6;h+='<line x1="'+cx+'" y1="220" x2="'+(cx+70*Math.cos(a))+'" y2="'+(220+70*Math.sin(a))+'" stroke-width="1"/>'}
+h+='<circle cx="'+(cx+58)+'" cy="220" r="4" fill="#ffb340" stroke="none"/></g>'}
+h+='<g stroke="#5b6fa8" stroke-width="5"><path d="M300 230L255 130L430 130L300 230M430 130L500 220M300 230L130 220M255 135L130 220M255 130L248 108M232 106H272M430 130L424 104M408 102H446"/></g>';
+h+='<g id="cr" stroke="#8ea0d6" stroke-width="4"><circle cx="300" cy="230" r="14" stroke-width="2"/><path d="M300 198V262"/><circle cx="300" cy="198" r="5"/><circle cx="300" cy="262" r="5"/></g></g>';
+const WR=[['bat','fus','pw',()=>S.chg?0:S.I,16],['fus','ctl','pw',()=>S.chg?0:S.I,12],['chg','bat','pw',()=>S.Ic,16],['ctl','mot','ph',()=>S.Pm/25,14],['mot','ctl','sg',()=>S.Pm>1?3:0,-14],['pas','ctl','sg',()=>S.cd>20?3:0,16],['spd','ctl','sg',()=>S.v>.3?3:0,-14],['brk','ctl','sg',()=>S.brake?4:0,18],['dsp','ctl','dt',()=>S.on?2:0,-18],['ctl','lux','pw',()=>S.on&&S.lux?2:0,22],['bat','bms','dt',()=>S.on?2:0,0]];
+WR.forEach((w,i)=>{h+='<path id="w'+i+'" class="w '+w[2]+'"/>'});
+for(const k in POS)h+='<g class="nd" id="n_'+k+'" data-id="'+k+'"><rect width="92" height="34" rx="9"/><circle class="st" cx="83" cy="9" r="3.5"/><text class="nt" id="l_'+k+'" x="8" y="14">'+NL[k]+'</text><text class="nv" id="v_'+k+'" x="8" y="27">-</text></g>';
+$('#svg').innerHTML=h;
+function wd(a,b,bd){const[x1,y1]=POS[a],[x2,y2]=POS[b],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;return'M'+x1+' '+y1+'Q'+((x1+x2)/2-dy/l*bd)+' '+((y1+y2)/2+dx/l*bd)+' '+x2+' '+y2}
+function lay(){for(const k in POS)$('#n_'+k).setAttribute('transform','translate('+(POS[k][0]-46)+' '+(POS[k][1]-17)+')');
+WR.forEach((w,i)=>{const e=$('#w'+i);e.setAttribute('d',wd(w[0],w[1],w[4]));w.e=e;w.o=0});
+$('#l_pas').textContent=S.mt=='mid'?'Sensor de par':'Sensor cadencia'}
+POS.mot=[130,226];lay();
+$('#svg').addEventListener('click',e=>{const n=e.target.closest('.nd');if(n){S.sel=n.getAttribute('data-id');insp()}});
+// --- panels
+const TL=[['vel','Velocidad','km/h'],['cad','Cadencia','rpm'],['pr','Potencia piernas','W'],['pm','Potencia motor','W'],['vb','Tensión pack','V'],['ib','Corriente','A'],['pe','Potencia batería','W'],['soc','Carga','%'],['rng','Autonomía est.','km'],['tm','Temp. motor','°C'],['tq','Par de salida','Nm'],['od','Recorrido','km']];
+$('#tele').innerHTML=TL.map(t=>'<div class="tl"><small>'+t[1]+'</small><b id="t_'+t[0]+'">0</b><i>'+t[2]+'</i></div>').join('');
+$('#cells').innerHTML=OFF.map((_,i)=>'<div class="cl"><u><i id="c'+i+'"></i></u><span id="cv'+i+'"></span></div>').join('');
+$('#cmpg').innerHTML=CMP.map(c=>'<div class="card"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></div>').join('');
+const hall=()=>[0,1,2].map(k=>Math.sin(S.th-k*2.094)>0?1:0).join('');
+const LIVE={
+bat:()=>S.V.toFixed(1)+' V · '+(S.chg?'-'+S.Ic.toFixed(1):S.I.toFixed(1))+' A · '+(S.soc*100).toFixed(0)+' % · '+(S.soc*504).toFixed(0)+' Wh',
+bms:()=>'Sobrecarga '+(S.soc>.995?'CORTA':'ok')+' · Descarga '+(S.soc<.03?'CORTA':'ok')+' · Corriente '+(S.I>30?'CORTA':'ok')+' · Térmica '+(S.T>90?'CORTA':'ok')+' · Equilibrado '+(S.chg&&S.soc>.8?'ACTIVO':'reposo'),
+chg:()=>S.chg?S.Pc.toFixed(0)+' W · '+(S.soc>.8?'fase CV (tensión constante)':'fase CC (corriente constante)'):'Desconectado',
+fus:()=>S.on?'Cerrado: 36 V hacia el controlador':'Abierto: sistema apagado',
+ctl:()=>S.on?'Entrada '+S.Pb.toFixed(0)+' W · corriente de fase ≈ '+(S.I*1.15).toFixed(1)+' A · 6 MOSFET conmutando':'Apagado',
+mot:()=>S.Pm.toFixed(0)+' W mecánicos · par '+S.Tq.toFixed(1)+' Nm · '+S.T.toFixed(0)+' °C · Hall '+hall(),
+pas:()=>S.mt=='mid'?'Sensor de par: '+S.Pr.toFixed(0)+' W de pedaleo, la ayuda es proporcional':'Sensor de cadencia: '+(S.cd>20?'pedaleando':'parado')+', ayuda fija por nivel',
+spd:()=>(S.v*3.6).toFixed(1)+' km/h · '+(S.v/(2*Math.PI*R)).toFixed(2)+' pulsos/s',
+brk:()=>S.brake?'ACTIVO: asistencia cortada':'Libre',
+dsp:()=>S.on?'Nivel '+LV[S.lv]+' · '+(S.v*3.6).toFixed(0)+' km/h · '+(S.soc*100).toFixed(0)+' %':'Apagado',
+lux:()=>S.on&&S.lux?'Luces ON · 6 V desde 36 V (DC-DC)':'Luces OFF'};
+function insp(){const c=CMP.find(x=>x[0]==S.sel);$('#insp').innerHTML='<h3>Componente seleccionado</h3><h2>'+c[1]+'</h2><p>'+c[2]+'</p><div class="lv" id="live"></div>';$$('.nd').forEach(n=>n.classList.toggle('sel',n.getAttribute('data-id')==S.sel));ui()}
+// --- controls
+$('#lvs').innerHTML=LV.map((l,i)=>'<button data-l="'+i+'"'+(i==2?' class="on"':'')+'>'+l+'</button>').join('');
+$('#tss').innerHTML=[1,10,60].map(t=>'<button data-s="'+t+'"'+(t==1?' class="on"':'')+'>×'+t+'</button>').join('');
+const sel=(q,fn)=>$$(q).forEach(b=>b.onclick=()=>{$$(q).forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b)});
+sel('[data-l]',b=>S.lv=+b.dataset.l);sel('[data-s]',b=>S.ts=+b.dataset.s);sel('[data-m]',b=>{S.mt=b.dataset.m;POS.mot=S.mt=='mid'?[300,256]:[130,226];lay()});
+[['eff',' W'],['cad',' rpm'],['slope',' %']].forEach(([k,u])=>$('#'+k).oninput=e=>{S[k]=+e.target.value;$('#o_'+k).textContent=S[k]+u});
+$('#pw').onclick=e=>{S.on^=1;e.target.classList.toggle('on',!!S.on);e.target.textContent=S.on?'Encendido':'Apagado'};
+$('#lux').onclick=e=>{S.lux^=1;e.target.classList.toggle('on',!!S.lux);e.target.textContent='Luces: '+(S.lux?'on':'off')};
+$('#chg').onclick=e=>{if(!S.chg&&S.v>.3){S.flash='Para la bici antes de conectar el cargador';return}S.chg^=1;e.target.classList.toggle('on',!!S.chg);e.target.textContent=S.chg?'Desconectar cargador':'Conectar cargador'};
+const bk=$('#brk');['pointerdown'].forEach(v=>bk.addEventListener(v,()=>{S.brake=1;bk.classList.add('on')}));['pointerup','pointerleave','pointercancel'].forEach(v=>bk.addEventListener(v,()=>{S.brake=0;bk.classList.remove('on')}));
+$('#rst').onclick=()=>{Object.assign(S,{v:0,soc:.8,T:25,odo:0,whkm:8,chg:0,Pm:0});$('#chg').classList.remove('on');$('#chg').textContent='Conectar cargador'};
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==b.dataset.t));rs()});
+// --- physics
+function step(dt){
+const pedal=S.eff>0&&!S.chg&&!S.brake;S.Pr=pedal?S.eff:0;S.cd=pedal?S.cad:0;
+const vk=S.v*3.6;let m='Asistencia activa',want=0,cap=250*(S.T<60?1.5:1);if(S.T>80)cap*=Math.max(0,(100-S.T)/20);
+if(S.chg)m='Cargando: el motor está bloqueado';else if(!S.on)m='Sistema apagado: pedaleas sin ayuda';else if(S.soc<.03)m='Corte por baja tensión (LVC) del BMS';
+else if(S.brake)m='Freno accionado: asistencia cortada';else if(S.lv==0)m='Nivel Off: sin asistencia';else if(S.cd<=20)m='Sin pedaleo: el motor no ayuda';
+else{let p=(S.mt=='mid'?LF[S.lv]*S.Pr:LF[S.lv]*80)*Math.min(1,Math.max(0,(25-vk)/3));
+if(vk>=25)m='Corte a 25 km/h (norma EN 15194)';else if(p>cap){p=cap;m=S.T>80?'Límite térmico: potencia reducida':'Límite de potencia del controlador'}want=p}
+S.Pm=want;if(S.flash){m=S.flash;if(!(S.fl=(S.fl||0)+dt)||S.fl>2.5){S.flash=0;S.fl=0}}S.msg=m;
+const mass=105,th=Math.atan(S.slope/100),Fr=mass*9.81*(.008*Math.cos(th)+Math.sin(th))+.66*S.v*S.v;
+let a=((S.Pr*.97+S.Pm*.96)/Math.max(S.v,1.5)-Fr-(S.brake&&S.v>0?350:0))/mass;if(S.v<=0&&a<0)a=0;S.v=S.chg?0:Math.max(0,S.v+a*dt);
+const eta=S.mt=='mid'?.85:.8,Voc=10*(3.2+S.soc);S.Pc=0;S.Ic=0;
+if(S.chg){S.Pc=S.soc>=.999?0:S.soc<.8?90:90*Math.max(.06,1-(S.soc-.8)/.2);S.soc=Math.min(1,S.soc+S.Pc*dt*60/3600/504);S.Ic=S.Pc/Voc;S.V=Voc+S.Ic*.1;S.Pb=0;S.I=0;if(S.soc>.8)OFF.forEach((o,i)=>OFF[i]*=.998)}
+else{const P=S.on?S.Pm/eta+6+(S.lux?6:0):0;S.V=Voc-(P/Voc)*.12;S.I=P/S.V;S.Pb=P;S.soc=Math.max(0,S.soc-P*dt*S.ts/3600/504)}
+S.odo+=S.v*dt*S.ts/1000;if(vk>3&&S.Pb>0)S.whkm+=(S.Pb/vk-S.whkm)*.02;
+S.T+=(S.Pm*(1/eta-1)-(S.mt=='mid'?1.1:.8+.15*S.v)*(S.T-25))/600*dt*S.ts;
+S.Tq=S.mt=='mid'?S.Pm/Math.max(S.cd*.1047,2):S.Pm/Math.max(S.v/R,2);
+const rpm=S.mt=='mid'?S.cd*35:S.v/(2*Math.PI*R)*300;S.fv=Math.min(5,Math.max(.3,rpm*4/720));S.amp=S.Pm>1?Math.min(1,.2+S.I/14):0;
+S.th+=2*Math.PI*S.fv*dt;S.wa=(S.wa+S.v/(2*Math.PI*R)*180*dt)%360;S.ca=(S.ca+S.cd*6*dt)%360}
+// --- render
+const cv=$('#scope'),cx=cv.getContext('2d');
+function rs(){const r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;cv.height=170*r;cx.setTransform(r,0,0,r,0,0)}addEventListener('resize',rs);rs();
+function scope(){const w=cv.clientWidth;if(!w)return;cx.clearRect(0,0,w,170);cx.strokeStyle='#1a2340';cx.lineWidth=1;cx.beginPath();for(let i=1;i<8;i++){cx.moveTo(w*i/8,0);cx.lineTo(w*i/8,170)}for(let j=1;j<4;j++){cx.moveTo(0,j*42);cx.lineTo(w,j*42)}cx.stroke();
+const kx=2*Math.PI*(1+S.fv*1.2)/w,C=['#ff5d6c','#35e0a1','#4aa8ff'];
+C.forEach((c,k)=>{cx.strokeStyle=c;cx.lineWidth=1.8;cx.beginPath();for(let x=0;x<=w;x+=3){const y=52-S.amp*42*Math.sin(S.th-x*kx-k*2.094);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+cx.beginPath();for(let x=0;x<=w;x+=3){const y=(S.Pm>1||S.v>.3?(Math.sin(S.th-x*kx-k*2.094)>0?1:0):0)*-10+(122+k*17);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+cx.fillStyle='#8893b0';cx.font='10px monospace';cx.fillText('ABC'[k],4,20+k*14);cx.fillText('H'+(k+1),4,121+k*17)})}
+function ui(){const vk=S.v*3.6,Voc=10*(3.2+S.soc);
+const T={vel:vk.toFixed(1),cad:S.cd.toFixed(0),pr:S.Pr.toFixed(0),pm:S.Pm.toFixed(0),vb:S.V.toFixed(1),ib:(S.chg?-S.Ic:S.I).toFixed(1),pe:(S.chg?-S.Pc:S.Pb).toFixed(0),soc:(S.soc*100).toFixed(1),rng:(S.soc*504/Math.max(S.whkm,3)).toFixed(0),tm:S.T.toFixed(0),tq:S.Tq.toFixed(1),od:S.odo.toFixed(2)};
+for(const k in T)$('#t_'+k).textContent=T[k];
+const nv={bat:(S.soc*100).toFixed(0)+'% · '+S.V.toFixed(1)+'V',bms:S.soc<.03?'CORTE LVC':'celdas ok',fus:S.on?'cerrado':'abierto',chg:S.chg?S.Pc.toFixed(0)+' W':'libre',ctl:S.Pb.toFixed(0)+' W',mot:S.Pm.toFixed(0)+' W · '+S.T.toFixed(0)+'°',pas:S.cd.toFixed(0)+' rpm',spd:vk.toFixed(1)+' km/h',brk:S.brake?'ACTIVO':'libre',dsp:S.on?LV[S.lv]:'apagado',lux:S.on&&S.lux?'ON':'OFF'};
+const st={bat:S.soc<.03?'bad':S.soc<.15?'warn':S.Pb>1||S.chg?'act':'',bms:S.soc<.03?'bad':'act',fus:S.on?'act':'',chg:S.chg?'act':'',ctl:S.on?'act':'',mot:S.T>90?'bad':S.T>75?'warn':S.Pm>1?'act':'',pas:S.cd>20?'act':'',spd:S.v>.3?'act':'',brk:S.brake?'warn':'',dsp:S.on?'act':'',lux:S.on&&S.lux?'act':''};
+for(const k in nv){$('#v_'+k).textContent=nv[k];$('#n_'+k+' .st').setAttribute('class','st '+st[k])}
+OFF.forEach((o,i)=>{const v=Voc/10+o;$('#c'+i).style.height=Math.max(0,Math.min(100,(v-3)/1.25*100))+'%';$('#cv'+i).textContent=v.toFixed(2)});
+const ch=[['Sobrecarga',S.soc>.995?'x':''],['Sobredescarga',S.soc<.03?'x':''],['Sobrecorriente',S.I>30?'x':''],['Temperatura',S.T>90?'x':S.T>75?'m':''],['Equilibrado',S.chg&&S.soc>.8?'m':'']];
+$('#chips').innerHTML=ch.map(c=>'<span class="'+c[1]+'">'+c[0]+(c[1]=='x'?': CORTA':c[1]=='m'?': activo':': ok')+'</span>').join('');
+const lv=$('#live');if(lv)lv.textContent=LIVE[S.sel]?LIVE[S.sel]():'Componente sin telemetría propia: forma parte del motor o del cableado.';
+$('#bt').textContent=S.msg;$('#bn').className='bn'+(/Corte|Límite|Freno|Cargando|baja|Para/.test(S.msg)?' w':'')}
+const E={wr:$('#wr'),wf:$('#wf'),cr:$('#cr')};
+function draw(dt){E.wr.setAttribute('transform','rotate('+S.wa+' 130 220)');E.wf.setAttribute('transform','rotate('+S.wa+' 500 220)');E.cr.setAttribute('transform','rotate('+S.ca+' 300 230)');
+WR.forEach(w=>{const f=w[3]();if(f>.05){w.o-=(18+Math.min(f,12)*10)*dt;w.e.style.strokeDashoffset=w.o;w.e.style.opacity=1}else w.e.style.opacity=.2});scope()}
+let lt=0,ac=0;function loop(t){const dt=Math.min(.05,(t-lt)/1000||0);lt=t;step(dt);draw(dt);ac+=dt;if(ac>.12){ac=0;ui()}requestAnimationFrame(loop)}
+insp();requestAnimationFrame(loop);
+</script></body></html>
