@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Cómo Trucar y Deslimitar una Bicicleta Eléctrica by Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y PALETA PREMIUM (DARK / LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-base: #0a0e1a;
+      --bg-card: #0f172a;
+      --bg-card-alt: #131c33;
+      --bg-elevated: #1e293b;
+      --blue-accent-bg: #1e3a5f;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #00d4ff;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --border-subtle: rgba(56, 189, 248, 0.2);
+      --border-card: #1e3a5f;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.12);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --font-scale: 1;
+      --nav-height: 58px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    html.light {
+      --bg-base: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --blue-accent-bg: #dbeafe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-glow: rgba(2, 132, 199, 0.18);
+      --border-subtle: rgba(2, 132, 199, 0.25);
+      --border-card: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.08);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.1);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.08);
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==========================================================================
+       2. RESET Y BASE OPTIMIZADA PARA MÓVILES (SAMSUNG GALAXY A02s 360px+)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding-top: calc(var(--nav-height) + 4px);
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       3. BARRA DE PROGRESO Y NAVEGACIÓN SUPERIOR FIJA
+       ========================================================================== */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.15);
+      z-index: 60;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00d4ff, #38bdf8, #818cf8);
+      transition: width 0.15s ease-out;
+    }
+
+    .top-navbar {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(10, 14, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      z-index: 50;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    html.light .top-navbar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .top-navbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #070d1f;
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      padding: 3px;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover, .chip:focus-visible {
+      border-color: var(--accent);
+      background: var(--blue-accent-bg);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #0284c7, #1e3a5f);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    /* ==========================================================================
+       4. PANEL LATERAL DE ÍNDICE (SEGÚN ESPECIFICACIÓN ADJUNTA)
+       ========================================================================== */
+    #dr {
+      position: fixed;
+      top: calc(var(--nav-height) + 4px);
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.6);
+    }
+
+    #dr.o {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      font-weight: 700;
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid #1e3a5f;
+      margin-bottom: 8px;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    #dr a:hover, #dr a:focus-visible {
+      background: rgba(255, 255, 255, 0.07);
+      outline: none;
+    }
+
+    #dr a.on {
+      background: rgba(0, 212, 255, 0.16);
+      color: #00d4ff;
+      font-weight: 700;
+      border-left: 3px solid #00d4ff;
+    }
+
+    /* ==========================================================================
+       5. BARRA DE HERRAMIENTAS DE UTILIDAD (BUSCADOR, FUENTE, TEMA, PDF)
+       ========================================================================== */
+    .utility-bar {
+      max-width: 980px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 36px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .util-btn {
+      min-height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .util-btn:hover {
+      border-color: var(--accent);
+      background: var(--blue-accent-bg);
+    }
+
+    .search-results-panel {
+      max-width: 980px;
+      margin: 10px auto 0;
+      padding: 0 12px;
+      display: none;
+    }
+
+    .search-results-panel.visible {
+      display: block;
+    }
+
+    .search-results-card {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-hit {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .search-hit:hover {
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       6. CONTENEDOR PRINCIPAL Y PESTAÑAS SPA
+       ========================================================================== */
+    .main-container {
+      max-width: 980px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       7. TIPOGRAFÍA, TARJETAS Y COMPONENTES VISUALES PREMIUM
+       ========================================================================== */
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo-box {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: #060b19;
+      border: 1.5px solid #00d4ff;
+      padding: 5px;
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 4.8vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 15%, #38bdf8 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      flex: 1 1 240px;
+    }
+
+    html.light h1 {
+      background: linear-gradient(135deg, #0f172a 15%, #0284c7 75%, #4338ca 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-card);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 20px 0 10px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .lead-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-highlight {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+      border: 1px solid transparent;
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .callout-warning {
+      background: var(--warning-bg);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .callout-info {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .callout-success {
+      background: var(--success-bg);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .callout-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .callout-danger .callout-title { color: var(--danger); }
+    .callout-warning .callout-title { color: var(--warning); }
+    .callout-info .callout-title { color: var(--accent); }
+    .callout-success .callout-title { color: var(--success); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-basic { background: rgba(52, 211, 153, 0.18); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-inter { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-adv { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-pro { background: rgba(248, 113, 113, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
+
+    /* Listas ordenadas y con viñetas */
+    ul.styled-list, ol.styled-list {
+      margin: 10px 0 16px 20px;
+    }
+
+    ul.styled-list li, ol.styled-list li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .formula-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin: 14px 0;
+    }
+
+    /* ==========================================================================
+       8. TABLAS RESPONSIVE SIN DESBORDES EN 360px
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      margin: 14px 0 18px;
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-card);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--blue-accent-bg);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    html.light th {
+      color: #0f172a;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* ==========================================================================
+       9. BLOQUES COPIABLES Y ENLACES CON BOTÓN "ABRIR ENLACE EN NUEVA VENTANA"
+       ========================================================================== */
+    .copy-block {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .copy-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-block-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .copy-content {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      word-break: break-word;
+    }
+
+    html.light .copy-content {
+      background: #f1f5f9;
+    }
+
+    .btn-copy, .btn-link-ext, .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-copy {
+      background: var(--blue-accent-bg);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    html.light .btn-copy {
+      color: #0f172a;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent);
+      color: #0a0e1a;
+    }
+
+    .btn-link-ext {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-link-ext:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4ff, #0284c7);
+      color: #050a14;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-card);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--blue-accent-bg);
+    }
+
+    .source-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .source-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       10. CONTENEDOR SVG HERO ANIMADO (4:5 VERTICAL / RESPONSIVE)
+       ========================================================================== */
+    .hero-svg-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      margin: 18px auto;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 35%, #111d3a 0%, #070b16 100%);
+      border: 1.5px solid rgba(0, 212, 255, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 212, 255, 0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-svg-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .svg-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Animaciones SVG multicapa */
+    @keyframes spinWheelSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinWheelFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { opacity: 0.65; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+
+    @keyframes magnetBlink {
+      0%, 100% { fill: #38bdf8; filter: drop-shadow(0 0 4px #38bdf8); }
+      50% { fill: #fbbf24; filter: drop-shadow(0 0 12px #fbbf24); }
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px); opacity: 0.4; }
+      50% { transform: translateY(-12px); opacity: 1; }
+    }
+
+    .svg-paused * {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-svg-frame * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       11. ACORDEONES Q&A (33 PREGUNTAS Y RESPUESTAS) Y CHECKLISTS
+       ========================================================================== */
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+    }
+
+    .qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .qa-item summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      user-select: none;
+    }
+
+    .qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .qa-item[open] summary::after {
+      content: "−";
+    }
+
+    .qa-item[open] summary {
+      border-bottom: 1px solid var(--border-card);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .qa-answer {
+      padding: 14px 16px;
+      color: var(--text-main);
+      background: var(--bg-card-alt);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: #00d4ff;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       12. NAVEGACIÓN INFERIOR ENTRE PESTAÑAS Y PIE FIRMA OBLIGATORIO
+       ========================================================================== */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-card);
+      flex-wrap: wrap;
+    }
+
+    .tab-footer-nav .btn-nav-step {
+      flex: 1 1 140px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .tab-footer-nav .btn-nav-step.next {
+      background: linear-gradient(135deg, #0284c7, #1e3a5f);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .tab-footer-nav .btn-nav-step:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .author-signature-footer {
+      margin-top: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.45), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      letter-spacing: 0.12em;
+    }
+
+    .author-signature-footer .sig-name {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--accent-strong);
+      display: block;
+    }
+
+    .author-signature-footer .sig-motto {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       13. BOTONES FLOTANTES ARRASTRABLES ("INICIO" Y "ARRIBA")
+       ========================================================================== */
+    .floating-draggable {
+      position: fixed;
+      z-index: 55;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid #00d4ff;
+      background: rgba(10, 14, 26, 0.92);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 212, 255, 0.35);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-draggable:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    #float-home {
+      bottom: 18px;
+      left: 14px;
+    }
+
+    #float-top {
+      bottom: 18px;
+      right: 14px;
+    }
+
+    /* Toast de notificación no intrusivo */
+    .toast-banner {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0f172a;
+      color: #00d4ff;
+      border: 1px solid #00d4ff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       14. ESTILOS DE IMPRESIÓN / EXPORTACIÓN PDF (A4 VERTICAL)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+
+      .top-navbar, #dr, .utility-bar, .search-results-panel,
+      .floating-draggable, .tab-footer-nav, .svg-controls,
+      .btn-copy, .btn-link-ext, .qa-toolbar, .reading-progress-track {
+        display: none !important;
+      }
+
+      .tab-section {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 24px;
+      }
+
+      .card, .source-item, .qa-item, .copy-block {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+      }
+
+      h1, h2, h3, p, td, th, li, span, code {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        background: transparent !important;
+      }
+
+      .hero-svg-frame {
+        border: 1px solid #999999 !important;
+        background: #0a0e1a !important;
+        max-width: 320px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior de progreso de lectura -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Notificación Toast accesible -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Barra de navegación fija superior -->
+  <nav class="top-navbar" id="topNavbar" aria-label="Navegación principal del tutorial">
+    <!-- Botón Índice según especificación -->
+    <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+
+    <!-- Logo Tutoriales IA integrado en SVG pequeño -->
+    <div class="brand-badge" title="Tutoriales IA — Rubén Sbarsky" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f2fe"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L54 13 V31 C54 45 44 55 32 60 C20 55 10 45 10 31 V13 Z" fill="#081226" stroke="url(#navLogoGrad)" stroke-width="3.5"/>
+        <path d="M30 16 C22 16 18 22 18 28 C18 31 19 33 21 35 C19 38 21 44 27 45 H30 Z" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <path d="M34 16 H39 L45 23 V39 L39 45 H34" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+        <circle cx="43" cy="24" r="2.2" fill="#00f2fe"/>
+        <circle cx="43" cy="38" r="2.2" fill="#a855f7"/>
+        <circle cx="32" cy="31" r="7" fill="#081226" stroke="#00f2fe" stroke-width="2"/>
+        <polygon points="30,27.5 36,31 30,34.5" fill="#00f2fe"/>
+      </svg>
+    </div>
+
+    <!-- Pestañas temáticas reales (sin nombres genéricos Cap. 01 / Módulo 01) -->
+    <button class="chip active" data-tab="0">Inicio</button>
+    <button class="chip" data-tab="1">Arquitectura E-Bike</button>
+    <button class="chip" data-tab="2">Legalidad y Riesgos</button>
+    <button class="chip" data-tab="3">Menús de Pantalla</button>
+    <button class="chip" data-tab="4">Sensor e Imán</button>
+    <button class="chip" data-tab="5">Chips Deslimitadores</button>
+    <button class="chip" data-tab="6">Software Shimano PRO</button>
+    <button class="chip" data-tab="7">10 Casos Prácticos</button>
+    <button class="chip" data-tab="8">10 Proyectos</button>
+    <button class="chip" data-tab="9">33 Preguntas (Q&amp;A)</button>
+    <button class="chip" data-tab="10">Errores</button>
+    <button class="chip" data-tab="11">Prompts</button>
+    <button class="chip" data-tab="12">Glosario</button>
+    <button class="chip" data-tab="13">Fuentes</button>
+    <button class="chip" data-tab="14">Créditos</button>
+  </nav>
+
+  <!-- Panel lateral de Índice Maestro (generado dinámicamente por JS) -->
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div class="drawer-header">Índice Maestro del Tutorial</div>
+    <div id="dr-links"></div>
+  </aside>
+
+  <!-- Barra de utilidades: Buscador, Tamaño de letra, Tema y PDF -->
+  <div class="utility-bar">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Buscar en todo el tutorial (ej. E295, SpeedBox, P08, multas)..." aria-label="Buscar en el tutorial">
+      <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div class="utility-actions">
+      <button class="util-btn" id="fontDec" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+      <button class="util-btn" id="fontInc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+      <button class="util-btn" id="themeToggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">☀️/🌙</button>
+      <button class="util-btn" id="printPdfBtn" aria-label="Imprimir o guardar como PDF" title="Imprimir o PDF">🖨️ PDF</button>
+    </div>
+  </div>
+
+  <!-- Resultados instantáneos del buscador -->
+  <div class="search-results-panel" id="searchResultsPanel">
+    <div class="search-results-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="searchResultsTitle" style="color:var(--accent);">Resultados de búsqueda</strong>
+        <button class="util-btn" style="min-height:32px;padding:0 10px;" onclick="closeSearchResults()">Cerrar</button>
+      </div>
+      <div id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PLANTILLA ÚNICA SVG HERO ANIMADA (SE EXTRAE A STRING Y SE ELIMINA DEL DOM)
+       ========================================================================== -->
+  <template id="hero-svg-template">
+    <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica animada del sistema de control de velocidad de una bicicleta eléctrica: sensor magnético, controlador, telemetría y límite de 25 km/h frente a deslimitación.">
+      <defs>
+        <radialGradient id="__UID__bgGlow" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.28"/>
+          <stop offset="60%" stop-color="#1e3a5f" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#070b16" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="__UID__cyanViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f2fe"/>
+          <stop offset="50%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+        <linearGradient id="__UID__speedArc" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#34d399"/>
+          <stop offset="55%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#f87171"/>
+        </linearGradient>
+        <filter id="__UID__neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo atmosférico y rejilla técnica -->
+      <rect width="400" height="500" fill="#070b16"/>
+      <circle cx="200" cy="210" r="190" fill="url(#__UID__bgGlow)"/>
+      <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.45">
+        <line x1="0" y1="80" x2="400" y2="80"/>
+        <line x1="0" y1="160" x2="400" y2="160"/>
+        <line x1="0" y1="240" x2="400" y2="240"/>
+        <line x1="0" y1="320" x2="400" y2="320"/>
+        <line x1="0" y1="400" x2="400" y2="400"/>
+        <line x1="80" y1="0" x2="80" y2="500"/>
+        <line x1="160" y1="0" x2="160" y2="500"/>
+        <line x1="240" y1="0" x2="240" y2="500"/>
+        <line x1="320" y1="0" x2="320" y2="500"/>
+      </g>
+
+      <!-- Cabecera HUD de telemetría -->
+      <rect x="24" y="20" width="352" height="46" rx="10" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.5"/>
+      <circle cx="44" cy="43" r="6" fill="#34d399" style="animation: magnetBlink 1.8s infinite;"/>
+      <text x="58" y="40" fill="#e2e8f0" font-family="monospace" font-size="11" font-weight="bold">PEDELEC ECU // TELEMETRÍA</text>
+      <text x="58" y="54" fill="#38bdf8" font-family="monospace" font-size="10">LÍMITE UE: 25 KM/H • 250W NOMINAL</text>
+      <text x="362" y="47" text-anchor="end" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">P08:100</text>
+
+      <!-- Arco velocímetro superior -->
+      <path d="M 85 185 A 115 115 0 1 1 315 185" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 85 185 A 115 115 0 1 1 315 185" fill="none" stroke="url(#__UID__speedArc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="70" filter="url(#__UID__neonGlow)"/>
+
+      <!-- Rueda y núcleo magnético giratorio (Capa central) -->
+      <g transform="translate(200, 215)">
+        <!-- Anillo exterior giratorio lento -->
+        <g style="animation: spinWheelSlow 14s linear infinite;">
+          <circle cx="0" cy="0" r="88" fill="none" stroke="url(#__UID__cyanViolet)" stroke-width="2.5" stroke-dasharray="14 8"/>
+          <circle cx="0" cy="-88" r="6" fill="#fbbf24" filter="url(#__UID__neonGlow)"/>
+          <text x="0" y="-98" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="bold">IMÁN</text>
+        </g>
+
+        <!-- Radios internos giratorios rápidos -->
+        <g style="animation: spinWheelFast 6s linear infinite;">
+          <circle cx="0" cy="0" r="64" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+          <line x1="-64" y1="0" x2="64" y2="0" stroke="#38bdf8" stroke-width="1.2" opacity="0.5"/>
+          <line x1="0" y1="-64" x2="0" y2="64" stroke="#38bdf8" stroke-width="1.2" opacity="0.5"/>
+          <line x1="-45" y1="-45" x2="45" y2="45" stroke="#818cf8" stroke-width="1.2" opacity="0.5"/>
+          <line x1="-45" y1="45" x2="45" y2="-45" stroke="#818cf8" stroke-width="1.2" opacity="0.5"/>
+        </g>
+
+        <!-- Núcleo central del motor -->
+        <circle cx="0" cy="0" r="42" fill="#0f172a" stroke="#00f2fe" stroke-width="2.5" style="animation: pulseCore 2.6s ease-in-out infinite;"/>
+        <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="900">25→45+</text>
+        <text x="0" y="13" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="bold">KM/H SIGNAL</text>
+      </g>
+
+      <!-- Sensor Hall fijo en vaina -->
+      <rect x="278" y="122" width="66" height="26" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="311" y="138" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="bold">SENSOR HALL</text>
+
+      <!-- Líneas de flujo de señal animadas hacia el Chip Puente -->
+      <path d="M 311 148 L 311 335 L 265 335" fill="none" stroke="#00f2fe" stroke-width="2.5" stroke-dasharray="10 6" style="animation: dashFlow 2.2s linear infinite;"/>
+      <path d="M 89 240 L 89 335 L 135 335" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="10 6" style="animation: dashFlow 2.2s linear infinite;"/>
+
+      <!-- Módulo Chip Deslimitador / Puente ECU -->
+      <g transform="translate(135, 305)">
+        <rect x="0" y="0" width="130" height="62" rx="12" fill="#0f172a" stroke="url(#__UID__cyanViolet)" stroke-width="2" filter="url(#__UID__neonGlow)"/>
+        <text x="65" y="23" text-anchor="middle" fill="#00f2fe" font-family="monospace" font-size="11" font-weight="bold">CHIP / FIRMWARE</text>
+        <text x="65" y="39" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9.5">PUENTE SEÑAL RPM</text>
+        <text x="65" y="53" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">WALK: 9.9 KM/H</text>
+      </g>
+
+      <!-- Partículas flotantes de energía -->
+      <circle cx="62" cy="145" r="3" fill="#00f2fe" style="animation: floatParticle 3s ease-in-out infinite;"/>
+      <circle cx="342" cy="245" r="3.5" fill="#818cf8" style="animation: floatParticle 3.6s ease-in-out infinite;"/>
+      <circle cx="74" cy="295" r="2.5" fill="#34d399" style="animation: floatParticle 2.8s ease-in-out infinite;"/>
+      <circle cx="332" cy="298" r="2.5" fill="#fbbf24" style="animation: floatParticle 3.2s ease-in-out infinite;"/>
+
+      <!-- Tarjetas inferiores comparativas -->
+      <rect x="24" y="392" width="168" height="84" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.3"/>
+      <text x="36" y="413" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold">MODO PEDELEC LEGAL</text>
+      <text x="36" y="431" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Corte a 25 km/h</text>
+      <text x="36" y="447" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Garantía intacta</text>
+      <text x="36" y="463" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Sin matrícula ni ITV</text>
+
+      <rect x="208" y="392" width="168" height="84" rx="10" fill="#0f172a" stroke="#f87171" stroke-width="1.3"/>
+      <text x="220" y="413" fill="#f87171" font-family="monospace" font-size="10" font-weight="bold">TAMPERING / DESLIMITAR</text>
+      <text x="220" y="431" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Categoría L (Ciclomotor)</text>
+      <text x="220" y="447" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Telemetría / Error E295</text>
+      <text x="220" y="463" fill="#e2e8f0" font-family="sans-serif" font-size="10.5">• Solo recinto privado</text>
+    </svg>
+  </template>
+
+  <!-- ==========================================================================
+       CONTENEDOR PRINCIPAL DE LAS 15 PESTAÑAS DEL TUTORIAL
+       ========================================================================== -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- ========================================================================
+         PESTAÑA 0: INICIO
+         ======================================================================== -->
+    <section class="tab-section active" data-t="Inicio — Guía Maestra E-Bike">
+      <div class="hero-title-row">
+        <!-- Logo adjunto integrado en SVG pequeño a la izquierda del título principal -->
+        <div class="hero-logo-box" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f2fe"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 3 L55 12 V31 C55 46 44 56 32 61 C20 56 9 46 9 31 V12 Z" fill="#060b19" stroke="url(#heroLogoGrad)" stroke-width="3.2"/>
+            <path d="M30 15 C21 15 17 21 17 28 C17 31 18 33 20 35 C18 39 20 45 27 46 H30 Z" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+            <path d="M34 15 H40 L46 22 V40 L40 46 H34" fill="none" stroke="#a855f7" stroke-width="2.4"/>
+            <line x1="34" y1="23" x2="42" y2="23" stroke="#00f2fe" stroke-width="1.8"/>
+            <line x1="34" y1="38" x2="42" y2="38" stroke="#a855f7" stroke-width="1.8"/>
+            <circle cx="43" cy="23" r="2.2" fill="#00f2fe"/>
+            <circle cx="43" cy="38" r="2.2" fill="#a855f7"/>
+            <circle cx="32" cy="31" r="7.5" fill="#060b19" stroke="#00f2fe" stroke-width="2"/>
+            <polygon points="30,27 36.5,31 30,35" fill="#00f2fe"/>
+          </svg>
+        </div>
+        <h1>Cómo Trucar y Deslimitar una Bicicleta Eléctrica by Rubén Sbarsky</h1>
+      </div>
+
+      <p class="lead-text">
+        Tutorial técnico completo y autodidacta, estructurado de cero a nivel PRO, que explica cómo funcionan los sistemas de control de velocidad en bicicletas eléctricas, cuáles son los cuatro métodos documentados según el tipo de motor o controlador, y qué implicaciones legales, mecánicas y de garantía conlleva cada intervención.
+      </p>
+
+      <!-- Botón secundario en INICIO que abre el panel lateral de índice (requisito adjunto) -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;">
+        <button class="btn-primary" id="ix">☰ Ver índice</button>
+        <button class="btn-secondary" onclick="go(1)">Comenzar por Arquitectura E-Bike →</button>
+      </div>
+
+      <!-- Instancia 1 del SVG Hero Animado compartido -->
+      <div class="hero-svg-frame" id="svg-mount-home"></div>
+      <div class="svg-controls">
+        <button class="util-btn" onclick="toggleSvgAnimation()">⏯️ Pausar / Reanudar animación</button>
+      </div>
+
+      <div class="card card-highlight">
+        <h3>¿Qué vas a dominar en este tutorial?</h3>
+        <ul class="styled-list">
+          <li><strong>Fundamentos electrónicos y mecánicos:</strong> cómo dialogan la batería, el motor, el controlador, el sensor de velocidad, el imán y la pantalla para cortar la asistencia a 25 km/h.</li>
+          <li><strong>Marco legal y riesgos reales:</strong> por qué superar los 25 km/h convierte la bici en un ciclomotor (categoría L), el desglose real de multas en España (&gt;3.000 €), la sobrecarga en frenos y chasis, y los costes de reparación sin garantía (800 €–1.500 € por motor).</li>
+          <li><strong>Nivel Básico (Menús de pantalla):</strong> parámetros <code>P01</code>, <code>P08</code>, <code>P1</code>, <code>P2</code>, <code>P3</code> y secuencias paso a paso en Ado (A16/A20), Samebike XWLX09, Fiido M1 Pro (3 segundos / <code>E004</code>) y Fiido D11 (truco del 40 % en rueda).</li>
+          <li><strong>Nivel Intermedio (Sensor e imán):</strong> matemáticas de cadencia frente a vueltas de rueda (27,5", 189 rpm vs. 80 rpm) e instalación de imán de neodimio en el eje del pedal.</li>
+          <li><strong>Nivel Avanzado (Chips / Dongles):</strong> compatibilidad por marcas (Bosch, Specialized, TQ, Yamaha, Giant, SRAM, Fazua, Brose, Bafang, Ananda) e instalación paso a paso del <strong>SpeedBox 3.0</strong> en Trek Powerfly 4 625.</li>
+          <li><strong>Nivel PRO (Software regional y diagnóstico):</strong> configuración por Bluetooth (Shimano EP801/EP6 con eTuning Pro) y por cable SM-PCE1/SM-PCE02 (EP500 con eTuning Plus), telemetría, error <code>E295</code>, bloqueo de fábrica y alternativas legales como <strong>Bosch eBike Flow</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-danger">
+        <div class="callout-title">⚠️ Aviso Legal y de Seguridad Imprescindible</div>
+        <p style="margin-bottom:0;">
+          En la Unión Europea y en España, cualquier bicicleta con asistencia al pedaleo modificada para asistir por encima de <strong>25 km/h</strong> o superar los <strong>250 W</strong> nominales deja de ser una bicicleta y pasa a ser un vehículo a motor (ciclomotor categoría L). Su uso está prohibido en vías públicas, carriles bici y caminos públicos sin homologación, matrícula, seguro obligatorio, ITV y carnet AM. Este documento tiene fines exclusivamente educativos y técnicos para entornos privados cerrados.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 1: ARQUITECTURA E-BIKE (FUNDAMENTOS Y REQUISITOS PREVIOS)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Arquitectura E-Bike y Fundamentos">
+      <h2>Fundamentos y Requisitos Previos: Entender Cómo Funciona una E-Bike</h2>
+      <p>
+        Antes de abrir una tapa protectora o pulsar combinaciones de botones en la pantalla de tu bicicleta eléctrica, necesitas comprender cómo «piensa» y opera su sistema eléctrico. Un principiante absoluto no debe memorizar pasos a ciegas, sino entender qué pieza habla con cuál.
+      </p>
+
+      <div class="card">
+        <h3>1. Qué es una bicicleta eléctrica legal (<em>pedelec</em>) frente a un ciclomotor</h3>
+        <p>
+          Según la normativa europea (Reglamento UE 168/2013) y las especificaciones técnicas descritas por fabricantes como <strong>Bosch eBike Systems</strong> y distribuidores como <strong>Pedalmoto</strong>, una bicicleta eléctrica convencional con asistencia al pedaleo es aquella cuyo motor tiene una potencia continua nominal máxima de <strong>250 vatios (W)</strong> y cuya asistencia eléctrica se desconecta automáticamente al alcanzar los <strong>25 km/h</strong>.
+        </p>
+        <p style="margin-bottom:0;">
+          Mientras se mantenga dentro de esos dos límites, la ley la equipara a una bicicleta tradicional sin motor. Esto permite circular por carriles bici sin matrícula, sin seguro obligatorio de vehículo, sin pasar la Inspección Técnica de Vehículos (ITV) y sin permiso de conducir. En el instante en que modificas la bicicleta para que el motor siga asistiendo por encima de los 25 km/h, pierde su condición de bicicleta y pasa a considerarse legalmente un <strong>ciclomotor o vehículo de motor de categoría L</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Qué significa «trucar» o hacer <em>tampering</em> en una bicicleta eléctrica</h3>
+        <p style="margin-bottom:0;">
+          En la industria del ciclismo y en la documentación técnica de fabricantes como Bosch y Shimano, el término inglés <strong><em>tampering</em></strong> (o «trucado» / «deslimitación» en español) designa cualquier manipulación técnica destinada a anular, engañar o liberar el bloqueo electrónico que corta la asistencia del motor a los 25 km/h. Como explican los análisis técnicos de Pedalmoto y LaBicicleta.net, deslimitar no significa necesariamente hacer el motor más potente de forma mágica, sino <strong>engañar o reconfigurar el sistema electrónico</strong> para que no detenga la entrega de energía al superar el umbral de fábrica.
+        </p>
+      </div>
+
+      <h3>3. Arquitectura básica: los cinco componentes conectados</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Función en la bicicleta eléctrica</th>
+              <th>Papel en la deslimitación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Batería</strong></td>
+              <td>Almacena y suministra la energía eléctrica al sistema.</td>
+              <td>Debe retirarse siempre antes de manipular cables o abrir el motor. Su autonomía cae si asiste a mayor velocidad.</td>
+            </tr>
+            <tr>
+              <td><strong>Motor</strong></td>
+              <td>Transforma la energía eléctrica en asistencia mecánica (en el buje de la rueda o en el eje central).</td>
+              <td>Está calibrado térmicamente para cortar a 25 km/h; forzarlo por encima genera sobrecalentamiento.</td>
+            </tr>
+            <tr>
+              <td><strong>Controlador</strong></td>
+              <td>Es el «cerebro» electrónico que decide cuánta energía enviar según la velocidad medida.</td>
+              <td>Recibe la señal del sensor; los menús, chips y software alteran los datos que procesa.</td>
+            </tr>
+            <tr>
+              <td><strong>Sensor de velocidad e imán</strong></td>
+              <td>Un imán fijado en la rueda (o disco) pasa frente a un sensor en cada giro; el sistema calcula la velocidad según el tiempo entre pulsos y el perímetro de rueda.</td>
+              <td>Si se mueve el imán a la biela o se intercepta su cable con un chip, el controlador recibe menos pulsos y cree que vas más lento.</td>
+            </tr>
+            <tr>
+              <td><strong>Pantalla / Consola</strong></td>
+              <td>Muestra velocidad, distancia, batería y modos de asistencia; permite acceder a menús de configuración.</td>
+              <td>En marcas como Ado, Samebike o Fiido permite cambiar límites internos; en Bosch o Shimano activa o muestra el estado del chip.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>4. Herramientas y requisitos previos según el nivel</h3>
+        <ol class="styled-list">
+          <li><strong>Para ajustes por pantalla:</strong> únicamente necesitas la bicicleta encendida y conocer la secuencia exacta de botones de tu consola.</li>
+          <li><strong>Para recolocación del sensor:</strong> destornilladores o llaves para retirar la cubierta del motor (si el cable está justo) y un <strong>imán de neodimio</strong> de alta adherencia magnética para fijarlo al eje del pedal.</li>
+          <li><strong>Para instalación de chips (<em>dongles</em>):</strong> herramientas para desmontar la tapa protectora del motor (por ejemplo, retirar cuatro tornillos en una Trek Powerfly con Bosch, o extraer el pedalier en otros cuadros), <strong>alicates de punta fina</strong> para desconectar conectores sin dañar los cables, y el chip específico compatible con la marca y generación de tu motor.</li>
+          <li><strong>Para configuración por software en Shimano:</strong> un teléfono Android o iPhone con Bluetooth (opción eTuning Pro en EP801/EP6), o un ordenador Windows/Mac junto con la interfaz física <strong>Shimano SM-PCE1 o SM-PCE02</strong> y una licencia de software (opción eTuning Plus, obligatoria en EP500).</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">⚡ Regla de Oro de Seguridad Eléctrica</div>
+        <p style="margin-bottom:0;">
+          Antes de tocar cualquier conector o retirar la tapa del motor, apaga el sistema y <strong>retira físicamente la batería</strong> de la bicicleta para cortar por completo el suministro eléctrico. Cuando desconectes cables del motor, sujeta siempre el <strong>plástico embellecedor del conector</strong> con los alicates de punta fina y <strong>nunca tires directamente de los cables</strong>.
+        </p>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Arquitectura E-Bike</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">Actúa como instructor de mecánica básica de e-bikes. Explícame con una analogía sencilla cómo trabajan juntos el imán de la rueda, el sensor de velocidad y el controlador para cortar el motor a 25 km/h, y qué cambia físicamente cuando alguien altera esa señal.</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 2: LEGALIDAD Y RIESGOS (MARCO LEGAL, SEGURIDAD Y GARANTÍA)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Marco Legal, Seguridad y Garantía">
+      <h2>Marco Legal, Seguridad Mecánica y Garantía: Lo Que Debes Saber Antes de Modificar</h2>
+      <p>
+        Ningún tutorial técnico riguroso puede omitir las consecuencias reales de alterar un vehículo eléctrico. Bosch eBike Systems, la asociación industrial ZIV, CONEBI y tiendas especializadas como Pedalmoto y LaBosch coinciden en que el usuario suele desconocer la magnitud económica, penal y física de circular con una e-bike trucada.
+      </p>
+
+      <div class="card">
+        <h3>1. Normativa europea y española: el umbral de los 25 km/h y los 250 W</h3>
+        <p style="margin-bottom:0;">
+          En la Unión Europea y en España, el límite de 25 km/h de asistencia y 250 W de potencia nominal continua marca la frontera jurídica entre una bicicleta y un vehículo a motor. Las pruebas o usos de dispositivos deslimitadores en <strong>vía pública</strong> —lo que incluye carreteras, calles, arcenes, carriles bici y caminos de tierra de uso público— son completamente ilegales.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Reclasificación a ciclomotor (categoría L) y obligaciones administrativas</h3>
+        <p>
+          Si tu bicicleta eléctrica asiste por encima de los 25 km/h, se transforma jurídicamente en un ciclomotor (categoría L). Para poder circular legalmente con ella en vía pública necesitarías cumplir cinco requisitos que una bicicleta convencional no posee:
+        </p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Matrícula obligatoria</strong> expedida por la autoridad de tráfico.</li>
+          <li><strong>Permiso de circulación e ITV periódica</strong> en vigor.</li>
+          <li><strong>Seguro obligatorio de responsabilidad civil</strong>.</li>
+          <li><strong>Carnet de conducir tipo AM</strong> (o superior).</li>
+          <li><strong>Casco homologado específico para ciclomotor</strong>, no siendo válido el casco estándar de bicicleta.</li>
+        </ol>
+      </div>
+
+      <h3>3. Desglose de multas y responsabilidades civiles y penales en España</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Infracción detectada</th>
+              <th>Sanción económica orientativa en España</th>
+              <th>Consecuencia adicional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Circular sin seguro obligatorio</strong></td>
+              <td>De <strong>601 € a 3.005 €</strong></td>
+              <td>Responsabilidad económica directa en caso de siniestro.</td>
+            </tr>
+            <tr>
+              <td><strong>Circular sin permiso de circulación</strong></td>
+              <td>De <strong>200 € a 500 €</strong></td>
+              <td>Posible <strong>inmovilización o confiscación</strong> del vehículo.</td>
+            </tr>
+            <tr>
+              <td><strong>Circular sin ITV en vigor</strong></td>
+              <td><strong>200 €</strong></td>
+              <td>Obligación de regularizar el vehículo.</td>
+            </tr>
+            <tr>
+              <td><strong>Circular por carril bici con vehículo no autorizado</strong></td>
+              <td>Sanción adicional variable</td>
+              <td>Expulsión de la vía ciclista.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-danger">
+        <div class="callout-title">⚖️ Responsabilidad Civil y Penal en Caso de Accidente</div>
+        <p style="margin-bottom:0;">
+          Sumando conceptos, <strong>el coste total de las multas supera fácilmente los 3.000 euros</strong>. Además, Bosch eBike Systems advierte que, en caso de accidente causado por una bicicleta trucada, el conductor se enfrenta a <strong>procesos penales</strong>, posibles penas de prisión por conducir un ciclomotor sin seguro ni carnet, y <strong>costes elevados de responsabilidad civil por lesiones personales</strong> a terceros, ya que ningún seguro de hogar o de bicicleta cubrirá un vehículo ilegal.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>4. Riesgos físicos y sobrecarga estructural</h3>
+        <p>
+          Una bicicleta eléctrica no es una motocicleta ligera; su chasis y componentes están calculados para las fuerzas que se generan hasta 25 km/h. Bosch eBike Systems detalla que elevar la velocidad de corte somete a cargas continuas para las que no están diseñados los siguientes elementos:
+        </p>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>Frenos:</strong> son el componente que soporta la mayor sobrecarga al tener que disipar mucha más energía cinética en frenadas de emergencia.</li>
+          <li><strong>Manillar, horquilla y cuadro:</strong> sufren vibraciones y esfuerzos estructurales superiores a los previstos en su diseño original.</li>
+          <li><strong>Motor eléctrico:</strong> al trabajar de forma continuada por encima de su calibración térmica de 25 km/h, la temperatura interna aumenta de forma significativa y eleva el riesgo de avería grave.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5. Pérdida de garantía, telemetría y costes reales de reparación</h3>
+        <p style="margin-bottom:0;">
+          Todos los fabricantes principales —Bosch, Shimano, Yamaha, Fazua, Brose, entre otros— incluyen cláusulas explícitas que <strong>anulan de forma inmediata y completa la garantía</strong> de todo el sistema eléctrico y mecánico si se detecta cualquier manipulación. Los sistemas modernos registran datos de <strong>telemetría</strong> (velocidades máximas alcanzadas, patrones de uso del motor y anomalías en el consumo). Perder la garantía implica asumir reparaciones fuera de cobertura con costes muy elevados: un <strong>motor de marca cuesta entre 800 € y 1.500 €</strong>, y una <strong>batería oficial entre 600 € y 1.200 €</strong>.
+        </p>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Marco Legal y Riesgos</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">Resume en una lista de verificación de cinco puntos los requisitos legales que convertirían a una e-bike deslimitada en un vehículo apto para circular, y explica por qué los frenos y la telemetría del motor son los dos mayores riesgos técnicos y económicos.</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 3: MENÚS DE PANTALLA (NIVEL BÁSICO - MÉTODO 1)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Nivel Básico: Menús de Pantalla">
+      <span class="badge badge-basic">Nivel Básico — Método 1</span>
+      <h2>Deslimitación Mediante Menús de Pantalla y Combinaciones de Manillar</h2>
+      <p>
+        En algunas marcas de bicicletas eléctricas (habitualmente modelos urbanos o plegables con controladores configurables desde el propio manillar), no es necesario abrir el motor ni comprar piezas adicionales. El propio fabricante o el controlador integran menús ocultos de parámetros (<code>P01</code>, <code>P08</code>, <code>P1</code>, <code>P2</code>, <code>P3</code>) o combinaciones de botones.
+      </p>
+
+      <div class="card">
+        <h3>1. Cuándo aplica este método y qué parámetros controla</h3>
+        <p>
+          Este método aplica exclusivamente a bicicletas cuyo controlador permite editar parámetros internos desde la pantalla (como Ado, Samebike o ciertos modelos de Fiido). Los motores centrales de marcas europeas o japonesas de gama alta (Bosch, Shimano, Yamaha, Brose, Fazua, TQ) <strong>no permiten</strong> desbloquear la velocidad desde la pantalla de usuario.
+        </p>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><code>P01</code> / <code>P1</code>: inicio del menú de configuración o voltaje del sistema (por ejemplo, <code>36</code> para 36V).</li>
+          <li><code>P08</code> / <code>P3</code>: límite de velocidad máxima programado (de fábrica suele venir en <code>25</code> km/h).</li>
+          <li><code>P2</code>: tamaño o diámetro de la rueda en pulgadas (por ejemplo, <code>200</code> representa 20 pulgadas).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Procedimiento paso a paso en modelos Ado (A16, A16+, A20, A20+, A20F, A20F+)</h3>
+        <p>Según la guía técnica publicada por Buybestgear, este procedimiento es válido para toda la serie Ado A16 y A20:</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Enciende la pantalla:</strong> realiza una pulsación larga sobre el botón de encendido hasta que la pantalla se ilumine por completo.</li>
+          <li><strong>Accede a la interfaz <code>P01</code>:</strong> mantén presionados simultáneamente los botones <code>+</code> y <code>-</code> hasta que en la pantalla aparezca el código <code>P01</code>.</li>
+          <li><strong>Navega hasta <code>P08</code>:</strong> pulsa repetidamente el botón de encendido (pulsaciones cortas) hasta que aparezca el número <code>P08</code>. En la parte inferior verás el límite actual fijado en <code>25</code> (o <code>0025</code>).</li>
+          <li><strong>Modifica la velocidad máxima:</strong> utiliza los botones <code>+</code> y <code>-</code> para editar el valor <code>0025</code>. Un atajo práctico consiste en pulsar <code>-</code> repetidamente hasta bajar a <code>0000</code> y, al pulsar <code>-</code> una vez más, el contador saltará directamente a <code>0100</code> (el valor máximo, que libera el tope hasta la velocidad máxima física que alcance la bicicleta).</li>
+          <li><strong>Guarda la configuración:</strong> mantén presionados simultáneamente <code>+</code> y <code>-</code> hasta que la pantalla regrese a la interfaz principal de conducción.</li>
+          <li><strong>Verifica el cambio:</strong> apaga la pantalla con una pulsación larga en el botón de encendido, vuelve a encenderla del mismo modo y comprueba en un entorno privado y seguro si la asistencia supera los 25 km/h.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>3. Procedimiento paso a paso en Samebike XWLX09</h3>
+        <p>Para el modelo Samebike XWLX09, la secuencia documentada por Buybestgear sigue una lógica similar con nombres de botones distintos:</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Enciende la bicicleta</strong> pulsando el botón de modo (<code>mode</code>).</li>
+          <li><strong>Entra en <code>P01</code>:</strong> pulsa simultáneamente el botón <strong>arriba</strong> y el botón <strong>abajo</strong> hasta que aparezca <code>P01</code> en pantalla.</li>
+          <li><strong>Avanza hasta <code>P08</code>:</strong> pulsa el botón <code>mode</code> exactamente <strong>7 veces</strong> hasta visualizar <code>P08</code>. En la parte inferior verás el número <code>25</code>.</li>
+          <li><strong>Eleva el límite:</strong> pulsa el botón <strong>arriba</strong> repetidamente hasta cambiar el valor <code>25</code> por <code>100</code>. El límite habrá quedado desbloqueado.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>4. Procedimiento paso a paso en Fiido M1 Pro (combinación de manillar en 3 segundos)</h3>
+        <p>La Fiido M1 Pro utiliza una combinación mecánica y electrónica rápida que no requiere navegar por menús numéricos:</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li>Con la bicicleta apagada, <strong>aprieta y mantén presionadas ambas manetas de freno</strong> al mismo tiempo.</li>
+          <li>Sin soltar los frenos, <strong>gira o presiona el acelerador a fondo</strong>.</li>
+          <li>Manteniendo frenos y acelerador presionados, realiza una <strong>pulsación larga en el botón de encendido</strong>.</li>
+          <li>Espera sin soltar nada hasta que en la pantalla aparezca el código <code>E004</code>.</li>
+          <li>Observa la pantalla y <strong>suelta las manetas, el acelerador y el botón de encendido</strong> únicamente después de que <code>E004</code> haya parpadeado 4 veces. El límite quedará desbloqueado.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>5. Truco de circunferencia de rueda en Fiido D11 (parámetro <code>P2</code> y cálculo del 40 %)</h3>
+        <p>En la Fiido D11 el límite de velocidad en el menú <code>P3</code> viene bloqueado a 25 km/h y no permite subirlo directamente. Para sortear esa restricción, Buybestgear documenta un ajuste indirecto mediante el parámetro de tamaño de rueda:</p>
+        <ol class="styled-list">
+          <li><strong>Enciende la pantalla</strong> con una pulsación larga en el botón de encendido.</li>
+          <li><strong>Entra al menú oculto:</strong> mantén pulsados al mismo tiempo el botón de <strong>encendido</strong> y el botón <code>mode</code> hasta entrar en la interfaz <code>P1</code>.</li>
+          <li><strong>Conoce los tres parámetros:</strong> pulsando el botón de encendido alternarás entre <code>P1</code> (<code>36</code>, correspondiente a 36V), <code>P2</code> (<code>200</code>, correspondiente a rueda de 20 pulgadas) y <code>P3</code> (<code>25</code>, límite de 25 km/h).</li>
+          <li><strong>Modifica <code>P2</code>:</strong> sitúate en <code>P2</code> y reduce el tamaño de rueda configurado de 20 pulgadas a <strong>12 pulgadas</strong> (un 40 % menos que el diámetro real).</li>
+          <li><strong>Entiende el efecto matemático:</strong> el controlador ahora cree que la rueda es un 40 % más pequeña. En cada giro real de la rueda de 20", la bicicleta avanza un 40 % más de distancia de lo que calcula el ordenador. Por tanto, el corte de 25 km/h se traslada a:</li>
+        </ol>
+        <div class="formula-box">25 km/h × 140 % = 35 km/h</div>
+        <p style="margin-bottom:0;">
+          <strong>6. Reinicia la pantalla</strong> con una pulsación larga en encendido para aplicar el cambio. Ten presente que, tras este ajuste, la pantalla marcará aproximadamente un <strong>40 % menos de velocidad y kilometraje</strong> que la realidad (puedes comprobar la velocidad real con un GPS externo).
+        </p>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Menús de Pantalla</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">Compara paso a paso la diferencia entre deslimitar una Ado A20 (parámetro P08) y una Fiido D11 (parámetro P2). ¿Por qué en la Fiido D11 la pantalla muestra una velocidad falsa tras el ajuste y cómo afecta esto al cuentakilómetros?</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 4: SENSOR E IMÁN (NIVEL INTERMEDIO - MÉTODO 2)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Nivel Intermedio: Sensor de Velocidad e Imán">
+      <span class="badge badge-inter">Nivel Intermedio — Método 2</span>
+      <h2>Manipulación Mecánica del Sensor de Velocidad e Imán</h2>
+      <p>
+        Cuando la pantalla no ofrece menús ocultos, uno de los métodos más antiguos y económicos descritos en foros de ciclismo (como el hilo <em>Trucar nuestras E-bikes por cuatro duros</em> en e-MTB.es) y por Pedalmoto consiste en alterar físicamente la posición del sensor de velocidad y su imán.
+      </p>
+
+      <div class="card">
+        <h3>1. Principio físico: por qué engañar al sensor mantiene la asistencia</h3>
+        <p style="margin-bottom:0;">
+          El controlador de tu bicicleta no tiene un radar ni un GPS integrado para saber a qué velocidad te mueves por el suelo; calcula la velocidad contando cuántas veces por minuto pasa el imán frente al sensor de la rueda trasera. Si trasladas el sensor de velocidad para que apunte al <strong>eje del pedal (biela)</strong> y colocas el imán en el pedal, el sistema dejará de medir las vueltas de la rueda y pasará a medir tu <strong>cadencia de pedaleo</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Matemáticas del desplazamiento del sensor a la biela (cálculo de Ridebike)</h3>
+        <p>El usuario <em>Ridebike</em> en el foro e-MTB expone con exactitud matemática por qué funciona este truco:</p>
+        <ol class="styled-list">
+          <li>Supongamos una bicicleta con rueda de <strong>27,5 pulgadas</strong>, cuyo perímetro es de <strong>2,2 metros</strong>.</li>
+          <li>Al circular a <strong>25 km/h</strong> (el límite legal), esa rueda da <strong>189 vueltas por minuto</strong>.</li>
+          <li>Si llevas engranado un <strong>plato de 36 dientes</strong> y un <strong>piñón de 15 dientes</strong>, tu cadencia de pedaleo a esa velocidad es de unas <strong>80 pedaladas por minuto</strong>.</li>
+          <li>Al detectar 80 pulsos por minuto en lugar de 189, el controlador calcula que la bicicleta circula a unos <strong>10 km/h</strong> y mantiene la asistencia eléctrica activa mucho más allá de los 25 km/h reales.</li>
+        </ol>
+        <div class="formula-box">189 rpm (rueda 27,5" a 25 km/h) → 80 rpm (pedal plato 36 / piñón 15) ≈ 10 km/h aparentes</div>
+      </div>
+
+      <div class="card">
+        <h3>3. Procedimiento paso a paso con imán de neodimio en el eje del pedal</h3>
+        <p>Basándonos en la experiencia práctica documentada en el foro e-MTB por el usuario <em>andrewvigo</em>:</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Prepara la zona de trabajo y retira la batería</strong> por seguridad eléctrica.</li>
+          <li><strong>Libera longitud de cable del sensor:</strong> localiza el cable del sensor de velocidad en la vaina trasera. Si el cable está demasiado tenso para orientarlo hacia la zona del pedalier, deberás abrir la tapa del motor con cuidado para soltar unos centímetros de cable y redirigirlo.</li>
+          <li><strong>Reorienta el sensor de velocidad:</strong> fija el sensor apuntando hacia la cara interna del eje del pedal o biela, asegurándote de que no roce con la cadena ni con el brazo de la biela al girar.</li>
+          <li><strong>Coloca un imán de neodimio:</strong> sitúa un imán de neodimio (su elevada fuerza magnética permite que se sujete por sí solo al metal del eje del pedal) alineado para que pase a pocos milímetros frente al sensor en cada pedalada.</li>
+          <li><strong>Comprueba la alineación manual:</strong> gira las bielas con la mano para verificar que el imán pasa justo frente a la marca del sensor sin golpearlo, vuelve a cerrar el motor y coloca la batería.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>4. Limitaciones, desajuste de piñones, consumo de batería y errores de lectura</h3>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>Lecturas falsas:</strong> la pantalla mostrará la velocidad equivalente a tus pedales, no la velocidad real ni los kilómetros reales recorridos.</li>
+          <li><strong>Desarrollo corto:</strong> al asistir a velocidades superiores, los piñones traseros pueden quedarse cortos (necesitarías un piñón más pequeño o plato mayor para no pedalear en vacío).</li>
+          <li><strong>Mayor consumo de batería:</strong> como señala el usuario <em>guest42</em>, el motor actúa de forma continua por encima del umbral normal, por lo que <strong>te quedarás sin batería mucho antes</strong>.</li>
+          <li><strong>Errores por descolocación:</strong> si el sensor o el imán se mueven por vibraciones en ruta, la centralita dejará de recibir señal coherente y arrojará un código de error en pantalla, cortando la asistencia.</li>
+        </ul>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Sensor e Imán</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">Explica con tus propias palabras el cálculo de Ridebike: si una rueda de 27,5" da 189 vueltas por minuto a 25 km/h y tus pedales giran a 80 rpm, ¿por qué el motor sigue asistiendo cuando el imán está en el pedal y qué problema provoca esto en la autonomía?</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 5: CHIPS DESLIMITADORES (NIVEL AVANZADO - MÉTODO 3)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Nivel Avanzado: Chips Deslimitadores">
+      <span class="badge badge-adv">Nivel Avanzado — Método 3</span>
+      <h2>Instalación de Chips Deslimitadores (<em>Dongles</em>) por Cableado</h2>
+      <p>
+        Para motores centrales modernos (Bosch, Specialized, Yamaha, TQ, Giant, SRAM, Fazua, Brose, Bafang, Ananda), los trucos de pantalla no existen y mover el imán suele disparar errores de detección inmediatos. El método habitual en este nivel consiste en instalar un <strong>chip deslimitador</strong> (también llamado <em>dongle</em> de tuning).
+      </p>
+
+      <div class="card">
+        <h3>1. Qué es un chip deslimitador y cómo puentea la señal del motor</h3>
+        <p style="margin-bottom:0;">
+          Un chip deslimitador es un pequeño módulo electrónico que se intercala entre los cables originales del motor y los conectores de la bicicleta, actuando como un <strong>puente</strong>. Toda la información de velocidad pasa a través del chip, que modifica la señal enviada al controlador para mantener la asistencia activa por encima de 25 km/h mientras, en modelos avanzados como SpeedBox 3.0, intenta conservar lecturas funcionales en pantalla.
+        </p>
+      </div>
+
+      <h3>2. Verificación de compatibilidad por marca y modelo de motor</h3>
+      <p>Como advierte LaBosch y detalla el catálogo técnico de EbikeChip, <strong>no existe un chip universal</strong>:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Marca / Familia de motor</th>
+              <th>Modelos o variantes clave citados</th>
+              <th>Particularidades de compatibilidad o activación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bosch</strong></td>
+              <td>Performance Line CX (Gen4 y Gen5), Smart System, modelos +2020</td>
+              <td>La elección del chip depende del <strong>tipo de imán</strong> (en Smart System) o generación; SpeedBox 3.0 se activa con botón <code>WALK</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Specialized</strong></td>
+              <td>Turbo Levo, Kenevo, Vado, gama SL</td>
+              <td>Tres familias distintas que exigen su chip específico: <strong>Turbo (Brose)</strong>, <strong>SL</strong> o <strong>Turbo Levo Gen4 (motor 3.1)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>TQ</strong></td>
+              <td>HPR40, HPR50, HPR60</td>
+              <td>Usado en Trek Fuel EXe, Domane+, Scott Lumen, BMC, Mondraker Neat.</td>
+            </tr>
+            <tr>
+              <td><strong>Yamaha</strong></td>
+              <td>PW-X3, PW-S2 (ej. Haibike Nduro, AllMtn, Adventr FS)</td>
+              <td>Se activa cómodamente desde el <strong>botón de luces</strong> del manillar.</td>
+            </tr>
+            <tr>
+              <td><strong>Giant</strong></td>
+              <td>SyncDrive Pro2, Sport2, Pro3</td>
+              <td>Presente en Reign E+, Trance X E+ y Explore E+.</td>
+            </tr>
+            <tr>
+              <td><strong>SRAM</strong></td>
+              <td>Eagle Powertrain (GasGas, Nukeproof, Transition, Propain, Berria)</td>
+              <td>Existen versiones distintas según si el cambio es <strong>mecánico o electrónico</strong>; activación desde app.</td>
+            </tr>
+            <tr>
+              <td><strong>Fazua</strong></td>
+              <td>Ride 60 (Canyon, Pivot, Riese &amp; Müller, Focus, Cervélo)</td>
+              <td>Compatible según disponga de <strong>LED Hub</strong> o <strong>Control Hub</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Brose / Continental</strong></td>
+              <td>Brose C, T, TF, S, S Mag y Continental</td>
+              <td>Presente en Rotwild, Rockrider y Fantic.</td>
+            </tr>
+            <tr>
+              <td><strong>Bafang</strong></td>
+              <td>Motores centrales M200, M410, M800, M820 (Eskute, Torpado)</td>
+              <td>Activación habitual mediante el <strong>botón de luces</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ananda</strong></td>
+              <td>M60, M81, M100, M230 (Olympia «tuned by Olympia»)</td>
+              <td>Requiere chip específico de la serie Ananda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>3. Guía general de instalación física en seis pasos (LaBosch)</h3>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Verifica la compatibilidad</strong> exacta del chip con la marca y modelo de tu e-bike.</li>
+          <li><strong>Desmonta la cubierta del motor</strong> (retirando la tapa protectora inferior o lateral).</li>
+          <li><strong>Localiza el cable de velocidad</strong> (y alimentación/display según el kit) conectado al motor.</li>
+          <li><strong>Conecta el deslimitador</strong> puenteando los conectores correspondientes.</li>
+          <li><strong>Vuelve a montar la cubierta del motor</strong> asegurando que ningún cable quede pinzado.</li>
+          <li><strong>Realiza pruebas de funcionamiento</strong> en un espacio privado y seguro para comprobar el desbloqueo.</li>
+        </ol>
+      </div>
+
+      <div class="card card-highlight">
+        <h3>4. Caso detallado paso a paso: Bosch con SpeedBox 3.0 en Trek Powerfly 4 625</h3>
+        <p>El videotutorial técnico de SanviTec muestra con precisión quirúrgica cómo instalar un <strong>SpeedBox 3.0</strong> en una <strong>Trek Powerfly 4 625</strong> con motor Bosch (año +2020):</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Desconecta el suministro eléctrico:</strong> retira la batería de la bicicleta antes de tocar ningún tornillo o cable.</li>
+          <li><strong>Accede al compartimento del motor:</strong> desenrosca los <strong>4 tornillos</strong> que sujetan el protector de plástico del motor. <em>(Nota técnica: aunque el motor Bosch y sus conectores son iguales entre marcas de bicicletas, en otros cuadros puede ser necesario desmontar el pedalier para poder extraer la tapa protectora).</em></li>
+          <li><strong>Identifica las conexiones:</strong> en el bloque del motor verás varios conectores, pero solo utilizarás dos específicos (los de señal de velocidad y alimentación/consola; el resto no se tocan).</li>
+          <li><strong>Desconecta con seguridad:</strong> utiliza unos <strong>alicates de punta fina</strong> (no muy grandes) para extraer los dos conectores. <strong>Sujeta siempre el plástico embellecedor del conector y nunca tires del cable</strong>, o podrías arrancarlo de su terminal.</li>
+          <li><strong>Conecta el chip SpeedBox 3.0 en puente:</strong> el chip incorpora dos juegos de conexiones claramente diferenciados por color: <strong>conector negro</strong> y <strong>conector gris</strong>. Como son formas distintas entre sí, no hay posibilidad de equivocarse. Intercala el conector negro del chip con la línea negra del motor/bici y el gris con la línea gris.</li>
+          <li><strong>Aloja el cableado y cierra:</strong> acomoda el chip y los cables sobrantes dentro del hueco sin forzar dobleces ni aplastarlos, verifica que todos los cables queden en su sitio, atornilla de nuevo la cubierta protectora e instala la batería.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>5. Activación, configuración de límite y protocolo de apagado tras la ruta</h3>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Arranque limitado por defecto:</strong> cada vez que enciendas la consola de control, la bicicleta arrancará en modo legal limitado (25 km/h).</li>
+          <li><strong>Activación de la deslimitación:</strong> pulsa el botón <code>WALK</code> en el mando de la consola. Inmediatamente verás en la pantalla la cifra <code>9.9 km/h</code>, lo que indica que el chip ha activado la deslimitación total (hasta un límite teórico de <strong>99 km/h</strong>). También puedes configurar un límite personalizado (incluso inferior a 25 km/h si lo deseas) siguiendo las instrucciones impresas en español o el código QR de la caja.</li>
+          <li><strong>Protocolo crítico al finalizar la ruta:</strong> al terminar de montar, <strong>no apagues la bicicleta inmediatamente</strong> si la pantalla está parpadeando; espera a que la consola termine su ciclo de sincronización/parpadeo antes de apagar el sistema por completo.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>6. Integración móvil (Bluetooth) y activación mediante botones nativos</h3>
+        <p style="margin-bottom:0;">
+          Algunos chips, como la variante <strong>Bluetooth de SpeedBox 3.0</strong>, permiten emparejar el chip con el teléfono móvil para transferir datos y gestionar ajustes desde una aplicación. En otras marcas de motor, la activación prescinde del botón <code>WALK</code> y se integra con controles nativos: en <strong>Yamaha PW-X3 / PW-S2</strong> y <strong>Bafang M200–M820</strong> se activa con el <strong>botón de luces</strong>, mientras que en <strong>SRAM Eagle Powertrain</strong> se gestiona desde su aplicación.
+        </p>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Chips Deslimitadores</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">Describe los 6 pasos críticos para instalar un SpeedBox 3.0 en un motor Bosch sin dañar la electrónica. ¿Qué precaución debes tener con los alicates al soltar los conectores y qué significa que aparezca 9.9 km/h tras pulsar WALK?</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 6: SOFTWARE SHIMANO PRO (NIVEL PRO - MÉTODO 4)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Nivel PRO: Software Regional y Diagnóstico">
+      <span class="badge badge-pro">Nivel PRO — Método 4</span>
+      <h2>Configuración Regional por Software y Diagnóstico Avanzado</h2>
+      <p>
+        En el nivel más avanzado no se instalan chips físicos intermedios ni se mueven imanes. En motores como los <strong>Shimano EP801, EP6 y EP500</strong>, el límite de velocidad viene determinado por la <strong>configuración regional</strong> del firmware (por ejemplo, Europa a 25 km/h frente a EE. UU. Class 3 a 45 km/h).
+      </p>
+
+      <div class="card">
+        <h3>1. Diferencia entre modificación física y licencia de software vinculada al número de serie</h3>
+        <p style="margin-bottom:0;">
+          A diferencia de un chip conectado al cableado, sistemas como <strong>eTuning</strong> operan mediante <strong>licencias de software vinculadas directamente al número de serie del motor</strong>. Esto evita añadir cables dentro del cuadro, aunque requiere hardware o aplicaciones específicas según la generación exacta del motor Shimano (los motores <strong>EP8 / EP800</strong> anteriores utilizan métodos diferentes a los EP801, EP6 y EP500).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Configuración inalámbrica por Bluetooth: Shimano EP801 y EP6 con eTuning Pro</h3>
+        <p>En los motores Shimano <strong>EP801</strong> y <strong>EP6</strong>, no necesitas cables ni interfaces físicas de taller para cambiar la región o la circunferencia de rueda:</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Prepara la aplicación:</strong> descarga e instala <strong>eTuning</strong> en un teléfono <strong>Android o iPhone</strong> con una licencia <strong>eTuning Pro</strong>.</li>
+          <li><strong>Empareja la bicicleta:</strong> enciende la e-bike, abre la app eTuning y conecta el móvil al motor por <strong>Bluetooth</strong>.</li>
+          <li><strong>Selecciona la región y parámetros:</strong> elige la región de destino adecuada para adaptar la configuración al país de uso (por ejemplo, en un motor DU-EP801 la app muestra la opción <strong>USA Class 3 a 45 km/h</strong>), ajusta la <strong>circunferencia de rueda</strong> correcta y establece la <strong>velocidad máxima compatible</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>3. Configuración por cable e interfaz física: Shimano EP500 con SM-PCE1 / SM-PCE02 y eTuning Plus</h3>
+        <p>El motor <strong>Shimano EP500</strong> no permite el cambio inicial de región por Bluetooth; exige una conexión física por cable al ordenador (y lo mismo ocurre si utilizas una licencia <strong>eTuning Plus</strong> en lugar de Pro):</p>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Reúne los requisitos obligatorios:</strong> un ordenador <strong>Windows o Mac</strong> con eTuning instalado, una interfaz física de diagnóstico <strong>Shimano SM-PCE1 o SM-PCE02</strong>, y una <strong>licencia Plus</strong> asociada al número de serie de tu motor.</li>
+          <li><strong>Realiza la configuración inicial por cable:</strong> conecta la bicicleta al ordenador mediante la interfaz SM-PCE1 o SM-PCE02. Desde el software de escritorio ejecuta el cambio inicial de región y ajusta la circunferencia de la rueda.</li>
+          <li><strong>Ajuste posterior desde el móvil:</strong> una vez aplicada la configuración regional por cable con eTuning Plus, podrás ajustar la velocidad máxima compatible directamente desde la aplicación móvil.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-danger">
+        <div class="callout-title">🚨 Detección por Telemetría, Error E295 y Bloqueo Permanente</div>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>SHIMANO STEPS — Error <code>E295</code> y modo seguro:</strong> como documenta LaBicicleta.net junto a las directrices de CONEBI, los sistemas SHIMANO STEPS integran mecanismos de detección que, al identificar manipulación, disparan el código de error <code>E295</code> y activan un <strong>modo seguro</strong> que restringe o inutiliza el funcionamiento normal del sistema.</li>
+          <li><strong>Bosch — Detección por telemetría y bloqueo de fábrica:</strong> tal como relata el usuario <em>Hummer</em> en el foro e-MTB citando a un mecánico oficial, el software de Bosch registra anomalías y <strong>detecta chips incluso después de llevar tiempo instalados</strong>. Al detectarlo, <strong>el motor queda bloqueado</strong>, el diagnóstico del taller refleja explícitamente que el motor ha sido manipulado, se pierde la garantía de inmediato y la única solución pasa por <strong>enviar el motor a Alemania</strong> para introducir un código de desbloqueo de pago.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-success">
+        <div class="callout-title">✅ Alternativas Legales para Optimizar el Rendimiento</div>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Personalización legal mediante aplicación oficial:</strong> con la aplicación <strong>Bosch eBike Flow</strong> (actualizada hasta la versión 1.38 citada en la documentación oficial), puedes personalizar las curvas y niveles de asistencia del motor dentro del límite legal de 25 km/h, logrando una entrega de potencia más ágil en subidas o arrancadas sin infringir la ley.</li>
+          <li><strong>Adquisición de modelos homologados de mayor rendimiento:</strong> si necesitas superar legalmente los 25 km/h en vía pública, la única alternativa conforme a derecho es optar por vehículos homologados como ciclomotores eléctricos o <em>speed pedelecs</em> con su correspondiente matrícula, seguro e ITV.</li>
+        </ol>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">Prompt de autoevaluación — Software Shimano PRO</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <div class="copy-content">¿Qué diferencia técnica existe entre usar eTuning Pro en un Shimano EP801 y usar eTuning Plus en un Shimano EP500? Además, explica qué ocurre si un sistema SHIMANO STEPS detecta manipulación (código E295) frente a un motor Bosch bloqueado por software.</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 7: 10 CASOS PRÁCTICOS
+         ======================================================================== -->
+    <section class="tab-section" data-t="10 Casos Prácticos Paso a Paso">
+      <h2>10 Casos Prácticos Paso a Paso</h2>
+      <p>
+        Para consolidar cada nivel del tutorial, esta sección reúne diez casos reales extraídos directamente de las fuentes documentadas, mostrando qué método aplica en cada escenario y qué resultado produce.
+      </p>
+
+      <div class="card">
+        <h3>Caso 1: Desbloqueo por menú <code>P08</code> en Ado A20F</h3>
+        <p style="margin-bottom:0;">En una Ado A20F limitada de fábrica a 25 km/h, el usuario enciende la pantalla, mantiene pulsados <code>+</code> y <code>-</code> para entrar en <code>P01</code>, pulsa encendido hasta llegar a <code>P08</code>, pulsa <code>-</code> hasta bajar de <code>0025</code> a <code>0000</code> y una vez más para saltar a <code>0100</code>, guarda manteniendo <code>+</code> y <code>-</code>, y reinicia la pantalla para liberar la velocidad máxima.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 2: Desbloqueo en 3 segundos en Fiido M1 Pro</h3>
+        <p style="margin-bottom:0;">En una Fiido M1 Pro, el usuario mantiene apretadas ambas manetas de freno y el acelerador a fondo mientras realiza una pulsación larga en el botón de encendido; espera hasta que aparezca <code>E004</code>, cuenta 4 parpadeos del código y suelta todo para dejar la bicicleta deslimitada.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 3: Truco de diámetro de rueda (<code>P2</code>) en Fiido D11</h3>
+        <p style="margin-bottom:0;">Como la Fiido D11 bloquea el límite <code>P3</code> en 25 km/h, el usuario entra en <code>P1</code> (encendido + <code>mode</code>), pasa a <code>P2</code> y cambia el diámetro real de <code>200</code> (20 pulgadas) a <code>12</code> pulgadas (-40 %). Al reiniciar, el corte real sube a <code>25 × 140 % = 35 km/h</code>, aunque la pantalla mostrará un 40 % menos velocidad que un GPS.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 4: Desbloqueo de Samebike XWLX09 mediante <code>mode</code> y <code>P08</code></h3>
+        <p style="margin-bottom:0;">El usuario enciende la Samebike XWLX09 con <code>mode</code>, pulsa arriba y abajo simultáneamente para entrar en <code>P01</code>, pulsa <code>mode</code> 7 veces hasta alcanzar <code>P08</code> y pulsa el botón arriba hasta subir el valor de <code>25</code> a <code>100</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 5: Instalación de imán de neodimio en biela (rueda 27,5")</h3>
+        <p style="margin-bottom:0;">En una e-bike de 27,5" (perímetro 2,2 m), el usuario abre la tapa del motor para dar holgura al cable del sensor de velocidad, lo reorienta hacia el eje del pedal y adhiere un imán de neodimio al eje. A 25 km/h reales (189 rpm de rueda), con plato de 36 y piñón de 15 (80 rpm de cadencia), la bici cree ir a 10 km/h y sigue asistiendo, aunque agota antes la batería y falsea el cuentakilómetros.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 6: Instalación de SpeedBox 3.0 en Trek Powerfly 4 625 (Bosch)</h3>
+        <p style="margin-bottom:0;">El usuario retira la batería, quita los 4 tornillos de la tapa del motor, desconecta los dos conectores indicados tirando del plástico con alicates de punta fina, intercala los conectores negro y gris del SpeedBox 3.0, cierra la tapa, coloca la batería, enciende la consola y pulsa <code>WALK</code> para ver <code>9.9 km/h</code> (límite hasta 99 km/h).</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 7: Activación por botón de luces en Yamaha PW-X3 (Haibike AllMtn)</h3>
+        <p style="margin-bottom:0;">En una Haibike con motor Yamaha PW-X3 y chip específico instalado en el cableado, el usuario no utiliza el botón <code>WALK</code> ni una app externa: activa o desactiva la deslimitación directamente pulsando el botón de luces del manillar.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 8: Configuración regional Bluetooth en Shimano DU-EP801</h3>
+        <p style="margin-bottom:0;">El propietario de una bicicleta con motor Shimano DU-EP801 abre la app eTuning con licencia Pro en su iPhone o Android, se conecta por Bluetooth sin usar cables ni interfaz SM-PCE02, selecciona la región <strong>USA Class 3 (45 km/h)</strong> y ajusta la circunferencia de rueda.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 9: Configuración regional por cable en Shimano EP500</h3>
+        <p style="margin-bottom:0;">Al tratarse de un motor Shimano EP500 que no admite cambio inicial inalámbrico, el usuario conecta su bicicleta a un ordenador Windows o Mac mediante la interfaz <strong>Shimano SM-PCE02</strong>, aplica la licencia eTuning Plus vinculada al número de serie del motor para cambiar región y rueda por cable, y posteriormente ajusta la velocidad máxima desde el móvil.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caso 10: Optimización legal de asistencia con Bosch eBike Flow</h3>
+        <p style="margin-bottom:0;">Un ciclista que quiere mayor empuje en pendientes sin perder la garantía ni arriesgarse a multas de hasta 3.005 € abre la app oficial <strong>Bosch eBike Flow</strong> y personaliza los modos de asistencia dentro del marco legal de los 25 km/h.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 8: 10 PROYECTOS INTEGRADORES (CON CHECKLIST PERSISTENTE)
+         ======================================================================== -->
+    <section class="tab-section" data-t="10 Proyectos de Aprendizaje Autónomo">
+      <h2>10 Proyectos Integradores de Aprendizaje Autónomo</h2>
+      <p>
+        Estos diez proyectos permiten aplicar paso a paso todo lo aprendido en el tutorial, progresando desde la auditoría inicial hasta la gestión avanzada de software y reversión segura. Marca cada proyecto completado (tu progreso se guarda automáticamente en el dispositivo):
+      </p>
+
+      <div id="projectsChecklistContainer">
+        <label class="checklist-item" data-proj="p1">
+          <input type="checkbox" onchange="toggleProjectCheck('p1', this)">
+          <span><strong>Proyecto 1 (Básico) — Auditoría legal y de riesgo personal:</strong> evalúa tu bicicleta actual identificando su potencia nominal (W), velocidad de corte (km/h), uso habitual (vía pública vs. recinto privado) y calcula el impacto económico potencial comparando el precio de un chip frente a una multa mínima sin seguro (601–3.005 €) más un motor fuera de garantía (800–1.500 €).</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p2">
+          <input type="checkbox" onchange="toggleProjectCheck('p2', this)">
+          <span><strong>Proyecto 2 (Básico) — Identificación completa de arquitectura:</strong> sin desmontar nada, elabora la ficha técnica de tu e-bike identificando marca y modelo del motor, ubicación exacta del sensor de velocidad, ubicación del imán (radio o disco), tipo de pantalla y presencia o ausencia de botones dedicados (<code>WALK</code>, luces, <code>mode</code>).</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p3">
+          <input type="checkbox" onchange="toggleProjectCheck('p3', this)">
+          <span><strong>Proyecto 3 (Básico) — Exploración no destructiva del menú de pantalla:</strong> en bicicletas compatibles (Ado o Samebike), accede a la secuencia <code>P01</code> → <code>P08</code>, anota el valor original de fábrica sin guardarlo o restaurándolo al instante, y verifica la navegación entre menús.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p4">
+          <input type="checkbox" onchange="toggleProjectCheck('p4', this)">
+          <span><strong>Proyecto 4 (Intermedio) — Simulación matemática de perímetro de rueda (<code>P2</code>):</strong> calcula en papel qué porcentaje de error introducirías en una rueda de 20" al configurarla a 12" (como en la Fiido D11) y proyecta cuál sería la velocidad real cuando el marcador muestre 20 km/h, 25 km/h y 30 km/h.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p5">
+          <input type="checkbox" onchange="toggleProjectCheck('p5', this)">
+          <span><strong>Proyecto 5 (Intermedio) — Cálculo de cadencia vs. revoluciones de rueda:</strong> tomando el caso de una rueda de 27,5" (2,2 m de perímetro) con plato de 36 y piñón de 15, calcula cuántas revoluciones da la rueda a 25 km/h (189 rpm) frente a las 80 pedaladas por minuto y deduce la velocidad aparente que leería el controlador.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p6">
+          <input type="checkbox" onchange="toggleProjectCheck('p6', this)">
+          <span><strong>Proyecto 6 (Intermedio) — Mapa de compatibilidad de chips por ecosistema:</strong> selecciona tres bicicletas distintas (por ejemplo, una Trek con Bosch CX Gen4, una Haibike con Yamaha PW-X3 y una Specialized Turbo Levo Gen4) y determina qué chip o método de activación correspondería a cada una según la guía de EbikeChip.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p7">
+          <input type="checkbox" onchange="toggleProjectCheck('p7', this)">
+          <span><strong>Proyecto 7 (Avanzado) — Planificación de montaje físico de puente SpeedBox 3.0:</strong> redacta tu lista de herramientas (llaves de tapa, extractor de pedalier si aplica, alicates de punta fina), secuencia de desconexión de batería, identificación de conectores negro y gris, y protocolo de espera al parpadeo de apagado.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p8">
+          <input type="checkbox" onchange="toggleProjectCheck('p8', this)">
+          <span><strong>Proyecto 8 (Avanzado) — Protocolo de inspección mecánica post-modificación:</strong> diseña una rutina de revisión previa y posterior a pruebas en circuito privado centrada en los cuatro puntos críticos señalados por Bosch: pastillas y discos de freno, apriete de manillar, estado de la horquilla y fisuras en el cuadro.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p9">
+          <input type="checkbox" onchange="toggleProjectCheck('p9', this)">
+          <span><strong>Proyecto 9 (PRO) — Matriz de decisión Shimano (eTuning Pro vs. eTuning Plus):</strong> dado un motor Shimano EP801, un EP6 y un EP500, decide en cada caso si basta un smartphone Bluetooth con eTuning Pro o si es obligatorio un ordenador Windows/Mac con interfaz SM-PCE1/SM-PCE02 y licencia Plus.</span>
+        </label>
+
+        <label class="checklist-item" data-proj="p10">
+          <input type="checkbox" onchange="toggleProjectCheck('p10', this)">
+          <span><strong>Proyecto 10 (PRO) — Plan de optimización legal con Bosch eBike Flow:</strong> diseña una configuración de modos de asistencia dentro del límite de 25 km/h que maximice la respuesta en subidas manteniendo intactos la garantía oficial, el seguro y la legalidad en carriles bici.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 9: 33 PREGUNTAS (Q&A) — ANTES DE ERRORES, PLEGADAS POR DEFECTO
+         ======================================================================== -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)">
+      <h2>33 Preguntas (Q&amp;A) Ordenadas por Nivel de Dificultad</h2>
+      <p>
+        Autoevaluación completa con las 33 preguntas técnicas, legales y prácticas organizadas en tres niveles progresivos (Nivel 1 Básico, Nivel 2 Avanzado y Nivel 3 PRO).
+      </p>
+
+      <!-- Botones exactos solicitados con default "- Plegar todas las respuestas" -->
+      <div class="qa-toolbar">
+        <button class="btn-secondary" id="btnExpandAllQa" onclick="setAllQaState(true)">+ Desplegar todas respuestas</button>
+        <button class="btn-primary" id="btnCollapseAllQa" onclick="setAllQaState(false)">- Plegar todas las respuestas</button>
+      </div>
+
+      <h3>Nivel 1 — Básico (Preguntas 1 a 11)</h3>
+
+      <details class="qa-item">
+        <summary>1. ¿Cuál es el límite legal de velocidad asistida y potencia nominal para que una e-bike siga considerándose bicicleta en la UE?</summary>
+        <div class="qa-answer">La asistencia del motor debe cortarse a los <strong>25 km/h</strong> y su potencia continua nominal no debe superar los <strong>250 W</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>2. ¿En qué tipo de vehículo se convierte legalmente una bicicleta eléctrica si se deslimita por encima de 25 km/h?</summary>
+        <div class="qa-answer">Pasa a considerarse un <strong>ciclomotor o vehículo de motor de categoría L</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>3. ¿Qué documentos y equipamiento exige circular con un ciclomotor en España?</summary>
+        <div class="qa-answer">Requiere matrícula obligatoria, ITV periódica, seguro de responsabilidad civil, permiso de circulación, carnet de conducir tipo AM y casco homologado específico para ciclomotor.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>4. ¿Qué es el <em>tampering</em>?</summary>
+        <div class="qa-answer">Es la manipulación técnica del motor o sistema electrónico de una bicicleta eléctrica para liberar o engañar el bloqueo que limita la asistencia a 25 km/h.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>5. ¿Cuál es el primer paso obligatorio de seguridad antes de abrir la tapa del motor?</summary>
+        <div class="qa-answer">Apagar el sistema y <strong>retirar físicamente la batería</strong> para cortar por completo el suministro eléctrico.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>6. ¿Qué modelos de Ado permiten desbloquear el límite desde el menú <code>P08</code>?</summary>
+        <div class="qa-answer">Los modelos Ado <strong>A16, A16+, A20, A20+, A20F y A20F+</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>7. En la Ado A20, ¿qué atajo convierte <code>0025</code> en <code>0100</code> en el menú <code>P08</code>?</summary>
+        <div class="qa-answer">Pulsar el botón <code>-</code> hasta llegar a <code>0000</code> y pulsar <code>-</code> una vez más para saltar directamente a <code>0100</code>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>8. ¿Cuánto tiempo tarda y qué combinación usa la Fiido M1 Pro para deslimitarse?</summary>
+        <div class="qa-answer">Tarda unos <strong>3 segundos</strong>: se mantienen apretadas ambas manetas de freno y el acelerador a fondo mientras se pulsa el botón de encendido hasta que <code>E004</code> parpadee 4 veces.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>9. ¿Cómo se accede al menú <code>P08</code> en una Samebike XWLX09?</summary>
+        <div class="qa-answer">Encendiendo con <code>mode</code>, pulsando arriba y abajo simultáneamente para entrar en <code>P01</code>, y pulsando <code>mode</code> <strong>7 veces</strong> hasta llegar a <code>P08</code>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>10. ¿Qué componentes físicos de la bicicleta sufren más sobrecarga al superar los 25 km/h según Bosch?</summary>
+        <div class="qa-answer">Principalmente los <strong>frenos</strong>, además del <strong>manillar</strong>, la <strong>horquilla</strong> y el <strong>cuadro</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>11. ¿Deslimitar una bicicleta eléctrica anula la garantía del fabricante?</summary>
+        <div class="qa-answer">Sí, en todos los casos y en todas las marcas (Bosch, Shimano, Yamaha, Fazua, etc.), la garantía del sistema eléctrico y mecánico queda anulada de forma inmediata y completa.</div>
+      </details>
+
+      <h3>Nivel 2 — Avanzado (Preguntas 12 a 22)</h3>
+
+      <details class="qa-item">
+        <summary>12. ¿A cuánto ascienden las multas orientativas en España por circular con una e-bike deslimitada sin seguro ni papeles?</summary>
+        <div class="qa-answer">Entre <strong>601 € y 3.005 €</strong> por falta de seguro obligatorio, <strong>200 €</strong> por falta de ITV y entre <strong>200 € y 500 €</strong> por falta de permiso de circulación (con posible inmovilización), superando fácilmente los <strong>3.000 €</strong> en total.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>13. ¿Cuánto cuesta sustituir un motor o una batería de marca fuera de garantía?</summary>
+        <div class="qa-answer">Un motor de marca cuesta entre <strong>800 € y 1.500 €</strong>, y una batería entre <strong>600 € y 1.200 €</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>14. ¿Cómo logra la Fiido D11 alcanzar 35 km/h si su menú <code>P3</code> está bloqueado a 25 km/h?</summary>
+        <div class="qa-answer">Reduciendo el tamaño de rueda en el parámetro <code>P2</code> de 20 pulgadas a <strong>12 pulgadas</strong> (-40 %), lo que hace que el corte real aumente un 40 % (<code>25 × 140 % = 35 km/h</code>).</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>15. ¿Qué desventaja visual tiene el truco de <code>P2</code> en la Fiido D11?</summary>
+        <div class="qa-answer">La pantalla mostrará una velocidad y un kilometraje aproximadamente un <strong>40 % inferiores</strong> a los reales medidos por GPS.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>16. En el método casero del imán de neodimio, ¿por qué se coloca el sensor apuntando al eje del pedal?</summary>
+        <div class="qa-answer">Porque a 25 km/h la rueda (por ejemplo, de 27,5") gira a unas 189 rpm, mientras que la cadencia de pedaleo (plato 36, piñón 15) es de unas 80 rpm; así el controlador cree que vas a ~10 km/h y sigue asistiendo.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>17. ¿Qué dos efectos secundarios inmediatos señalan los usuarios del método del sensor en la biela?</summary>
+        <div class="qa-answer">Que la batería se agota mucho antes porque el motor empuja continuamente, y que todas las lecturas de velocidad y distancia son falsas (además de quedarse cortos los piñones).</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>18. ¿Qué herramienta y qué agarre debes usar para desconectar los cables del motor Bosch al instalar un SpeedBox 3.0?</summary>
+        <div class="qa-answer">Unos <strong>alicates de punta fina</strong>, sujetando siempre el <strong>plástico embellecedor del conector</strong> y nunca tirando de los cables.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>19. ¿Por qué es imposible invertir los conectores del chip SpeedBox 3.0?</summary>
+        <div class="qa-answer">Porque utiliza dos conectores diferenciados por color y forma: uno <strong>negro</strong> y uno <strong>gris</strong>, distintos entre sí.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>20. ¿Qué ocurre al encender una bicicleta con SpeedBox 3.0 instalado y cómo se deslimita?</summary>
+        <div class="qa-answer">Siempre arranca en modo limitado legal por defecto; para deslimitarla se pulsa el botón <code>WALK</code>, apareciendo <code>9.9 km/h</code> en pantalla (límite hasta 99 km/h).</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>21. ¿Qué precaución debes tener al apagar una bici con SpeedBox 3.0 tras una ruta?</summary>
+        <div class="qa-answer">Esperar a que la pantalla <strong>deje de parpadear</strong> antes de apagar el sistema por completo.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>22. ¿Qué botón nativo activa los chips en motores Yamaha PW-X3 / PW-S2 y Bafang M200–M820?</summary>
+        <div class="qa-answer">El <strong>botón de luces</strong> del manillar.</div>
+      </details>
+
+      <h3>Nivel 3 — PRO (Preguntas 23 a 33)</h3>
+
+      <details class="qa-item">
+        <summary>23. ¿Cómo detectan los servicios técnicos oficiales que una e-bike fue trucada aunque se retire el chip antes de llevarla al taller?</summary>
+        <div class="qa-answer">Mediante la lectura de <strong>telemetría interna</strong> del sistema, que registra velocidades máximas alcanzadas, patrones de uso del motor y anomalías en el consumo.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>24. ¿Qué ocurre en un sistema SHIMANO STEPS cuando detecta manipulación (<em>tampering</em>)?</summary>
+        <div class="qa-answer">Genera el código de error <code>E295</code> y activa un <strong>modo seguro</strong> que restringe la asistencia.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>25. Según el caso documentado en el foro e-MTB, ¿qué sucede cuando el software de Bosch bloquea un motor por uso de chip?</summary>
+        <div class="qa-answer">El diagnóstico de taller marca manipulación explícita, se anula la garantía y el motor debe <strong>enviarse a Alemania</strong> para introducir un código de desbloqueo con coste para el propietario.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>26. ¿Qué diferencia hay entre eTuning Pro y eTuning Plus en motores Shimano EP801 y EP6?</summary>
+        <div class="qa-answer"><strong>eTuning Pro</strong> permite cambiar la región y la circunferencia de rueda directamente por <strong>Bluetooth</strong> desde Android o iPhone; <strong>eTuning Plus</strong> exige realizar ese cambio inicial por cable mediante ordenador e interfaz física.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>27. ¿Qué hardware y software obligatorios necesita un motor Shimano EP500 para cambiar de región con eTuning?</summary>
+        <div class="qa-answer">Necesita <strong>eTuning Plus</strong> en un ordenador <strong>Windows o Mac</strong>, una licencia Plus vinculada al número de serie del motor y una interfaz física <strong>Shimano SM-PCE1 o SM-PCE02</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>28. ¿Qué ejemplo de región aparece en la pantalla de eTuning Pro al configurar un motor DU-EP801?</summary>
+        <div class="qa-answer">Aparece la opción <strong>USA Class 3 (45 km/h)</strong>, adaptando la configuración regional al país de uso.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>29. ¿Sirve la guía de Shimano EP801/EP6/EP500 para motores Shimano EP8 / EP800?</summary>
+        <div class="qa-answer">No; la documentación oficial de eTuning advierte explícitamente que los motores <strong>EP8 / EP800</strong> emplean métodos diferentes.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>30. ¿Qué tres familias de motores distingue Specialized a la hora de elegir un chip?</summary>
+        <div class="qa-answer">La familia <strong>Turbo (Brose)</strong>, la gama <strong>SL</strong> y la <strong>Turbo Levo Gen4 (motor 3.1)</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>31. ¿Qué detalle técnico debes comprobar antes de pedir un chip para SRAM Eagle Powertrain o Fazua Ride 60?</summary>
+        <div class="qa-answer">En SRAM debes especificar si la bicicleta lleva <strong>cambio mecánico o electrónico</strong>; en Fazua Ride 60 debes comprobar si monta <strong>LED Hub o Control Hub</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>32. ¿Qué detalle define qué chip necesita un Bosch Performance Line CX Smart System?</summary>
+        <div class="qa-answer">El <strong>tipo de imán</strong> que utiliza el sistema de la bicicleta.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>33. ¿Cuál es la única forma oficial y legal de mejorar la entrega de potencia en un motor Bosch sin perder la garantía?</summary>
+        <div class="qa-answer">Optimizar y personalizar los modos de asistencia dentro del límite de 25 km/h mediante la aplicación oficial <strong>Bosch eBike Flow</strong> (o adquirir un vehículo homologado de categoría superior).</div>
+      </details>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 10: ERRORES Y SOLUCIÓN DE PROBLEMAS (DESPUÉS DE 33 PREGUNTAS)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Solución de Problemas y Errores Frecuentes">
+      <h2>Solución de Problemas, Buenas Prácticas y Errores Frecuentes</h2>
+      <p>
+        Cuando algo falla tras manipular una bicicleta eléctrica, el diagnóstico ordenado evita agravar la avería. Esta guía recoge tanto las buenas prácticas preventivas como la tabla completa de síntomas, códigos de error y acciones de diagnóstico.
+      </p>
+
+      <div class="card">
+        <h3>Buenas Prácticas de Seguridad, Montaje y Uso Responsable</h3>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Cortar siempre la corriente antes de abrir:</strong> retira físicamente la batería antes de retirar tapas o tocar conectores.</li>
+          <li><strong>Tracción exclusiva sobre el plástico:</strong> usa alicates de punta fina sobre el cuerpo plástico del conector; tirar del cable rompe la soldadura o el pin interno.</li>
+          <li><strong>Verificación previa de compatibilidad:</strong> confirma generación del motor, tipo de imán (especialmente en Bosch Smart System), tipo de cambio (mecánico o electrónico en SRAM Eagle Powertrain) o tipo de mando (LED Hub vs. Control Hub en Fazua Ride 60).</li>
+          <li><strong>Orden y estanqueidad del cableado:</strong> al cerrar la tapa del motor, comprueba que ningún cable quede mordido por los tornillos ni rozando con el plato o la cadena.</li>
+          <li><strong>Respeto al ciclo de apagado:</strong> en chips como SpeedBox 3.0, espera siempre a que la pantalla deje de parpadear antes de apagar la consola tras una ruta.</li>
+          <li><strong>Pruebas exclusivas en entorno privado:</strong> nunca pruebes una modificación por primera vez en tráfico abierto ni en carriles bici; hazlo en un recinto privado cerrado y controla la capacidad de frenado.</li>
+          <li><strong>Inspección reforzada de frenos y chasis:</strong> si la bicicleta supera los 25 km/h, revisa con el doble de frecuencia el desgaste de pastillas, discos, horquilla, potencia y manillar.</li>
+        </ol>
+      </div>
+
+      <h3>Tabla de Diagnóstico y Errores Documentados</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Síntoma o código de error</th>
+              <th>Causa probable según las fuentes</th>
+              <th>Acción de diagnóstico y solución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Error <code>E295</code> y activación de modo seguro (SHIMANO STEPS)</strong></td>
+              <td>El firmware de Shimano ha detectado manipulación (<em>tampering</em>) en la señal de velocidad o región.</td>
+              <td>Detén las pruebas; el sistema entra en autoprotección. Requiere revisión en servicio técnico oficial (con probable pérdida de garantía).</td>
+            </tr>
+            <tr>
+              <td><strong>Bloqueo total del motor Bosch tras usar chip</strong></td>
+              <td>El software de diagnóstico de Bosch detectó anomalías de telemetría tras un tiempo de uso.</td>
+              <td>El taller oficial leerá el registro de manipulación; el motor debe enviarse a Alemania para introducir un código de desbloqueo de pago, sin cobertura de garantía.</td>
+            </tr>
+            <tr>
+              <td><strong>Error en pantalla tras mover el sensor de velocidad</strong></td>
+              <td>El imán de neodimio o el sensor se han descolocado por vibraciones y la centralita no recibe pulsos.</td>
+              <td>Revisa la distancia y alineación entre el imán del pedal y el sensor; asegúralos firmemente sin que rocen con la biela.</td>
+            </tr>
+            <tr>
+              <td><strong>La pantalla marca ~40 % menos velocidad y km reales</strong></td>
+              <td>Truco aplicado en parámetro <code>P2</code> (ejemplo Fiido D11 configurada a 12" en lugar de 20").</td>
+              <td>Comportamiento esperado por el engaño de perímetro; usa un GPS externo si necesitas conocer tu velocidad y distancia reales.</td>
+            </tr>
+            <tr>
+              <td><strong>La batería se agota mucho más rápido de lo habitual</strong></td>
+              <td>El motor sigue asistiendo de forma continua por encima de los 25 km/h (ejemplo sensor en biela o chip activo).</td>
+              <td>Reduce el nivel de asistencia o desactiva el modo deslimitado cuando no necesites velocidad extra.</td>
+            </tr>
+            <tr>
+              <td><strong>Los piñones «se quedan cortos» al pedalear rápido</strong></td>
+              <td>Al asistir a más de 25 km/h, la relación de transmisión original no da suficiente resistencia.</td>
+              <td>Es una limitación mecánica del desarrollo (plato/piñón); no fuerces la cadencia por encima de lo seguro.</td>
+            </tr>
+            <tr>
+              <td><strong>El botón <code>WALK</code> no deslimita o no muestra <code>9.9 km/h</code></strong></td>
+              <td>Conector negro o gris mal encajado, o chip incompatible con la generación/imán del motor.</td>
+              <td>Retira la batería, abre la tapa del motor, verifica que los conectores negro y gris estén firmemente encajados hasta hacer clic y confirma compatibilidad.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 11: PROMPTS (TODOS LOS PROMPTS Y DÓNDE SE EMPLEAN)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Prompts de Estudio y Diagnóstico">
+      <h2>Todos los Prompts del Tutorial y Dónde se Emplean</h2>
+      <p>
+        Esta pestaña reúne íntegramente todos los prompts incluidos en el tutorial y en las fuentes documentadas, acompañados de una breve descripción de dónde se emplean y un botón para copiar cada texto exactamente.
+      </p>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">1. Prompt citado en la fuente Fiido — Dónde se emplea: Resumen técnico de artículo de fabricante</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Citado originalmente en la publicación técnica de Fiido (<em>DuWendy</em>) para sintetizar los puntos clave sobre deslimitación de e-bikes.</p>
+        <div class="copy-content">Soy usuario de una bicicleta eléctrica y quiero aprender más sobre bicicletas eléctricas, productos, técnicas de conducción y conocimientos sobre e-bikes. Por favor, resume los puntos clave más importantes del artículo: Cómo trucar una bicicleta eléctrica https://es.fiido.com/blogs/news/how-to-trick-an-electric-bike</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">2. Prompt de Arquitectura E-Bike — Dónde se emplea: Pestaña Arquitectura E-Bike (Fundamentos)</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Al finalizar el estudio de la arquitectura básica (imán, sensor Hall y controlador) para reforzar el concepto mediante analogías.</p>
+        <div class="copy-content">Actúa como instructor de mecánica básica de e-bikes. Explícame con una analogía sencilla cómo trabajan juntos el imán de la rueda, el sensor de velocidad y el controlador para cortar el motor a 25 km/h, y qué cambia físicamente cuando alguien altera esa señal.</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">3. Prompt de Marco Legal y Riesgos — Dónde se emplea: Pestaña Legalidad y Riesgos</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Tras revisar los requisitos de ciclomotor (categoría L), sanciones económicas en España y riesgos de frenado y telemetría.</p>
+        <div class="copy-content">Resume en una lista de verificación de cinco puntos los requisitos legales que convertirían a una e-bike deslimitada en un vehículo apto para circular, y explica por qué los frenos y la telemetría del motor son los dos mayores riesgos técnicos y económicos.</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">4. Prompt de Menús de Pantalla — Dónde se emplea: Pestaña Menús de Pantalla (Nivel Básico)</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Al comparar el desbloqueo directo de velocidad máxima (<code>P08</code> en Ado A20) frente al engaño de diámetro de rueda (<code>P2</code> en Fiido D11).</p>
+        <div class="copy-content">Compara paso a paso la diferencia entre deslimitar una Ado A20 (parámetro P08) y una Fiido D11 (parámetro P2). ¿Por qué en la Fiido D11 la pantalla muestra una velocidad falsa tras el ajuste y cómo afecta esto al cuentakilómetros?</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">5. Prompt de Sensor e Imán — Dónde se emplea: Pestaña Sensor e Imán (Nivel Intermedio)</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Para verificar la comprensión matemática del desplazamiento del sensor a la biela (189 rpm de rueda frente a 80 rpm de cadencia).</p>
+        <div class="copy-content">Explica con tus propias palabras el cálculo de Ridebike: si una rueda de 27,5" da 189 vueltas por minuto a 25 km/h y tus pedales giran a 80 rpm, ¿por qué el motor sigue asistiendo cuando el imán está en el pedal y qué problema provoca esto en la autonomía?</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">6. Prompt de Chips Deslimitadores — Dónde se emplea: Pestaña Chips Deslimitadores (Nivel Avanzado)</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Tras estudiar el montaje en puente del SpeedBox 3.0 en motores Bosch (conectores negro y gris, alicates de punta fina y botón <code>WALK</code>).</p>
+        <div class="copy-content">Describe los 6 pasos críticos para instalar un SpeedBox 3.0 en un motor Bosch sin dañar la electrónica. ¿Qué precaución debes tener con los alicates al soltar los conectores y qué significa que aparezca 9.9 km/h tras pulsar WALK?</div>
+      </div>
+
+      <div class="copy-block">
+        <div class="copy-block-header">
+          <span class="copy-block-label">7. Prompt de Software Shimano PRO — Dónde se emplea: Pestaña Software Shimano PRO (Nivel PRO)</span>
+          <button class="btn-copy" onclick="copyTextFromBlock(this)">📋 Copiar Prompt</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong>Dónde se emplea:</strong> Al finalizar el módulo PRO sobre licencias eTuning Pro/Plus, interfaces SM-PCE1/SM-PCE02 y detección por telemetría (error <code>E295</code> y bloqueo Bosch).</p>
+        <div class="copy-content">¿Qué diferencia técnica existe entre usar eTuning Pro en un Shimano EP801 y usar eTuning Plus en un Shimano EP500? Además, explica qué ocurre si un sistema SHIMANO STEPS detecta manipulación (código E295) frente a un motor Bosch bloqueado por software.</div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 12: GLOSARIO TÉCNICO
+         ======================================================================== -->
+    <section class="tab-section" data-t="Glosario Técnico de E-Bikes">
+      <h2>Glosario Técnico de Términos Esenciales</h2>
+      <p>Definiciones precisas de los 16 conceptos clave empleados a lo largo del tutorial:</p>
+
+      <div class="card">
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>Biela / Eje del pedal:</strong> brazo mecánico que une el pedal con el eje del pedalier; punto donde se coloca el imán de neodimio en el método casero.</li>
+          <li><strong>Cadencia:</strong> número de pedaladas completas que da el ciclista por minuto (rpm).</li>
+          <li><strong>Ciclomotor (Categoría L):</strong> clasificación legal que adquiere una bicicleta eléctrica en la UE cuando su asistencia supera los 25 km/h o los 250 W nominales.</li>
+          <li><strong>Circunferencia / Perímetro de rueda:</strong> distancia que recorre la rueda en una vuelta completa; parámetro (<code>P2</code> o ajuste en eTuning) usado por el controlador para calcular la velocidad.</li>
+          <li><strong>Controlador:</strong> unidad electrónica que gestiona la energía enviada desde la batería al motor según las lecturas de los sensores.</li>
+          <li><strong>Chip deslimitador (<em>dongle</em> de tuning):</strong> dispositivo electrónico externo que se intercala en el cableado del motor para interceptar y modificar la señal de velocidad.</li>
+          <li><strong>eBike Flow:</strong> aplicación móvil oficial de Bosch eBike Systems que permite personalizar legalmente los modos de asistencia dentro de los 25 km/h.</li>
+          <li><strong>Error E295:</strong> código de error específico de los sistemas SHIMANO STEPS que indica detección de <em>tampering</em> y activa el modo seguro.</li>
+          <li><strong>eTuning Pro / eTuning Plus:</strong> modalidades de software para ajustar región y circunferencia de rueda en motores Shimano (Pro por Bluetooth en EP801/EP6; Plus por cable con SM-PCE1/SM-PCE02 en EP500 y otros).</li>
+          <li><strong>Imán de neodimio:</strong> imán de alta potencia magnética capaz de adherirse por sí solo al eje metálico del pedal para activar el sensor de velocidad.</li>
+          <li><strong>Pedelec:</strong> bicicleta con asistencia al pedaleo limitada legalmente a 25 km/h y 250 W de potencia nominal continua.</li>
+          <li><strong>Sensor de velocidad:</strong> componente magnético situado junto a la rueda trasera (o reorientado al pedal en trucos caseros) que envía un pulso eléctrico en cada paso del imán.</li>
+          <li><strong>SM-PCE1 / SM-PCE02:</strong> interfaces físicas oficiales de conexión por cable de Shimano para conectar el motor a un ordenador Windows o Mac.</li>
+          <li><strong>SpeedBox 3.0:</strong> modelo de chip deslimitador para motores Bosch (con versión estándar y Bluetooth) que puentea las conexiones negra y gris del motor y se activa con el botón <code>WALK</code>.</li>
+          <li><strong>Tampering:</strong> manipulación técnica no autorizada de los sistemas de una e-bike para anular la limitación legal de velocidad.</li>
+          <li><strong>Telemetría:</strong> registro interno de datos (velocidades máximas, patrones de uso y consumo) almacenado por el motor que permite a los talleres oficiales detectar manipulaciones.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 13: FUENTES (CON BOTÓN OBLIGATORIO "Abrir enlace en nueva ventana")
+         ======================================================================== -->
+    <section class="tab-section" data-t="Fuentes Fiables y Documentación Oficial">
+      <h2>Fuentes Fiables y Documentación Oficial</h2>
+      <p>
+        Todas las referencias documentales empleadas en este tutorial, ordenadas priorizando la documentación oficial de fabricantes, guías técnicas especializadas, compatibilidad por motor y experiencias de comunidad. Cada enlace incorpora el botón dedicado <strong>«Abrir enlace en nueva ventana»</strong> y un botón para copiar la URL.
+      </p>
+
+      <h3>Documentación oficial de fabricantes y soporte técnico</h3>
+
+      <div class="source-item">
+        <strong>Bosch eBike Systems — Tuning de eBike: ilegal y peligroso</strong>
+        <span class="source-url">https://www.bosch-ebike.com/es/service/tuning-de-ebike</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.bosch-ebike.com/es/service/tuning-de-ebike" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.bosch-ebike.com/es/service/tuning-de-ebike')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Bosch eBike Systems — Portal oficial en español</strong>
+        <span class="source-url">https://www.bosch-ebike.com/es/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.bosch-ebike.com/es/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.bosch-ebike.com/es/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Bosch eBike Systems — Centro de ayuda oficial</strong>
+        <span class="source-url">https://help.bosch-ebike.com/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://help.bosch-ebike.com/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://help.bosch-ebike.com/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Bosch eBike Flow — Actualización oficial versión 1.38</strong>
+        <span class="source-url">https://www.bosch-ebike.com/es/productos/ebike-flow-app/updates/version-1-38</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.bosch-ebike.com/es/productos/ebike-flow-app/updates/version-1-38" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.bosch-ebike.com/es/productos/ebike-flow-app/updates/version-1-38')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <h3>Normativa, garantías, riesgos y guías técnicas especializadas</h3>
+
+      <div class="source-item">
+        <strong>Pedalmoto — Deslimitar una bicicleta eléctrica: multas, riesgos y pérdida de garantía</strong>
+        <span class="source-url">https://pedalmoto.com/blog/deslimitar-una-bicicleta-electrica-multas-riesgos/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://pedalmoto.com/blog/deslimitar-una-bicicleta-electrica-multas-riesgos/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://pedalmoto.com/blog/deslimitar-una-bicicleta-electrica-multas-riesgos/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>LaBicicleta.net (José Carlos Pedrero) — Tampering: cómo perder la garantía de tu eBike (CONEBI y error E295 Shimano)</strong>
+        <span class="source-url">https://labicicleta.net/escuela/tapering-como-perder-la-garantia-de-tu-ebike/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://labicicleta.net/escuela/tapering-como-perder-la-garantia-de-tu-ebike/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://labicicleta.net/escuela/tapering-como-perder-la-garantia-de-tu-ebike/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>LaBosch — Catálogo de deslimitadores para bicicleta eléctrica</strong>
+        <span class="source-url">https://labosch.es/collections/deslimitadores-bicicleta-electrica</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://labosch.es/collections/deslimitadores-bicicleta-electrica" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://labosch.es/collections/deslimitadores-bicicleta-electrica')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>LaBosch — Blog Mundo LaBosch (Guía de deslimitación)</strong>
+        <span class="source-url">https://www.labosch.es/blogs/mundo-labosch</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.labosch.es/blogs/mundo-labosch" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.labosch.es/blogs/mundo-labosch')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Fiido — Cómo trucar una bicicleta eléctrica (DuWendy)</strong>
+        <span class="source-url">https://es.fiido.com/blogs/news/how-to-trick-an-electric-bike</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://es.fiido.com/blogs/news/how-to-trick-an-electric-bike" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://es.fiido.com/blogs/news/how-to-trick-an-electric-bike')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <h3>Documentación de software regional y compatibilidad por motor</h3>
+
+      <div class="source-item">
+        <strong>eTuning — Guía para Shimano EP8 / EP800</strong>
+        <span class="source-url">https://etuning-app.com/como-deslimitar-shimano-ep8-ep800-etuning/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://etuning-app.com/como-deslimitar-shimano-ep8-ep800-etuning/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://etuning-app.com/como-deslimitar-shimano-ep8-ep800-etuning/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Bosch Performance Line CX (Gen4 y Gen5)</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-bosch-performance-line-cx/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-bosch-performance-line-cx/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-bosch-performance-line-cx/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Specialized Turbo Levo, Kenevo, Vado y gama SL</strong>
+        <span class="source-url">https://ebikechip.com/es/chip-specialized-turbo-levo-kenevo-vado/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/chip-specialized-turbo-levo-kenevo-vado/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/chip-specialized-turbo-levo-kenevo-vado/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — TQ HPR40, HPR50 y HPR60</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-tq-hpr50/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-tq-hpr50/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-tq-hpr50/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Yamaha PW-X3 y PW-S2 (Haibike)</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-yamaha-pw-x3/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-yamaha-pw-x3/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-yamaha-pw-x3/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Giant SyncDrive Pro2, Sport2 y Pro3</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-giant-syncdrive-pro/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-giant-syncdrive-pro/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-giant-syncdrive-pro/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — SRAM Eagle Powertrain</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-sram-eagle-powertrain/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-sram-eagle-powertrain/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-sram-eagle-powertrain/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Fazua Ride 60</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-fazua-ride-60/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-fazua-ride-60/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-fazua-ride-60/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Brose C, T, TF, S, S Mag y Continental</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-brose-continental/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-brose-continental/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-brose-continental/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Bafang M200, M410, M800 y M820</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-bafang-m410-m820/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-bafang-m410-m820/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-bafang-m410-m820/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>EbikeChip — Ananda M60, M81, M100 y M230 (Olympia)</strong>
+        <span class="source-url">https://ebikechip.com/es/deslimitar-ananda-m100-olympia/</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://ebikechip.com/es/deslimitar-ananda-m100-olympia/" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://ebikechip.com/es/deslimitar-ananda-m100-olympia/')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <h3>Tutoriales de pantalla, vídeo y experiencias de comunidad</h3>
+
+      <div class="source-item">
+        <strong>Buybestgear — Videotutorial de desbloqueo para Ado</strong>
+        <span class="source-url">https://www.youtube.com/watch?v=IhCReNbdMrg</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.youtube.com/watch?v=IhCReNbdMrg" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.youtube.com/watch?v=IhCReNbdMrg')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Foro e-MTB — Trucar nuestras E-bikes por cuatro duros (cálculo de cadencia y bloqueo Bosch)</strong>
+        <span class="source-url">https://foro.e-mtb.es/index.php?topic=821.0</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://foro.e-mtb.es/index.php?topic=821.0" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://foro.e-mtb.es/index.php?topic=821.0')">📋 Copiar URL</button>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <strong>Canal SanviTec (YouTube) — Cómo deslimitar Bosch con SpeedBox 3.0 (Año +2020) en Trek Powerfly 4 625</strong>
+        <span class="source-url">Fuente audiovisual del cuaderno: ✅ Como DESLIMITAR Bicicleta 🚳💨 99Km/h BICI e-Bike ELÉCTRICA 🔋🔋 Trucar Bosch SpeedBox 3.0 (Año +2020)</span>
+        <div class="source-actions">
+          <a class="btn-link-ext" href="https://www.youtube.com/results?search_query=SanviTec+SpeedBox+3.0+Trek+Powerfly+4+625" target="_blank" rel="noopener noreferrer">↗️ Abrir enlace en nueva ventana</a>
+          <button class="btn-copy" onclick="copyDirectUrl('https://www.youtube.com/results?search_query=SanviTec+SpeedBox+3.0+Trek+Powerfly+4+625')">📋 Copiar URL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PESTAÑA 14: CRÉDITOS (ORDEN OBLIGATORIO Y SVG COMPARTIDO)
+         ======================================================================== -->
+    <section class="tab-section" data-t="Créditos y Autoría">
+      <h2>Créditos del Tutorial</h2>
+
+      <!-- Instancia 2 del SVG Hero Animado compartido (en primera pantalla de Créditos) -->
+      <div class="hero-svg-frame" id="svg-mount-credits"></div>
+
+      <p class="lead-text" style="text-align:center;max-width:600px;margin:0 auto 18px;">
+        <strong>Descripción de la ilustración:</strong> Representación vectorial multicapa del ecosistema electrónico de una <em>pedelec</em>: rotación continua del conjunto rueda-imán frente al sensor Hall, flujo de pulsos hacia el módulo puente (chip/firmware) y contraste entre el corte legal europeo (25 km/h / 250 W) y la deslimitación de categoría L.
+      </p>
+
+      <div class="card" style="text-align:center;border:1.5px solid var(--accent);">
+        <div style="font-size:clamp(1.8rem, 6vw, 2.7rem);font-weight:900;color:var(--accent-strong);letter-spacing:0.04em;line-height:1.15;">
+          Rubén Sbarsky
+        </div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--text-main);margin-top:6px;">
+          Autor del tutorial.
+        </div>
+        <p style="margin-top:14px;color:var(--text-muted);font-size:0.92rem;">
+          Arquitectura pedagógica, síntesis documental técnica, diseño de interfaz mobile-first y desarrollo interactivo autónomo.
+        </p>
+        <div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px;padding:10px 16px;border-radius:12px;background:var(--bg-card-alt);border:1px solid var(--border-card);font-family:monospace;font-size:0.88rem;">
+          <span><strong>Versión:</strong> V001</span>
+          <span>•</span>
+          <span><strong>Sincronización:</strong> 10/12/2026 — 06:29:05</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botones flotantes arrastrables ("INICIO" y "ARRIBA") -->
+  <button class="floating-draggable" id="float-home" aria-label="Ir a Inicio (arrastrable)">🏠 INICIO</button>
+  <button class="floating-draggable" id="float-top" aria-label="Subir al inicio de la pestaña actual (arrastrable)">⬆️ ARRIBA</button>
+
+  <script>
+    /* ==========================================================================
+       CLEAN CODE JAVASCRIPT — ARQUITECTURA MODULAR, SIN DEPENDENCIAS EXTERNAS
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. ESTADO CENTRAL Y PERSISTENCIA SEGURA (LOCALSTORAGE)
+         ------------------------------------------------------------------------ */
+      const STORAGE_KEYS = {
+        TAB: 'ebike_tut_active_tab_v1',
+        THEME: 'ebike_tut_theme_v1',
+        FONT_SCALE: 'ebike_tut_font_scale_v1',
+        PROJECTS: 'ebike_tut_projects_v1'
+      };
+
+      const state = {
+        activeTabIndex: 0,
+        fontScale: 1,
+        isSvgPaused: false,
+        svgTemplateString: ''
+      };
+
+      function safeGetStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw !== null ? raw : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          /* Fallback silencioso si el navegador bloquea storage */
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         2. NOTIFICACIONES TOAST ACCESIBLES (SIN ALERT NI CONFIRM)
+         ------------------------------------------------------------------------ */
+      let toastTimeoutId = null;
+
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        if (!banner) return;
+        banner.textContent = message;
+        banner.classList.add('show');
+        if (toastTimeoutId) clearTimeout(toastTimeoutId);
+        toastTimeoutId = setTimeout(function () {
+          banner.classList.remove('show');
+        }, 2800);
+      }
+
+      /* ------------------------------------------------------------------------
+         3. GESTIÓN DE SVG HERO ANIMADO COMPARTIDO (PLANTILLA ÚNICA + IDs ÚNICOS)
+         ------------------------------------------------------------------------ */
+      function initSvgTemplate() {
+        const tpl = document.getElementById('hero-svg-template');
+        if (!tpl) return;
+        state.svgTemplateString = tpl.innerHTML.trim();
+        tpl.remove();
+      }
+
+      function buildUniqueSvgMarkup(instancePrefix) {
+        return state.svgTemplateString.replace(/__UID__/g, instancePrefix + '_');
+      }
+
+      function buildFallbackDataUri(instancePrefix) {
+        const svgCode = buildUniqueSvgMarkup(instancePrefix);
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgCode);
+      }
+
+      function mountSvgInstance(containerId, instancePrefix) {
+        const container = document.getElementById(containerId);
+        if (!container || !state.svgTemplateString) return;
+
+        try {
+          container.innerHTML = buildUniqueSvgMarkup(instancePrefix);
+          const svgEl = container.querySelector('svg');
+          if (!svgEl) {
+            throw new Error('SVG no renderizado');
+          }
+          if (state.isSvgPaused) {
+            container.classList.add('svg-paused');
+          } else {
+            container.classList.remove('svg-paused');
+          }
+        } catch (err) {
+          const img = document.createElement('img');
+          img.src = buildFallbackDataUri(instancePrefix);
+          img.alt = 'Ilustración técnica del sistema de velocidad de una bicicleta eléctrica';
+          container.innerHTML = '';
+          container.appendChild(img);
+        }
+      }
+
+      function ensureVisibleSvgsMounted() {
+        const homeMount = document.getElementById('svg-mount-home');
+        const creditsMount = document.getElementById('svg-mount-credits');
+        if (homeMount && homeMount.offsetParent !== null && !homeMount.querySelector('svg, img')) {
+          mountSvgInstance('svg-mount-home', 'heroHome');
+        }
+        if (creditsMount && creditsMount.offsetParent !== null && !creditsMount.querySelector('svg, img')) {
+          mountSvgInstance('svg-mount-credits', 'heroCredits');
+        }
+      }
+
+      window.toggleSvgAnimation = function () {
+        state.isSvgPaused = !state.isSvgPaused;
+        ['svg-mount-home', 'svg-mount-credits'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('svg-paused', state.isSvgPaused);
+        });
+        showToast(state.isSvgPaused ? 'Animación pausada' : 'Animación reanudada');
+      };
+
+      /* ------------------------------------------------------------------------
+         4. NAVEGACIÓN SPA POR PESTAÑAS, ÍNDICE LATERAL Y PIE DE SECCIÓN
+         ------------------------------------------------------------------------ */
+      const sections = Array.from(document.querySelectorAll('.tab-section'));
+      const navChips = Array.from(document.querySelectorAll('.top-navbar .chip[data-tab]'));
+      const drawerEl = document.getElementById('dr');
+      const drawerLinksContainer = document.getElementById('dr-links');
+      const menuBtn = document.getElementById('mb');
+
+      function toggleDrawer(forceState) {
+        if (!drawerEl || !menuBtn) return;
+        const nextState = typeof forceState === 'boolean' ? forceState : !drawerEl.classList.contains('o');
+        drawerEl.classList.toggle('o', nextState);
+        menuBtn.setAttribute('aria-expanded', String(nextState));
+      }
+
+      function populateDrawerAndSectionFooters() {
+        if (!drawerLinksContainer) return;
+        drawerLinksContainer.innerHTML = '';
+
+        sections.forEach(function (sec, idx) {
+          const title = sec.dataset.t || (sec.querySelector('h2') ? sec.querySelector('h2').textContent : 'Sección ' + idx);
+
+          /* Entrada en el panel lateral Índice */
+          const link = document.createElement('a');
+          link.href = '#sec-' + idx;
+          link.textContent = (idx ? idx + '. ' : '') + title;
+          link.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            window.go(idx);
+            toggleDrawer(false);
+          });
+          drawerLinksContainer.appendChild(link);
+
+          /* Botones fijos Anterior / Siguiente al final de cada pestaña */
+          const footerNav = document.createElement('div');
+          footerNav.className = 'tab-footer-nav';
+
+          if (idx > 0) {
+            const prevTitle = sections[idx - 1].dataset.t || 'Anterior';
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'btn-nav-step prev';
+            prevBtn.textContent = '← Anterior: ' + prevTitle;
+            prevBtn.addEventListener('click', function () {
+              window.go(idx - 1);
+            });
+            footerNav.appendChild(prevBtn);
+          }
+
+          if (idx < sections.length - 1) {
+            const nextTitle = sections[idx + 1].dataset.t || 'Siguiente';
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'btn-nav-step next';
+            nextBtn.textContent = 'Siguiente: ' + nextTitle + ' →';
+            nextBtn.addEventListener('click', function () {
+              window.go(idx + 1);
+            });
+            footerNav.appendChild(nextBtn);
+          }
+
+          sec.appendChild(footerNav);
+
+          /* Firma obligatoria al final de todas las pestañas */
+          const sigFooter = document.createElement('footer');
+          sigFooter.className = 'author-signature-footer';
+          sigFooter.innerHTML = '<span class="sig-name">RUBÉN SBARSKY</span><span class="sig-motto">VENI, VIDI, COGITAVI.</span>';
+          sec.appendChild(sigFooter);
+        });
+      }
+
+      window.go = function (targetIndex) {
+        const idx = Math.max(0, Math.min(sections.length - 1, Number(targetIndex) || 0));
+        state.activeTabIndex = idx;
+
+        sections.forEach(function (sec, i) {
+          sec.classList.toggle('active', i === idx);
+        });
+
+        navChips.forEach(function (chip, i) {
+          const isActive = i === idx;
+          chip.classList.toggle('active', isActive);
+          if (isActive) {
+            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+
+        if (drawerLinksContainer) {
+          Array.from(drawerLinksContainer.children).forEach(function (a, j) {
+            a.classList.toggle('on', j === idx);
+          });
+        }
+
+        if (idx === 0) {
+          mountSvgInstance('svg-mount-home', 'heroHome');
+        } else if (idx === 14) {
+          mountSvgInstance('svg-mount-credits', 'heroCredits');
+        }
+
+        safeSetStorage(STORAGE_KEYS.TAB, String(idx));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateReadingProgress();
+      };
+
+      /* ------------------------------------------------------------------------
+         5. Q&A ACORDEÓN (PLEGAR / DESPLEGAR TODAS LAS RESPUESTAS)
+         ------------------------------------------------------------------------ */
+      window.setAllQaState = function (shouldOpen) {
+        const qaItems = document.querySelectorAll('.qa-item');
+        qaItems.forEach(function (item) {
+          item.open = Boolean(shouldOpen);
+        });
+        showToast(shouldOpen ? 'Todas las 33 respuestas desplegadas' : 'Todas las 33 respuestas plegadas');
+      };
+
+      /* ------------------------------------------------------------------------
+         6. COPIADO ROBUSTO AL PORTAPAPELES (CON FALLBACK EXEC_COMMAND)
+         ------------------------------------------------------------------------ */
+      function copyPlainText(text) {
+        if (!text) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('✅ Contenido copiado al portapapeles');
+          }).catch(function () {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) {
+            showToast('✅ Contenido copiado al portapapeles');
+          } else {
+            showToast('⚠️ Selecciona y copia el texto manualmente');
+          }
+        } catch (err) {
+          showToast('⚠️ No se pudo copiar automáticamente');
+        }
+      }
+
+      window.copyTextFromBlock = function (btnElement) {
+        const block = btnElement.closest('.copy-block');
+        if (!block) return;
+        const contentEl = block.querySelector('.copy-content');
+        if (contentEl) {
+          copyPlainText(contentEl.textContent.trim());
+        }
+      };
+
+      window.copyDirectUrl = function (urlString) {
+        copyPlainText(urlString);
+      };
+
+      /* ------------------------------------------------------------------------
+         7. BUSCADOR INTERNO INSTANTÁNEO POR PESTAÑAS
+         ------------------------------------------------------------------------ */
+      function setupSearch() {
+        const input = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('searchClear');
+        const panel = document.getElementById('searchResultsPanel');
+        const list = document.getElementById('searchResultsList');
+        const titleEl = document.getElementById('searchResultsTitle');
+
+        if (!input || !panel || !list) return;
+
+        input.addEventListener('input', function () {
+          const query = input.value.trim().toLowerCase();
+          clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+          if (query.length < 2) {
+            panel.classList.remove('visible');
+            return;
+          }
+
+          list.innerHTML = '';
+          let matchCount = 0;
+
+          sections.forEach(function (sec, idx) {
+            const text = sec.textContent || '';
+            const lowerText = text.toLowerCase();
+            const pos = lowerText.indexOf(query);
+
+            if (pos !== -1) {
+              matchCount++;
+              const secTitle = sec.dataset.t || 'Sección ' + idx;
+              const start = Math.max(0, pos - 45);
+              const end = Math.min(text.length, pos + query.length + 75);
+              const snippet = '...' + text.slice(start, end).replace(/\s+/g, ' ').trim() + '...';
+
+              const hitBtn = document.createElement('button');
+              hitBtn.type = 'button';
+              hitBtn.className = 'search-hit';
+              hitBtn.innerHTML = '<strong style="color:var(--accent);display:block;">' + secTitle + '</strong><span style="font-size:0.84rem;color:var(--text-muted);">' + snippet + '</span>';
+              hitBtn.addEventListener('click', function () {
+                window.go(idx);
+                panel.classList.remove('visible');
+              });
+              list.appendChild(hitBtn);
+            }
+          });
+
+          titleEl.textContent = matchCount > 0
+            ? 'Coincidencias encontradas (' + matchCount + ' secciones)'
+            : 'Sin resultados para "' + input.value.trim() + '"';
+          panel.classList.add('visible');
+        });
+
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          clearBtn.style.display = 'none';
+          panel.classList.remove('visible');
+          input.focus();
+        });
+      }
+
+      window.closeSearchResults = function () {
+        const panel = document.getElementById('searchResultsPanel');
+        if (panel) panel.classList.remove('visible');
+      };
+
+      /* ------------------------------------------------------------------------
+         8. CHECKLIST DE PROYECTOS PERSISTENTE
+         ------------------------------------------------------------------------ */
+      function restoreProjectsChecklist() {
+        const raw = safeGetStorage(STORAGE_KEYS.PROJECTS, '{}');
+        let saved = {};
+        try {
+          saved = JSON.parse(raw);
+        } catch (err) {
+          saved = {};
+        }
+
+        document.querySelectorAll('.checklist-item[data-proj]').forEach(function (label) {
+          const key = label.dataset.proj;
+          const cb = label.querySelector('input[type="checkbox"]');
+          if (cb && saved[key]) {
+            cb.checked = true;
+            label.classList.add('checked');
+          }
+        });
+      }
+
+      window.toggleProjectCheck = function (projKey, checkboxEl) {
+        const label = checkboxEl.closest('.checklist-item');
+        if (label) {
+          label.classList.toggle('checked', checkboxEl.checked);
+        }
+        let saved = {};
+        try {
+          saved = JSON.parse(safeGetStorage(STORAGE_KEYS.PROJECTS, '{}'));
+        } catch (err) {
+          saved = {};
+        }
+        saved[projKey] = checkboxEl.checked;
+        safeSetStorage(STORAGE_KEYS.PROJECTS, JSON.stringify(saved));
+      };
+
+      /* ------------------------------------------------------------------------
+         9. CONTROLES DE FUENTE, TEMA CLARO/OSCURO Y PROGRESO DE LECTURA
+         ------------------------------------------------------------------------ */
+      function applyFontScale(newScale) {
+        state.fontScale = Math.max(0.85, Math.min(1.3, Number(newScale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(state.fontScale));
+        safeSetStorage(STORAGE_KEYS.FONT_SCALE, String(state.fontScale));
+      }
+
+      function setupAppearanceControls() {
+        const savedTheme = safeGetStorage(STORAGE_KEYS.THEME, 'dark');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+
+        const savedScale = parseFloat(safeGetStorage(STORAGE_KEYS.FONT_SCALE, '1'));
+        if (!isNaN(savedScale)) {
+          applyFontScale(savedScale);
+        }
+
+        document.getElementById('fontDec').addEventListener('click', function () {
+          applyFontScale(state.fontScale - 0.05);
+          showToast('Tamaño de texto: ' + Math.round(state.fontScale * 100) + '%');
+        });
+
+        document.getElementById('fontInc').addEventListener('click', function () {
+          applyFontScale(state.fontScale + 0.05);
+          showToast('Tamaño de texto: ' + Math.round(state.fontScale * 100) + '%');
+        });
+
+        document.getElementById('themeToggle').addEventListener('click', function () {
+          const isCurrentlyLight = document.documentElement.classList.contains('light');
+          document.documentElement.classList.toggle('light', !isCurrentlyLight);
+          document.documentElement.classList.toggle('dark', isCurrentlyLight);
+          safeSetStorage(STORAGE_KEYS.THEME, isCurrentlyLight ? 'dark' : 'light');
+          showToast(isCurrentlyLight ? '🌙 Tema oscuro activado' : '☀️ Tema claro activado');
+        });
+      }
+
+      function updateReadingProgress() {
+        const bar = document.getElementById('progressBar');
+        if (!bar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
+        bar.style.width = pct + '%';
+      }
+
+      /* ------------------------------------------------------------------------
+         10. IMPRESIÓN / PDF CON MONTAJE COMPLETO Y RESTAURACIÓN DE ESTADO
+         ------------------------------------------------------------------------ */
+      function setupPrintHandler() {
+        const printBtn = document.getElementById('printPdfBtn');
+        if (!printBtn) return;
+
+        printBtn.addEventListener('click', function () {
+          const closedDetails = Array.from(document.querySelectorAll('details.qa-item:not([open])'));
+
+          try {
+            mountSvgInstance('svg-mount-home', 'heroHome');
+            mountSvgInstance('svg-mount-credits', 'heroCredits');
+            closedDetails.forEach(function (d) { d.open = true; });
+
+            window.print();
+          } catch (err) {
+            showToast('Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P');
+          } finally {
+            setTimeout(function () {
+              closedDetails.forEach(function (d) { d.open = false; });
+            }, 600);
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         11. BOTONES FLOTANTES ARRASTRABLES ("INICIO" Y "ARRIBA")
+         ------------------------------------------------------------------------ */
+      function makeDraggableFloatingButton(buttonEl, onTapAction) {
+        if (!buttonEl) return;
+        let isDragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        function onPointerDown(ev) {
+          const point = ev.touches ? ev.touches[0] : ev;
+          isDragging = true;
+          hasMoved = false;
+          startX = point.clientX;
+          startY = point.clientY;
+          const rect = buttonEl.getBoundingClientRect();
+          origLeft = rect.left;
+          origTop = rect.top;
+          buttonEl.style.bottom = 'auto';
+          buttonEl.style.right = 'auto';
+          buttonEl.style.left = origLeft + 'px';
+          buttonEl.style.top = origTop + 'px';
+        }
+
+        function onPointerMove(ev) {
+          if (!isDragging) return;
+          const point = ev.touches ? ev.touches[0] : ev;
+          const dx = point.clientX - startX;
+          const dy = point.clientY - startY;
+
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+            hasMoved = true;
+          }
+
+          if (hasMoved) {
+            if (ev.cancelable) ev.preventDefault();
+            const maxLeft = window.innerWidth - buttonEl.offsetWidth - 8;
+            const maxTop = window.innerHeight - buttonEl.offsetHeight - 8;
+            const nextLeft = Math.max(8, Math.min(maxLeft, origLeft + dx));
+            const nextTop = Math.max(66, Math.min(maxTop, origTop + dy));
+            buttonEl.style.left = nextLeft + 'px';
+            buttonEl.style.top = nextTop + 'px';
+          }
+        }
+
+        function onPointerUp() {
+          if (!isDragging) return;
+          isDragging = false;
+          if (!hasMoved && typeof onTapAction === 'function') {
+            onTapAction();
+          }
+        }
+
+        buttonEl.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+
+        buttonEl.addEventListener('touchstart', onPointerDown, { passive: true });
+        window.addEventListener('touchmove', onPointerMove, { passive: false });
+        window.addEventListener('touchend', onPointerUp);
+      }
+
+      /* ------------------------------------------------------------------------
+         12. INICIALIZACIÓN GLOBAL AL CARGAR EL DOM
+         ------------------------------------------------------------------------ */
+      document.addEventListener('DOMContentLoaded', function () {
+        initSvgTemplate();
+        populateDrawerAndSectionFooters();
+
+        /* Asignación de clics en chips de barra superior */
+        navChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            window.go(Number(chip.dataset.tab));
+          });
+        });
+
+        /* Controles de apertura/cierre del panel Índice */
+        if (menuBtn) {
+          menuBtn.addEventListener('click', function () {
+            toggleDrawer();
+          });
+        }
+
+        const homeIndexBtn = document.getElementById('ix');
+        if (homeIndexBtn) {
+          homeIndexBtn.addEventListener('click', function () {
+            toggleDrawer(true);
+          });
+        }
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            toggleDrawer(false);
+          }
+        });
+
+        document.addEventListener('click', function (ev) {
+          if (!ev.target.closest('#dr, #mb, #ix')) {
+            toggleDrawer(false);
+          }
+        });
+
+        /* Botones flotantes arrastrables: INICIO y ARRIBA */
+        makeDraggableFloatingButton(document.getElementById('float-home'), function () {
+          window.go(0);
+        });
+
+        makeDraggableFloatingButton(document.getElementById('float-top'), function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        setupSearch();
+        setupAppearanceControls();
+        setupPrintHandler();
+        restoreProjectsChecklist();
+
+        /* Default Q&A: "- Plegar todas las respuestas" */
+        document.querySelectorAll('details.qa-item').forEach(function (d) {
+          d.open = false;
+        });
+
+        /* Restaurar pestaña o iniciar en Inicio */
+        const savedTab = parseInt(safeGetStorage(STORAGE_KEYS.TAB, '0'), 10);
+        window.go(isNaN(savedTab) ? 0 : savedTab);
+
+        /* Vigilancia periódica de contenedores SVG visibles */
+        setInterval(ensureVisibleSvgsMounted, 2000);
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      });
+    })();
+  </script>
+</body>
+</html>
