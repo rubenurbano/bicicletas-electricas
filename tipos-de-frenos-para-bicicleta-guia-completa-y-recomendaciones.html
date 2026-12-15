@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Tipos de frenos para bicicleta: Guía completa y recomendaciones by Rubén Sbarsky</title>
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & PALETA TERRACOTA Y EXPRESO (OFFLINE / SIN CDN)
+   ========================================================================== */
+:root {
+  --color-pastel: #FFD7D9;
+  --color-salmon: #F99490;
+  --color-terracotta: #DD6450;
+  --color-sienna: #A74926;
+  --color-espresso: #603218;
+  --color-mahogany: #7D361C;
+  --color-clay: #C4553B;
+  --color-rust: #843B1F;
+
+  /* Modo Claro */
+  --bg-app: #FFF8F7;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #FFECEE;
+  --border-default: #FFD7D9;
+  --text-primary: #603218;
+  --text-secondary: #7C462A;
+  --text-accent: #A74926;
+  --nav-bg: rgba(255, 248, 247, 0.94);
+  --chip-bg: #FFECEE;
+  --chip-active-bg: #A74926;
+  --chip-active-text: #FFFFFF;
+  --shadow-card: 0 8px 24px -6px rgba(96, 50, 24, 0.12);
+  --font-scale: 1;
+}
+
+html.dark {
+  /* Modo Oscuro (Default) */
+  --bg-app: #1F1008;
+  --bg-card: #2D170C;
+  --bg-subtle: #1A0D06;
+  --border-default: #4D2815;
+  --text-primary: #FFF1F0;
+  --text-secondary: #F8DDDC;
+  --text-accent: #F99490;
+  --nav-bg: rgba(31, 16, 8, 0.95);
+  --chip-bg: #2D170C;
+  --chip-active-bg: #DD6450;
+  --chip-active-text: #1F1008;
+  --shadow-card: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   2. RESET & BASE MOBILE-FIRST (SAMSUNG GALAXY A02s 360px+)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.62;
+  overflow-x: hidden;
+  max-width: 100vw;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   3. BARRA DE PROGRESO Y NAVEGACIÓN SUPERIOR FIJA
+   ========================================================================== */
+#reading-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--border-default);
+  z-index: 60;
+}
+
+#reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+  transition: width 0.15s ease-out;
+}
+
+#top-header {
+  position: sticky;
+  top: 4px;
+  z-index: 45;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-default);
+  width: 100%;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-default);
+  flex-wrap: wrap;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-mini-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.utility-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.util-btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+}
+
+.util-btn:hover, .util-btn:focus-visible {
+  border-color: var(--color-terracotta);
+  outline: 2px solid var(--color-salmon);
+  outline-offset: 1px;
+}
+
+/* Buscador rápido desplegable */
+#search-bar-panel {
+  display: none;
+  padding: 8px 10px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-default);
+}
+
+#search-bar-panel.open {
+  display: block;
+}
+
+.search-input-row {
+  display: flex;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+#tutorial-search-input {
+  flex: 1;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-terracotta);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+#search-results-box {
+  max-width: 820px;
+  margin: 8px auto 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.search-hit {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.search-hit:hover {
+  border-color: var(--color-terracotta);
+}
+
+.search-hit small {
+  display: block;
+  color: var(--text-accent);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* Barra horizontal de pestañas */
+#main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--chip-bg);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--color-terracotta);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-salmon);
+  outline-offset: 2px;
+}
+
+.chip.active {
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
+  border-color: var(--chip-active-bg);
+  box-shadow: 0 4px 12px rgba(221, 100, 80, 0.35);
+}
+
+/* ==========================================================================
+   4. MENÚ SÁNDWICH ÍNDICE LATERAL (#dr)
+   ========================================================================== */
+#dr {
+  position: fixed;
+  top: 98px;
+  left: 0;
+  bottom: 0;
+  width: min(330px, 88vw);
+  background: #0f172a;
+  border-right: 1px solid #1e3a5f;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+  z-index: 55;
+  overflow-y: auto;
+  padding: 12px 10px 80px;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.65);
+}
+
+#dr.o {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1e3a5f;
+  color: #f8fafc;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+#dr a {
+  display: flex;
+  align-items: center;
+  padding: 11px 12px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  color: #e2e8f0;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#dr a:hover, #dr a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: 2px solid #F99490;
+}
+
+#dr a.on {
+  background: rgba(221, 100, 80, 0.26);
+  color: #FFD7D9;
+  border-left: 4px solid #DD6450;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   5. CONTENEDOR PRINCIPAL Y SECCIONES (PESTAÑAS SPA)
+   ========================================================================== */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 12px 96px;
+}
+
+.tab-section {
+  display: none;
+  animation: fadeSlideIn 0.25s ease-out;
+}
+
+.tab-section.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Banner */
+.hero-card {
+  background: linear-gradient(135deg, #603218 0%, #7D361C 52%, #A74926 100%);
+  color: #FFF1F0;
+  border-radius: 20px;
+  padding: 18px 16px;
+  border: 1px solid #F99490;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hero-logo-wrap {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #071224;
+  border: 1.5px solid #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hero-card h1 {
+  margin: 0;
+  font-size: clamp(1.28rem, 4.8vw, 1.95rem);
+  line-height: 1.22;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.hero-subtitle {
+  margin: 8px 0 14px;
+  font-size: 0.96rem;
+  color: #FFD7D9;
+}
+
+.hero-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meta-pill {
+  background: rgba(31, 16, 8, 0.55);
+  border: 1px solid rgba(255, 215, 217, 0.35);
+  color: #FFD7D9;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Contenedor SVG Animado Compartido */
+.svg-stage-box {
+  width: 100%;
+  max-width: 440px;
+  margin: 14px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(249, 148, 144, 0.45);
+  background: #140904;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.svg-stage-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(31, 16, 8, 0.9);
+  border-top: 1px solid #4D2815;
+  font-size: 0.78rem;
+  color: #FFD7D9;
+}
+
+/* Tarjetas de contenido */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  padding: 16px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.section-header-card {
+  background: linear-gradient(135deg, #603218 0%, #7D361C 100%);
+  color: #FFF1F0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #A74926;
+}
+
+.section-header-card h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.22rem, 4.3vw, 1.65rem);
+  color: #FFFFFF;
+}
+
+.section-header-card p {
+  margin: 0;
+  color: #FFD7D9;
+  font-size: 0.92rem;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  color: var(--text-accent);
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 6px;
+}
+
+h4 {
+  margin: 12px 0 6px;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+ul, ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* Bloques destacados */
+.callout {
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--color-terracotta);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.callout strong {
+  color: var(--text-accent);
+}
+
+.pros-cons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .pros-cons-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.box-pros {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.box-cons {
+  background: rgba(221, 100, 80, 0.11);
+  border: 1px solid rgba(221, 100, 80, 0.38);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+/* Tablas adaptables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 0.88rem;
+}
+
+th {
+  background: #603218;
+  color: #FFD7D9;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-default);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+
+/* Botones de acción primaria y secundaria */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  background: #A74926;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: #603218;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-terracotta);
+}
+
+/* ==========================================================================
+   6. PREGUNTAS Y RESPUESTAS (33 Q&A) ACORDEÓN
+   ========================================================================== */
+.qa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.qa-item {
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-card);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.qa-question {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qa-question:hover {
+  background: var(--bg-subtle);
+}
+
+.qa-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.qa-answer {
+  display: none;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.qa-item.open .qa-answer {
+  display: block;
+}
+
+/* ==========================================================================
+   7. CHECKLIST INTERACTIVO & SIMULADORES PRÁCTICOS
+   ========================================================================== */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  margin-bottom: 8px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #DD6450;
+  flex: 0 0 auto;
+}
+
+.check-row.checked span {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.selector-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 600px) {
+  .selector-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   8. FUENTES Y ENLACES EXTERNOS
+   ========================================================================== */
+.source-card {
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--bg-card);
+}
+
+.source-url-text {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--text-accent);
+  word-break: break-all;
+  background: var(--bg-subtle);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: 8px 0 10px;
+}
+
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   9. PIE DE SECCIÓN (BOTONES ANTERIOR/SIGUIENTE + FIRMA OBLIGATORIA)
+   ========================================================================== */
+.tab-footer-nav {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prev-next-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.prev-next-row button {
+  flex: 1 1 140px;
+}
+
+.author-signature-block {
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #603218 0%, #2D170C 100%);
+  border: 1px solid #A74926;
+  color: #FFD7D9;
+  letter-spacing: 0.08em;
+}
+
+.author-signature-block .sig-name {
+  display: block;
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #FFFFFF;
+}
+
+.author-signature-block .sig-motto {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #F99490;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   10. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+   ========================================================================== */
+.floating-draggable {
+  position: fixed;
+  z-index: 50;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #FFD7D9;
+  background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.floating-draggable:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+#btn-float-home {
+  bottom: 18px;
+  left: 14px;
+}
+
+#btn-float-top {
+  bottom: 18px;
+  right: 14px;
+}
+
+/* ==========================================================================
+   11. AVISO FLOTANTE (TOAST) SIN ALERT()
+   ========================================================================== */
+#toast-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #603218;
+  color: #FFFFFF;
+  border: 1px solid #F99490;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+#toast-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   12. ANIMACIONES SVG & REDUCED MOTION
+   ========================================================================== */
+@keyframes spinRotor {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseHeat {
+  0%, 100% { opacity: 0.35; transform: scale(0.98); }
+  50% { opacity: 0.92; transform: scale(1.03); }
+}
+
+@keyframes flowEnergy {
+  0% { stroke-dashoffset: 60; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes clampPadLeft {
+  0%, 100% { transform: translateX(0px); }
+  45%, 60% { transform: translateX(6px); }
+}
+
+@keyframes clampPadRight {
+  0%, 100% { transform: translateX(0px); }
+  45%, 60% { transform: translateX(-6px); }
+}
+
+.svg-rotor-spin {
+  transform-origin: 200px 250px;
+  animation: spinRotor 9s linear infinite;
+}
+
+.svg-heat-pulse {
+  transform-origin: 200px 250px;
+  animation: pulseHeat 2.8s ease-in-out infinite;
+}
+
+.svg-flow-line {
+  stroke-dasharray: 8 6;
+  animation: flowEnergy 1.4s linear infinite;
+}
+
+.svg-pad-left {
+  animation: clampPadLeft 3.4s ease-in-out infinite;
+}
+
+.svg-pad-right {
+  animation: clampPadRight 3.4s ease-in-out infinite;
+}
+
+.svg-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-rotor-spin,
+  .svg-heat-pulse,
+  .svg-flow-line,
+  .svg-pad-left,
+  .svg-pad-right {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   13. HOJA DE ESTILOS DE IMPRESIÓN (A4 VERTICAL)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  body, html, html.dark {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  #reading-progress-wrap,
+  #top-header,
+  #dr,
+  .floating-draggable,
+  .prev-next-row,
+  .svg-controls-bar,
+  .qa-toolbar,
+  .util-btn,
+  #toast-banner {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .tab-section {
+    display: block !important;
+    margin-bottom: 18pt !important;
+  }
+
+  .card,
+  .hero-card,
+  .section-header-card,
+  .callout,
+  .source-card,
+  .author-signature-block {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .hero-card h1,
+  .section-header-card h2,
+  h3,
+  h4,
+  p,
+  li,
+  td,
+  th,
+  .author-signature-block .sig-name,
+  .author-signature-block .sig-motto {
+    color: #000000 !important;
+  }
+
+  th {
+    background: #EEEEEE !important;
+  }
+
+  .qa-answer {
+    display: block !important;
+    background: #F9F9F9 !important;
+    color: #000000 !important;
+  }
+
+  table {
+    min-width: 100% !important;
+    font-size: 9pt !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Barra de progreso de lectura -->
+<div id="reading-progress-wrap" aria-hidden="true">
+  <div id="reading-progress-bar"></div>
+</div>
+
+<!-- Aviso Toast accesible (reemplazo seguro de alert) -->
+<div id="toast-banner" role="status" aria-live="polite"></div>
+
+<!-- ========================================================================
+     CABECERA FIJA CON LOGO VECTORIAL INTEGRADO Y BARRA DE PESTAÑAS
+     ======================================================================== -->
+<header id="top-header">
+  <div class="header-tools">
+    <div class="brand-mini">
+      <!-- Logo Tutoriales IA integrado en SVG pequeño -->
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-label="Logo Tutoriales IA" role="img">
+        <defs>
+          <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#060f21" stroke="url(#navLogoGrad)" stroke-width="2.5"/>
+        <path d="M32 8 C46 8 54 14 54 27 C54 41 44 50 32 56 C20 50 10 41 10 27 C10 14 18 8 32 8 Z" fill="none" stroke="url(#navLogoGrad)" stroke-width="2.5"/>
+        <path d="M30 16 C23 16 19 21 19 27 C19 33 23 38 30 38" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M34 16 L43 21 L43 33 L34 38" fill="none" stroke="#a855f7" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="43" cy="21" r="2.2" fill="#38bdf8"/>
+        <circle cx="43" cy="33" r="2.2" fill="#a855f7"/>
+        <polygon points="29,23 29,31 37,27" fill="#38bdf8"/>
+        <text x="32" y="50" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="900" font-family="sans-serif">IA</text>
+      </svg>
+      <span class="brand-mini-title">Frenos de Bicicleta · Guía</span>
+    </div>
+
+    <div class="utility-controls">
+      <button type="button" class="util-btn" id="btn-toggle-search" aria-label="Buscar en el tutorial" title="Buscar">🔍</button>
+      <button type="button" class="util-btn" id="btn-font-dec" aria-label="Reducir tamaño de texto" title="Reducir letra">A-</button>
+      <button type="button" class="util-btn" id="btn-font-inc" aria-label="Aumentar tamaño de texto" title="Aumentar letra">A+</button>
+      <button type="button" class="util-btn" id="btn-theme-toggle" aria-label="Cambiar entre modo oscuro y claro" title="Tema oscuro / claro">☀️</button>
+      <button type="button" class="util-btn" id="btn-print-pdf" aria-label="Imprimir o guardar PDF" title="Imprimir / PDF">🖨️</button>
+    </div>
+  </div>
+
+  <!-- Buscador interno -->
+  <div id="search-bar-panel">
+    <div class="search-input-row">
+      <input type="search" id="tutorial-search-input" placeholder="Buscar: V-brake, DOT, fading, regenerativo, tambor..." aria-label="Término de búsqueda">
+      <button type="button" class="util-btn" id="btn-close-search" aria-label="Cerrar buscador">✕</button>
+    </div>
+    <div id="search-results-box"></div>
+  </div>
+
+  <!-- Barra de navegación principal (el primer elemento es ☰ Índice) -->
+  <nav id="main-nav" aria-label="Secciones del tutorial">
+    <button type="button" class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+    <button type="button" class="chip active" data-tab="0">Inicio</button>
+    <button type="button" class="chip" data-tab="1">Fundamentos y Clasificación</button>
+    <button type="button" class="chip" data-tab="2">Frenos de Llanta</button>
+    <button type="button" class="chip" data-tab="3">Frenos de Disco</button>
+    <button type="button" class="chip" data-tab="4">Frenos de Buje</button>
+    <button type="button" class="chip" data-tab="5">Frenos Eléctricos</button>
+    <button type="button" class="chip" data-tab="6">Especiales e Históricos</button>
+    <button type="button" class="chip" data-tab="7">Comparativa y Elección</button>
+    <button type="button" class="chip" data-tab="8">Componentes y Mantenimiento</button>
+    <button type="button" class="chip" data-tab="9">Técnica de Frenado</button>
+    <button type="button" class="chip" data-tab="10">10 Casos Prácticos</button>
+    <button type="button" class="chip" data-tab="11">10 Proyectos</button>
+    <button type="button" class="chip" data-tab="12">Glosario</button>
+    <button type="button" class="chip" data-tab="13">33 Preguntas (Q&amp;A)</button>
+    <button type="button" class="chip" data-tab="14">Errores y Seguridad</button>
+    <button type="button" class="chip" data-tab="15">Fuentes</button>
+    <button type="button" class="chip" data-tab="16">Créditos</button>
+  </nav>
+</header>
+
+<!-- Panel lateral izquierdo del menú sándwich Índice -->
+<aside id="dr" aria-label="Índice completo del tutorial"></aside>
+
+<!-- ========================================================================
+     PLANTILLA SVG ÚNICA OCULTA (PARA HERO DE INICIO Y CRÉDITOS)
+     ======================================================================== -->
+<template id="brake-hero-svg-template">
+  <svg viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Ilustración animada de un sistema de freno de disco hidráulico y rotor ventilado transformando energía cinética en calor y control">
+    <defs>
+      <radialGradient id="__PREFIX__bgGlow" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#A74926" stop-opacity="0.48"/>
+        <stop offset="55%" stop-color="#603218" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#140904" stop-opacity="0.98"/>
+      </radialGradient>
+      <linearGradient id="__PREFIX__rotorSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFD7D9"/>
+        <stop offset="45%" stop-color="#F99490"/>
+        <stop offset="100%" stop-color="#A74926"/>
+      </linearGradient>
+      <linearGradient id="__PREFIX__caliperBody" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#DD6450"/>
+        <stop offset="55%" stop-color="#A74926"/>
+        <stop offset="100%" stop-color="#603218"/>
+      </linearGradient>
+      <radialGradient id="__PREFIX__thermalZone" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#DD6450" stop-opacity="0.65"/>
+        <stop offset="70%" stop-color="#F99490" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#140904" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Fondo atmosférico -->
+    <rect x="0" y="0" width="400" height="500" fill="#140904"/>
+    <rect x="0" y="0" width="400" height="500" fill="url(#__PREFIX__bgGlow)"/>
+
+    <!-- Cuadrícula técnica de telemetría -->
+    <g stroke="#4D2815" stroke-width="1" opacity="0.55">
+      <line x1="20" y1="70" x2="380" y2="70"/>
+      <line x1="20" y1="435" x2="380" y2="435"/>
+      <line x1="200" y1="30" x2="200" y2="470" stroke-dasharray="4 6"/>
+      <circle cx="200" cy="250" r="158" fill="none" stroke-dasharray="6 6"/>
+    </g>
+
+    <!-- Encabezado técnico SVG -->
+    <text x="200" y="46" text-anchor="middle" fill="#FFD7D9" font-size="13" font-weight="800" letter-spacing="2" font-family="sans-serif">DINÁMICA DE FRENADO · BIOMECÁNICA</text>
+    <text x="200" y="62" text-anchor="middle" fill="#F99490" font-size="10" font-weight="700" letter-spacing="1" font-family="sans-serif">ENERGÍA CINÉTICA → FRICCIÓN → DISIPACIÓN TÉRMICA</text>
+
+    <!-- Halo térmico pulsante -->
+    <circle cx="200" cy="250" r="142" fill="url(#__PREFIX__thermalZone)" class="svg-heat-pulse"/>
+
+    <!-- Grupo Rotor Giratorio -->
+    <g class="svg-rotor-spin">
+      <!-- Aro exterior del rotor -->
+      <circle cx="200" cy="250" r="126" fill="none" stroke="url(#__PREFIX__rotorSteel)" stroke-width="18" opacity="0.92"/>
+      <circle cx="200" cy="250" r="135" fill="none" stroke="#FFD7D9" stroke-width="1.5" stroke-dasharray="14 6"/>
+      <circle cx="200" cy="250" r="117" fill="none" stroke="#603218" stroke-width="2"/>
+
+      <!-- Orificios de ventilación del rotor -->
+      <g fill="#140904">
+        <circle cx="200" cy="124" r="3.2"/><circle cx="263" cy="141" r="3.2"/>
+        <circle cx="309" cy="187" r="3.2"/><circle cx="326" cy="250" r="3.2"/>
+        <circle cx="309" cy="313" r="3.2"/><circle cx="263" cy="359" r="3.2"/>
+        <circle cx="200" cy="376" r="3.2"/><circle cx="137" cy="359" r="3.2"/>
+        <circle cx="91" cy="313" r="3.2"/><circle cx="74" cy="250" r="3.2"/>
+        <circle cx="91" cy="187" r="3.2"/><circle cx="137" cy="141" r="3.2"/>
+      </g>
+
+      <!-- Brazos araña del rotor -->
+      <g stroke="url(#__PREFIX__rotorSteel)" stroke-width="7" stroke-linecap="round">
+        <line x1="200" y1="250" x2="200" y2="132"/>
+        <line x1="200" y1="250" x2="302" y2="191"/>
+        <line x1="200" y1="250" x2="302" y2="309"/>
+        <line x1="200" y1="250" x2="200" y2="368"/>
+        <line x1="200" y1="250" x2="98" y2="309"/>
+        <line x1="200" y1="250" x2="98" y2="191"/>
+      </g>
+
+      <!-- Buje Center Lock / 6 tornillos -->
+      <circle cx="200" cy="250" r="44" fill="#2D170C" stroke="#F99490" stroke-width="3"/>
+      <circle cx="200" cy="250" r="24" fill="#140904" stroke="#DD6450" stroke-width="2.5"/>
+      <g fill="#FFD7D9">
+        <circle cx="200" cy="216" r="3"/>
+        <circle cx="229" cy="233" r="3"/>
+        <circle cx="229" cy="267" r="3"/>
+        <circle cx="200" cy="284" r="3"/>
+        <circle cx="171" cy="267" r="3"/>
+        <circle cx="171" cy="233" r="3"/>
+      </g>
+    </g>
+
+    <!-- Latiguillo hidráulico con flujo de presión animado -->
+    <path d="M 52 95 C 95 95, 118 115, 148 132" fill="none" stroke="#4D2815" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 52 95 C 95 95, 118 115, 148 132" fill="none" stroke="#F99490" stroke-width="3" stroke-linecap="round" class="svg-flow-line"/>
+
+    <!-- Pinza hidráulica superior izquierda abrazando el rotor -->
+    <g>
+      <path d="M 122 106 L 182 94 C 194 92, 204 101, 204 113 L 204 156 C 204 166, 194 173, 184 171 L 122 155 C 112 152, 108 142, 110 132 L 114 116 C 115 111, 118 107, 122 106 Z" fill="url(#__PREFIX__caliperBody)" stroke="#FFD7D9" stroke-width="2"/>
+      <!-- Pistones y pastillas animadas -->
+      <rect x="134" y="120" width="14" height="26" rx="3" fill="#FFD7D9" class="svg-pad-left"/>
+      <rect x="172" y="120" width="14" height="26" rx="3" fill="#FFD7D9" class="svg-pad-right"/>
+      <circle cx="160" cy="112" r="5" fill="#140904" stroke="#FFD7D9" stroke-width="1.5"/>
+    </g>
+
+    <!-- Panel inferior de indicadores clave -->
+    <g transform="translate(26, 396)">
+      <rect x="0" y="0" width="108" height="32" rx="8" fill="#2D170C" stroke="#A74926"/>
+      <text x="54" y="13" text-anchor="middle" fill="#F99490" font-size="8" font-weight="800" font-family="sans-serif">MODULACIÓN</text>
+      <text x="54" y="25" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900" font-family="sans-serif">CONTROL FINO</text>
+
+      <rect x="120" y="0" width="108" height="32" rx="8" fill="#2D170C" stroke="#A74926"/>
+      <text x="174" y="13" text-anchor="middle" fill="#F99490" font-size="8" font-weight="800" font-family="sans-serif">ADHERENCIA</text>
+      <text x="174" y="25" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900" font-family="sans-serif">LÍMITE NEUMÁTICO</text>
+
+      <rect x="240" y="0" width="108" height="32" rx="8" fill="#2D170C" stroke="#A74926"/>
+      <text x="294" y="13" text-anchor="middle" fill="#F99490" font-size="8" font-weight="800" font-family="sans-serif">DISIPACIÓN</text>
+      <text x="294" y="25" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900" font-family="sans-serif">CALOR SEGURO</text>
+    </g>
+
+    <text x="200" y="462" text-anchor="middle" fill="#FFD7D9" font-size="11" font-weight="800" letter-spacing="1.5" font-family="sans-serif">GUÍA COMPLETA · NIVEL INICIAL A AVANZADO</text>
+  </svg>
+</template>
+
+<!-- ========================================================================
+     CONTENIDO PRINCIPAL DE LAS PESTAÑAS
+     ======================================================================== -->
+<main id="tutorial-main">
+
+  <!-- ======================================================================
+       PESTAÑA 0: INICIO
+       ====================================================================== -->
+  <section class="tab-section active" data-t="Inicio" id="tab-0">
+    <div class="hero-card">
+      <div class="hero-title-row">
+        <div class="hero-logo-wrap">
+          <!-- Logo Tutoriales IA integrado en SVG a la izquierda del título principal -->
+          <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo Tutoriales IA" role="img">
+            <defs>
+              <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 6 C47 6 55 13 55 27 C55 42 44 51 32 58 C20 51 9 42 9 27 C9 13 17 6 32 6 Z" fill="none" stroke="url(#heroLogoGrad)" stroke-width="2.6"/>
+            <path d="M30 15 C22 15 18 20 18 27 C18 34 22 39 30 39" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M34 15 L44 21 L44 33 L34 39" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="44" cy="21" r="2.3" fill="#38bdf8"/>
+            <circle cx="44" cy="33" r="2.3" fill="#a855f7"/>
+            <polygon points="29,22.5 29,31.5 37.5,27" fill="#38bdf8"/>
+            <text x="32" y="51" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="900" font-family="sans-serif">IA</text>
+          </svg>
+        </div>
+        <h1>Tipos de frenos para bicicleta: Guía completa y recomendaciones by Rubén Sbarsky</h1>
+      </div>
+
+      <p class="hero-subtitle">Guía de aprendizaje autónomo · Nivel inicial a avanzado · Actualizada: 14 de diciembre de 2026</p>
+
+      <div class="hero-meta-pills">
+        <span class="meta-pill">📚 17 Secciones Interactivas</span>
+        <span class="meta-pill">❓ 33 Preguntas por Niveles</span>
+        <span class="meta-pill">🛠️ 10 Casos + 10 Proyectos</span>
+        <span class="meta-pill">⚡ Frenos Eléctricos y E-Bike</span>
+      </div>
+
+      <!-- Instancia 1 del SVG Hero Animado -->
+      <div class="svg-stage-box">
+        <div id="svg-mount-inicio"></div>
+        <div class="svg-controls-bar">
+          <span>Ilustración interactiva: rotor, pinza hidráulica y disipación térmica</span>
+          <button type="button" class="util-btn btn-toggle-svg-anim" aria-label="Pausar o reanudar animación">⏸ Pausar</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="go(1)">Comenzar el tutorial →</button>
+        <button type="button" class="btn-secondary" id="ix">☰ Ver índice</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Qué aprenderás en esta guía completa</h3>
+      <p>Este manual técnico y práctico transforma toda la ingeniería detrás del frenado en bicicleta en una ruta clara, progresiva y accionable, tanto si empiezas desde cero como si buscas optimizar una bicicleta de carretera, MTB, gravel, urbana, de carga o bicicleta eléctrica.</p>
+      <ul>
+        <li><strong>QUÉ ES y PARA QUÉ SIRVE:</strong> cómo un freno convierte la energía cinética en calor o resistencia electromagnética sin perder adherencia.</li>
+        <li><strong>FAMILIAS COMPLETAS:</strong> frenos de llanta (caliper, cantilever, V-brake, U-brake, hidráulicos), frenos de disco (mecánicos, hidráulicos de 2 y 4 pistones, híbridos), frenos de buje (tambor, rodillo, contrapedal, banda), <strong>frenos eléctricos</strong> y sistemas históricos o especiales.</li>
+        <li><strong>DIAGNÓSTICO Y SEGURIDAD:</strong> listas de comprobación antes de cada salida, solución a ruidos y pérdidas de potencia, casos prácticos, proyectos guiados y 33 preguntas clasificadas por dificultad.</li>
+      </ul>
+      <div class="callout">
+        <strong>Nota editorial:</strong> Esta guía explica las principales familias comerciales, sus variantes habituales y sistemas históricos o auxiliares conocidos. No existe una lista cerrada y universal de cada diseño propietario creado en la historia de la bicicleta: fabricantes han desarrollado mecanismos específicos y combinaciones híbridas. Por eso, para una identificación o reparación exacta, hay que consultar el nombre del modelo y su manual.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 1: FUNDAMENTOS Y CLASIFICACIÓN
+       ====================================================================== -->
+  <section class="tab-section" data-t="Fundamentos y Clasificación" id="tab-1">
+    <div class="section-header-card">
+      <h2>1. Cómo entender un sistema de frenos y Clasificación general</h2>
+      <p>Principios físicos, las cinco funciones esenciales del frenado, adherencia del neumático y mapa completo de familias.</p>
+    </div>
+
+    <div class="card">
+      <h3>¿Qué es un freno y cuáles son sus cinco funciones?</h3>
+      <p>Un freno transforma la energía del movimiento en otra forma de energía, principalmente calor, mediante fricción o resistencia electromagnética. Al reducir la velocidad, el sistema debe controlar la bicicleta sin bloquear innecesariamente las ruedas ni perder estabilidad.</p>
+      <p>Un sistema de frenado completo tiene <strong>cinco funciones</strong>:</p>
+      <ol>
+        <li><strong>Accionamiento:</strong> la mano, el pie o un control eléctrico inicia la frenada.</li>
+        <li><strong>Transmisión:</strong> cable, varilla, fluido hidráulico o señal eléctrica transmite la orden.</li>
+        <li><strong>Mecanismo de presión o resistencia:</strong> pastillas, zapatas, bandas o elementos internos generan la fuerza de frenado.</li>
+        <li><strong>Superficie de frenado:</strong> llanta, disco, tambor, rodillos o motor.</li>
+        <li><strong>Disipación térmica:</strong> el calor debe evacuarse sin degradar el rendimiento.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Fuerza de frenado y adherencia</h3>
+      <p>El freno no puede crear agarre entre el neumático y el suelo. Puede generar un par resistente en la rueda, pero la fuerza que finalmente detiene la bicicleta está limitada por la adherencia del neumático y la superficie. En suelo mojado, grava, barro, pintura vial o hielo, esa adherencia puede ser baja.</p>
+      <p>Durante una frenada, el peso se desplaza hacia la rueda delantera. Por eso el freno delantero suele poder aportar más fuerza de frenado que el trasero, pero un uso brusco puede provocar pérdida de control o que la rueda trasera se levante.</p>
+      <div class="callout">
+        <strong>Idea esencial:</strong> el mejor freno no compensa neumáticos inadecuados, presión incorrecta, una superficie deslizante ni una técnica deficiente.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Clasificación general de los sistemas</h3>
+      <p>Los sistemas de freno de bicicleta pueden agruparse por dónde actúan y cómo transmiten la fuerza:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Familia</th>
+              <th>Dónde actúa</th>
+              <th>Ejemplos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Frenos de llanta</strong></td>
+              <td>Sobre las paredes laterales de la llanta</td>
+              <td>Caliper, cantilever, V-brake, U-brake, hidráulico de llanta</td>
+            </tr>
+            <tr>
+              <td><strong>Frenos de disco</strong></td>
+              <td>Sobre un rotor unido al buje</td>
+              <td>Mecánico, hidráulico, híbrido</td>
+            </tr>
+            <tr>
+              <td><strong>Frenos de buje</strong></td>
+              <td>Dentro o alrededor del buje</td>
+              <td>Tambor, rodillo, contrapedal, banda</td>
+            </tr>
+            <tr>
+              <td><strong>Frenado de transmisión</strong></td>
+              <td>En la transmisión o el motor</td>
+              <td>Freno de montaña tipo coaster, regenerativo</td>
+            </tr>
+            <tr>
+              <td><strong>Sistemas auxiliares</strong></td>
+              <td>Ayudan a controlar velocidad, no siempre sustituyen el freno principal</td>
+              <td>Retención de motor, freno de arrastre</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No todas las denominaciones representan tecnologías completamente independientes. Algunas son variantes constructivas de una misma familia. Además, existen sistemas históricos, poco comunes o específicos de ciertos fabricantes.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 2: FRENOS DE LLANTA
+       ====================================================================== -->
+  <section class="tab-section" data-t="Frenos de Llanta" id="tab-2">
+    <div class="section-header-card">
+      <h2>3. Frenos de llanta (Rim Brakes)</h2>
+      <p>Zapatas con material de fricción que presionan los laterales de la llanta: variantes mecánicas e hidráulicas.</p>
+    </div>
+
+    <div class="card">
+      <p>En los frenos de llanta, dos zapatas con material de fricción presionan los laterales de la llanta. El neumático y la llanta forman parte del conjunto que recibe el calor.</p>
+    </div>
+
+    <div class="card">
+      <h3>3.1 Caliper de carretera (single pivot)</h3>
+      <p><strong>Funcionamiento:</strong> un cuerpo articulado se fija generalmente en un punto sobre la horquilla o el puente trasero. Al accionar la maneta, las zapatas se cierran contra la llanta.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas de carretera clásicas o de carretera con espacio suficiente para el neumático y la llanta.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Diseño sencillo, ligero y relativamente económico.</li>
+            <li>Buena modulación si está bien ajustado.</li>
+            <li>Fácil inspección y sustitución de zapatas.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Menor potencia y rigidez que diseños modernos de doble pivote, en igualdad de condiciones.</li>
+            <li>Rendimiento reducido con llanta mojada o contaminada.</li>
+            <li>Limitación de anchura de neumático y guardabarros.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.2 Caliper de doble pivote (dual pivot)</h3>
+      <p><strong>Funcionamiento:</strong> emplea dos pivotes y una geometría que aumenta la ventaja mecánica y mejora la simetría del movimiento de los brazos.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas de carretera, urbanas ligeras y algunas bicicletas fitness.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Más potencia y control que muchos calipers de pivote simple.</li>
+            <li>Peso contenido.</li>
+            <li>Buena compatibilidad con cuadros y horquillas diseñados para este sistema.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Depende de una llanta adecuada y correctamente alineada.</li>
+            <li>El agua, el barro y el desgaste de la llanta afectan el frenado.</li>
+            <li>No es apropiado para todas las cubiertas anchas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.3 Caliper de tiro largo y freno de alcance largo</h3>
+      <p>No es una familia de frenado distinta, sino una variante geométrica del caliper. Tiene mayor alcance para llegar a la pista de frenado en cuadros con más espacio o neumáticos más grandes. Debe respetarse la compatibilidad exacta indicada por el fabricante: alcance y tiro de cable no son lo mismo.</p>
+    </div>
+
+    <div class="card">
+      <h3>3.4 Cantilever</h3>
+      <p><strong>Funcionamiento:</strong> dos brazos independientes se fijan a soportes soldados o integrados en la horquilla/cuadro. Un cable transversal o un cable principal con enlace tira de ambos brazos y aproxima las zapatas a la llanta.</p>
+      <p><strong>Uso recomendado:</strong> ciclocross clásico, bicicletas de turismo, trekking y algunas bicicletas híbridas o antiguas.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Permite espacio para neumáticos y guardabarros.</li>
+            <li>Diseño relativamente ligero.</li>
+            <li>Admite barro con más holgura que algunos calipers.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Ajuste más delicado: altura de zapata, ángulo del cable y longitud del enlace cambian mucho la respuesta.</li>
+            <li>Puede ofrecer tacto menos directo.</li>
+            <li>Requiere soportes específicos en cuadro y horquilla.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.5 V-brake (linear-pull)</h3>
+      <p><strong>Funcionamiento:</strong> dos brazos largos se montan en pivotes a ambos lados de la rueda. El cable tira de un brazo y el tramo de funda empuja el otro, cerrando las zapatas sobre la llanta.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas urbanas, híbridas, trekking, MTB recreativa y bicicletas económicas.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Buena potencia con ajuste correcto.</li>
+            <li>Mecánica simple, fácil de mantener y económica.</li>
+            <li>Repuestos ampliamente disponibles.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Pierde rendimiento con agua, barro o llanta contaminada.</li>
+            <li>Desgasta la pista de frenado de la llanta.</li>
+            <li>Puede requerir manetas específicas para tiro largo; no debe mezclarse sin comprobar compatibilidad.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.6 Mini V-brake</h3>
+      <p>Versión de brazos más cortos, usada en bicicletas con geometrías o manetas específicas, incluidas algunas bicicletas de carretera adaptadas. Tiene menos espacio libre y no es intercambiable automáticamente con un V-brake convencional.</p>
+    </div>
+
+    <div class="card">
+      <h3>3.7 U-brake</h3>
+      <p><strong>Funcionamiento:</strong> dos brazos giran desde pivotes situados normalmente por encima de la llanta. El cable acciona ambos brazos mediante un sistema de unión.</p>
+      <p><strong>Uso recomendado:</strong> BMX, especialmente diseños clásicos y algunas configuraciones traseras.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Compacto y protegido frente a golpes en ciertas ubicaciones.</li>
+            <li>Adecuado para cuadros BMX diseñados para sus pivotes.</li>
+            <li>Pocas piezas y mantenimiento relativamente sencillo.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Menos potencia o modulación que un buen freno de disco moderno.</li>
+            <li>Ajuste y centrado pueden ser delicados.</li>
+            <li>No puede instalarse en cualquier cuadro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.8 Roller-cam y otros frenos de leva sobre llanta</h3>
+      <p><strong>Funcionamiento:</strong> una leva o pieza móvil empuja los brazos hacia la llanta. Los diseños varían, pero la fuerza se transmite mediante una leva y rodillos o superficies de contacto.</p>
+      <p><strong>Uso recomendado:</strong> principalmente bicicletas antiguas o configuraciones específicas compatibles.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Puede ofrecer buena potencia en su diseño original.</li>
+            <li>Algunos diseños dejan espacio libre alrededor del neumático.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Menos comunes; repuestos y conocimientos de ajuste pueden ser difíciles de conseguir.</li>
+            <li>La compatibilidad con cuadros y manetas es específica.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.9 Frenos hidráulicos de llanta y 3.10 Diseños específicos</h3>
+      <p><strong>Funcionamiento (3.9):</strong> la maneta desplaza fluido por una conducción y acciona pistones que presionan las zapatas contra la llanta. Un ejemplo conocido históricamente es el Magura HS.</p>
+      <p><strong>Uso recomendado:</strong> determinadas MTB, trekking o bicicletas utilitarias diseñadas para este sistema.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Transmisión hidráulica y tacto consistente.</li>
+            <li>Buena potencia y modulación.</li>
+            <li>No necesita cable de acero ni funda convencional.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Sigue dependiendo de la llanta y su estado.</li>
+            <li>Requiere purgado o servicio hidráulico según el fabricante.</li>
+            <li>Menor disponibilidad y compatibilidad que los discos hidráulicos actuales.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>3.10 Frenos de llanta hidráulicos de diseño específico:</strong> Existen variantes de fabricantes y épocas distintas. No deben confundirse con frenos de disco hidráulicos: la pinza sigue actuando sobre la llanta. El montaje, fluido, pastillas y procedimientos de servicio son específicos del modelo.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 3: FRENOS DE DISCO
+       ====================================================================== -->
+  <section class="tab-section" data-t="Frenos de Disco" id="tab-3">
+    <div class="section-header-card">
+      <h2>4. Frenos de disco (Disc Brakes)</h2>
+      <p>Rotor metálico fijado al buje y pinza sujeta al cuadro o a la horquilla con pastillas de fricción.</p>
+    </div>
+
+    <div class="card">
+      <p>Un rotor metálico (disco) se fija al buje. Una pinza sujeta al cuadro o a la horquilla contiene pastillas que aprietan el rotor.</p>
+    </div>
+
+    <div class="card">
+      <h3>4.1 Disco mecánico por cable</h3>
+      <p><strong>Funcionamiento:</strong> la maneta tira de un cable que mueve uno o varios mecanismos dentro de la pinza. Según el diseño, puede moverse una pastilla o ambas.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas urbanas, trekking, gravel de entrada, MTB recreativa y bicicletas de viaje donde se valora la sencillez de reparación.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>No necesita circuito hidráulico.</li>
+            <li>Reparación y sustitución de cable relativamente sencillas.</li>
+            <li>Puede ser una buena opción para viajar en lugares donde el servicio hidráulico sea difícil.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>La fricción del cable y la funda puede empeorar el tacto.</li>
+            <li>Algunos diseños empujan una sola pastilla y flexionan el rotor hacia ella.</li>
+            <li>Exige ajuste periódico conforme se desgastan las pastillas.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Importante:</strong> hay pinzas mecánicas de calidad muy diferente. No todos los discos mecánicos frenan igual.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.2 Disco mecánico de doble pistón o doble pastilla móvil</h3>
+      <p><strong>Funcionamiento:</strong> el cable acciona un mecanismo que aproxima ambas pastillas al rotor, dependiendo del diseño.</p>
+      <p><strong>Uso recomendado:</strong> gravel, trekking, uso urbano y bicicletas que buscan un disco mecánico con mejor centrado y tacto.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Puede reducir la flexión lateral del rotor respecto a una pinza de una sola pastilla móvil.</li>
+            <li>Mantenimiento de cable.</li>
+            <li>Buena opción intermedia.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Más mecanismos que ajustar.</li>
+            <li>No todos los sistemas tienen la misma disponibilidad de repuestos.</li>
+            <li>El rendimiento depende mucho de la pinza, maneta, cable y funda.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.3 Disco hidráulico</h3>
+      <p><strong>Funcionamiento:</strong> la maneta empuja un pistón maestro que presuriza un fluido. La presión llega a los pistones de la pinza, que aprietan las pastillas contra el rotor. La presión se transmite por el fluido, no por un cable de acero.</p>
+      <p><strong>Uso recomendado:</strong> MTB, enduro, descenso, gravel, carretera moderna, bicicletas eléctricas y uso urbano exigente, siempre que el cuadro y las ruedas sean compatibles.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Gran potencia disponible y buena modulación.</li>
+            <li>Menor esfuerzo de mano para una fuerza de frenado determinada, según diseño.</li>
+            <li>Compensación automática del desgaste en muchos sistemas.</li>
+            <li>Buen rendimiento en condiciones variadas si se mantienen correctamente.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Requiere mantenimiento específico: purgado, revisión de juntas y fluido.</li>
+            <li>Una fuga o contaminación puede comprometer el frenado.</li>
+            <li>No todos los fluidos son intercambiables: algunos sistemas usan aceite mineral y otros líquido DOT.</li>
+            <li>El calor excesivo puede causar pérdida de rendimiento.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.4 Disco hidráulico de uno, dos o cuatro pistones</h3>
+      <p>El número de pistones describe la arquitectura de la pinza, no una escala universal de calidad.</p>
+      <ul>
+        <li><strong>Dos pistones:</strong> habitual en carretera, gravel y MTB de uso general.</li>
+        <li><strong>Cuatro pistones:</strong> común en MTB de mayor exigencia, enduro, descenso y bicicletas pesadas; puede ofrecer más área de pastilla y control térmico, pero depende del diseño completo.</li>
+        <li><strong>Otros diseños:</strong> existen pinzas de más pistones o configuraciones particulares, menos habituales.</li>
+      </ul>
+      <p>No debe suponerse que cuatro pistones siempre frenan mejor: rotor, compuesto de pastilla, diámetro de pistón, maneta, neumático y montaje también importan.</p>
+    </div>
+
+    <div class="card">
+      <h3>4.5 Disco hidráulico de carretera y gravel</h3>
+      <p>Sigue el mismo principio hidráulico, pero maneta, ergonomía, pinza, rotor y montaje se diseñan para esas bicicletas. Las manetas integradas pueden incorporar cambios y freno en el mismo conjunto.</p>
+      <ul>
+        <li><strong>Ventajas:</strong> buena potencia en lluvia y espacio para neumáticos más anchos en muchos cuadros modernos.</li>
+        <li><strong>Desventajas:</strong> componentes específicos y coste de mantenimiento o sustitución potencialmente mayor.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4.6 Sistemas híbridos: maneta hidráulica con accionamiento mecánico, y viceversa</h3>
+      <p>Hay soluciones que combinan una parte hidráulica y otra mecánica, por ejemplo una maneta hidráulica que acciona una pinza mediante cable, o diseños de actuador hidráulico externo para cable. Son menos comunes y la denominación comercial varía.</p>
+      <div class="callout">
+        <strong>Recomendación:</strong> comprobar la documentación del modelo; no asumir que el purgado o los repuestos son los de un disco hidráulico convencional.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 4: FRENOS DE BUJE
+       ====================================================================== -->
+  <section class="tab-section" data-t="Frenos de Buje" id="tab-4">
+    <div class="section-header-card">
+      <h2>5. Frenos de buje (Hub Brakes)</h2>
+      <p>Sistemas encapsulados que actúan dentro del buje o sobre una superficie integrada en él, protegidos de la intemperie.</p>
+    </div>
+
+    <div class="card">
+      <p>Estos frenos actúan dentro del buje o sobre una superficie integrada en él. Suelen estar más protegidos del agua y la suciedad exterior.</p>
+    </div>
+
+    <div class="card">
+      <h3>5.1 Freno de tambor</h3>
+      <p><strong>Funcionamiento:</strong> al accionar el mecanismo, unas zapatas internas se expanden y presionan contra la superficie interior de un tambor unido a la carcasa del buje.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas urbanas, utilitarias, de paseo, algunas bicicletas de carga y modelos de bajo mantenimiento.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Mecanismo protegido de lluvia y suciedad.</li>
+            <li>Desgaste relativamente lento en uso normal.</li>
+            <li>Puede requerir poco mantenimiento periódico.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Más peso que muchos frenos de llanta.</li>
+            <li>Disipación térmica limitada en descensos largos.</li>
+            <li>Servicio interno más especializado.</li>
+            <li>No suele ser la primera elección para MTB de descenso o uso deportivo intenso.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5.2 Freno de rodillo (roller brake)</h3>
+      <p><strong>Funcionamiento:</strong> al accionar el cable, un mecanismo de leva empuja rodillos o elementos de presión que hacen que las zapatas o superficies de fricción contacten con el tambor interno. Es habitual en algunos bujes Shimano Nexus/Inter-M.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas urbanas, de paseo y utilitarias compatibles.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Protegido de la intemperie.</li>
+            <li>Funcionamiento estable en desplazamientos urbanos.</li>
+            <li>Algunos modelos permiten lubricación y mantenimiento conforme al fabricante.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Peso y resistencia interna.</li>
+            <li>Puede calentarse en descensos largos o frenadas continuas.</li>
+            <li>Necesita grasa específica en los puntos indicados; lubricar con cualquier producto puede dañarlo.</li>
+            <li>No debe confundirse con un freno de tambor convencional: su arquitectura y servicio son propios.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5.3 Freno de contrapedal (coaster brake)</h3>
+      <p><strong>Funcionamiento:</strong> al girar los pedales hacia atrás, un mecanismo dentro del buje activa zapatas o elementos de fricción que frenan la rueda trasera. La rueda libre y el freno están integrados en el buje.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas infantiles, urbanas sencillas, paseo y algunas bicicletas de estilo clásico.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Se acciona sin maneta.</li>
+            <li>Protegido y de aspecto limpio.</li>
+            <li>Puede ser sencillo y robusto.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Solo frena la rueda trasera.</li>
+            <li>No permite frenar con los pedales hacia atrás mientras se mantiene una posición concreta de bielas en todos los diseños.</li>
+            <li>Puede dificultar ciertos hábitos de pedaleo y maniobras.</li>
+            <li>No es ideal como único freno para bicicletas rápidas, montañosas o de carga.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5.4 Freno de banda o band brake y 5.5 Tambor delantero o trasero</h3>
+      <p><strong>5.4 Funcionamiento:</strong> una banda flexible revestida de material de fricción se contrae alrededor de un tambor cilíndrico para frenarlo.</p>
+      <p><strong>Uso recomendado:</strong> algunas bicicletas utilitarias, triciclos y diseños antiguos o específicos.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Diseño simple.</li>
+            <li>Puede integrarse de forma compacta en determinados bujes o transmisiones.</li>
+            <li>Mantenimiento relativamente sencillo en modelos accesibles.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>Puede calentarse y perder eficacia bajo uso intenso.</li>
+            <li>Sensibilidad al agua, ajuste y desgaste según diseño.</li>
+            <li>Menos habitual en bicicletas modernas de alto rendimiento.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>5.5 Freno de tambor delantero o trasero:</strong> El tambor puede montarse en la rueda delantera o trasera según el diseño. En muchas bicicletas utilitarias se encuentra atrás; algunos vehículos especiales emplean configuraciones delanteras o en ambas ruedas. La geometría de anclaje y el buje deben estar preparados para ello.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 5: FRENOS ELÉCTRICOS (SOLICITADA EXPLÍCITAMENTE)
+       ====================================================================== -->
+  <section class="tab-section" data-t="Frenos Eléctricos" id="tab-5">
+    <div class="section-header-card">
+      <h2>Frenos Eléctricos, Regenerativos y Dimensionamiento en E-Bike</h2>
+      <p>Accionamiento electrónico o asistido, freno de motor regenerativo, retención eléctrica y requisitos de seguridad para bicicletas eléctricas.</p>
+    </div>
+
+    <div class="card">
+      <h3>4.7 Frenos de disco con accionamiento electrónico o asistido</h3>
+      <p>En ciertos vehículos especiales y prototipos puede existir accionamiento eléctrico/electromecánico o asistencia electrónica. En bicicletas convencionales no es la solución dominante.</p>
+      <div class="callout">
+        <strong>Distinción crítica de seguridad:</strong> Debe distinguirse entre el <strong>freno físico</strong> y el <strong>corte eléctrico del motor</strong>: cortar la asistencia no equivale a frenar.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>6.4 Freno de motor regenerativo en bicicletas eléctricas</h3>
+      <p><strong>Funcionamiento:</strong> en motores compatibles, al desacelerar el motor funciona como generador y convierte parte de la energía cinética en electricidad que vuelve a la batería.</p>
+      <p><strong>Uso recomendado:</strong> algunas bicicletas eléctricas con motor y controlador preparados para regeneración, especialmente ciertas arquitecturas de motor de buje.</p>
+      <div class="pros-cons-grid">
+        <div class="box-pros">
+          <strong>Ventajas</strong>
+          <ul>
+            <li>Recupera una pequeña parte de energía en condiciones favorables.</li>
+            <li>Puede aportar retención controlada.</li>
+            <li>Reduce algo el trabajo de los frenos mecánicos en determinadas situaciones.</li>
+          </ul>
+        </div>
+        <div class="box-cons">
+          <strong>Desventajas</strong>
+          <ul>
+            <li>No sustituye a los frenos mecánicos.</li>
+            <li>La recuperación depende del motor, controlador, batería, velocidad y estado de carga.</li>
+            <li>Muchos motores de rueda libre o sistemas de transmisión central no ofrecen regeneración.</li>
+            <li>La capacidad de frenado regenerativo puede reducirse o desaparecer con batería llena, baja velocidad o fallos eléctricos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>6.5 Retención del motor (e-bike)</h3>
+      <p>La retención o freno eléctrico puede significar <strong>regeneración real</strong>, <strong>resistencia electromagnética</strong> o simplemente <strong>corte de asistencia</strong>. Son fenómenos distintos. El corte de motor no genera necesariamente una fuerza de frenado. El freno principal debe seguir siendo mecánico y estar dimensionado para la masa y velocidad del conjunto.</p>
+    </div>
+
+    <div class="card">
+      <h3>Dimensionamiento y recomendaciones para Bicicleta Eléctrica</h3>
+      <p>Una e-bike suele pesar más y puede mantener velocidades medias mayores que una bicicleta convencional. Conviene priorizar:</p>
+      <ul>
+        <li>Frenos dimensionados para la masa total (bicicleta, persona y carga).</li>
+        <li>Discos y pastillas aprobados por el fabricante.</li>
+        <li>Inspección más frecuente del desgaste.</li>
+        <li>Dos frenos independientes y fiables.</li>
+        <li>Regeneración solo como ayuda cuando el sistema la ofrece.</li>
+      </ul>
+      <div class="callout">
+        <strong>Compatibilidad estructural:</strong> No basta con instalar un rotor grande o una pinza de cuatro pistones: cuadro, horquilla, buje, anclajes, rueda y neumático deben ser compatibles. Asimismo, nunca se debe asumir que la regeneración sustituye al freno mecánico, ya que una batería llena o un fallo eléctrico pueden eliminar esa retención.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 6: ESPECIALES E HISTÓRICOS
+       ====================================================================== -->
+  <section class="tab-section" data-t="Especiales e Históricos" id="tab-6">
+    <div class="section-header-card">
+      <h2>6. Sistemas especiales, históricos y auxiliares</h2>
+      <p>Desde los diseños históricos de cuchara y varilla hasta sistemas de piñón fijo, triciclos, retardadores y frenos de estacionamiento.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.1 Freno de cuchara (spoon brake)</h3>
+      <p><strong>Funcionamiento:</strong> una palanca presiona una zapata o pieza directamente contra la parte superior del neumático.</p>
+      <p><strong>Uso:</strong> bicicletas históricas de finales del siglo XIX y principios del XX.</p>
+      <ul>
+        <li><strong>Ventajas:</strong> construcción muy sencilla y representativa de la historia de la bicicleta.</li>
+        <li><strong>Desventajas:</strong> desgaste del neumático, escasa eficacia y mal rendimiento en mojado. No es recomendable para bicicletas actuales de uso normal.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6.2 Freno de varilla (rod brake)</h3>
+      <p><strong>Funcionamiento:</strong> en vez de cables Bowden, un conjunto de varillas y articulaciones transmite la fuerza desde la maneta hasta el mecanismo, a menudo un freno de llanta tipo tambor lateral o spoon modificado.</p>
+      <p><strong>Uso recomendado:</strong> bicicletas clásicas y de paseo diseñadas para ello.</p>
+      <ul>
+        <li><strong>Ventajas:</strong> estética clásica; varillas metálicas resistentes a ciertos daños de cable; puede durar mucho con mantenimiento correcto.</li>
+        <li><strong>Desventajas:</strong> más piezas, articulaciones y ajuste; menos sencillo de reparar con repuestos modernos universales; no es compatible con cuadros diseñados para cables sin adaptaciones específicas.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6.3 Freno de expansión interno antiguo (bandas internas / drum-brake variants)</h3>
+      <p>Los diseños históricos pueden usar bandas, conos o zapatas internas que se expanden contra una carcasa. La terminología histórica no siempre es uniforme. Para identificar un modelo antiguo conviene examinar fabricante, buje y manual original.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.6 Frenos de arrastre y retardadores</h3>
+      <p>En triciclos, bicicletas de carga especiales o vehículos de movilidad adaptados pueden emplearse dispositivos de arrastre o retardadores para controlar velocidad en descensos. Son auxiliares y no deben considerarse sustitutos de frenos de servicio capaces de detener el vehículo.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.7 Frenado por fricción en la transmisión</h3>
+      <p>Algunos sistemas especiales o históricos actúan sobre componentes de transmisión o mecanismos asociados al buje. El contrapedal es el ejemplo más extendido. No debe confundirse con la resistencia normal de la cadena, el motor o la transmisión.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.8 Frenos de bicicleta de piñón fijo (fixed gear)</h3>
+      <p>Una bicicleta de piñón fijo permite resistir el movimiento de la rueda mediante los pedales, pero esa resistencia de piernas/transmisión no equivale a un freno de servicio fiable. Puede existir freno delantero y/o trasero independiente. Para uso en vía pública, entrenamiento o descensos, no se debe confiar exclusivamente en la capacidad física de bloquear o retener los pedales.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.9 Frenos de bicicletas reclinadas, triciclos y bicicletas adaptadas</h3>
+      <p>Pueden emplear discos, tambores, frenos de llanta o combinaciones. En triciclos, el diseño puede incluir frenos independientes por rueda, sistemas enlazados o frenos de estacionamiento. La selección depende de estabilidad, distribución de masa, dirección y sistema de estacionamiento. Se debe seguir el diseño homologado del fabricante.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.10 Freno de estacionamiento</h3>
+      <p>Puede ser una palanca de bloqueo, un pasador o un mecanismo que mantiene accionado un freno de servicio. Se utiliza en bicicletas de carga, triciclos y bicicletas adaptadas. <strong>No sustituye al freno de marcha</strong> y debe estar diseñado para inmovilizar el vehículo sin dañar el mecanismo.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 7: COMPARATIVA Y ELECCIÓN
+       ====================================================================== -->
+  <section class="tab-section" data-t="Comparativa y Elección" id="tab-7">
+    <div class="section-header-card">
+      <h2>7. Comparación práctica y 8. Cómo elegir según bicicleta, terreno y uso</h2>
+      <p>Tabla comparativa orientativa de todas las tecnologías y guía de selección por disciplina ciclista.</p>
+    </div>
+
+    <div class="card">
+      <h3>7. Tabla comparativa práctica</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema</th>
+              <th>Potencia potencial</th>
+              <th>Lluvia/suciedad</th>
+              <th>Mantenimiento</th>
+              <th>Peso/coste</th>
+              <th>Uso típico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Caliper</strong></td><td>Media-alta</td><td>Sensible</td><td>Bajo</td><td>Bajo</td><td>Carretera</td></tr>
+            <tr><td><strong>Cantilever</strong></td><td>Media-alta</td><td>Sensible</td><td>Medio/ajuste fino</td><td>Bajo</td><td>Ciclocross clásico, trekking</td></tr>
+            <tr><td><strong>V-brake</strong></td><td>Alta para llanta</td><td>Sensible</td><td>Bajo</td><td>Bajo</td><td>Urbano, híbrida, MTB recreativa</td></tr>
+            <tr><td><strong>U-brake</strong></td><td>Media</td><td>Sensible</td><td>Bajo-medio</td><td>Bajo</td><td>BMX</td></tr>
+            <tr><td><strong>Hidráulico de llanta</strong></td><td>Alta</td><td>Sensible</td><td>Medio</td><td>Medio</td><td>Trekking/MTB específica</td></tr>
+            <tr><td><strong>Disco mecánico</strong></td><td>Media-alta</td><td>Buena</td><td>Bajo-medio</td><td>Medio</td><td>Gravel, urbano, viaje</td></tr>
+            <tr><td><strong>Disco hidráulico</strong></td><td>Alta-muy alta</td><td>Buena</td><td>Medio</td><td>Medio-alto</td><td>MTB, carretera, e-bike</td></tr>
+            <tr><td><strong>Tambor</strong></td><td>Media</td><td>Buena</td><td>Bajo-medio</td><td>Medio/alto peso</td><td>Urbano/utilitario</td></tr>
+            <tr><td><strong>Rodillo</strong></td><td>Media</td><td>Buena</td><td>Bajo-medio</td><td>Medio/alto peso</td><td>Urbano</td></tr>
+            <tr><td><strong>Contrapedal</strong></td><td>Baja-media</td><td>Buena</td><td>Bajo-medio</td><td>Integrado en buje</td><td>Paseo/infantil</td></tr>
+            <tr><td><strong>Banda</strong></td><td>Baja-media</td><td>Variable</td><td>Bajo-medio</td><td>Variable</td><td>Utilitaria/especial</td></tr>
+            <tr><td><strong>Spoon</strong></td><td>Baja</td><td>Mala</td><td>Alto por antigüedad</td><td>—</td><td>Histórico</td></tr>
+            <tr><td><strong>Regenerativo</strong></td><td>Variable y auxiliar</td><td>No depende de la llanta</td><td>Electrónico</td><td>Integrado</td><td>E-bike compatible</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Las categorías son orientativas, no mediciones normalizadas.</strong> La calidad concreta de componentes, montaje, rotor, pastillas, neumáticos y mantenimiento puede cambiar mucho el resultado.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Asistente interactivo de recomendación por modalidad</h3>
+      <p>Selecciona tu tipo de bicicleta y condición principal para consultar la configuración recomendada según la guía:</p>
+      <div class="selector-grid">
+        <div>
+          <label for="bike-type-select" style="display:block;font-weight:700;margin-bottom:4px;">Modalidad de bicicleta</label>
+          <select id="bike-type-select" class="form-control">
+            <option value="carretera">Bicicleta de carretera</option>
+            <option value="gravel">Gravel</option>
+            <option value="mtb_xc">MTB recreativa y cross-country</option>
+            <option value="enduro_dh">Enduro y descenso</option>
+            <option value="urbana">Bicicleta urbana y de paseo</option>
+            <option value="ebike">Bicicleta eléctrica (E-Bike)</option>
+            <option value="cargo">Bicicleta de carga y triciclo</option>
+            <option value="bmx">BMX</option>
+            <option value="infantil">Bicicleta infantil</option>
+          </select>
+        </div>
+        <div>
+          <label for="bike-priority-select" style="display:block;font-weight:700;margin-bottom:4px;">Condición o prioridad</label>
+          <select id="bike-priority-select" class="form-control">
+            <option value="exigente">Uso exigente / lluvia / descensos</option>
+            <option value="sencillez">Sencillez / presupuesto / viaje remoto</option>
+          </select>
+        </div>
+      </div>
+      <div id="selector-output" class="callout"></div>
+    </div>
+
+    <div class="card">
+      <h3>8. Guía detallada según bicicleta, terreno y uso</h3>
+      <h4>Bicicleta de carretera</h4>
+      <ul>
+        <li><strong>Uso deportivo moderno:</strong> disco hidráulico, especialmente si se circula con lluvia, descensos o neumáticos anchos.</li>
+        <li><strong>Carretera clásica o ligera:</strong> caliper de doble pivote de buena calidad, si el cuadro y las ruedas fueron diseñados para llanta.</li>
+        <li><strong>Prioridad de sencillez y bajo peso:</strong> el caliper puede ser adecuado en condiciones y geometrías compatibles.</li>
+      </ul>
+
+      <h4>Gravel</h4>
+      <ul>
+        <li><strong>Uso mixto, pistas, descensos y viajes:</strong> disco hidráulico ofrece control y potencia.</li>
+        <li><strong>Presupuesto contenido o viaje remoto:</strong> disco mecánico de calidad, con cables y fundas adecuados.</li>
+        <li><strong>Bicicleta clásica:</strong> cantilever, si está diseñada para él.</li>
+      </ul>
+
+      <h4>MTB recreativa y cross-country</h4>
+      <ul>
+        <li>Disco hidráulico de dos pistones suele ser una opción equilibrada.</li>
+        <li>V-brake puede ser suficiente en bicicletas recreativas antiguas o sencillas, con llantas y pivotes compatibles.</li>
+        <li>En recorridos con barro, lluvia y descensos, el disco suele ofrecer ventajas prácticas.</li>
+      </ul>
+
+      <h4>Enduro y descenso</h4>
+      <ul>
+        <li>Disco hidráulico dimensionado para el peso, la velocidad, el terreno y la duración de los descensos.</li>
+        <li>Pinzas de cuatro pistones y rotores de mayor diámetro son habituales, pero se debe respetar el máximo permitido por horquilla y cuadro.</li>
+        <li>Pastillas y rotores deben ser compatibles y adecuados al uso.</li>
+      </ul>
+
+      <h4>Bicicleta urbana y de paseo</h4>
+      <ul>
+        <li>V-brake: económico, fácil de reparar y eficaz con buen mantenimiento.</li>
+        <li>Disco mecánico o hidráulico: interesante para lluvia, uso frecuente y bicicletas pesadas.</li>
+        <li>Tambor o rodillo: alternativa protegida y de bajo mantenimiento exterior.</li>
+        <li>Contrapedal: adecuado para ciertos diseños sencillos, preferiblemente acompañado de un freno delantero independiente.</li>
+      </ul>
+
+      <h4>Bicicleta eléctrica</h4>
+      <p>Una e-bike suele pesar más y puede mantener velocidades medias mayores que una bicicleta convencional. Conviene priorizar: frenos dimensionados para la masa total (bicicleta, persona y carga), discos y pastillas aprobados por el fabricante, inspección más frecuente del desgaste, dos frenos independientes y fiables, y regeneración solo como ayuda cuando el sistema la ofrece.</p>
+
+      <h4>Bicicleta de carga y triciclo</h4>
+      <ul>
+        <li>Frenos de disco hidráulicos, tambores o sistemas combinados diseñados para la carga.</li>
+        <li>Puede ser necesario un sistema de estacionamiento.</li>
+        <li>En triciclos, la distribución de frenada debe evitar que el vehículo gire o se desestabilice.</li>
+        <li>No modificar el sistema de frenos sin aprobación del fabricante.</li>
+      </ul>
+
+      <h4>BMX</h4>
+      <ul>
+        <li>U-brake o freno específico de BMX, según cuadro y modalidad.</li>
+        <li>En algunas modalidades se utilizan rotores o sistemas de cable que permiten girar el manillar.</li>
+        <li>La elección depende de si se necesita freno, de la disciplina y de la configuración aprobada.</li>
+      </ul>
+
+      <h4>Bicicleta infantil</h4>
+      <ul>
+        <li>Manetas adaptadas a manos pequeñas y fuerza disponible.</li>
+        <li>Freno delantero y trasero independientes cuando el diseño lo permita.</li>
+        <li>El contrapedal puede ser intuitivo para algunos niños, pero hay que enseñar cómo funciona y verificar que el niño puede accionar el freno delantero.</li>
+        <li>Revisar con frecuencia el alcance de maneta, ajuste y desgaste.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 8: COMPONENTES Y MANTENIMIENTO
+       ====================================================================== -->
+  <section class="tab-section" data-t="Componentes y Mantenimiento" id="tab-8">
+    <div class="section-header-card">
+      <h2>9. Componentes y funcionamiento · 10. Mantenimiento, inspección y diagnóstico</h2>
+      <p>Anatomía pieza a pieza, lista de verificación interactiva antes de salir, diagnóstico de averías, limpieza y purgado.</p>
+    </div>
+
+    <div class="card">
+      <h3>9. Componentes y funcionamiento</h3>
+      <ul>
+        <li><strong>9.1 Maneta:</strong> la palanca que acciona el sistema. Importan su alcance, recorrido, ergonomía y compatibilidad con el tipo de freno. Una maneta para V-brake no debe combinarse a ciegas con un caliper o pinza de disco diseñada para otra relación de tiro.</li>
+        <li><strong>9.2 Cable y funda:</strong> en sistemas mecánicos, el cable transmite tracción y la funda ofrece una reacción de compresión. Cable oxidado, funda aplastada, curvas cerradas o terminales incorrectos aumentan la fricción y empeoran el tacto.</li>
+        <li><strong>9.3 Circuito hidráulico:</strong> incluye cilindro maestro, latiguillo, conexiones, fluido, pistones y juntas. El fluido debe ser exactamente el especificado. <strong>Nunca mezclar aceite mineral y líquido DOT.</strong> Una contaminación cruzada puede destruir juntas y comprometer el sistema.</li>
+        <li><strong>9.4 Pinza, pistones y pastillas:</strong> la pinza mantiene las pastillas alineadas con el rotor. Los pistones las empujan. Las pastillas pueden ser orgánicas/resina, semimetálicas o metálicas/sinterizadas, según fabricante:
+          <ul>
+            <li><em>Resina/orgánicas:</em> suelen ser silenciosas y ofrecer buen tacto inicial; pueden desgastarse más rápido con agua, barro o calor intenso.</li>
+            <li><em>Metálicas/sinterizadas:</em> suelen tolerar mejor calor y condiciones exigentes; pueden ser más ruidosas y requerir rotor compatible.</li>
+            <li><em>Semimetálicas:</em> buscan un equilibrio, pero la composición varía por marca.</li>
+          </ul>
+          No todas las pastillas son intercambiables. Verificar forma, compuesto y compatibilidad con rotor.
+        </li>
+        <li><strong>9.5 Rotor o disco:</strong> el rotor debe tener diámetro, espesor, fijación y compatibilidad aprobados. Puede fijarse con seis tornillos o sistema Center Lock, entre otros. No tocar la pista de frenado con grasa o aceite. Un rotor mayor aumenta el brazo de palanca y puede mejorar la gestión térmica, pero solo si cuadro, horquilla, pinza y adaptadores lo permiten.</li>
+        <li><strong>9.6 Superficie de frenado de la llanta:</strong> las llantas para freno de llanta tienen una pista específica. No todas las llantas admiten zapatas. El desgaste puede reducir el espesor de la pared y provocar fallos peligrosos. Respetar indicadores de desgaste y límites del fabricante.</li>
+        <li><strong>9.7 Buje y mecanismo interno:</strong> en frenos de tambor, rodillo y contrapedal, el buje contiene el mecanismo. No desmontarlo sin herramientas, manual y conocimientos apropiados.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>10. Lista de comprobación interactiva antes de cada salida</h3>
+      <p>Marca cada punto tras verificarlo en tu bicicleta (tu progreso se guarda automáticamente):</p>
+      <div id="preflight-checklist">
+        <label class="check-row"><input type="checkbox" data-check="chk1"><span>1. Acciona cada maneta por separado: debe sentirse firme y no llegar al puño.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk2"><span>2. Comprueba que cada freno detiene su rueda de forma controlada.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk3"><span>3. Observa si hay cables deshilachados, fundas dañadas o fugas.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk4"><span>4. Verifica que las ruedas están correctamente fijadas.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk5"><span>5. Comprueba el desgaste de pastillas/zapatas y el estado del rotor o llanta.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk6"><span>6. Asegúrate de que no hay aceite, grasa o limpiadores inadecuados en superficies de fricción.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="chk7"><span>7. Haz una prueba a baja velocidad en un lugar seguro.</span></label>
+      </div>
+      <button type="button" class="btn-secondary" id="btn-reset-checklist">Reiniciar lista de comprobación</button>
+    </div>
+
+    <div class="card">
+      <h3>Diagnóstico de problemas habituales</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Síntoma</th>
+              <th>Causas posibles</th>
+              <th>Qué revisar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Maneta esponjosa en hidráulico</strong></td><td>Aire, fuga, fluido degradado</td><td>Servicio y purgado según manual</td></tr>
+            <tr><td><strong>Maneta llega al manillar</strong></td><td>Pastillas gastadas, mal ajuste, aire o fuga</td><td>No circular hasta resolver</td></tr>
+            <tr><td><strong>Chirrido</strong></td><td>Contaminación, vibración, pastillas/rotor incompatibles</td><td>Limpieza correcta, alineación y revisión</td></tr>
+            <tr><td><strong>Frenada débil</strong></td><td>Pastillas gastadas, cristalizadas o contaminadas; cable con fricción</td><td>Inspección y sustitución apropiada</td></tr>
+            <tr><td><strong>Rotor roza</strong></td><td>Rotor doblado, pinza descentrada, rueda mal asentada</td><td>Alineación y comprobación</td></tr>
+            <tr><td><strong>Frenada irregular</strong></td><td>Rotor/llanta contaminados o deformados</td><td>Inspección de superficie</td></tr>
+            <tr><td><strong>V-brake no centra</strong></td><td>Muelle, pivote o ajuste incorrecto</td><td>Revisar pivotes y tornillos de tensión</td></tr>
+            <tr><td><strong>Freno de buje se calienta</strong></td><td>Descenso largo o uso continuo</td><td>Detenerse de forma segura y dejar enfriar</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Limpieza segura</h4>
+      <ul>
+        <li>Usa productos compatibles con el fabricante.</li>
+        <li>Protege discos y pastillas de lubricantes.</li>
+        <li>No pulverices aceite cerca de discos o pistas de frenado.</li>
+        <li>No lijes ni limpies pastillas con métodos improvisados que puedan contaminarlas.</li>
+        <li>Si una pastilla se impregnó de aceite o grasa, la solución segura suele ser sustituirla y limpiar el rotor con producto adecuado según fabricante.</li>
+      </ul>
+
+      <h4>Purgado hidráulico</h4>
+      <p>El procedimiento depende del fabricante y del fluido. Se requieren herramientas, adaptadores y fluido correctos. No se debe improvisar con jeringas o líquidos genéricos. Si no se conoce el procedimiento, encargarlo a un taller competente.</p>
+
+      <div class="callout">
+        <strong>Cuándo dejar de usar la bicicleta:</strong> No circular si hay fuga hidráulica, cable deshilachado, anclaje flojo, rotor agrietado, llanta excesivamente desgastada, maneta que llega al manillar, pastillas por debajo del límite o freno que no detiene la rueda de manera fiable. La reparación debe realizarse antes de volver a usarla.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 9: TÉCNICA DE FRENADO
+       ====================================================================== -->
+  <section class="tab-section" data-t="Técnica de Frenado" id="tab-9">
+    <div class="section-header-card">
+      <h2>11. Técnica de frenado</h2>
+      <p>Ocho principios fundamentales de anticipación, reparto dinámico de pesos, postura corporal y gestión térmica en descensos.</p>
+    </div>
+
+    <div class="card">
+      <h3>Las 8 claves del frenado controlado</h3>
+      <ol>
+        <li><strong>Anticipa:</strong> mira lejos y reduce velocidad antes de curvas, cruces, grava o descensos.</li>
+        <li><strong>Usa ambos frenos progresivamente:</strong> la distribución ideal cambia con pendiente, adherencia, carga y geometría.</li>
+        <li><strong>Aumenta la presión de forma gradual:</strong> evita apretar bruscamente, especialmente sobre superficies deslizantes.</li>
+        <li><strong>Mantén la bicicleta estable:</strong> en frenadas fuertes, desplaza el cuerpo hacia atrás de forma controlada y mantén los brazos flexionados.</li>
+        <li><strong>Evita frenar bruscamente inclinado:</strong> reduce velocidad antes de inclinar la bicicleta en una curva.</li>
+        <li><strong>En superficies sueltas:</strong> dosifica la fuerza y evita bloquear ruedas.</li>
+        <li><strong>En descensos largos:</strong> evita arrastrar continuamente los frenos si eso provoca sobrecalentamiento. Alterna frenadas controladas y pausas seguras cuando sea posible.</li>
+        <li><strong>Practica en un lugar despejado:</strong> aprende el comportamiento de tus frenos a baja velocidad.</li>
+      </ol>
+      <div class="callout">
+        <strong>Por qué no existe un porcentaje fijo:</strong> El freno delantero suele aportar gran parte de la capacidad de detención porque el peso se desplaza hacia delante. Pero la rueda delantera necesita adherencia y una aplicación progresiva. No existe un porcentaje fijo válido para todas las situaciones.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 10: 10 CASOS PRÁCTICOS
+       ====================================================================== -->
+  <section class="tab-section" data-t="10 Casos Prácticos" id="tab-10">
+    <div class="section-header-card">
+      <h2>10 Casos Prácticos aplicados</h2>
+      <p>Situaciones reales de diagnóstico, compatibilidad, seguridad y selección técnica basadas en las reglas de la guía.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 1: Maneta V-brake combinada con freno caliper de carretera</h3>
+      <p><strong>Situación:</strong> Un ciclista instala manetas diseñadas para V-brake (tiro largo) junto con puentes caliper de carretera (tiro corto).</p>
+      <p><strong>Análisis y solución:</strong> La relación de tiro de cable es incompatible. Con una maneta de V-brake, el cable se desplaza mucho con poca ventaja mecánica, produciendo un tacto duro pero con escasa fuerza de apriete sobre la llanta. Se debe instalar una maneta con la relación de tiro exacta especificada para caliper.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 2: Descenso prolongado con bicicleta urbana equipada con freno de rodillo</h3>
+      <p><strong>Situación:</strong> En una bajada larga y continua, el ciclista mantiene accionado un freno de buje de rodillo (roller brake) y nota pérdida progresiva de retención y calor intenso en el buje.</p>
+      <p><strong>Análisis y solución:</strong> Los frenos de rodillo y de tambor tienen disipación térmica limitada en descensos largos o frenadas continuas. Debe detenerse de forma segura, dejar enfriar el mecanismo sin tocarlo y en futuros descensos alternar frenadas controladas con pausas en lugar de arrastrar el freno.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 3: Contaminación con aceite en freno de disco tras lubricar la cadena</h3>
+      <p><strong>Situación:</strong> Tras pulverizar aceite lubricante cerca de la rueda trasera, el freno de disco empieza a emitir un chirrido agudo y pierde casi toda su potencia.</p>
+      <p><strong>Análisis y solución:</strong> El lubricante ha contaminado el rotor y las pastillas. No debe lijarse ni aplicarse trucos caseros sobre unas pastillas impregnadas: se deben sustituir las pastillas por unas nuevas compatibles y limpiar el rotor con un producto limpiador aprobado por el fabricante.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 4: Bicicleta eléctrica pesada en descenso con batería al 100 %</h3>
+      <p><strong>Situación:</strong> Un usuario de e-bike con motor de buje regenerativo inicia un descenso pronunciado nada más desconectar el cargador y nota que la retención eléctrica no actúa.</p>
+      <p><strong>Análisis y solución:</strong> La capacidad de frenado regenerativo puede reducirse o desaparecer cuando la batería está llena para evitar sobrecarga. El ciclista debe apoyarse siempre en sus dos frenos mecánicos de servicio independientes, correctamente dimensionados para la masa total del conjunto.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 5: Maneta hidráulica esponjosa que se acerca al puño</h3>
+      <p><strong>Situación:</strong> Antes de una salida, al apretar la maneta de un disco hidráulico, esta ofrece un tacto blando y casi toca el manillar.</p>
+      <p><strong>Análisis y solución:</strong> Indica presencia de aire en el circuito, una fuga o fluido degradado. Está prohibido circular en esas condiciones. Se debe revisar estanqueidad, comprobar desgaste de pastillas y realizar un purgado con el fluido exacto (aceite mineral o DOT según fabricante).</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 6: Montaje de rotor sobredimensionado en horquilla de cross-country</h3>
+      <p><strong>Situación:</strong> Un usuario desea instalar un disco de 203 mm en una horquilla diseñada para un máximo de 160 mm o 180 mm.</p>
+      <p><strong>Análisis y solución:</strong> Aunque un rotor mayor aumenta el brazo de palanca y mejora la disipación térmica, los anclajes y la estructura de la horquilla tienen límites mecánicos. Superar el diámetro máximo autorizado por el fabricante puede provocar daños estructurales graves.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 7: Llanta con pared lateral cóncava y desgaste avanzado</h3>
+      <p><strong>Situación:</strong> En una bicicleta con frenos V-brake de uso diario en ciudad, la pista de frenado de la llanta presenta un surco profundo y el indicador de desgaste ha desaparecido.</p>
+      <p><strong>Análisis y solución:</strong> La zapata actúa directamente sobre la pared lateral; reducir su espesor por debajo del límite puede provocar deformación o rotura de la llanta bajo la presión del neumático. Debe sustituirse la llanta antes de volver a circular.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 8: Bicicleta de viaje en rutas remotas con presupuesto ajustado</h3>
+      <p><strong>Situación:</strong> Un cicloviajero prepara una ruta de larga distancia por zonas sin talleres especializados y duda entre disco hidráulico complejo o disco mecánico de doble pastilla móvil.</p>
+      <p><strong>Análisis y solución:</strong> El disco mecánico de calidad (especialmente de doble pastilla móvil) no requiere circuito hidráulico ni purgado, y permite sustituir un cable o funda fácilmente en ruta, manteniendo buen centrado y rendimiento en lluvia.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 9: Bicicleta infantil con freno contrapedal y maneta delantera</h3>
+      <p><strong>Situación:</strong> Un niño cambia de una bicicleta sin pedales a una bicicleta con freno contrapedal trasero y freno de llanta delantero.</p>
+      <p><strong>Análisis y solución:</strong> Aunque el contrapedal es intuitivo, frena solo la rueda trasera y condiciona la posición de las bielas. Es necesario ajustar el alcance de la maneta delantera al tamaño de su mano y practicar en un espacio despejado el uso progresivo de ambos frenos.</p>
+    </div>
+
+    <div class="card">
+      <h3>Caso 10: Frenada de emergencia sobre grava o asfalto mojado</h3>
+      <p><strong>Situación:</strong> Un ciclista se aproxima rápido a una curva con grava suelta y tiende a apretar de golpe ambos frenos.</p>
+      <p><strong>Análisis y solución:</strong> El freno no crea agarre; la fuerza máxima está limitada por la adherencia del neumático. Debe anticipar la frenada antes de inclinar la bicicleta, aplicar presión gradualmente, desplazar el peso ligeramente hacia atrás y evitar el bloqueo de ruedas.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 11: 10 PROYECTOS
+       ====================================================================== -->
+  <section class="tab-section" data-t="10 Proyectos" id="tab-11">
+    <div class="section-header-card">
+      <h2>10 Proyectos de aprendizaje práctico y taller</h2>
+      <p>Diez proyectos estructurados con objetivo, pasos de ejecución y resultado esperado para dominar la inspección, elección y uso seguro.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 1: Auditoría pre-salida completa en 7 pasos</h3>
+      <p><strong>Objetivo:</strong> Ejecutar una revisión sistemática antes de rodar. <strong>Pasos:</strong> 1) Comprobar firmeza de manetas sin tocar puño; 2) Verificar bloqueo controlado de cada rueda; 3) Revisar cables, fundas o latiguillos; 4) Verificar cierre de ruedas; 5) Medir desgaste de pastillas/zapatas y pista; 6) Confirmar ausencia de lubricantes en superficies de fricción; 7) Realizar prueba dinámica a baja velocidad.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 2: Mapa de compatibilidad de componentes de tu bicicleta</h3>
+      <p><strong>Objetivo:</strong> Documentar las especificaciones exactas de tu sistema actual para evitar compras incompatibles. <strong>Pasos:</strong> Identificar tipo de anclaje del cuadro/horquilla, relación de tiro de maneta, tipo de fluido (mineral o DOT si es hidráulico), diámetro máximo de rotor autorizado y formato de fijación (6 tornillos o Center Lock).</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 3: Circuito controlado de modulación y reparto de pesos</h3>
+      <p><strong>Objetivo:</strong> Entrenar el frenado progresivo en un espacio despejado y seguro. <strong>Pasos:</strong> Marcar una referencia de detención a velocidad moderada; practicar frenadas graduales desplazando el cuerpo hacia atrás con brazos flexionados, comparando frenada trasera, delantera progresiva y combinada sin bloquear ruedas.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 4: Protocolo de limpieza libre de contaminación</h3>
+      <p><strong>Objetivo:</strong> Lavar y lubricar la bicicleta sin comprometer las superficies de fricción. <strong>Pasos:</strong> Cubrir o aislar rotores y pinzas antes de aplicar desengrasantes o lubricantes de cadena; limpiar rotores únicamente con producto específico aprobado por el fabricante; comprobar tacto tras el secado.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 5: Diagnóstico acústico y visual de roces y chirridos</h3>
+      <p><strong>Objetivo:</strong> Identificar la causa raíz de ruidos en freno de disco o llanta. <strong>Pasos:</strong> Girar la rueda en vacío para detectar alabeo del rotor o descentrado de pinza; verificar correcto asiento del eje de la rueda en las punteras; inspeccionar cristalización o desgaste irregular de pastillas/zapatas.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 6: Ajuste ergonómico de alcance de manetas</h3>
+      <p><strong>Objetivo:</strong> Reducir la fatiga de manos y mejorar la modulación. <strong>Pasos:</strong> Ajustar el tornillo de alcance (reach) de las manetas para que los dedos alcancen la palanca cómodamente sin estirar en exceso la mano ni golpear los dedos restantes al apretar a fondo.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 7: Evaluación térmica y planificación de descensos largos</h3>
+      <p><strong>Objetivo:</strong> Prevenir el fenómeno de fading en rutas de montaña. <strong>Pasos:</strong> Identificar los tramos de mayor pendiente y longitud; planificar puntos de frenada firme antes de curvas en lugar de arrastrar el freno de forma continua; verificar el estado de pastillas metálicas/resina antes de la ruta.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 8: Revisión de seguridad para bicicleta eléctrica o de carga</h3>
+      <p><strong>Objetivo:</strong> Validar que el sistema soporta la masa total (bicicleta + ciclista + carga). <strong>Pasos:</strong> Verificar que existen dos frenos independientes aprobados por el fabricante; comprobar el funcionamiento del freno de estacionamiento (si aplica); confirmar que no se depende de la retención regenerativa para detener el vehículo.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 9: Inspección de desgaste de pista de frenado en llanta</h3>
+      <p><strong>Objetivo:</strong> Prevenir fallos estructurales en ruedas con frenos caliper, cantilever o V-brake. <strong>Pasos:</strong> Limpiar la banda lateral de la llanta; localizar la línea o punto indicador de desgaste; comprobar con una regla recta si existe concavidad excesiva y verificar que las zapatas no rocen el neumático.</p>
+    </div>
+
+    <div class="card">
+      <h3>Proyecto 10: Ficha de mantenimiento y trazabilidad de taller</h3>
+      <p><strong>Objetivo:</strong> Mantener un historial técnico fiable de intervenciones. <strong>Pasos:</strong> Registrar fecha de cambio de pastillas/zapatas, fecha de purgado y tipo de fluido utilizado, sustitución de cables/fundas o lubricación específica en frenos de rodillo Nexus/Inter-M.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 12: GLOSARIO
+       ====================================================================== -->
+  <section class="tab-section" data-t="Glosario" id="tab-12">
+    <div class="section-header-card">
+      <h2>13. Glosario técnico de frenos de bicicleta</h2>
+      <p>Definiciones claras y precisas de todos los términos esenciales utilizados en la guía.</p>
+    </div>
+
+    <div class="card">
+      <ul>
+        <li><strong>Adherencia:</strong> capacidad del neumático para transmitir fuerzas al suelo sin deslizar.</li>
+        <li><strong>Caliper/pinza:</strong> mecanismo que presiona las pastillas contra la llanta o el rotor, según el contexto.</li>
+        <li><strong>Cantilever:</strong> freno de llanta con dos brazos independientes y cable transversal.</li>
+        <li><strong>Center Lock:</strong> sistema de fijación de rotor al buje mediante estriado y anillo de cierre.</li>
+        <li><strong>Coaster brake:</strong> freno de contrapedal integrado en el buje.</li>
+        <li><strong>Compuesto:</strong> mezcla de materiales de la pastilla o zapata.</li>
+        <li><strong>Disco/rotor:</strong> pieza metálica que gira con la rueda y recibe la presión de las pastillas.</li>
+        <li><strong>DOT:</strong> familia de fluidos de freno especificados para determinados sistemas hidráulicos.</li>
+        <li><strong>Fading:</strong> pérdida de eficacia de frenado asociada, entre otras causas, al exceso de temperatura.</li>
+        <li><strong>Hidráulico:</strong> transmisión de fuerza mediante un fluido presurizado.</li>
+        <li><strong>Modulación:</strong> capacidad de dosificar la fuerza de frenado.</li>
+        <li><strong>Purgado:</strong> eliminación de aire del circuito hidráulico.</li>
+        <li><strong>Pivote:</strong> punto de giro de un brazo de freno.</li>
+        <li><strong>Pistón:</strong> elemento móvil que empuja la pastilla.</li>
+        <li><strong>Pista de frenado:</strong> superficie lateral de una llanta diseñada para frenar.</li>
+        <li><strong>Sinterizada:</strong> pastilla metálica fabricada mediante compactación y sinterización.</li>
+        <li><strong>Tiro de cable:</strong> cantidad y relación de movimiento que necesita un freno para accionarse correctamente.</li>
+        <li><strong>V-brake:</strong> freno de llanta de tiro lineal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 13: 33 PREGUNTAS (Q&A) (ANTES DE ERRORES, PLEGADAS POR DEFECTO)
+       ====================================================================== -->
+  <section class="tab-section" data-t="33 Preguntas (Q&A)" id="tab-13">
+    <div class="section-header-card">
+      <h2>14. 33 preguntas y respuestas por nivel de dificultad</h2>
+      <p>Ordenadas progresivamente en Nivel 1 (Principiante), Nivel 2 (Intermedio) y Nivel 3 (Avanzado).</p>
+    </div>
+
+    <!-- Botones globales obligatorios -->
+    <div class="qa-toolbar">
+      <button type="button" class="btn-primary" id="btn-expand-all-qa">+ Desplegar todas respuestas</button>
+      <button type="button" class="btn-secondary" id="btn-collapse-all-qa">- Plegar todas las respuestas</button>
+    </div>
+
+    <!-- NIVEL 1 -->
+    <div class="card">
+      <h3>Nivel 1 — Principiante (1–11)</h3>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>1. ¿Para qué sirve un freno de bicicleta?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Convierte la energía del movimiento en calor u otras formas de energía y reduce la velocidad o detiene la bicicleta. También permite controlar la velocidad antes de una curva o un descenso.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>2. ¿Cuáles son las grandes familias de frenos?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Frenos de llanta, de disco, de buje y sistemas especiales o auxiliares, como el regenerativo en algunas bicicletas eléctricas.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>3. ¿Qué diferencia hay entre un freno de llanta y uno de disco?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">El freno de llanta aprieta zapatas contra los laterales de la llanta. El de disco aprieta pastillas contra un rotor fijado al buje.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>4. ¿Qué es un V-brake?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un freno de llanta con dos brazos largos accionados por un cable de tiro lineal. Es habitual en bicicletas urbanas, híbridas y MTB recreativas.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>5. ¿Qué es un freno caliper?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un freno de llanta cuyos brazos se articulan alrededor de uno o dos pivotes. Es común en bicicletas de carretera.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>6. ¿Qué es un freno de disco?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un sistema que usa un rotor metálico unido al buje y una pinza que presiona pastillas contra él. Puede accionarse por cable o hidráulicamente.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>7. ¿Qué significa que un freno sea hidráulico?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Que la fuerza de la maneta se transmite mediante un fluido presurizado por un circuito hasta los pistones de la pinza.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>8. ¿Qué es un freno mecánico?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">En la mayoría de los sistemas actuales, es un freno accionado mediante cable. Puede ser de llanta o de disco.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>9. ¿Qué es un freno de tambor?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un freno interno en el que zapatas se expanden contra la superficie interior de un tambor que gira con la rueda.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>10. ¿Cómo funciona el freno de contrapedal?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Al girar los pedales hacia atrás se activa un mecanismo dentro del buje trasero que frena la rueda.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>11. ¿Qué freno es mejor para todas las bicicletas?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">No existe uno universal. La elección depende del uso, terreno, masa, presupuesto, compatibilidad, clima y facilidad de mantenimiento.</div>
+      </div>
+    </div>
+
+    <!-- NIVEL 2 -->
+    <div class="card">
+      <h3>Nivel 2 — Intermedio (12–22)</h3>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>12. ¿Qué ventajas tiene el disco frente al freno de llanta bajo la lluvia?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">El rotor está separado de la superficie del neumático y suele verse menos afectado por agua y suciedad de la llanta. Aun así, el disco puede contaminarse y necesita mantenimiento.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>13. ¿Por qué un V-brake necesita una maneta compatible?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Porque necesita una relación de tiro de cable determinada. Una maneta con tiro incorrecto puede dar demasiado recorrido o poca fuerza, haciendo que el freno funcione mal.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>14. ¿Cuál es la diferencia entre cantilever y V-brake?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Ambos actúan sobre la llanta, pero tienen geometrías y accionamientos distintos. El cantilever usa dos brazos y un cable transversal; el V-brake usa brazos largos y cable de tiro lineal.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>15. ¿Qué diferencia hay entre disco mecánico e hidráulico?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">El mecánico transmite la fuerza por cable; el hidráulico por fluido. El hidráulico suele ofrecer mejor tacto y menor fricción de transmisión, mientras que el mecánico puede ser más sencillo de reparar en ruta.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>16. ¿Qué significa una pinza de dos o cuatro pistones?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Indica cuántos pistones empujan las pastillas. Cuatro pistones son comunes en MTB exigente, pero no garantizan por sí solos mejor frenada.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>17. ¿Qué es la modulación?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Es la capacidad de aumentar o reducir la fuerza de frenado con precisión. Una buena modulación ayuda a evitar bloqueos y mantener el control.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>18. ¿Qué son las pastillas orgánicas y metálicas?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Son compuestos distintos. Las orgánicas suelen ser silenciosas y ofrecer buen tacto; las metálicas suelen resistir mejor el calor y ciertas condiciones duras, pero pueden ser más ruidosas. Siempre hay que respetar la compatibilidad del fabricante.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>19. ¿Por qué un disco puede hacer ruido?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Por contaminación, vibración, alineación incorrecta, pastillas cristalizadas o incompatibles, entre otras causas. El ruido no siempre significa que el freno haya fallado, pero exige inspección.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>20. ¿Qué es el freno de rodillo?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un freno de buje en el que un mecanismo de leva y rodillos genera presión de frenado dentro de una carcasa. Se usa en algunas bicicletas urbanas y requiere lubricación específica.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>21. ¿Qué ventaja tiene un freno de tambor en ciudad?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Está protegido de la suciedad exterior y puede requerir poco mantenimiento frecuente. Su límite es la disipación de calor y el peso, especialmente en descensos prolongados.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>22. ¿Qué debo revisar antes de salir?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Firmeza de manetas, respuesta de ambos frenos, estado de cables o latiguillos, ausencia de fugas, desgaste de pastillas/zapatas, fijación de ruedas y estado de rotor o llanta.</div>
+      </div>
+    </div>
+
+    <!-- NIVEL 3 -->
+    <div class="card">
+      <h3>Nivel 3 — Avanzado (23–33)</h3>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>23. ¿Por qué la rueda delantera suele frenar más que la trasera?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Al frenar, la inercia desplaza carga hacia delante y aumenta la fuerza normal sobre el neumático delantero. Esto permite transmitir más fuerza de frenado antes de deslizar, aunque depende de la geometría, pendiente, adherencia y posición corporal.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>24. ¿Qué es el fading?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Es la pérdida de eficacia de frenado asociada, entre otras causas, al exceso de temperatura. Puede afectar pastillas, rotor, fluido o superficies de fricción.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>25. ¿Por qué no se debe mantener el freno arrastrando durante todo un descenso?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Porque puede acumular calor de forma continua y provocar pérdida de rendimiento, desgaste acelerado o daños. Es preferible anticipar y realizar frenadas controladas, sin exceder la capacidad térmica del sistema.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>26. ¿Puedo instalar un rotor de mayor diámetro para frenar más?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Solo si el cuadro, la horquilla, la pinza y los adaptadores lo permiten expresamente. Un rotor mayor aumenta el brazo de palanca y puede mejorar la disipación, pero un montaje no autorizado puede dañar componentes.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>27. ¿Se puede usar aceite mineral en un freno DOT?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">No. Los sistemas se diseñan para fluidos y juntas específicos. Mezclarlos puede deteriorar sellos y provocar una avería grave. Hay que usar exactamente el fluido indicado por el fabricante.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>28. ¿Qué ocurre si una pastilla de disco se contamina con aceite?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Puede perder gran parte de su fricción y producir ruido. A menudo debe sustituirse; el rotor debe limpiarse con el producto y procedimiento aprobados. No conviene intentar recuperar una pastilla impregnada mediante trucos caseros.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>29. ¿El freno regenerativo de una e-bike puede sustituir al freno mecánico?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">No. Su capacidad depende del motor, controlador, batería y velocidad. Puede desaparecer o reducirse en ciertas condiciones y no reemplaza los frenos de servicio independientes.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>30. ¿Por qué un freno de llanta puede ser peligroso si la pared está muy gastada?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Porque la zapata actúa directamente sobre la pared lateral. El desgaste reduce su espesor y puede causar deformación o fallo de la llanta. Deben respetarse los indicadores y límites del fabricante.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>31. ¿Qué determina realmente la distancia de frenado?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">La velocidad inicial, adherencia del neumático, superficie, pendiente, carga, estado y ajuste de frenos, distribución de peso, reacción de la persona y técnica. Un freno potente no puede superar el límite de agarre del neumático.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>32. ¿Qué frenos convienen en una bicicleta eléctrica pesada o de carga?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Un sistema dimensionado y aprobado para la masa total y el uso: a menudo discos hidráulicos de capacidad adecuada, o tambores/sistemas combinados diseñados por el fabricante. Hay que considerar carga, descensos, temperatura, mantenimiento y frenos de estacionamiento cuando correspondan.</div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-question" aria-expanded="false"><span>33. ¿Cómo elegir un sistema de frenos de forma técnicamente correcta?</span><span class="qa-icon">+</span></button>
+        <div class="qa-answer">Primero se define uso, masa total, velocidad, terreno, clima y exigencia térmica. Después se comprueba la compatibilidad del cuadro, horquilla, bujes, ruedas, manetas y anclajes. Finalmente se comparan potencia, modulación, mantenimiento, repuestos y coste. Se elige un sistema completo y aprobado, no piezas aisladas por su apariencia o número de pistones.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 14: ERRORES Y SEGURIDAD (JUSTO DESPUÉS DE 33 PREGUNTAS)
+       ====================================================================== -->
+  <section class="tab-section" data-t="Errores y Seguridad" id="tab-14">
+    <div class="section-header-card">
+      <h2>12. Seguridad y errores frecuentes</h2>
+      <p>Diez reglas críticas de prevención para evitar fallos mecánicos, pérdida de frenada y accidentes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Errores frecuentes que debes evitar</h3>
+      <ul>
+        <li><strong>No elegir solo por el nombre:</strong> un disco hidráulico básico mal mantenido puede frenar peor que un V-brake bien ajustado.</li>
+        <li><strong>No mezclar fluidos:</strong> DOT y aceite mineral no son intercambiables.</li>
+        <li><strong>No montar rotores sobredimensionados sin autorización:</strong> los anclajes tienen límites.</li>
+        <li><strong>No usar pastillas incompatibles:</strong> el compuesto debe ser adecuado al rotor.</li>
+        <li><strong>No contaminar superficies:</strong> grasa en un disco puede arruinar la frenada.</li>
+        <li><strong>No asumir que regeneración sustituye el freno:</strong> la batería llena o un fallo eléctrico pueden eliminar esa retención.</li>
+        <li><strong>No confiar solo en el contrapedal o en la retención de pedales:</strong> para control y seguridad hacen falta frenos de servicio adecuados.</li>
+        <li><strong>No ignorar el desgaste de la llanta:</strong> una pared debilitada puede fallar.</li>
+        <li><strong>No tocar rotores tras un descenso:</strong> pueden alcanzar temperaturas elevadas.</li>
+        <li><strong>No probar reparaciones en tráfico:</strong> verificar el funcionamiento en zona segura.</li>
+      </ul>
+      <div class="callout">
+        <strong>Advertencia de seguridad:</strong> Los frenos son un elemento crítico de seguridad. Las operaciones que afecten a hidráulica, anclajes, ruedas, rotores, horquilla o cuadro deben seguir el manual del fabricante y, si hay dudas, realizarse en un taller cualificado.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 15: FUENTES
+       ====================================================================== -->
+  <section class="tab-section" data-t="Fuentes" id="tab-15">
+    <div class="section-header-card">
+      <h2>15. Fuentes consultadas</h2>
+      <p>Recursos técnicos, normativos y manuales oficiales de fabricantes consultados para contrastar esta guía.</p>
+    </div>
+
+    <div class="card">
+      <p>Se consultaron recursos técnicos y educativos para contrastar la clasificación, el funcionamiento y las precauciones de mantenimiento. Los enlaces llevan a documentación oficial o a guías técnicas reconocidas. En una reparación concreta, el manual del fabricante del componente instalado tiene prioridad.</p>
+      <div id="sources-container"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PESTAÑA 16: CRÉDITOS
+       ====================================================================== -->
+  <section class="tab-section" data-t="Créditos" id="tab-16">
+    <div class="section-header-card">
+      <h2>Créditos y Ficha Técnica</h2>
+      <p>Autoría, visualización técnica compartida y control de versión del documento.</p>
+    </div>
+
+    <!-- Instancia 2 del SVG Animado Compartido (en la primera pantalla de Créditos) -->
+    <div class="svg-stage-box">
+      <div id="svg-mount-creditos"></div>
+      <div class="svg-controls-bar">
+        <span>Esquema vectorial animado: sistema de frenado y disipación térmica</span>
+        <button type="button" class="util-btn btn-toggle-svg-anim" aria-label="Pausar o reanudar animación">⏸ Pausar</button>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding: 24px 16px;">
+      <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:14px;">
+        La ilustración superior representa el acoplamiento entre energía cinética, presión hidráulica o mecánica sobre la superficie de fricción y disipación segura del calor, eje conceptual de todo el tutorial.
+      </p>
+
+      <div style="font-size: clamp(1.75rem, 6.5vw, 2.5rem); font-weight: 950; color: var(--text-accent); letter-spacing: 0.04em; margin: 10px 0 4px;">
+        Rubén Sbarsky
+      </div>
+      <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin-bottom: 16px;">
+        Autor del tutorial
+      </div>
+
+      <div class="callout" style="text-align:left; max-width:560px; margin: 0 auto;">
+        <p><strong>Ubicación editorial:</strong> Valencia, España</p>
+        <p><strong>Fecha y hora de sincronización:</strong> 14/12/2026 — 20:28:15</p>
+        <p style="margin-bottom:0;"><strong>Versión del archivo:</strong> V001 (<code>tutorial_frenos_bicicleta_V001.html</code>)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Botones flotantes arrastrables obligatorios -->
+<button type="button" class="floating-draggable" id="btn-float-home" aria-label="Ir a la pestaña Inicio" title="Arrastra o pulsa para ir a Inicio">⌂ Inicio</button>
+<button type="button" class="floating-draggable" id="btn-float-top" aria-label="Volver al comienzo de la pestaña actual" title="Arrastra o pulsa para subir arriba">↑ Arriba</button>
+
+<script>
+/* ==========================================================================
+   MÓDULO 1: ESTADO Y PERSISTENCIA SEGURA (CLEAN CODE & ERROR HANDLING)
+   ========================================================================== */
+const StorageService = (() => {
+  function getItem(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value !== null ? JSON.parse(value) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function setItem(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      /* Almacenamiento restringido por el navegador; degradación elegante */
+    }
+  }
+
+  return { getItem, setItem };
+})();
+
+function showToast(message) {
+  const banner = document.getElementById('toast-banner');
+  if (!banner) return;
+  banner.textContent = message;
+  banner.classList.add('show');
+  clearTimeout(banner._hideTimer);
+  banner._hideTimer = setTimeout(() => {
+    banner.classList.remove('show');
+  }, 2800);
+}
+
+/* ==========================================================================
+   MÓDULO 2: DATOS DE FUENTES CONSULTADAS (100% DEL DOCUMENTO ORIGINAL)
+   ========================================================================== */
+const SOURCES_DATA = [
+  {
+    num: 1,
+    title: 'Giant Bicycles — Manual del usuario, sección “Brakes”.',
+    desc: 'Explica las familias generales de frenos de llanta, disco y buje, y advierte sobre desgaste y ajuste.',
+    url: 'https://static.giant-bicycles.com/Manuals/EnglishUnitedStates_1737389736.pdf'
+  },
+  {
+    num: 2,
+    title: 'U.S. Consumer Product Safety Commission (CPSC) — Summary of Electric and Non-Powered Bicycle Standards, apartado “Brake System” (2024).',
+    desc: 'Describe accionamiento manual y de contrapedal, cables, hidráulica, frenos de llanta, disco y tambor.',
+    url: 'https://www.cpsc.gov/s3fs-public/Electric-and-Non-Powered-Bicycle-Standards-Summary-Report.pdf'
+  },
+  {
+    num: 3,
+    title: 'BikeRadar — Bike brake types explained: disc brakes vs rim brakes vs V-brakes.',
+    desc: 'Comparación de frenos de disco mecánicos e hidráulicos y arquitecturas de pinzas.',
+    url: 'https://www.bikeradar.com/advice/buyers-guides/bike-brakes'
+  },
+  {
+    num: 4,
+    title: 'Sheldon Brown — Bicycle Brake Choices.',
+    desc: 'Revisión técnica de frenos de llanta y de buje, con sus ventajas y limitaciones.',
+    url: 'https://www.sheldonbrown.com/brake-choices.html'
+  },
+  {
+    num: 5,
+    title: 'Park Tool — The Park Tool Guide to Rim Brakes.',
+    desc: 'Guía audiovisual sobre calipers, cantilever, V-brake y U-brake.',
+    url: 'https://www.youtube.com/watch?v=qWtM5c-X0gM'
+  },
+  {
+    num: 6,
+    title: 'Park Tool — Bicycle Rim Brake Identification.',
+    desc: 'Identificación visual de frenos side-pull, center-pull, dual-pivot, V-brake, cantilever y U-brake.',
+    url: 'https://www.youtube.com/watch?v=j6ANuieQR4w'
+  },
+  {
+    num: 7,
+    title: 'BikeRadar — Buyer’s guide to brake fluid: mineral oil vs DOT fluid.',
+    desc: 'Diferencias entre fluidos hidráulicos y necesidad de usar el especificado por el fabricante.',
+    url: 'https://www.bikeradar.com/advice/buyers-guides/brake-fluid-mineral-oil-vs-dot'
+  },
+  {
+    num: 8,
+    title: 'United Bicycle Institute — Student Guide, sección Disc Brakes.',
+    desc: 'Explica accionamiento mecánico e hidráulico, pistones, fluidos y compatibilidad de montaje.',
+    url: 'https://static1.squarespace.com/static/5adabc778ab7228340d60fdc/t/60425f6e63d707351f7ce127/1614962593719/UBI%2BStudent%2BGuide.pdf'
+  },
+  {
+    num: 9,
+    title: 'A to B — Which bicycle brake system?',
+    desc: 'Incluye explicación del funcionamiento del freno de rodillo y comparación con otros sistemas.',
+    url: 'https://www.atob.org.uk/which-bicycle-brake-system/'
+  },
+  {
+    num: 10,
+    title: 'Shimano — SI (Service Instructions / Dealer’s Manuals).',
+    desc: 'Manuales de servicio para frenos, bujes y sistemas Nexus/Inter-M.',
+    url: 'https://si.shimano.com/'
+  },
+  {
+    num: 11,
+    title: 'Shimano — Bicycle Components.',
+    desc: 'Catálogo e información de componentes y tecnologías de freno.',
+    url: 'https://bike.shimano.com/'
+  },
+  {
+    num: 12,
+    title: 'SRAM — Service.',
+    desc: 'Manuales, compatibilidad y procedimientos de servicio para sistemas de freno SRAM.',
+    url: 'https://www.sram.com/en/service'
+  },
+  {
+    num: 13,
+    title: 'Magura — Sitio oficial.',
+    desc: 'Información de frenos hidráulicos de disco y de llanta, documentación y soporte.',
+    url: 'https://www.magura.com/'
+  },
+  {
+    num: 14,
+    title: 'Tektro — Sitio oficial.',
+    desc: 'Información de frenos de disco y de llanta, componentes y soporte técnico.',
+    url: 'https://www.tektro.com/'
+  },
+  {
+    num: 15,
+    title: 'TRP — Sitio oficial.',
+    desc: 'Información de sistemas de freno de disco mecánicos e hidráulicos.',
+    url: 'https://trpcycling.com/'
+  },
+  {
+    num: 16,
+    title: 'Bosch eBike Systems — Sitio oficial.',
+    desc: 'Información técnica general de sistemas de asistencia eléctrica y documentación de e-bikes.',
+    url: 'https://www.bosch-ebike.com/'
+  },
+  {
+    num: 17,
+    title: 'CPSC — Bicycle Safety.',
+    desc: 'Recursos de seguridad y recomendaciones generales para bicicletas.',
+    url: 'https://www.cpsc.gov/Safety-Education/Safety-Guides/Bicycles'
+  },
+  {
+    num: 18,
+    title: 'ISO — ISO 4210, Cycles: Safety requirements for bicycles.',
+    desc: 'Referencia normativa internacional sobre requisitos de seguridad para bicicletas.',
+    url: 'https://www.iso.org/standard/59974.html'
+  }
+];
+
+function copyTextSafely(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? 'Enlace copiado al portapapeles' : 'Selecciona y copia el enlace manualmente');
+  } catch (err) {
+    showToast('No se pudo copiar automáticamente; selecciona el enlace');
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
+
+function renderSources() {
+  const container = document.getElementById('sources-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  SOURCES_DATA.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'source-card';
+
+    const title = document.createElement('p');
+    title.innerHTML = `<strong>${item.num}. ${item.title}</strong> ${item.desc}`;
+
+    const urlBox = document.createElement('code');
+    urlBox.className = 'source-url-text';
+    urlBox.textContent = item.url;
+
+    const actions = document.createElement('div');
+    actions.className = 'source-actions';
+
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'btn-primary';
+    openBtn.textContent = 'Abrir enlace en nueva ventana';
+    openBtn.addEventListener('click', () => {
+      window.open(item.url, '_blank', 'noopener,noreferrer');
+    });
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn-secondary';
+    copyBtn.textContent = 'Copiar URL';
+    copyBtn.addEventListener('click', () => copyTextSafely(item.url));
+
+    actions.appendChild(openBtn);
+    actions.appendChild(copyBtn);
+
+    card.appendChild(title);
+    card.appendChild(urlBox);
+    card.appendChild(actions);
+    container.appendChild(card);
+  });
+}
+
+/* ==========================================================================
+   MÓDULO 3: GESTIÓN DE PLANTILLA ÚNICA SVG ANIMADO (INICIO Y CRÉDITOS)
+   ========================================================================== */
+const SvgHeroController = (() => {
+  let rawTemplate = '';
+  let isPaused = false;
+
+  function initializeTemplate() {
+    const tpl = document.getElementById('brake-hero-svg-template');
+    if (tpl) {
+      rawTemplate = tpl.innerHTML.trim();
+      tpl.remove();
+    }
+  }
+
+  function mountInto(containerId, uniquePrefix) {
+    const container = document.getElementById(containerId);
+    if (!container || !rawTemplate) return;
+    container.innerHTML = rawTemplate.replace(/__PREFIX__/g, uniquePrefix);
+    const svgEl = container.querySelector('svg');
+    if (svgEl && isPaused) {
+      svgEl.classList.add('svg-paused');
+    }
+  }
+
+  function mountAll() {
+    mountInto('svg-mount-inicio', 'hero_ini_');
+    mountInto('svg-mount-creditos', 'hero_cred_');
+  }
+
+  function repairIfEmpty() {
+    const ini = document.getElementById('svg-mount-inicio');
+    const cred = document.getElementById('svg-mount-creditos');
+    if (ini && !ini.querySelector('svg')) mountInto('svg-mount-inicio', 'hero_ini_');
+    if (cred && !cred.querySelector('svg')) mountInto('svg-mount-creditos', 'hero_cred_');
+  }
+
+  function togglePause() {
+    isPaused = !isPaused;
+    document.querySelectorAll('.svg-stage-box svg').forEach(svg => {
+      svg.classList.toggle('svg-paused', isPaused);
+    });
+    document.querySelectorAll('.btn-toggle-svg-anim').forEach(btn => {
+      btn.textContent = isPaused ? '▶ Reanudar' : '⏸ Pausar';
+    });
+  }
+
+  return { initializeTemplate, mountAll, repairIfEmpty, togglePause };
+})();
+
+/* ==========================================================================
+   MÓDULO 4: NAVEGACIÓN SPA, ÍNDICE LATERAL Y PIE DE SECCIÓN OBLIGATORIO
+   ========================================================================== */
+const secs = Array.from(document.querySelectorAll('.tab-section'));
+const tabChips = Array.from(document.querySelectorAll('#main-nav .chip[data-tab]'));
+const dr = document.querySelector('#dr');
+const mb = document.querySelector('#mb');
+let currentSectionIndex = 0;
+
+function tg(forceState) {
+  const isOpen = typeof forceState === 'boolean' ? forceState : !dr.classList.contains('o');
+  dr.classList.toggle('o', isOpen);
+  mb.setAttribute('aria-expanded', String(isOpen));
+}
+
+function buildSectionFooters() {
+  secs.forEach((sec, index) => {
+    const footer = document.createElement('footer');
+    footer.className = 'tab-footer-nav';
+
+    const navRow = document.createElement('div');
+    navRow.className = 'prev-next-row';
+
+    if (index > 0) {
+      const prevTitle = secs[index - 1].dataset.t || 'Anterior';
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'btn-secondary';
+      prevBtn.textContent = `← Anterior: ${prevTitle}`;
+      prevBtn.addEventListener('click', () => go(index - 1));
+      navRow.appendChild(prevBtn);
+    }
+
+    if (index < secs.length - 1) {
+      const nextTitle = secs[index + 1].dataset.t || 'Siguiente';
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn-primary';
+      nextBtn.textContent = `Siguiente: ${nextTitle} →`;
+      nextBtn.addEventListener('click', () => go(index + 1));
+      navRow.appendChild(nextBtn);
+    }
+
+    const sig = document.createElement('div');
+    sig.className = 'author-signature-block';
+    sig.innerHTML = `<span class="sig-name">RUBÉN SBARSKY</span><span class="sig-motto">VENI, VIDI, COGITAVI.</span>`;
+
+    footer.appendChild(navRow);
+    footer.appendChild(sig);
+    sec.appendChild(footer);
+  });
+}
+
+function buildDrawerMenu() {
+  dr.innerHTML = '';
+  const header = document.createElement('div');
+  header.className = 'drawer-header';
+  header.innerHTML = `<span>☰ ÍNDICE DEL TUTORIAL</span>`;
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'util-btn';
+  closeBtn.textContent = '✕';
+  closeBtn.setAttribute('aria-label', 'Cerrar índice');
+  closeBtn.addEventListener('click', () => tg(false));
+  header.appendChild(closeBtn);
+  dr.appendChild(header);
+
+  secs.forEach((s, i) => {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.textContent = (i ? i + '. ' : '') + (s.dataset.t || s.querySelector('h2').textContent);
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      go(i);
+      tg(false);
+    });
+    dr.appendChild(a);
+  });
+}
+
+function go(i) {
+  if (i < 0 || i >= secs.length) return;
+  currentSectionIndex = i;
+
+  secs.forEach((sec, idx) => {
+    sec.classList.toggle('active', idx === i);
+  });
+
+  tabChips.forEach((chip, idx) => {
+    const isActive = idx === i;
+    chip.classList.toggle('active', isActive);
+    if (isActive) {
+      chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+
+  const drawerLinks = Array.from(dr.querySelectorAll('a'));
+  drawerLinks.forEach((a, j) => {
+    a.classList.toggle('on', j === i);
+  });
+
+  SvgHeroController.repairIfEmpty();
+  StorageService.setItem('frenos_active_tab', i);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateReadingProgress();
+}
+
+/* ==========================================================================
+   MÓDULO 5: BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+   ========================================================================== */
+function makeButtonDraggableAndClickable(buttonEl, onTapAction) {
+  let isDragging = false;
+  let hasMoved = false;
+  let startX = 0;
+  let startY = 0;
+  let origLeft = 0;
+  let origTop = 0;
+
+  buttonEl.addEventListener('pointerdown', e => {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = buttonEl.getBoundingClientRect();
+    origLeft = rect.left;
+    origTop = rect.top;
+    buttonEl.setPointerCapture(e.pointerId);
+  });
+
+  buttonEl.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      hasMoved = true;
+    }
+    if (!hasMoved) return;
+
+    const maxLeft = window.innerWidth - buttonEl.offsetWidth - 6;
+    const maxTop = window.innerHeight - buttonEl.offsetHeight - 6;
+    const nextLeft = Math.max(6, Math.min(maxLeft, origLeft + dx));
+    const nextTop = Math.max(6, Math.min(maxTop, origTop + dy));
+
+    buttonEl.style.left = `${nextLeft}px`;
+    buttonEl.style.top = `${nextTop}px`;
+    buttonEl.style.right = 'auto';
+    buttonEl.style.bottom = 'auto';
+  });
+
+  buttonEl.addEventListener('pointerup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    buttonEl.releasePointerCapture(e.pointerId);
+    if (!hasMoved) {
+      onTapAction();
+    }
+  });
+}
+
+/* ==========================================================================
+   MÓDULO 6: 33 PREGUNTAS (Q&A) DESPLEGAR / PLEGAR TODAS (DEFAULT PLEGADO)
+   ========================================================================== */
+function setupQaAccordion() {
+  const items = Array.from(document.querySelectorAll('.qa-item'));
+
+  function setItemState(item, open) {
+    item.classList.toggle('open', open);
+    const btn = item.querySelector('.qa-question');
+    const icon = item.querySelector('.qa-icon');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (icon) icon.textContent = open ? '−' : '+';
+  }
+
+  items.forEach(item => {
+    setItemState(item, false);
+    const btn = item.querySelector('.qa-question');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        setItemState(item, !item.classList.contains('open'));
+      });
+    }
+  });
+
+  const expandAllBtn = document.getElementById('btn-expand-all-qa');
+  const collapseAllBtn = document.getElementById('btn-collapse-all-qa');
+
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', () => {
+      items.forEach(item => setItemState(item, true));
+    });
+  }
+
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener('click', () => {
+      items.forEach(item => setItemState(item, false));
+    });
+  }
+}
+
+/* ==========================================================================
+   MÓDULO 7: ASISTENTE SELECTOR, CHECKLIST, BUSCADOR, TEMA, FUENTE E IMPRESIÓN
+   ========================================================================== */
+function setupBikeSelector() {
+  const typeSel = document.getElementById('bike-type-select');
+  const prioSel = document.getElementById('bike-priority-select');
+  const out = document.getElementById('selector-output');
+  if (!typeSel || !prioSel || !out) return;
+
+  const matrix = {
+    carretera: {
+      exigente: 'Recomendación: Disco hidráulico de carretera (2 pistones), ideal para lluvia, descensos y neumáticos anchos.',
+      sencillez: 'Recomendación: Caliper de doble pivote de buena calidad si el cuadro y ruedas fueron diseñados para llanta.'
+    },
+    gravel: {
+      exigente: 'Recomendación: Disco hidráulico de gravel para máximo control y potencia en pistas, barro y descensos.',
+      sencillez: 'Recomendación: Disco mecánico de calidad (preferiblemente doble pastilla móvil) con cables y fundas adecuados.'
+    },
+    mtb_xc: {
+      exigente: 'Recomendación: Disco hidráulico de dos pistones equilibrado para barro, lluvia y descensos.',
+      sencillez: 'Recomendación: V-brake bien ajustado en bicicletas recreativas compatibles o disco hidráulico básico de 2 pistones.'
+    },
+    enduro_dh: {
+      exigente: 'Recomendación: Disco hidráulico de 4 pistones y rotores de mayor diámetro aprobados por horquilla y cuadro.',
+      sencillez: 'Recomendación: Disco hidráulico de 4 pistones con pastillas metálicas/sinterizadas compatibles para gestión térmica.'
+    },
+    urbana: {
+      exigente: 'Recomendación: Disco hidráulico o mecánico para lluvia y bicicletas pesadas, o freno de tambor/rodillo protegido.',
+      sencillez: 'Recomendación: V-brake económico y fácil de reparar, o contrapedal acompañado de freno delantero independiente.'
+    },
+    ebike: {
+      exigente: 'Recomendación: Discos hidráulicos aprobados para la masa total, dos frenos independientes y regeneración solo como ayuda.',
+      sencillez: 'Recomendación: Sistema dimensionado para masa y velocidad de e-bike con revisión frecuente de desgaste de pastillas.'
+    },
+    cargo: {
+      exigente: 'Recomendación: Discos hidráulicos de alta capacidad o tambores combinados diseñados para carga + freno de estacionamiento.',
+      sencillez: 'Recomendación: Sistema homologado por el fabricante con freno de estacionamiento para inmovilizar el vehículo.'
+    },
+    bmx: {
+      exigente: 'Recomendación: U-brake específico de BMX compatible con los pivotes del cuadro.',
+      sencillez: 'Recomendación: U-brake con sistema de cable/rotor según disciplina y configuración aprobada.'
+    },
+    infantil: {
+      exigente: 'Recomendación: Freno delantero y trasero independientes con manetas ajustadas a manos pequeñas.',
+      sencillez: 'Recomendación: Contrapedal combinado con freno delantero accesible, verificando que el niño alcance la maneta.'
+    }
+  };
+
+  function update() {
+    const text = matrix[typeSel.value]?.[prioSel.value] || '';
+    out.innerHTML = `<strong>Resultado técnico:</strong> ${text}`;
+  }
+
+  typeSel.addEventListener('change', update);
+  prioSel.addEventListener('change', update);
+  update();
+}
+
+function setupChecklist() {
+  const checkboxes = Array.from(document.querySelectorAll('#preflight-checklist input[type="checkbox"]'));
+  const saved = StorageService.getItem('frenos_checklist', {});
+
+  checkboxes.forEach(cb => {
+    const id = cb.dataset.check;
+    cb.checked = Boolean(saved[id]);
+    cb.closest('.check-row').classList.toggle('checked', cb.checked);
+
+    cb.addEventListener('change', () => {
+      saved[id] = cb.checked;
+      cb.closest('.check-row').classList.toggle('checked', cb.checked);
+      StorageService.setItem('frenos_checklist', saved);
+    });
+  });
+
+  const resetBtn = document.getElementById('btn-reset-checklist');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('.check-row').classList.remove('checked');
+      });
+      StorageService.setItem('frenos_checklist', {});
+      showToast('Lista de comprobación reiniciada');
+    });
+  }
+}
+
+function setupSearch() {
+  const toggleBtn = document.getElementById('btn-toggle-search');
+  const closeBtn = document.getElementById('btn-close-search');
+  const panel = document.getElementById('search-bar-panel');
+  const input = document.getElementById('tutorial-search-input');
+  const resultsBox = document.getElementById('search-results-box');
+
+  toggleBtn.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) input.focus();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+  });
+
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    resultsBox.innerHTML = '';
+    if (query.length < 2) return;
+
+    let count = 0;
+    secs.forEach((sec, idx) => {
+      if (count >= 12) return;
+      const text = sec.textContent.replace(/\s+/g, ' ');
+      const pos = text.toLowerCase().indexOf(query);
+      if (pos !== -1) {
+        count++;
+        const start = Math.max(0, pos - 38);
+        const snippet = text.slice(start, pos + 72);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-hit';
+        btn.innerHTML = `<small>${sec.dataset.t}</small>...${snippet}...`;
+        btn.addEventListener('click', () => {
+          go(idx);
+          panel.classList.remove('open');
+        });
+        resultsBox.appendChild(btn);
+      }
+    });
+
+    if (count === 0) {
+      resultsBox.innerHTML = '<div style="padding:8px;font-size:0.85rem;">Sin coincidencias para esa búsqueda.</div>';
+    }
+  });
+}
+
+function setupAccessibilityAndPrint() {
+  let fontScale = StorageService.getItem('frenos_font_scale', 1);
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  document.getElementById('btn-font-inc').addEventListener('click', () => {
+    fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    StorageService.setItem('frenos_font_scale', fontScale);
+  });
+
+  document.getElementById('btn-font-dec').addEventListener('click', () => {
+    fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    StorageService.setItem('frenos_font_scale', fontScale);
+  });
+
+  const themeBtn = document.getElementById('btn-theme-toggle');
+  const savedTheme = StorageService.getItem('frenos_theme', 'dark');
+  if (savedTheme === 'light') {
+    document.documentElement.classList.remove('dark');
+    themeBtn.textContent = '🌙';
+  } else {
+    document.documentElement.classList.add('dark');
+    themeBtn.textContent = '☀️';
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+    StorageService.setItem('frenos_theme', isDark ? 'dark' : 'light');
+  });
+
+  document.getElementById('btn-print-pdf').addEventListener('click', () => {
+    SvgHeroController.mountAll();
+    const closedQa = Array.from(document.querySelectorAll('.qa-item:not(.open)'));
+    closedQa.forEach(item => item.classList.add('open'));
+
+    try {
+      window.print();
+    } catch (err) {
+      showToast('Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P');
+    } finally {
+      setTimeout(() => {
+        closedQa.forEach(item => item.classList.remove('open'));
+      }, 400);
+    }
+  });
+}
+
+function updateReadingProgress() {
+  const bar = document.getElementById('reading-progress-bar');
+  if (!bar) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 100;
+  bar.style.width = `${pct}%`;
+}
+
+/* ==========================================================================
+   INICIALIZACIÓN PRINCIPAL AL CARGAR EL DOCUMENTO
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  SvgHeroController.initializeTemplate();
+  SvgHeroController.mountAll();
+
+  renderSources();
+  buildSectionFooters();
+  buildDrawerMenu();
+  setupQaAccordion();
+  setupBikeSelector();
+  setupChecklist();
+  setupSearch();
+  setupAccessibilityAndPrint();
+
+  tabChips.forEach((chip, index) => {
+    chip.addEventListener('click', () => go(index));
+  });
+
+  mb.addEventListener('click', () => tg());
+  const homeIndexBtn = document.querySelector('#ix');
+  if (homeIndexBtn) {
+    homeIndexBtn.addEventListener('click', () => tg(true));
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') tg(false);
+    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+      if (e.key === 'ArrowRight') go(currentSectionIndex + 1);
+      if (e.key === 'ArrowLeft') go(currentSectionIndex - 1);
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#dr, #mb, #ix')) {
+      tg(false);
+    }
+  });
+
+  document.querySelectorAll('.btn-toggle-svg-anim').forEach(btn => {
+    btn.addEventListener('click', () => SvgHeroController.togglePause());
+  });
+
+  makeButtonDraggableAndClickable(document.getElementById('btn-float-home'), () => go(0));
+  makeButtonDraggableAndClickable(document.getElementById('btn-float-top'), () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  setInterval(() => SvgHeroController.repairIfEmpty(), 3000);
+
+  const initialTab = StorageService.getItem('frenos_active_tab', 0);
+  go(typeof initialTab === 'number' && initialTab >= 0 && initialTab < secs.length ? initialTab : 0);
+});
+</script>
+</body>
+</html>
