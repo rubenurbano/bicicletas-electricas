@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIMANO DRIVETRAIN SIMULATOR — by Rubén Sbarsky</title>
+<style>
+:root{--bg:#12151a;--p:#1b2028;--l:#2d3540;--t:#dfe6ee;--m:#8b97a6;--a:#4fd1c5;--w:#f2a65a;--r:#e5736b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif}
+header{padding:10px 14px;border-bottom:1px solid var(--l)}h1{margin:0;font-size:17px;letter-spacing:.02em}header span{color:var(--m);font-size:13px}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--l);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none;padding:12px 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--m);font:inherit;cursor:pointer}
+nav button.on{color:var(--a);border-color:var(--a)}
+#bar{position:sticky;top:46px;z-index:4;background:#0d1014;border-bottom:1px solid var(--l);padding:6px 14px;font:13px ui-monospace,monospace;color:var(--a);white-space:nowrap;overflow-x:auto}
+main{max-width:900px;margin:auto;padding:12px}section{display:none}section.on{display:block}
+.c{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:12px;margin-bottom:12px}
+svg{width:100%;height:auto;display:block}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.k{background:#151a21;border:1px solid var(--l);border-radius:6px;padding:8px}
+.k b{display:block;font:600 19px ui-monospace,monospace;color:var(--t)}.k i{font-style:normal;font-size:12px;color:var(--a)}.k small{display:block;color:var(--m);font-size:11.5px;line-height:1.3}
+button.b{background:#232b36;color:var(--t);border:1px solid #3a4553;border-radius:6px;padding:12px 14px;font:inherit;cursor:pointer;min-height:44px}
+button.b.on,button.b:active{background:var(--a);color:#0b1d1b;border-color:var(--a)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+label{display:block;margin:10px 0 2px;font-size:13px;color:var(--m)}label output{color:var(--t);font-family:ui-monospace,monospace}
+input[type=range]{width:100%;height:32px;accent-color:var(--a)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--l)}th{cursor:pointer;color:var(--a);position:sticky;top:78px;background:var(--p)}
+td:last-child{text-align:left;color:var(--w)}.w{color:var(--w)}.e{color:var(--r)}
+h2{font-size:16px;margin:0 0 6px}p{margin:6px 0}.mono{font-family:ui-monospace,monospace}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>Shimano Drivetrain Simulator</h1><span>by Rubén Sbarsky · transmisión 2×11, motor físico en el navegador</span></header>
+<nav id="nav"></nav>
+<div id="bar"></div>
+<main>
+<section id="sim" class="on">
+ <div class="c"><svg id="vs" viewBox="0 0 400 230" role="img" aria-label="Transmisión animada: plato, cadena, piñón, bielas y rueda">
+  <g id="wh" stroke="#2d3540" fill="none"><circle cx="110" cy="115" r="100"/></g>
+  <path id="ch" fill="none" stroke="#8fa3b8" stroke-width="5" stroke-dasharray="4 3"/>
+  <g id="cg" fill="#4a5666"></g><g id="rg" fill="#4fd1c5" fill-opacity=".85"></g>
+  <g id="cr"><line x1="-52" y1="0" x2="52" y2="0" stroke="#dfe6ee" stroke-width="6" stroke-linecap="round"/><circle id="p1" cx="52" cy="0" r="7" fill="#f2a65a"/><circle id="p2" cx="-52" cy="0" r="7" fill="#f2a65a"/></g>
+  <text x="8" y="222" fill="#8b97a6" font-size="9">Esquema didáctico: tamaños de dientes proporcionales, rueda y bielas no a escala. Cámara lenta 0,3×.</text></svg>
+  <svg id="cs" viewBox="0 0 400 78" aria-label="Cassette y plato seleccionados"></svg>
+  <div class="row"><button class="b" id="go">▶ Iniciar</button><button class="b" id="rs">Reiniciar</button><button class="b" id="cm">Cadencia −5</button><button class="b" id="cp">Cadencia +5</button><button class="b" id="gd">Bajar marcha</button><button class="b" id="gu">Subir marcha</button></div></div>
+ <div class="c" id="edu"></div>
+ <div class="g" id="ro"></div>
+ <div class="c" style="margin-top:12px"><h2>Panel de control</h2>
+  <div class="row" id="rings"></div><div id="ctl"></div></div>
+</section>
+<section id="cmp"><div class="c"><h2>Las 22 combinaciones</h2><p style="color:var(--m)">Velocidad con la cadencia actual y par ideal en rueda con el par actual en las bielas. Toca una cabecera para ordenar.</p><div style="overflow-x:auto"><table id="tb"></table></div><p id="eqn"></p></div></section>
+<section id="lab"><div id="labl"></div></section>
+<section id="frm"><div class="c"><h2>Fórmulas del motor</h2><div id="ff"></div></div></section>
+<section id="cre"><div class="c"><h2>Créditos</h2><p><b>Rubén Sbarsky</b></p><p>Fecha: 14/12/2026 · Hora: 15:55:32</p><p>Valencia</p><p style="color:var(--m)">Simulador educativo. Los valores son cálculos de un modelo simplificado, no mediciones.</p></div></section>
+</main>
+<script>
+"use strict";
+/* ===== Motor físico (sin DOM) ===== */
+const G=9.81,RHO=1.2,CR=[11,12,13,14,16,18,20,22,25,28,32],RG=[34,50];
+const S={ring:50,ci:5,cad:80,F:150,L:172.5,D:.68,m:85,sl:2,crr:.005,cda:.32,eff:97,run:false,ang:0};
+function calc(o){const s=Object.assign({},S,o||{}),cog=CR[s.ci],r=s.ring/cog,C=Math.PI*s.D,dev=C*r,v=dev*s.cad*60/1000,vm=v/3.6,
+ w=2*Math.PI*s.cad/60,Tc=s.F*s.L/1000,P=Tc*w,e=s.eff/100,Twi=Tc/r,Tw=Twi*e,Ft=Tw/(s.D/2),th=Math.atan(s.sl/100),
+ Pr=(s.crr*s.m*G*Math.cos(th)+s.m*G*Math.sin(th)+.5*RHO*s.cda*vm*vm)*vm,
+ off=(s.ring==50?4.5:-4.5)-(2.5-s.ci)*4.3,ang=Math.atan(off/410)*180/Math.PI;
+ return{s,cog,r,C,dev,v,rpmW:s.cad*r,Tc,P,Twi,Tw,Ft,Pr,bal:e*P-Pr,off,ang,take:(50-s.ring)+(cog-11)}}
+const f=(x,d)=>x.toFixed(d===undefined?1:d).replace(".",","),$=id=>document.getElementById(id);
+/* ===== Interfaz ===== */
+const tabs=[["sim","Simulador"],["cmp","Comparador"],["lab","Laboratorio"],["frm","Fórmulas"],["cre","Créditos"]];
+$("nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}"${t[0]=="sim"?' class="on"':""}>${t[1]}</button>`).join("");
+function show(id){document.querySelectorAll("section").forEach(x=>x.classList.toggle("on",x.id==id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==id));scrollTo(0,0);if(id=="lab")lab();if(id=="cmp")cmp()}
+$("nav").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+const SL=[["cad","Cadencia (rpm)",30,140,1],["F","Fuerza tangencial en pedales (N)",0,600,5],["L","Longitud de biela (mm)",150,185,2.5],["D","Diámetro de rueda con neumático (m)",.6,.72,.005],
+ ["m","Masa ciclista + bicicleta (kg)",50,160,1],["sl","Pendiente (%)",-10,20,.5],["crr","Resistencia a la rodadura (Crr)",.002,.02,.001],["cda","Área aerodinámica CdA (m²)",.2,.6,.01],["eff","Eficiencia supuesta de la cadena (%)",90,99,.5]];
+$("ctl").innerHTML=SL.map(a=>`<label>${a[1]}: <output id="o_${a[0]}"></output><input type="range" id="i_${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}"></label>`).join("")+
+ `<label>Piñón (índice): <output id="o_ci"></output><input type="range" id="i_ci" min="0" max="10" step="1"></label>`;
+$("rings").innerHTML=RG.map(n=>`<button class="b" data-r="${n}">Plato ${n}</button>`).join("");
+$("rings").onclick=e=>{if(e.target.dataset.r){S.ring=+e.target.dataset.r;upd()}};
+SL.concat([["ci"]]).forEach(a=>$("i_"+a[0]).oninput=e=>{S[a[0]]=+e.target.value;upd()});
+function sync(){SL.concat([["ci"]]).forEach(a=>{$("i_"+a[0]).value=S[a[0]]})}
+function shift(d){if(d>0){if(S.ci>0)S.ci--;else if(S.ring==34){S.ring=50;S.ci=4}}else{if(S.ci<10)S.ci++;else if(S.ring==50){S.ring=34;S.ci=6}}upd()}
+$("gu").onclick=()=>shift(1);$("gd").onclick=()=>shift(-1);
+$("cp").onclick=()=>{S.cad=Math.min(140,S.cad+5);upd()};$("cm").onclick=()=>{S.cad=Math.max(30,S.cad-5);upd()};
+$("go").onclick=()=>{S.run=!S.run;$("go").textContent=S.run?"❚❚ Pausar":"▶ Iniciar";$("go").classList.toggle("on",S.run)};
+$("rs").onclick=()=>{Object.assign(S,{ring:50,ci:5,cad:80,F:150,L:172.5,D:.68,m:85,sl:2,crr:.005,cda:.32,eff:97,run:false,ang:0});$("go").textContent="▶ Iniciar";$("go").classList.remove("on");upd()};
+/* ===== SVG ===== */
+const K=1.1,C1=[290,115],C2=[110,115];
+function gear(n,r){let p="";for(let i=0;i<n;i++){const a=i*2*Math.PI/n,w=2*Math.PI/n;
+ [[0,-3],[.2,3],[.5,3],[.7,-3]].forEach((q,j)=>{const t=a+q[0]*w,R=r+q[1];p+=(i+j?"L":"M")+(R*Math.cos(t)).toFixed(1)+" "+(R*Math.sin(t)).toFixed(1)})}return p+"Z"}
+let key="";
+function geo(c){const k=c.s.ring+"-"+c.cog;if(k==key)return;key=k;const r1=c.s.ring*K,r2=c.cog*K,d=C1[0]-C2[0],ca=-(r1-r2)/d,a=Math.acos(ca),
+ pt=(c0,r,al)=>[(c0[0]+r*Math.cos(al)).toFixed(1),(c0[1]+r*Math.sin(al)).toFixed(1)],u1=pt(C1,r1,-a),u2=pt(C2,r2,-a),l2=pt(C2,r2,a),l1=pt(C1,r1,a);
+ $("ch").setAttribute("d",`M${u1}L${u2}A${r2} ${r2} 0 ${r2>r1?1:0} 0 ${l2}L${l1}A${r1} ${r1} 0 ${r1>r2?1:0} 0 ${u1}Z`);
+ $("rg").innerHTML=`<path d="${gear(c.s.ring,r1)}"/><circle r="${r1*.55}" fill="#12151a"/>`;$("cg").innerHTML=`<path d="${gear(c.cog,r2)}"/><circle r="${Math.max(r2-6,3)}" fill="#12151a" opacity=".5"/>`;
+ let h="";CR.forEach((n,i)=>{const hh=8+n*1.5;h+=`<rect x="${6+i*34}" y="${70-hh}" width="28" height="${hh}" rx="3" fill="${i==S.ci?"#4fd1c5":"#3a4553"}"/><text x="${20+i*34}" y="${66}" fill="${i==S.ci?"#0b1d1b":"#8b97a6"}" font-size="10" text-anchor="middle">${n}</text>`});
+ h+=`<text x="6" y="10" fill="#8b97a6" font-size="9">Cassette 11-32 · plato en uso: ${c.s.ring} dientes</text>`;$("cs").innerHTML=h}
+function draw(c){geo(c);const a=S.ang;$("rg").setAttribute("transform",`translate(${C1}) rotate(${a})`);$("cg").setAttribute("transform",`translate(${C2}) rotate(${a*c.r})`);
+ $("wh").setAttribute("transform",`rotate(${a*c.r} 110 115)`);$("wh").innerHTML='<circle cx="110" cy="115" r="100"/>'+[0,1,2,3,4,5].map(i=>`<line x1="110" y1="15" x2="110" y2="215" transform="rotate(${i*30} 110 115)"/>`).join("");
+ $("cr").setAttribute("transform",`translate(${C1}) rotate(${a})`);["p1","p2"].forEach(i=>$(i).setAttribute("transform",`rotate(${-a} ${i=="p1"?52:-52} 0)`));
+ $("ch").style.strokeDashoffset=(a*Math.PI/180*c.s.ring*K).toFixed(1)}
+let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(S.run){S.ang=(S.ang+S.cad*6*dt*.3)%36000;draw(calc())}requestAnimationFrame(loop)}
+/* ===== Lecturas y texto didáctico ===== */
+function edu(c){let t=`<h2>Marcha ${c.s.ring}×${c.cog} · relación ${f(c.r,2)}</h2>`;
+ t+=c.r>=3.2?`<p>Es una <b>relación larga</b>: cada vuelta de biela hace girar la rueda ${f(c.r,2)} veces y recorres ${f(c.dev,2)} m. Para el mismo par en las bielas, el par ideal en la rueda baja a ${f(c.Twi)} N·m. Sirve para ir rápido en llano o bajada, no para arrancar o subir.</p>`:
+ c.r<=1.6?`<p>Es una <b>relación corta</b>: ${f(c.dev,2)} m por vuelta de biela, pero el par ideal en la rueda sube a ${f(c.Twi)} N·m. Es la adecuada para pendientes fuertes o cuando se necesita mucha tracción, a costa de velocidad con la misma cadencia.</p>`:
+ `<p>Relación <b>intermedia</b>: ${f(c.dev,2)} m por vuelta de biela y ${f(c.Twi)} N·m ideales en la rueda. Es la zona de uso habitual en terreno variado.</p>`;
+ if(Math.abs(c.ang)>1.8)t+=`<p class="e">Cruce de cadena: la cadena se desvía ${f(Math.abs(c.ang))}° (modelo genérico). Aumenta el roce y el desgaste. La misma relación suele existir en el otro plato sin desviarla tanto: mira el comparador.</p>`;
+ t+=c.bal>=0?`<p>Con tus parámetros la potencia útil (${f(c.s.eff/100*c.P,0)} W) cubre lo que exige el avance (${f(c.Pr,0)} W): mantienes o aceleras.</p>`:`<p class="w">La potencia útil (${f(c.s.eff/100*c.P,0)} W) no llega a los ${f(c.Pr,0)} W que exige el avance: la velocidad caería hasta equilibrarse. Prueba otra marcha, más fuerza o menos pendiente.</p>`;
+ $("edu").innerHTML=t}
+function upd(){const c=calc(),s=c.s;sync();
+ document.querySelectorAll("#rings button").forEach(b=>b.classList.toggle("on",+b.dataset.r==s.ring));
+ SL.forEach(a=>$("o_"+a[0]).textContent=f(+s[a[0]],a[4]<.01?3:a[4]<1?2:0));$("o_ci").textContent=c.cog+" dientes";
+ const R=[["Marcha",`${s.ring}×${c.cog}`,"","Plato × piñón en uso."],["Relación",f(c.r,3),"","Dientes del plato / dientes del piñón. Vueltas de rueda por vuelta de biela."],
+ ["Desarrollo",f(c.dev,2),"m/vuelta","Distancia recorrida por cada vuelta de biela: circunferencia × relación."],["Cadencia",f(s.cad,0),"rpm","Vueltas de biela por minuto."],
+ ["Velocidad",f(c.v),"km/h","Desarrollo × cadencia × 60 / 1000."],["Rueda",f(c.rpmW,0),"rpm","Cadencia × relación."],
+ ["Par en bielas",f(c.Tc),"N·m","Fuerza × longitud de biela."],["Par en rueda (ideal)",f(c.Twi),"N·m","Par de bielas / relación, sin pérdidas."],["Par en rueda (con pérdidas)",f(c.Tw),"N·m",`Ideal × eficiencia supuesta (${s.eff} %).`],
+ ["Fuerza en el suelo",f(c.Ft,0),"N","Par real en rueda / radio de rueda. Estimación."],["Potencia aportada",f(c.P,0),"W","Par × velocidad angular de biela. Pico estimado, no media real."],
+ ["Potencia necesaria",f(c.Pr,0),"W","Rodadura + pendiente + aire a la velocidad actual."],["Eficiencia",f(s.eff,1),"%","Valor supuesto por ti. No es una medición."],
+ ["Desvío de cadena",f(c.ang),"°","Estimado con separaciones genéricas, no con especificaciones Shimano."],
+ ["Desviador delantero",s.ring==50?"plato grande":"plato pequeño","","Empuja la cadena de un plato al otro."],
+ ["Desviador trasero",c.take+"/37","dientes","Cadena que debe recoger la jaula. 37 = (50−34)+(32−11)."]];
+ $("ro").innerHTML=R.map(a=>`<div class="k"><i>${a[0]}</i><b>${a[1]}${a[2]?` <span style="font-size:12px;color:var(--m)">${a[2]}</span>`:""}</b><small>${a[3]}</small></div>`).join("");
+ $("bar").textContent=`${s.ring}×${c.cog} · rel ${f(c.r,2)} · ${f(c.v)} km/h · ${f(s.cad,0)} rpm · ${f(c.P,0)} W · par rueda ${f(c.Twi)} N·m`;
+ edu(c);draw(c)}
+/* ===== Comparador ===== */
+let sk="r",sd=1;
+function cmp(){const c0=calc(),rows=[];RG.forEach(g=>CR.forEach((n,i)=>{const c=calc({ring:g,ci:i});rows.push({g,n,r:c.r,dev:c.dev,v:c.v,t:c.Twi})}));
+ rows.forEach(a=>{const q=rows.filter(b=>b!==a&&b.g!=a.g&&Math.abs(b.r-a.r)/a.r<.03);a.q=q.map(b=>b.g+"×"+b.n).join(", ")});
+ rows.sort((a,b)=>(a[sk]-b[sk])*sd);
+ $("tb").innerHTML=`<tr>${[["g","Plato"],["n","Piñón"],["r","Relación"],["dev","Desarr. m"],["v","km/h"],["t","Par N·m"]].map(h=>`<th data-s="${h[0]}">${h[1]}</th>`).join("")}<th>≈ (±3 %)</th></tr>`+
+ rows.map(a=>`<tr><td>${a.g}</td><td>${a.n}</td><td>${f(a.r,3)}</td><td>${f(a.dev,2)}</td><td>${f(a.v)}</td><td>${f(a.t)}</td><td>${a.q}</td></tr>`).join("");
+ $("tb").querySelectorAll("th[data-s]").forEach(h=>h.onclick=()=>{sd=sk==h.dataset.s?-sd:1;sk=h.dataset.s;cmp()});
+ $("eqn").innerHTML=`Dos combinaciones distintas dan un desarrollo parecido cuando sus cocientes de dientes casi coinciden (por ejemplo 34/16 ≈ 2,13 y 50/23,5 ≈ 2,13). El desarrollo solo depende de plato / piñón y de la rueda, no de cuántos dientes tengan por separado. Lo que cambia es el desvío de la cadena. Condiciones actuales: ${f(c0.s.cad,0)} rpm, ${f(c0.Tc)} N·m en bielas.`}
+/* ===== Laboratorio ===== */
+const EX=[["A","¿Qué pasa al aumentar el tamaño del plato?",{ring:34,ci:4},{ring:50,ci:4},"Con el mismo piñón y cadencia, más dientes en el plato dan más relación, más velocidad y menos par en la rueda."],
+["B","¿Qué pasa al reducir el tamaño del piñón?",{ring:50,ci:7},{ring:50,ci:3},"Un piñón menor equivale a un plato mayor: sube la relación igual que en A."],
+["C","¿Cómo cambia la velocidad con cadencia constante?",{ring:34,ci:10},{ring:50,ci:0},"La cadencia es la misma, pero cada pedalada recorre distinto desarrollo. La velocidad es proporcional a la relación."],
+["D","¿Cómo cambia el par disponible en la rueda?",{ring:34,ci:10},{ring:50,ci:0},"Con el mismo par en bielas, la potencia se reparte entre par y giro: más velocidad implica menos par. Producto par × giro constante (salvo pérdidas)."],
+["E","¿Qué pasa al subir una pendiente?",{sl:0},{sl:10},"La potencia necesaria crece casi en proporción a la pendiente, porque hay que subir el peso contra la gravedad."],
+["F","¿Qué pasa al aumentar el peso total?",{m:70,sl:6},{m:110,sl:6},"Pesa más en subida: la gravedad y la rodadura crecen con la masa. El aire apenas depende de ella."],
+["G","¿Qué pasa al cambiar de plato?",{ring:34,ci:4},{ring:50,ci:7},"Para conservar un desarrollo parecido al cambiar de plato hay que compensar con el piñón. Compara las relaciones."],
+["H","¿Qué consecuencias tiene el cruce de cadena?",{ring:34,ci:0},{ring:50,ci:10},"Con las combinaciones extremas la cadena se desvía más, con más roce y desgaste. Además estas relaciones existen en el otro plato."],
+["I","¿Monoplato frente a doble plato?",{ring:50,ci:5},{ring:34,ci:5},"I"],
+["J","¿Y si aumentamos la cadencia sin cambiar el desarrollo?",{cad:70},{cad:110},"La velocidad sube en proporción a la cadencia. Con la misma fuerza en pedales, la potencia también."]];
+function lab(){$("labl").innerHTML=EX.map((x,i)=>{const a=calc(x[2]),b=calc(x[3]),L=(n,c)=>`<p class="mono" style="font-size:12.5px">${n}: ${c.s.ring}×${c.cog} · rel ${f(c.r,2)} · ${f(c.v)} km/h · par rueda ${f(c.Twi)} N·m · pot. necesaria ${f(c.Pr,0)} W · ${f(c.s.cad,0)} rpm · desvío ${f(Math.abs(c.ang))}°</p>`;
+ let n=x[4];if(n=="I"){const r=(a,b)=>`${f(a/32,2)}–${f(b/11,2)}`;n=`Rangos de relación: solo plato 50: ${r(50,50)}; solo plato 34: ${r(34,34)}; doble plato: ${f(34/32,2)}–${f(50/11,2)} (${f(50*32/(34*11),1)} veces entre extremos). Más plato = más rango pero más saltos y desvío. El monoplato no está en esta configuración 2×11: es una comparación de rangos.`}
+ return`<div class="c"><h2>${x[0]}. ${x[1]}</h2>${L("A",a)}${L("B",b)}<p>${n}</p><div class="row"><button class="b" data-e="${i}A">Cargar A</button><button class="b" data-e="${i}B">Cargar B</button></div></div>`}).join("")}
+$("labl").onclick=e=>{const d=e.target.dataset.e;if(!d)return;Object.assign(S,EX[+d.slice(0,-1)][d.slice(-1)=="A"?2:3]);show("sim");upd()};
+/* ===== Fórmulas ===== */
+$("ff").innerHTML=[["Relación","i = dientes plato / dientes piñón","Vueltas de rueda por vuelta de biela."],["Circunferencia","C = π · D","D = diámetro de rueda con neumático."],["Desarrollo","d = C · i","Metros por vuelta de biela."],["Velocidad","v (km/h) = d · cadencia · 60 / 1000",""],["Rueda","rpm rueda = cadencia · i",""],
+["Par de biela","T = F · L","F fuerza tangencial, L longitud de biela."],["Velocidad angular","ω = 2π · rpm / 60",""],["Potencia","P = T · ω","Se toma como valor pico estimado."],["Par ideal en rueda","T rueda = T bielas / i","Menor relación, más par. Sin pérdidas."],["Par real","T real = T ideal · η","η es un supuesto, no una medición."],["Fuerza en suelo","F = T real / (D/2)",""],
+["Potencia necesaria","P = (Crr·m·g·cosθ + m·g·sinθ + ½·ρ·CdA·v²) · v","Rodadura, pendiente y aire. ρ = 1,2 kg/m³, g = 9,81 m/s²."],["Desvío de cadena","α = arctan(desfase lateral / 410 mm)","Separaciones genéricas supuestas; no son especificaciones de un modelo Shimano."]]
+ .map(a=>`<p><b class="mono">${a[1]}</b><br>${a[0]}${a[2]?". "+a[2]:""}</p>`).join("");
+upd();requestAnimationFrame(loop);
+</script></body></html>
