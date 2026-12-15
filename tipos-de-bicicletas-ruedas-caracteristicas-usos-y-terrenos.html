@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Tipos de bicicletas: ruedas, características, usos y terrenos by Rubén Sbarsky</title>
+  <style>
+    :root {
+      /* Paleta Oficial Terracota & Expreso + Tokens */
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+
+      /* Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --chip-bg: #FFECEE;
+      --chip-text: #603218;
+      --chip-active-bg: #A74926;
+      --chip-active-text: #FFFFFF;
+      --shadow-card: 0 4px 20px rgba(96, 50, 24, 0.08);
+      --base-font-size: 16px;
+    }
+
+    html.dark {
+      /* Modo Oscuro (Default) */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1A0D06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --chip-bg: #2D170C;
+      --chip-text: #FFD7D9;
+      --chip-active-bg: #DD6450;
+      --chip-active-text: #1F1008;
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-top: 108px;
+      padding-bottom: 90px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Barra de progreso superior */
+    #readingProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      z-index: 60;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Cabecera fija superior */
+    header.topbar {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      right: 0;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-default);
+      z-index: 40;
+      padding: 6px 10px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-mini svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .util-btn:hover, .util-btn:focus-visible {
+      border-color: var(--color-terracotta);
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      outline: 2px solid var(--color-salmon);
+      outline-offset: 1px;
+    }
+
+    /* Barra de pestañas */
+    nav.tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    nav.tabs-bar::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    nav.tabs-bar::-webkit-scrollbar-thumb {
+      background: var(--border-default);
+      border-radius: 4px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .chip:hover, .chip:focus-visible {
+      border-color: var(--color-terracotta);
+      outline: 2px solid var(--color-salmon);
+      outline-offset: 1px;
+    }
+
+    .chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: var(--chip-active-bg);
+      font-weight: 700;
+    }
+
+    /* Panel Lateral Índice (Drawer adaptado a paleta oficial y especificaciones) */
+    #dr {
+      position: fixed;
+      top: 102px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 6px 0 28px rgba(0, 0, 0, 0.6);
+    }
+
+    #dr.o {
+      transform: translateX(0);
+    }
+
+    #dr-header {
+      color: #F99490;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid #1e3a5f;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.92rem;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #dr a:hover, #dr a:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      outline: 2px solid #38bdf8;
+    }
+
+    #dr a.on {
+      background: rgba(221, 100, 80, 0.24);
+      color: #FFD7D9;
+      border-left: 3px solid #DD6450;
+      font-weight: 700;
+    }
+
+    /* Buscador rápido */
+    #searchDrawer {
+      display: none;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-default);
+      padding: 10px 12px;
+      position: fixed;
+      top: 102px;
+      left: 0;
+      right: 0;
+      z-index: 38;
+      box-shadow: var(--shadow-card);
+    }
+
+    #searchDrawer.open {
+      display: block;
+    }
+
+    .search-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-inner input {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 0 12px;
+      font-size: 0.95rem;
+    }
+
+    #searchResults {
+      max-width: 720px;
+      margin: 8px auto 0;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+    }
+
+    .search-hit {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      margin-bottom: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-default);
+    }
+
+    .search-hit:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    section.tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    section.tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjetas y Tipografía */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 52%, #A74926 100%);
+      color: #FFF1F0;
+      border: 1px solid #F99490;
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(31, 16, 8, 0.5);
+    }
+
+    .hero-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #0a1120;
+      padding: 3px;
+      border: 1px solid #38bdf8;
+    }
+
+    h1 {
+      font-size: clamp(1.32rem, 4.5vw, 1.95rem);
+      line-height: 1.25;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 4vw, 1.65rem);
+      color: var(--text-accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-default);
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 14px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    .hero-card p {
+      color: #FFE7E8;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 215, 217, 0.2);
+      color: #FFD7D9;
+      border: 1px solid rgba(249, 148, 144, 0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .badge-solid {
+      display: inline-block;
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Contenedor SVG Animado Hero */
+    .svg-stage {
+      width: 100%;
+      max-width: 480px;
+      margin: 14px auto;
+      background: #140904;
+      border-radius: 14px;
+      border: 1px solid #F99490;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tablas responsivas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    /* Tarjetas de bicicletas y casos */
+    .bike-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .bike-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .bike-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .bike-card h3 {
+      margin-top: 0;
+      color: var(--text-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Acordeones / Desplegables */
+    details.accordion {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.accordion summary {
+      padding: 13px 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-accent);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    details.accordion .acc-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-default);
+      padding-top: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* Botones de acción */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-espresso);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .qa-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Checklist interactivo */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--color-terracotta);
+      flex-shrink: 0;
+    }
+
+    /* Calculadora interactiva ETRTO */
+    .calc-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--color-terracotta);
+      border-radius: 14px;
+      padding: 15px;
+      margin: 14px 0;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .calc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .calc-field select, .calc-field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Enlaces y fuentes */
+    .source-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .source-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Navegación Inferior Fija por Pestaña */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    /* Firma obligatoria al final de cada pestaña */
+    .author-signature {
+      text-align: center;
+      margin-top: 24px;
+      padding: 16px 12px;
+      border-top: 1px dashed var(--border-default);
+      color: var(--text-accent);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Botones Flotantes Arrastrables (INICIO y ARRIBA) */
+    .fab-draggable {
+      position: fixed;
+      z-index: 50;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid #FFD7D9;
+      background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fab-draggable:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    #fabHome {
+      bottom: 16px;
+      left: 12px;
+    }
+
+    #fabTop {
+      bottom: 16px;
+      right: 12px;
+    }
+
+    /* Toast de notificación */
+    #toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #603218;
+      color: #FFD7D9;
+      border: 1px solid #F99490;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    /* Animaciones SVG (respetando prefers-reduced-motion) */
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes floatRider {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .svg-wheel-rot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinWheel 5s linear infinite;
+    }
+
+    .svg-wheel-rot-fast {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinWheel 3.2s linear infinite;
+    }
+
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseBeacon 2.8s ease-in-out infinite;
+    }
+
+    .svg-road-flow {
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    .svg-rider-bob {
+      animation: floatRider 2.2s ease-in-out infinite;
+    }
+
+    .paused-anim .svg-wheel-rot,
+    .paused-anim .svg-wheel-rot-fast,
+    .paused-anim .svg-pulse,
+    .paused-anim .svg-road-flow,
+    .paused-anim .svg-rider-bob {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-wheel-rot,
+      .svg-wheel-rot-fast,
+      .svg-pulse,
+      .svg-road-flow,
+      .svg-rider-bob {
+        animation: none !important;
+      }
+    }
+
+    /* Estilos de Impresión A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 11pt;
+      }
+      header.topbar, #dr, #searchDrawer, .fab-draggable, .tab-footer-nav, .qa-controls, .util-btn, #toast, #readingProgress {
+        display: none !important;
+      }
+      section.tab-panel {
+        display: block !important;
+        opacity: 1 !important;
+      }
+      .card, .hero-card, .bike-card, details.accordion, .source-item {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, p, li, td, strong, .hero-card p, .author-signature {
+        color: #000000 !important;
+      }
+      th {
+        background: #E5E7EB !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Plantilla SVG Única Reutilizable para INICIO y CRÉDITOS -->
+  <template id="heroSvgTemplate">
+    <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica animada de ruedas ETRTO 622, 584 y 559, perfil de terreno y bicicleta en movimiento">
+      <defs>
+        <linearGradient id="__GRAD_SKY__" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1F1008" />
+          <stop offset="55%" stop-color="#603218" />
+          <stop offset="100%" stop-color="#A74926" />
+        </linearGradient>
+        <linearGradient id="__GRAD_TERRAIN__" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#DD6450" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#1F1008" stop-opacity="0.95" />
+        </linearGradient>
+        <radialGradient id="__GRAD_GLOW__" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F99490" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#DD6450" stop-opacity="0" />
+        </radialGradient>
+        <filter id="__GLOW_FILTER__" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <!-- Fondo atmosférico -->
+      <rect width="480" height="360" fill="url(#__GRAD_SKY__)" />
+
+      <!-- Retícula métrica ISO/ETRTO -->
+      <g stroke="#FFD7D9" stroke-opacity="0.1" stroke-width="1">
+        <line x1="0" y1="60" x2="480" y2="60" />
+        <line x1="0" y1="120" x2="480" y2="120" />
+        <line x1="0" y1="180" x2="480" y2="180" />
+        <line x1="0" y1="240" x2="480" y2="240" />
+        <line x1="96" y1="0" x2="96" y2="360" />
+        <line x1="192" y1="0" x2="192" y2="360" />
+        <line x1="288" y1="0" x2="288" y2="360" />
+        <line x1="384" y1="0" x2="384" y2="360" />
+      </g>
+
+      <!-- Halo energético central -->
+      <circle cx="240" cy="155" r="125" fill="url(#__GRAD_GLOW__)" class="svg-pulse" />
+
+      <!-- Anillos concéntricos comparativos BSD (622mm, 584mm, 559mm) -->
+      <g transform="translate(365, 92)">
+        <circle cx="0" cy="0" r="56" fill="none" stroke="#FFD7D9" stroke-width="2" stroke-dasharray="6 4" class="svg-wheel-rot" />
+        <circle cx="0" cy="0" r="46" fill="none" stroke="#F99490" stroke-width="2" stroke-dasharray="10 5" class="svg-wheel-rot-fast" />
+        <circle cx="0" cy="0" r="36" fill="none" stroke="#DD6450" stroke-width="2.5" />
+        <text x="0" y="-62" text-anchor="middle" fill="#FFD7D9" font-size="10" font-weight="bold">ISO 5775 BSD</text>
+        <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">622 / 584</text>
+      </g>
+
+      <!-- Silueta topográfica multicapa (Asfalto -> Gravel -> Montaña) -->
+      <path d="M 0 275 Q 90 255 170 268 T 320 225 T 480 245 L 480 360 L 0 360 Z" fill="url(#__GRAD_TERRAIN__)" stroke="#F99490" stroke-width="1.5" />
+
+      <!-- Pista de rodadura animada -->
+      <line x1="0" y1="292" x2="480" y2="292" stroke="#FFD7D9" stroke-width="3" stroke-dasharray="16 12" class="svg-road-flow" />
+
+      <!-- Bicicleta Técnica Vectorial Protagonista -->
+      <g class="svg-rider-bob" filter="url(#__GLOW_FILTER__)">
+        <!-- Rueda trasera (BSD 622) -->
+        <g transform="translate(155, 240)">
+          <circle cx="0" cy="0" r="46" fill="none" stroke="#1F1008" stroke-width="8" />
+          <circle cx="0" cy="0" r="42" fill="none" stroke="#FFD7D9" stroke-width="2.5" />
+          <g class="svg-wheel-rot" stroke="#F99490" stroke-width="1.2">
+            <line x1="-40" y1="0" x2="40" y2="0" />
+            <line x1="0" y1="-40" x2="0" y2="40" />
+            <line x1="-28" y1="-28" x2="28" y2="28" />
+            <line x1="-28" y1="28" x2="28" y2="-28" />
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#DD6450" />
+        </g>
+
+        <!-- Rueda delantera (BSD 622) -->
+        <g transform="translate(315, 240)">
+          <circle cx="0" cy="0" r="46" fill="none" stroke="#1F1008" stroke-width="8" />
+          <circle cx="0" cy="0" r="42" fill="none" stroke="#FFD7D9" stroke-width="2.5" />
+          <g class="svg-wheel-rot" stroke="#F99490" stroke-width="1.2">
+            <line x1="-40" y1="0" x2="40" y2="0" />
+            <line x1="0" y1="-40" x2="0" y2="40" />
+            <line x1="-28" y1="-28" x2="28" y2="28" />
+            <line x1="-28" y1="28" x2="28" y2="-28" />
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#DD6450" />
+        </g>
+
+        <!-- Cuadro geométrico doble triángulo -->
+        <g stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polygon points="155,240 222,240 202,176" stroke="#F99490" />
+          <polygon points="222,240 288,176 202,176" />
+          <line x1="288" y1="176" x2="315" y2="240" stroke="#FFD7D9" />
+          <!-- Tija y sillín -->
+          <line x1="202" y1="176" x2="193" y2="152" stroke="#FFD7D9" stroke-width="3.5" />
+          <line x1="180" y1="152" x2="207" y2="152" stroke="#DD6450" stroke-width="5" />
+          <!-- Potencia y manillar drop/gravel -->
+          <line x1="288" y1="176" x2="284" y2="156" stroke="#FFD7D9" stroke-width="3.5" />
+          <path d="M 284 156 L 302 156 Q 312 156 312 167 Q 312 176 300 176" stroke="#DD6450" stroke-width="4" />
+        </g>
+
+        <!-- Plato y bielas -->
+        <circle cx="222" cy="240" r="13" fill="#DD6450" stroke="#FFFFFF" stroke-width="2" />
+      </g>
+
+      <!-- Etiquetas técnicas HUD -->
+      <g font-family="monospace" font-size="11" fill="#FFD7D9">
+        <rect x="16" y="18" width="176" height="44" rx="8" fill="#1F1008" fill-opacity="0.82" stroke="#F99490" />
+        <text x="26" y="36" font-weight="bold" fill="#F99490">ETRTO: 40-622 / 57-584</text>
+        <text x="26" y="52" fill="#FFF1F0">TERRENO: ASFALTO · GRAVEL · MTB</text>
+
+        <rect x="16" y="312" width="448" height="32" rx="8" fill="#1F1008" fill-opacity="0.88" stroke="#DD6450" />
+        <text x="240" y="332" text-anchor="middle" font-weight="bold" fill="#FFD7D9">GUÍA TÉCNICA DE BICICLETAS · BSD · GEOMETRÍA · USO</text>
+      </g>
+    </svg>
+  </template>
+
+  <!-- Cabecera Superior Fija -->
+  <header class="topbar">
+    <div class="topbar-row-1">
+      <div class="brand-mini">
+        <!-- Logo Tutoriales IA integrado en SVG pequeño -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+          <defs>
+            <linearGradient id="logoGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L56 14 V32 C56 46 45 56 32 60 C19 56 8 46 8 32 V14 Z" fill="#071226" stroke="url(#logoGradTop)" stroke-width="3.5" />
+          <path d="M29 18 C21 18 17 24 19 30 C16 33 17 40 22 42 C24 45 29 45 29 41 Z" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+          <path d="M35 18 V42 M35 24 H44 M35 32 H46 M35 38 H42" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="44" cy="24" r="2" fill="#38bdf8" />
+          <circle cx="46" cy="32" r="2" fill="#c084fc" />
+          <polygon points="29,27 37,32 29,37" fill="#38bdf8" />
+        </svg>
+        <span>Guía de Bicicletas</span>
+      </div>
+
+      <div class="utility-controls">
+        <button class="util-btn" id="btnSearchToggle" aria-label="Buscar en el tutorial" title="Buscar">🔍</button>
+        <button class="util-btn" id="btnFontDec" aria-label="Reducir tamaño de letra" title="Reducir letra">A-</button>
+        <button class="util-btn" id="btnFontInc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+        <button class="util-btn" id="btnThemeToggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">☀️</button>
+        <button class="util-btn" id="btnPrint" aria-label="Imprimir o guardar en PDF" title="Imprimir / PDF">🖨️</button>
+      </div>
+    </div>
+
+    <!-- Barra de Pestañas con botón ☰ Índice primero -->
+    <nav class="tabs-bar" id="tabsNav" aria-label="Secciones del tutorial">
+      <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+      <button class="chip active" data-tab="0">Inicio</button>
+      <button class="chip" data-tab="1">Ruedas y ETRTO</button>
+      <button class="chip" data-tab="2">Tipos de Bicicleta</button>
+      <button class="chip" data-tab="3">Terrenos y Elección</button>
+      <button class="chip" data-tab="4">10 Casos Prácticos</button>
+      <button class="chip" data-tab="5">10 Proyectos</button>
+      <button class="chip" data-tab="6">Glosario</button>
+      <button class="chip" data-tab="7">33 Preguntas (Q&amp;A)</button>
+      <button class="chip" data-tab="8">Errores</button>
+      <button class="chip" data-tab="9">Fuentes</button>
+      <button class="chip" data-tab="10">Créditos</button>
+    </nav>
+  </header>
+
+  <!-- Panel Lateral Índice (Drawer) -->
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div id="dr-header">
+      <span>Índice de Contenidos</span>
+      <button class="util-btn" id="btnCloseDrawer" aria-label="Cerrar índice" style="min-width:30px;height:30px;">✕</button>
+    </div>
+    <div id="dr-list"></div>
+  </aside>
+
+  <!-- Buscador Desplegable -->
+  <div id="searchDrawer" role="search">
+    <div class="search-inner">
+      <input type="search" id="searchInput" placeholder="Buscar rueda 622, gravel, fat bike, EPAC, 349..." aria-label="Término de búsqueda" />
+      <button class="btn btn-secondary btn-sm" id="btnCloseSearch">Cerrar</button>
+    </div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- Contenido Principal SPA -->
+  <main id="mainContent">
+
+    <!-- PESTAÑA 0: INICIO -->
+    <section class="tab-panel active" data-t="Inicio" id="sec-0">
+      <div class="hero-card">
+        <span class="badge">Guía para aprender por tu cuenta · Revisada el 14 de diciembre de 2026</span>
+        <div class="hero-title-wrap">
+          <!-- Logo Tutoriales IA a la izquierda del título principal en INICIO -->
+          <svg class="hero-logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+            <defs>
+              <linearGradient id="logoGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L56 14 V32 C56 46 45 56 32 60 C19 56 8 46 8 32 V14 Z" fill="#071226" stroke="url(#logoGradHero)" stroke-width="3.5" />
+            <path d="M29 18 C21 18 17 24 19 30 C16 33 17 40 22 42 C24 45 29 45 29 41 Z" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+            <path d="M35 18 V42 M35 24 H44 M35 32 H46 M35 38 H42" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="44" cy="24" r="2" fill="#38bdf8" />
+            <circle cx="46" cy="32" r="2" fill="#c084fc" />
+            <polygon points="29,27 37,32 29,37" fill="#38bdf8" />
+          </svg>
+          <h1>Tipos de bicicletas: ruedas, características, usos y terrenos by Rubén Sbarsky</h1>
+        </div>
+        <p>Domina desde cero la norma internacional ISO 5775 (ETRTO), identifica cada familia de bicicleta y aprende a elegir la máquina exacta para tu terreno real sin confundirte con las pulgadas comerciales.</p>
+
+        <!-- Contenedor SVG Animado HERO -->
+        <div class="svg-stage" id="heroSvgContainer"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;">
+          <button class="btn btn-primary" onclick="goTab(1)">Comenzar por Ruedas y ETRTO →</button>
+          <button class="btn btn-secondary" id="ix">☰ Ver índice</button>
+          <button class="btn btn-secondary btn-sm" id="btnToggleAnim">⏸ Pausar animación</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Cómo usar esta guía</h2>
+        <p><strong>Qué es y para qué sirve:</strong> Este tutorial transforma las especificaciones técnicas del ciclismo en un método práctico de decisión para personas sin conocimientos técnicos previos.</p>
+        <p><strong>Secuencia recomendada de estudio:</strong></p>
+        <ol>
+          <li>Lee primero la pestaña <strong>Ruedas y ETRTO</strong> (secciones 2 y 3 del manual). Son la base: sin entender cómo se nombran las ruedas, el resto parece un lío de números.</li>
+          <li>Después recorre con calma <strong>Tipos de Bicicleta</strong> (sección 4), una bici cada vez, observando sus ruedas, terreno ideal y límites.</li>
+          <li>Vuelve a <strong>Terrenos y Elección</strong> (secciones 5 y 6) para comparar y aplicar el método en cinco pasos.</li>
+          <li>Practica con los <strong>10 Casos Prácticos</strong> y los <strong>10 Proyectos</strong> guiados.</li>
+          <li>Cuando termines, contesta las <strong>33 Preguntas (Q&amp;A)</strong> sin mirar las respuestas. Si fallas una, vuelve al apartado que la explica.</li>
+        </ol>
+        <p>Los números entre corchetes, como <strong>[4]</strong>, remiten a la lista numerada en la pestaña <strong>Fuentes</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Nota sobre las cifras de esta guía</h2>
+        <p>Los diámetros de llanta (<strong>BSD</strong>) y los códigos <strong>ETRTO</strong> son medidas estándar internacionales. Los anchos de neumático, los pesos, las edades infantiles y los recorridos de suspensión son rangos habituales y varían según fabricante y región.</p>
+        <p>Los recorridos de enduro y descenso (apartado 4.10), los datos de bici cruiser, de carga, de viaje con ruedas de 26" y de tándem y reclinada son orientativos y están completados con conocimiento general; si necesitas la cifra exacta, consulta la ficha técnica del modelo concreto. La normativa de bicis eléctricas y las reglas de la UCI pueden cambiar: verifica la versión vigente antes de comprar o competir.</p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 1: RUEDAS Y ETRTO -->
+    <section class="tab-panel" data-t="Ruedas y ETRTO" id="sec-1">
+      <div class="card">
+        <h2>2. Lo que hay que entender antes: qué significa «tamaño de rueda»</h2>
+
+        <h3>2.1 Las «pulgadas» son nombres, no medidas exactas</h3>
+        <p>Durante décadas las ruedas se han llamado por un diámetro aproximado en pulgadas: <strong>26", 27,5", 28", 29"</strong>. Esos nombres vienen de normas antiguas basadas en pulgadas británicas. Hoy las medidas reales se definen en milímetros según la norma internacional <strong>ISO 5775</strong> [1][2][3].</p>
+        <p>El problema es que el nombre en pulgadas puede engañar. Hay dos ruedas llamadas <strong>«20 pulgadas»</strong> que no son intercambiables (406 mm y 451 mm), y hay otras dos llamadas <strong>«16 pulgadas»</strong> que tampoco lo son (305 mm y 349 mm) [30][32].</p>
+
+        <h3>2.2 El número que de verdad importa: el diámetro de asiento del talón (BSD)</h3>
+        <p>El diámetro que define si un neumático encaja en una llanta es el diámetro donde se apoya el talón del neumático, medido en milímetros. Se llama <strong>BSD (bead seat diameter)</strong> y es la segunda cifra del código <strong>ETRTO</strong> [4][7].</p>
+        <p>El código ETRTO se lee así: <strong>ancho del neumático en mm, un guion, diámetro de la llanta en mm</strong>.</p>
+        <ul>
+          <li><strong>25-622:</strong> neumático de 25 mm de ancho para una llanta de 622 mm. En el sistema antiguo sería «700 × 25c» [4][8].</li>
+          <li><strong>57-584:</strong> neumático de 57 mm (unas 2,25") para llanta de 584 mm, la «27,5"» [8].</li>
+          <li><strong>100-559:</strong> neumático de 100 mm (unas 4") para llanta de 559 mm, una fat bike de «26"» [20].</li>
+        </ul>
+
+        <h3>2.3 Diámetro exterior de la rueda</h3>
+        <p>Para saber lo grande que es la rueda completa, suma al diámetro de la llanta el doble de la altura del neumático. Como aproximación sencilla se puede usar el ancho como altura. Cycling UK da un ejemplo: un <strong>28-622</strong> mide unos <strong>678 mm</strong> por fuera ($622 + 28 + 28$) [5].</p>
+        <p>Esto explica algo curioso: una rueda de 584 con un neumático ancho puede tener casi el mismo diámetro exterior que una de 622 con un neumático estrecho. Sheldon Brown señala que un <strong>19-622</strong> tiene teóricamente el mismo diámetro exterior que un <strong>38-584</strong> [6].</p>
+
+        <!-- Calculadora interactiva ETRTO -->
+        <div class="calc-box">
+          <h3 style="margin-top:0;color:var(--text-accent);">Calculadora Interactiva ETRTO y Diámetro Exterior</h3>
+          <p style="font-size:0.88rem;">Introduce el ancho del neumático (mm) y selecciona el BSD de la llanta para verificar su equivalencia y diámetro exterior aproximado.</p>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calcWidth">Ancho del neumático (mm):</label>
+              <input type="number" id="calcWidth" value="28" min="18" max="130" />
+            </div>
+            <div class="calc-field">
+              <label for="calcBsd">Diámetro de llanta BSD (mm):</label>
+              <select id="calcBsd">
+                <option value="622" selected>622 mm (700c / 28" / 29")</option>
+                <option value="584">584 mm (650B / 27,5")</option>
+                <option value="559">559 mm (26" MTB / Fat)</option>
+                <option value="630">630 mm (27" carretera antigua)</option>
+                <option value="507">507 mm (24" infantil / MTB)</option>
+                <option value="451">451 mm (20" estrecha / BMX cruiser)</option>
+                <option value="406">406 mm (20" BMX / plegable estándar)</option>
+                <option value="349">349 mm (16" Brompton)</option>
+                <option value="305">305 mm (16" infantil / plegable)</option>
+              </select>
+            </div>
+          </div>
+          <div id="calcOutput" style="padding:10px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border-default);font-weight:600;font-size:0.9rem;"></div>
+        </div>
+
+        <h3>2.4 Ancho y presión</h3>
+        <p>Dos neumáticos con la misma llanta pueden ser muy distintos por el ancho. Más ancho significa más volumen de aire, se puede rodar con menos presión, hay más agarre y más comodidad en terreno irregular, pero también más peso y, en asfalto, más resistencia. Todo el catálogo de tipos de bici gira en torno a esa decisión.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Tabla maestra de diámetros de rueda</h2>
+        <p>Todos los valores de BSD son del estándar ISO/ETRTO [1][3][4][7]. Los usos son los habituales; hay excepciones.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>BSD (mm)</th>
+                <th>Nombres comunes</th>
+                <th>Dónde se usa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>622</strong></td>
+                <td>700c, 28", 29"</td>
+                <td>Carretera, gravel, ciclocross, híbridas, urbanas, trekking, pista, MTB de 29"</td>
+              </tr>
+              <tr>
+                <td><strong>584</strong></td>
+                <td>650B, 27,5"</td>
+                <td>MTB de trail y enduro, algunas gravel y bicis de paseo</td>
+              </tr>
+              <tr>
+                <td><strong>559</strong></td>
+                <td>26" (MTB)</td>
+                <td>MTB antiguas, fat bikes de 26", cruiser, algunas bicis de viaje</td>
+              </tr>
+              <tr>
+                <td><strong>630</strong></td>
+                <td>27" (antigua)</td>
+                <td>Bicis de carretera antiguas. No encaja en llantas de 622 [6]</td>
+              </tr>
+              <tr>
+                <td><strong>507</strong></td>
+                <td>24" (infantil, MTB)</td>
+                <td>Bicis de niño de 24" (ver tabla ISO [3])</td>
+              </tr>
+              <tr>
+                <td><strong>406</strong></td>
+                <td>20"</td>
+                <td>BMX, infantiles, la mayoría de plegables de 20", muchas reclinadas [32]</td>
+              </tr>
+              <tr>
+                <td><strong>451</strong></td>
+                <td>20" (estrecha)</td>
+                <td>Algunas plegables y BMX cruiser de 22". No encaja en 406 [30][32][15]</td>
+              </tr>
+              <tr>
+                <td><strong>349</strong></td>
+                <td>16" Brompton</td>
+                <td>Plegables Brompton y clones [33][32]</td>
+              </tr>
+              <tr>
+                <td><strong>305</strong></td>
+                <td>16" (otra)</td>
+                <td>Infantiles y plegables asiáticos. No encaja en 349 [32]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Cuatro reglas clave que se deducen de la tabla</h3>
+        <ol>
+          <li><strong>700c y 29" son la misma llanta (622):</strong> Solo cambia el nombre según el mundo en el que vivas: carretera o montaña [4].</li>
+          <li><strong>Un mismo nombre puede esconder dos medidas distintas:</strong> 20" puede ser 406 o 451; 16" puede ser 305 o 349.</li>
+          <li><strong>Dos medidas con nombres distintos pueden quedar casi igual de altas por fuera:</strong> Como ocurre con 584 (neumático ancho) y 622 (neumático estrecho).</li>
+          <li><strong>Regla de oro de compra:</strong> Antes de comprar neumáticos o llantas, mira siempre el código ETRTO impreso en el lateral del neumático [4].</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: TIPOS DE BICICLETA -->
+    <section class="tab-panel" data-t="Tipos de Bicicleta" id="sec-2">
+      <div class="card">
+        <h2>4. Los tipos de bicicleta, uno por uno</h2>
+        <p>En cada apartado analizamos: <strong>qué es</strong>, <strong>ruedas y neumáticos</strong>, <strong>para qué sirve y en qué terreno</strong>, y <strong>qué no hace bien</strong>.</p>
+
+        <div class="bike-grid">
+          <!-- 4.1 Carretera -->
+          <article class="bike-card">
+            <h3>4.1 Bicicleta de carretera (ruta) <span class="badge-solid">700c (622)</span></h3>
+            <p><strong>Qué es:</strong> Bici pensada para ir rápido y con poco esfuerzo sobre asfalto. Cuadro ligero, manillar de cabra (drop bar), posición inclinada, neumáticos estrechos y relación de marchas amplia [9][11]. Variantes: competición, aerodinámicas y resistencia (<em>endurance</em>, postura más erguida y más paso de rueda).</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 700c (622). Neumáticos habituales hoy de 25 a 32 mm; hace unos años se rodaba con 23 mm o menos [4].</li>
+              <li><strong>Terreno:</strong> Asfalto en buen estado, carreteras y puertos.</li>
+              <li><strong>Límites:</strong> Poco cómoda en caminos sueltos; poco espacio para neumáticos anchos en modelos de competición.</li>
+              <li><strong>Dato UCI:</strong> Peso mínimo de 6,8 kg [27], diámetro total de rueda con neumático entre 550 y 700 mm y perfil de llanta máximo de 65 mm [29]. La norma de 6,8 kg está en revisión [28].</li>
+            </ul>
+          </article>
+
+          <!-- 4.2 Contrarreloj -->
+          <article class="bike-card">
+            <h3>4.2 Contrarreloj y triatlón <span class="badge-solid">700c (622)</span></h3>
+            <p><strong>Qué es:</strong> Variante de carretera con manillar aerodinámico (extensiones), muy específica.</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 700c (622).</li>
+              <li><strong>Uso y límites:</strong> Solo compensa en llano y en solitario, porque la postura es incómoda y el control es peor en grupo.</li>
+            </ul>
+          </article>
+
+          <!-- 4.3 Pista -->
+          <article class="bike-card">
+            <h3>4.3 Bicicleta de pista (fixie) <span class="badge-solid">700c (622)</span></h3>
+            <p><strong>Qué es:</strong> Piñón fijo, sin freno ni rueda libre, pensada para velódromo.</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 700c (622).</li>
+              <li><strong>Uso y límites:</strong> La versión urbana (fixie) la usa en calle, donde el freno es obligatorio por seguridad. No es buena idea en zonas con muchas cuestas.</li>
+            </ul>
+          </article>
+
+          <!-- 4.4 Ciclocross -->
+          <article class="bike-card">
+            <h3>4.4 Ciclocross <span class="badge-solid">700c (622)</span></h3>
+            <p><strong>Qué es:</strong> Bici de competición sobre hierba, barro y arena, con tramos en los que el piloto baja y corre con la bici al hombro [14]. Parece una bici de carretera con más holgura.</p>
+            <ul>
+              <li><strong>Ruedas y neumáticos:</strong> 700c (622). Máximo 33 mm de ancho en carreras UCI [26][22] (las carreras locales no suelen aplicar ese límite [24]).</li>
+              <li><strong>Características:</strong> Geometría más cercana a carretera que una gravel, marchas más cerradas para competir y normalmente sin anclajes para portaequipajes [21][24].</li>
+              <li><strong>Terreno:</strong> Circuitos cortos con barro, césped, arena y caminos.</li>
+            </ul>
+          </article>
+
+          <!-- 4.5 Gravel -->
+          <article class="bike-card">
+            <h3>4.5 Gravel <span class="badge-solid">700c / 650B</span></h3>
+            <p><strong>Qué es:</strong> Bici de manillar de cabra para salir del asfalto. Mezcla ciclocross, cicloturismo y carretera [11]. Define su identidad el espacio en el cuadro para neumáticos anchos y una posición menos agresiva que ciclocross [11][21].</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 700c (622) o 650B (584) con neumático más ancho (diámetro exterior parecido y 650B da más volumen y comodidad) [6].</li>
+              <li><strong>Neumáticos:</strong> Habitualmente 40 a 45 mm; cuadros admiten de 40 mm hasta 53 mm o más [23][24][21].</li>
+              <li><strong>Geometría y equipo:</strong> Batalla más larga, pedalier más bajo, cuadro más alto [25], frenos de disco y anclajes para guardabarros, portaequipajes y bolsas [11][21].</li>
+              <li><strong>Terreno y límites:</strong> Asfalto, pistas de tierra, grava y senderos sencillos. No está hecha para senderos técnicos de montaña.</li>
+            </ul>
+          </article>
+
+          <!-- 4.6 Viaje -->
+          <article class="bike-card">
+            <h3>4.6 Bicicleta de viaje (touring / trekking) <span class="badge-solid">700c / 26"</span></h3>
+            <p><strong>Qué es:</strong> Para viajar cargada durante muchos kilómetros [9]. Cuadro robusto, anclajes de portaequipajes y guardabarros, marchas muy cortas para subir con peso y frenos de disco [10].</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 700c o 26" (559). La de 26" es tradicional en viajes largos por facilidad de recambio en zonas remotas; hoy 700c es más habitual en Europa.</li>
+              <li><strong>Terreno y límites:</strong> Carretera y pista de tierra con equipaje. Pesa más y no es nada ágil sin carga.</li>
+            </ul>
+          </article>
+
+          <!-- 4.7 Híbrida -->
+          <article class="bike-card">
+            <h3>4.7 Bicicleta híbrida / fitness <span class="badge-solid">700c (622)</span></h3>
+            <p><strong>Qué es:</strong> Mezcla de carretera y montaña: ruedas de carretera con manillar plano y posición más erguida [12][13]. Es la «todoterreno suave».</p>
+            <ul>
+              <li><strong>Ruedas y neumáticos:</strong> 700c con neumáticos de 32 a 47 mm (ej. 47-622 o 700 × 47c) [8].</li>
+              <li><strong>Terreno y límites:</strong> Ciudad, carril bici, caminos llanos de tierra o grava [9][10]. No está pensada para sendas con raíces y piedras.</li>
+            </ul>
+          </article>
+
+          <!-- 4.8 Urbana -->
+          <article class="bike-card">
+            <h3>4.8 Bicicleta urbana / de paseo / holandesa <span class="badge-solid">28" (622)</span></h3>
+            <p><strong>Qué es:</strong> Bici de ciudad cómoda: posición erguida, cuadro de paso bajo, guardabarros, protector de cadena, portaequipajes, luces fijas y a menudo cambio interno en el buje.</p>
+            <ul>
+              <li><strong>Ruedas y neumáticos:</strong> 28" = 622, con neumáticos entre 37 y 47 mm (37-622, 40-622, 44-622) [3].</li>
+              <li><strong>Terreno y límites:</strong> Asfalto, adoquín y carril bici. Pesada, no sube cuestas largas con alegría, no es para tierra.</li>
+            </ul>
+          </article>
+
+          <!-- 4.9 Cruiser -->
+          <article class="bike-card">
+            <h3>4.9 Cruiser (playera) <span class="badge-solid">26" (559)</span></h3>
+            <p><strong>Qué es:</strong> Cuadro de curva suave, manillar alto, neumáticos muy anchos y sillín cómodo para ir despacio por superficie plana [9].</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 26" (559) con neumáticos de 2" o más, una o pocas marchas y freno de contrapedal habitual.</li>
+              <li><strong>Terreno y límites:</strong> Paseo marítimo, carril bici, ciudad llana. Pesa, rueda lento y no soporta cuestas.</li>
+            </ul>
+          </article>
+
+          <!-- 4.11 Fat bike -->
+          <article class="bike-card">
+            <h3>4.11 Fat bike <span class="badge-solid">26" (559) / 27,5"</span></h3>
+            <p><strong>Qué es:</strong> MTB con neumáticos extremadamente anchos (3,8" o más) para repartir el peso sobre nieve, arena o barro [17].</p>
+            <ul>
+              <li><strong>Ruedas:</strong> Estándar llanta de 26" (559) con neumáticos de 4,0" (100-559) o 4,8" [20]; también variantes de 27,5" [19]. Llanta ancha de 65 a 100 mm internos [19].</li>
+              <li><strong>Presión:</strong> Muy baja (5 a 30 psi según caso; punto de partida habitual con 4,0": 5 a 8 psi) [19][20].</li>
+              <li><strong>Terreno y límites:</strong> Nieve, playa, barro y terreno blando. Más pesada y con alta resistencia en asfalto [17][19].</li>
+            </ul>
+          </article>
+
+          <!-- 4.12 BMX -->
+          <article class="bike-card">
+            <h3>4.12 BMX <span class="badge-solid">20" (406)</span></h3>
+            <p><strong>Qué es:</strong> Bici pequeña y muy resistente, de una sola marcha y pedalear en pie.</p>
+            <ul>
+              <li><strong>Ruedas:</strong> 20" (406) en clase estándar; cruisers de 22" (451) y 24" [15][32][14].</li>
+              <li><strong>Disciplinas y frenos:</strong> Carreras (race) en circuito de tierra con peraltes y saltos, y freestyle (park, street, dirt, flatland). Uno o ningún freno según disciplina [14].</li>
+              <li><strong>Límites:</strong> No sirve para trayectos largos ni cuestas.</li>
+            </ul>
+          </article>
+
+          <!-- 4.13 Plegable -->
+          <article class="bike-card">
+            <h3>4.13 Bicicleta plegable <span class="badge-solid">16" / 20"</span></h3>
+            <p><strong>Qué es:</strong> Cuadro articulado que se pliega para guardarla o llevarla en transporte público [9]. Las ruedas pequeñas reducen el volumen plegado [31][30].</p>
+            <ul>
+              <li><strong>16" (349):</strong> Brompton y clones (60–80 × 30–40 × 60–70 cm plegada; 9–12 kg) [30][31].</li>
+              <li><strong>16" (305):</strong> Otra medida más ancha, menos común en Europa [32].</li>
+              <li><strong>20" (406) y 20" (451):</strong> La 406 es la más extendida y estable; la 451 es estrecha y no compatible con 406 [32][30].</li>
+              <li><strong>24" y mayores:</strong> Menos compactas y ritmo más cercano a una bici normal [30][33].</li>
+              <li><strong>Nota técnica:</strong> La velocidad depende más de las marchas y la cadencia que del diámetro de rueda [30][31]. Más nerviosa y sensible a baches.</li>
+            </ul>
+          </article>
+
+          <!-- 4.14 Carga -->
+          <article class="bike-card">
+            <h3>4.14 Bicicleta de carga (cargo) <span class="badge-solid">Urbana</span></h3>
+            <p><strong>Qué es:</strong> Cuadro alargado con espacio para carga o niños delante o detrás [10]. Tres familias: <em>longtail</em> (carga trasera), caja delantera (<em>bakfiets</em>) y triciclos.</p>
+            <ul>
+              <li><strong>Ruedas:</strong> Variadas; muchas usan ruedas más pequeñas para bajar el centro de gravedad y dar solidez.</li>
+              <li><strong>Terreno y límites:</strong> Ciudad. No es para caminos ni paseos tranquilos de ocio [10]. Pesa, es larga, exige espacio para guardarla y muchas son eléctricas.</li>
+            </ul>
+          </article>
+
+          <!-- 4.15 Tándem y Reclinada -->
+          <article class="bike-card">
+            <h3>4.15 Tándem y bici reclinada <span class="badge-solid">Especiales</span></h3>
+            <p><strong>Qué son:</strong> El tándem es una bici para dos con batalla muy larga, usada en carretera o viaje. La reclinada coloca al ciclista tumbado hacia atrás con apoyo de espalda; cómoda y aerodinámica, aunque costosa y más difícil en tráfico denso. Muchas reclinadas usan ruedas de 20" (406) [32].</p>
+          </article>
+        </div>
+
+        <!-- 4.10 MTB Detallado -->
+        <div class="bike-card" style="margin-top:16px;">
+          <h3>4.10 Bicicleta de montaña (MTB) <span class="badge-solid">29" / 27,5" / 26"</span></h3>
+          <p>El grupo más variado. Neumáticos con tacos, manillar ancho y plano, frenos de disco y casi siempre suspensión [9][17].</p>
+          <ul>
+            <li><strong>Rueda:</strong> 29" (622), 27,5" (584) y 26" (559, casi desaparecida en bicis nuevas) [18]. Según Trek, la 29" rueda más rápido y salva mejor los obstáculos y la 27,5" es más ágil [17]. Hay bicis «mixtas» (MX o <em>mullet</em>) con 29" delante y 27,5" detrás [17], y ruedas «plus» de 27,5" más anchas para barro o nieve [18].</li>
+            <li><strong>Neumático:</strong> Anchos habituales de 2,0" a 2,6" (50 a 66 mm) [4].</li>
+            <li><strong>Suspensión (recorrido en mm) [17]:</strong> <em>Rígida (hardtail)</em> con solo horquilla delantera (más ligera, eficaz al pedalear y barata de mantener) frente a <em>Doble suspensión (full suspension)</em> con horquilla y amortiguador trasero (más control y tracción sobre raíces y piedras, pero más pesada y menos eficiente al pedalear) [17].</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría MTB</th>
+                  <th>Recorrido aproximado</th>
+                  <th>Para qué</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cross-country (XC)</strong></td>
+                  <td>90–120 mm (o rígida) [18]</td>
+                  <td>Carreras y rutas rápidas, subidas eficaces, sin saltos grandes [17]</td>
+                </tr>
+                <tr>
+                  <td><strong>Trail</strong></td>
+                  <td>110–140 mm [18]</td>
+                  <td>Polivalente: subir y bajar por senderos variados [17]</td>
+                </tr>
+                <tr>
+                  <td><strong>Enduro</strong></td>
+                  <td>140–180 mm</td>
+                  <td>Trail de más recorrido para descensos exigentes; frontera depende de región [17]</td>
+                </tr>
+                <tr>
+                  <td><strong>Descenso (DH)</strong></td>
+                  <td>180–200 mm o más</td>
+                  <td>Bajadas muy duras y saltos; se sube en remonte o shuttle, no pedaleando [17]</td>
+                </tr>
+                <tr>
+                  <td><strong>Dirt jump / slopestyle</strong></td>
+                  <td>Recorrido corto</td>
+                  <td>Saltos y parques de bicis [17]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:0;"><strong>Terreno y límites:</strong> Senderos, pistas, bosque, bike park. Más lenta y pesada en asfalto que una bici de carretera.</p>
+        </div>
+
+        <!-- 4.16 Infantiles -->
+        <div class="bike-card" style="margin-top:16px;">
+          <h3>4.16 Bicicletas infantiles <span class="badge-solid">12" a 26"</span></h3>
+          <p>Las de adulto se miden por tamaño de cuadro; las infantiles por diámetro de rueda, de 12" a 26" [36]. Decide la talla la <strong>entrepierna y estatura</strong>, no la edad [35].</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rueda</th>
+                  <th>Edad orientativa</th>
+                  <th>Notas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>12"</strong></td><td>2–4 años</td><td>Con o sin pedales. Las de equilibrio enseñan el balance primero [34]</td></tr>
+                <tr><td><strong>14"</strong></td><td>3–5 años</td><td>Primer tamaño con pedales para muchos niños</td></tr>
+                <tr><td><strong>16"</strong></td><td>4–6 años</td><td>A menudo aún con ruedines o ya sin ellos</td></tr>
+                <tr><td><strong>18"</strong></td><td>5–8 años</td><td>Tamaño intermedio</td></tr>
+                <tr><td><strong>20"</strong></td><td>6–9 años</td><td>Primeras marchas</td></tr>
+                <tr><td><strong>24"</strong></td><td>8–11 años</td><td>Escalón previo a la de adulto</td></tr>
+                <tr><td><strong>26"</strong></td><td>10–12 años o más</td><td>A partir de unos 1,40 m [36][35]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4.17 Eléctricas -->
+        <div class="bike-card" style="margin-top:16px;border-color:var(--color-terracotta);">
+          <h3>4.17 Bicicletas eléctricas (EPAC / Pedelec) <span class="badge-solid">Normativa UE / España</span></h3>
+          <p>No es un tipo distinto de bici, sino cualquiera de los tipos anteriores con motor y batería (e-MTB, e-gravel, e-urbanas, e-plegables, e-cargo) [10][17].</p>
+          <p><strong>Qué es legalmente una bici eléctrica:</strong> En la Unión Europea, la norma <strong>EN 15194</strong> describe la «EPAC» o pedelec: motor auxiliar de potencia continua nominal máxima de <strong>250 W</strong>, que ayuda solo mientras pedaleas y cuya ayuda se reduce y corta al llegar a <strong>25 km/h</strong> [37][38]. En España no son vehículos de categoría L, no requieren homologación ni matrícula [39] y la reforma de 2025 del Reglamento General de Vehículos incorporó la definición de «ciclo de pedales con pedaleo asistido» [40].</p>
+          <p style="margin-bottom:0;"><strong>Cuándo deja de ser bicicleta:</strong> Si superas cualquiera de los tres límites (más de 250 W, asistencia por encima de 25 km/h o acelerador que mueve la bici sin pedalear), pasa a la categoría de <strong>ciclomotor</strong> (con seguro, permiso y casco obligatorios) [41]. Las <em>speed pedelec</em> de hasta 45 km/h son ciclomotores [41]. Confirma siempre con la DGT antes de comprar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: TERRENOS Y ELECCIÓN -->
+    <section class="tab-panel" data-t="Terrenos y Elección" id="sec-3">
+      <div class="card">
+        <h2>5. Tabla resumen: qué bici para qué terreno</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bici</th>
+                <th>Ruedas (BSD)</th>
+                <th>Neumático típico</th>
+                <th>Terreno ideal</th>
+                <th>Evitar en</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Carretera</strong></td><td>700c (622)</td><td>25–32 mm</td><td>Asfalto</td><td>Caminos sueltos</td></tr>
+              <tr><td><strong>Ciclocross</strong></td><td>700c (622)</td><td>hasta 33 mm (UCI)</td><td>Barro, césped, arena</td><td>Viajes con carga</td></tr>
+              <tr><td><strong>Gravel</strong></td><td>700c o 650B</td><td>38–50 mm</td><td>Asfalto + pistas</td><td>Senderos técnicos</td></tr>
+              <tr><td><strong>Viaje / trekking</strong></td><td>700c o 26"</td><td>35–50 mm</td><td>Carretera y pista, con carga</td><td>Ligereza y agilidad</td></tr>
+              <tr><td><strong>Híbrida</strong></td><td>700c (622)</td><td>32–47 mm</td><td>Ciudad y caminos llanos</td><td>Sendas con piedras</td></tr>
+              <tr><td><strong>Urbana / holandesa</strong></td><td>28" (622)</td><td>37–47 mm</td><td>Ciudad</td><td>Cuestas largas, tierra</td></tr>
+              <tr><td><strong>Cruiser</strong></td><td>26" (559)</td><td>unas 2"</td><td>Paseo llano</td><td>Cuestas</td></tr>
+              <tr><td><strong>MTB</strong></td><td>29", 27,5", 26"</td><td>2,0–2,6"</td><td>Senderos y montaña</td><td>Mucho asfalto</td></tr>
+              <tr><td><strong>Fat bike</strong></td><td>26" (559) o 27,5"</td><td>3,8–5,0"</td><td>Nieve, arena, barro</td><td>Asfalto largo</td></tr>
+              <tr><td><strong>BMX</strong></td><td>20" (406)</td><td>unos 1,75–2,3"</td><td>Pistas, parques</td><td>Trayectos largos</td></tr>
+              <tr><td><strong>Plegable</strong></td><td>16" (349/305) o 20" (406)</td><td>1,3–2,0"</td><td>Ciudad, multimodal</td><td>Terreno roto</td></tr>
+              <tr><td><strong>Cargo</strong></td><td>varía</td><td>varía</td><td>Ciudad</td><td>Caminos</td></tr>
+              <tr><td><strong>Infantil</strong></td><td>12"–26"</td><td>según talla</td><td>Parques, calles</td><td>Tallas sobradas</td></tr>
+              <tr><td><strong>Eléctrica</strong></td><td>según tipo</td><td>según tipo</td><td>según tipo</td><td>Superar 250 W / 25 km/h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem;">Los anchos de neumático de la tabla son referencias habituales, no reglas.</p>
+      </div>
+
+      <div class="card">
+        <h2>6. Cómo elegir: un método en cinco pasos</h2>
+        <p>Usa esta lista de verificación interactiva (tu progreso se guarda automáticamente en el navegador):</p>
+
+        <label class="checklist-item">
+          <input type="checkbox" class="step-check" data-step="1" />
+          <span><strong>Paso 1 · Terreno del 80 %:</strong> Escribe el terreno que vas a pisar el 80 % del tiempo. No el que pisarás «algún día».</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="step-check" data-step="2" />
+          <span><strong>Paso 2 · Carga, distancia y desnivel:</strong> Mira cuánta carga, cuántos kilómetros y cuántas cuestas habrá.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="step-check" data-step="3" />
+          <span><strong>Paso 3 · Logística y transporte:</strong> Piensa dónde la vas a guardar y si la combinarás con transporte público.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="step-check" data-step="4" />
+          <span><strong>Paso 4 · Selección de familia:</strong> Con esos tres datos sale el tipo: asfalto rápido → carretera; mixta → gravel o híbrida; ciudad → urbana o plegable; montaña → MTB; nieve o arena → fat bike.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="step-check" data-step="5" />
+          <span><strong>Paso 5 · Ajuste final y talla:</strong> Ajusta rueda y neumático (más ancho para comodidad/agarre; más estrecho para velocidad en asfalto). Prueba la talla antes de comprar; el tamaño del cuadro importa más que cualquier detalle de componentes.</span>
+        </label>
+
+        <!-- Selector Asistente de Recomendación -->
+        <div class="calc-box">
+          <h3 style="margin-top:0;color:var(--text-accent);">Asistente Rápido de Decisión</h3>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="selTerrain">Terreno principal (80 % del tiempo):</label>
+              <select id="selTerrain">
+                <option value="asfalto">Asfalto rápido y carreteras</option>
+                <option value="mixto">Asfalto + pistas de tierra/grava</option>
+                <option value="ciudad">Ciudad, carriles bici y recados</option>
+                <option value="montana">Senderos de montaña con raíces/piedras</option>
+                <option value="blando">Nieve, arena de playa o barro profundo</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="selConstraint">Condición logística o de uso:</label>
+              <select id="selConstraint">
+                <option value="ninguna">Sin restricciones especiales</option>
+                <option value="tren">Combinar con tren/autobús o piso pequeño</option>
+                <option value="carga">Llevar equipaje pesado o niños</option>
+                <option value="cuestas">Muchas cuestas o esfuerzo reducido</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnRecommend">Obtener recomendación</button>
+          <div id="recOutput" style="margin-top:10px;padding:10px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border-default);font-size:0.92rem;">Pulsa el botón para ver la recomendación basada en el método de 5 pasos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: 10 CASOS PRÁCTICOS -->
+    <section class="tab-panel" data-t="10 Casos Prácticos" id="sec-4">
+      <div class="card">
+        <h2>10 Casos Prácticos de Aplicación Real</h2>
+        <p>Analiza diez escenarios reales resueltos aplicando estrictamente las normas ISO/ETRTO, los límites técnicos y el método en cinco pasos de la guía.</p>
+
+        <div class="bike-grid">
+          <article class="bike-card">
+            <h3>Caso 1 · Desplazamiento diario mixto con portátil</h3>
+            <p><strong>Escenario:</strong> 15 km diarios al trabajo (60 % asfalto, 40 % camino de tierra) llevando mochila con portátil.</p>
+            <p><strong>Solución:</strong> Híbrida o gravel con neumáticos de 38–45 mm (ej. 40-622), frenos de disco, guardabarros y portaequipajes. Manillar plano para postura erguida o de cabra para mayor velocidad [11][12][21].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 2 · Sustitución de neumático en bici de carretera</h3>
+            <p><strong>Escenario:</strong> Un ciclista lee «700 × 25c» en su cubierta desgastada y duda si comprar una 25-622.</p>
+            <p><strong>Solución:</strong> Sí es exacta. 25 mm de ancho y 622 mm de BSD corresponden a la antigua denominación 700 × 25c [4][8].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 3 · Repuesto para bici plegable Brompton</h3>
+            <p><strong>Escenario:</strong> Se pincha y raja la cubierta de una Brompton de 16". En la tienda ofrecen una cubierta infantil de 16" (305).</p>
+            <p><strong>Solución:</strong> Rechazar la 305. Brompton usa BSD 349 mm, incompatible con el estándar 305 mm de bicis infantiles [32][33].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 4 · Conversión de ruedas en Gravel a 650B</h3>
+            <p><strong>Escenario:</strong> Un usuario de gravel con ruedas 700c (622) busca más comodidad en pistas rotas sin cambiar de bici.</p>
+            <p><strong>Solución:</strong> Montar ruedas 650B (584) con neumático de 47 mm o más. El diámetro exterior queda próximo al 700c estrecho, aumentando volumen de aire y absorción, siempre verificando holgura de cuadro y frenos de disco [6][23].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 5 · Elección de MTB para senderos con raíces y piedras</h3>
+            <p><strong>Escenario:</strong> Rutas de montaña variadas con subidas y bajadas técnicas sobre piedra y raíz.</p>
+            <p><strong>Solución:</strong> MTB de categoría Trail con doble suspensión (110–140 mm de recorrido) y ruedas de 29" para superar obstáculos o 27,5" para mayor agilidad [17][18].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 6 · Travesías invernales sobre nieve blanda</h3>
+            <p><strong>Escenario:</strong> Rutas sobre nieve sin pisar y arena costera donde una MTB convencional se hunde.</p>
+            <p><strong>Solución:</strong> Fat bike con llanta de 26" (559) de 65–100 mm de ancho interno, neumáticos de 4,0" (100-559) y presión inicial de 5 a 8 psi para maximizar la huella [19][20].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 7 · Transporte escolar urbano de dos niños</h3>
+            <p><strong>Escenario:</strong> Llevar a dos niños pequeños al colegio en ciudad llana sin usar coche.</p>
+            <p><strong>Solución:</strong> Bicicleta de carga (cargo) tipo <em>longtail</em> o de caja delantera (<em>bakfiets</em>), con ruedas pequeñas para bajar el centro de gravedad y asistencia eléctrica EPAC de hasta 250 W [10][37].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 8 · Verificación legal de bicicleta eléctrica</h3>
+            <p><strong>Escenario:</strong> Una tienda ofrece una e-bike con motor de 350 W y acelerador de puño asegurando que no necesita papeles en España.</p>
+            <p><strong>Solución:</strong> Incorrecto. Al superar 250 W y contar con acelerador autónomo, deja de ser ciclo EPAC (EN 15194) y pasa legalmente a ciclomotor, exigiendo homologación, matrícula, seguro y permiso [37][39][41].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 9 · Inscripción en carrera oficial de ciclocross UCI</h3>
+            <p><strong>Escenario:</strong> Un ciclista quiere competir en una prueba reglamentada UCI usando su gravel con cubiertas de 40 mm.</p>
+            <p><strong>Solución:</strong> Debe cambiar neumáticos a un ancho máximo de 33 mm, límite estricto del reglamento UCI para ciclocross [22][26].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Caso 10 · Primera bicicleta para niño de 3 años</h3>
+            <p><strong>Escenario:</strong> Un niño de 3 años va a empezar a montar en parque.</p>
+            <p><strong>Solución:</strong> Medir entrepierna y estatura [35]. En el rango orientativo de 2–4 años corresponde rueda de 12", preferiblemente de equilibrio (sin pedales) para dominar primero el balance [34].</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: 10 PROYECTOS -->
+    <section class="tab-panel" data-t="10 Proyectos" id="sec-5">
+      <div class="card">
+        <h2>10 Proyectos Prácticos de Aprendizaje</h2>
+        <p>Completa estos diez proyectos paso a paso para consolidar el dominio técnico sobre ruedas, geometría, mantenimiento y selección de bicicletas.</p>
+
+        <details class="accordion">
+          <summary>Proyecto 1 · Auditoría ETRTO de tu bicicleta actual o familiar</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Identificar el código ISO/ETRTO real de una bicicleta existente.</p>
+            <ol>
+              <li>Localiza la inscripción moldeada en el flanco del neumático delantero y trasero.</li>
+              <li>Anota el formato <code>ancho-BSD</code> (ej. <code>37-622</code>) y compáralo con el nombre comercial en pulgadas.</li>
+              <li>Calcula el diámetro exterior aproximado sumando $BSD + (2 \times \text{ancho})$.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 2 · Ficha comparativa de compatibilidad de ruedas de 16" y 20"</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Evitar errores de compra en bicicletas plegables y BMX.</p>
+            <ol>
+              <li>Crea una tabla con los cuatro códigos críticos: <code>305</code>, <code>349</code>, <code>406</code> y <code>451</code>.</li>
+              <li>Asocia cada uno a su uso principal (Brompton, BMX estándar, BMX cruiser, infantil) [15][32][33].</li>
+              <li>Marca las incompatibilidades cruzadas entre medidas del mismo nombre en pulgadas.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 3 · Diseño de una bicicleta de viaje (Touring) autosuficiente</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Configurar una bici para expedición de larga distancia con carga.</p>
+            <ol>
+              <li>Selecciona entre llanta 700c (disponibilidad europea) o 26" (559, repuestos en zonas remotas).</li>
+              <li>Especifica neumáticos semilisos de 35–50 mm, frenos de disco y anclajes para portabultos y guardabarros [10].</li>
+              <li>Define desarrollos de marchas muy cortas para superar puertos con equipaje.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 4 · Plan de transición de asfalto a Gravel</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Adaptar la configuración de ruedas y presiones según el porcentaje de pista.</p>
+            <ol>
+              <li>Compara un montaje 700c con cubierta de 40 mm frente a 650B con cubierta de 47–50 mm.</li>
+              <li>Verifica el paso de rueda del cuadro (40 a 53 mm) y los puntos de fijación de bolsas [21][23].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 5 · Matriz de selección de suspensión MTB según ruta local</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Elegir entre rígida (hardtail) y doble suspensión con criterio técnico.</p>
+            <ol>
+              <li>Clasifica tres rutas de tu entorno según desnivel, piedras y saltos.</li>
+              <li>Asigna la categoría adecuada: XC (90–120 mm), Trail (110–140 mm), Enduro (140–180 mm) o DH (180–200+ mm) [17][18].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 6 · Protocolo de ajuste de presión para Fat Bike</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Calibrar la huella del neumático según la blandura del suelo.</p>
+            <ol>
+              <li>Parte de una referencia de 5 a 8 psi en un neumático 100-559 (26 × 4,0") para nieve o arena suelta [19][20].</li>
+              <li>Documenta cómo incrementar gradualmente hacia 15–30 psi cuando el firme se vuelve compacto [19].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 7 · Estudio de movilidad multimodal hogar-oficina</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Evaluar la viabilidad de una bicicleta plegable en transporte público.</p>
+            <ol>
+              <li>Mide las dimensiones máximas permitidas en tu tren o autobús habitual.</li>
+              <li>Compara el volumen plegado de una 16" (349, aprox. 60–80 × 30–40 × 60–70 cm y 9–12 kg) frente a una 20" (406) [30][31].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 8 · Checklist legal de compra de bicicleta eléctrica en España</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Garantizar que una e-bike cumple la normativa EPAC sin requerir matrícula.</p>
+            <ol>
+              <li>Verifica en la ficha técnica: potencia nominal continua $\le 250\text{ W}$ [37].</li>
+              <li>Comprueba corte de asistencia a $25\text{ km/h}$ y ausencia de acelerador independiente del pedaleo [37][41].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 9 · Guía de crecimiento y talla infantil por entrepierna</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Planificar el salto de tallas desde 12" hasta 26" sin comprar tallas sobradas.</p>
+            <ol>
+              <li>Mide la entrepierna y altura del menor (referencia 1,40 m para salto a 26") [35][36].</li>
+              <li>Relaciona cada etapa con su diámetro de rueda (12", 14", 16", 18", 20", 24", 26") [34][36].</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Proyecto 10 · Informe de decisión final aplicando el Método en 5 Pasos</summary>
+          <div class="acc-body">
+            <p><strong>Objetivo:</strong> Redactar tu especificación definitiva de compra.</p>
+            <ol>
+              <li>Documenta tu terreno del 80 %, distancia diaria, carga y espacio de guardado.</li>
+              <li>Define tipo de bici, diámetro BSD, ancho de neumático en mm y talla de cuadro probada.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 6: GLOSARIO -->
+    <section class="tab-panel" data-t="Glosario" id="sec-6">
+      <div class="card">
+        <h2>7. Glosario Técnico del Ciclismo</h2>
+        <p>Definiciones esenciales extraídas del manual de referencia para interpretar fichas técnicas sin ambigüedad.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Término</th>
+                <th>Definición precisa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BSD (Bead Seat Diameter)</strong></td>
+                <td>Diámetro del asiento del talón: medida en mm donde se apoya el neumático en la llanta. Define la compatibilidad real entre cubierta y llanta.</td>
+              </tr>
+              <tr>
+                <td><strong>ETRTO</strong></td>
+                <td>Sistema europeo (European Tyre and Rim Technical Organisation) que expresa ancho del neumático y BSD en mm, por ejemplo <code>25-622</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>700c</strong></td>
+                <td>Nombre antiguo de la rueda con BSD de 622 mm, estándar en carretera, gravel e híbridas.</td>
+              </tr>
+              <tr>
+                <td><strong>650B</strong></td>
+                <td>Rueda con BSD de 584 mm, comercializada como 27,5" en bicicleta de montaña y usada también en gravel.</td>
+              </tr>
+              <tr>
+                <td><strong>Hardtail</strong></td>
+                <td>Bicicleta de montaña (MTB) rígida con suspensión únicamente en la horquilla delantera.</td>
+              </tr>
+              <tr>
+                <td><strong>Recorrido (travel)</strong></td>
+                <td>Distancia en milímetros que puede comprimirse y desplazarse la suspensión delantera o trasera.</td>
+              </tr>
+              <tr>
+                <td><strong>Drop bar</strong></td>
+                <td>Manillar de cabra, curvado hacia abajo, característico de bicicletas de carretera, ciclocross y gravel.</td>
+              </tr>
+              <tr>
+                <td><strong>EPAC / pedelec</strong></td>
+                <td>Ciclo de pedales con asistencia eléctrica auxiliar hasta 25 km/h y potencia continua nominal máxima de 250 W (norma EN 15194).</td>
+              </tr>
+              <tr>
+                <td><strong>Batalla</strong></td>
+                <td>Distancia horizontal entre los ejes de las dos ruedas (determina estabilidad frente a agilidad).</td>
+              </tr>
+              <tr>
+                <td><strong>Tubeless</strong></td>
+                <td>Sistema de neumático sin cámara interior que sella herméticamente contra la llanta mediante líquido sellante.</td>
+              </tr>
+              <tr>
+                <td><strong>UCI</strong></td>
+                <td>Unión Ciclista Internacional, organismo regulador de las competiciones oficiales de ciclismo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 7: 33 PREGUNTAS (Q&A) (Antes que ERRORES) -->
+    <section class="tab-panel" data-t="33 Preguntas (Q&A)" id="sec-7">
+      <div class="card">
+        <h2>8. 33 preguntas y respuestas, de fácil a difícil</h2>
+        <p>Pon a prueba lo aprendido intentando responder mentalmente antes de desplegar cada solución. Por defecto todas las respuestas comienzan plegadas.</p>
+
+        <div class="qa-controls">
+          <button class="btn btn-primary btn-sm" id="btnExpandAllQA">+ Desplegar todas respuestas</button>
+          <button class="btn btn-secondary btn-sm" id="btnCollapseAllQA">- Plegar todas las respuestas</button>
+        </div>
+
+        <!-- NIVEL 1 -->
+        <h3>Nivel 1: básico (preguntas 1 a 11)</h3>
+
+        <details class="accordion qa-item">
+          <summary>1. ¿Por qué existen tantos tipos de bicicleta?</summary>
+          <div class="acc-body">Porque cada uso pide un compromiso distinto entre peso, eficiencia, comodidad, resistencia y capacidad de carga. Una bici que sea ligera y rápida en asfalto no puede ser también cómoda en barro y fuerte para cargar. Los tipos son combinaciones distintas de neumáticos, cuadro, frenos y suspensión [9][10].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>2. ¿Qué significan 26", 27,5", 29" y 700c?</summary>
+          <div class="acc-body">Son nombres antiguos de tamaños de rueda. Reales, en mm de diámetro de llanta, son 559, 584, 622 y 622 respectivamente [4].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>3. ¿Una rueda de 29" es lo mismo que una de 700c?</summary>
+          <div class="acc-body">Sí a nivel de llanta: ambas tienen 622 mm. Lo que cambia es el neumático que se monta y el nombre, que depende del mundo en que se use [4].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>4. ¿Cómo leo un neumático 25-622?</summary>
+          <div class="acc-body">El primer número es el ancho (25 mm) y el segundo el diámetro de la llanta (622 mm). Es el mismo neumático que antiguamente se llamaba 700 × 25c [4][8].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>5. ¿Qué bici es buena para ciudad con asfalto?</summary>
+          <div class="acc-body">Una urbana o una híbrida, según la postura que busques. Si hay que plegarla o subirla al transporte público, una plegable [9].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>6. ¿Qué bici elijo para senderos de montaña?</summary>
+          <div class="acc-body">Una MTB. Si el terreno no es muy técnico, una rígida de XC vale; si hay raíces y piedras, una de trail con doble suspensión [17].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>7. Si quiero una sola bici para asfalto y pistas de tierra, ¿cuál?</summary>
+          <div class="acc-body">Una gravel o una híbrida. La gravel es más rápida y deportiva; la híbrida, más cómoda y erguida [11][12].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>8. ¿Qué ruedas lleva una BMX?</summary>
+          <div class="acc-body">Ruedas de 20" (406 mm) en la clase habitual. También hay cruisers de 22" (451) y más grandes [15][32].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>9. ¿Qué ruedas lleva una Brompton?</summary>
+          <div class="acc-body">16" de 349 mm. No son compatibles con las 16" de 305 que llevan muchas infantiles [32][33].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>10. ¿Qué es legalmente una bici eléctrica?</summary>
+          <div class="acc-body">Una EPAC: motor de 250 W o menos, que solo ayuda si pedaleas y se corta a 25 km/h. En esas condiciones no necesita matrícula ni homologación en España [37][39].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>11. ¿Cómo se elige la talla de una bici infantil?</summary>
+          <div class="acc-body">Por el diámetro de rueda, según estatura y entrepierna; la edad es solo una orientación. Los rangos van de 12" a 26" [35][36].</div>
+        </details>
+
+        <!-- NIVEL 2 -->
+        <h3>Nivel 2: intermedio (preguntas 12 a 22)</h3>
+
+        <details class="accordion qa-item">
+          <summary>12. ¿En qué se diferencian una bici de carretera y una gravel?</summary>
+          <div class="acc-body">La de carretera usa neumáticos de unos 25–32 mm, geometría tensa y poco espacio libre. La gravel admite neumáticos de 40 mm o más, tiene geometría más estable (batalla más larga, pedalier más bajo), frenos de disco y anclajes para equipaje [4][21][23][25].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>13. ¿Y entre gravel y ciclocross?</summary>
+          <div class="acc-body">El ciclocross se hace para competir: máximo de 33 mm de neumático en carreras UCI, geometría más ágil y relaciones de marchas más cerradas. La gravel ofrece más espacio de neumático, geometría estable, marchas más amplias y anclajes para viajar [21][22][24][26].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>14. ¿En qué se parecen una híbrida, una MTB y una de carretera?</summary>
+          <div class="acc-body">La híbrida toma las ruedas de carretera (700c), el manillar plano de montaña y una postura erguida. Es la más cómoda de las tres para uso diario, pero menos eficiente que la de carretera y menos capaz que la MTB [12][13].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>15. ¿Qué diferencia hay entre una MTB rígida (hardtail) y una de doble suspensión?</summary>
+          <div class="acc-body">La rígida solo tiene suspensión delantera: es más ligera, más eficiente y barata. La de doble suspensión añade suspensión trasera: mejora tracción y control en terreno roto, pero pesa más y pedalea menos eficazmente [17].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>16. ¿Qué ventajas tiene una rueda de 29" frente a una de 27,5"?</summary>
+          <div class="acc-body">La 29" rueda más rápido y salva mejor obstáculos; la 27,5" es más ágil y manejable, sobre todo en riders bajos o en trazados muy cerrados [17][18].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>17. ¿Qué diferencia hay entre XC, trail, enduro y descenso?</summary>
+          <div class="acc-body">Se distinguen sobre todo por el recorrido de la suspensión y por la geometría. XC tiene poco recorrido y prioriza subir; trail es el punto medio; enduro tiene más recorrido y baja mejor; descenso es para bajar con gravedad y se sube en remonte [17][18]. Los límites son difusos y cambian por marca y región.</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>18. ¿Por qué una fat bike usa neumáticos tan anchos y con tan poca presión?</summary>
+          <div class="acc-body">Para repartir el peso sobre una superficie grande y no hundirse en nieve, arena o barro. Por eso se usan llantas anchas, presiones de unos 5–8 psi como punto de partida y neumáticos de 3,8" o más. El precio es el peso y una mayor resistencia al rodar en asfalto [17][19][20].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>19. ¿Cuándo conviene una plegable de 16" y cuándo una de 20"?</summary>
+          <div class="acc-body">La de 16" (349) se pliega más pequeña y se lleva mejor al transporte público. La de 20" (406) es más estable, tiene más opciones de neumáticos y marchas y es mejor para trayectos más largos [30][32].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>20. ¿Qué diferencia una bici de viaje de una gravel?</summary>
+          <div class="acc-body">La de viaje está construida para cargar peso durante días: cuadro más robusto, marchas más cortas y anclajes de equipaje. La gravel es más ligera y deportiva y admite equipaje, pero con menos reserva de marchas [10][11].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>21. ¿Qué tipos de bici de carga hay y dónde se usan?</summary>
+          <div class="acc-body">Longtail (carga larga detrás), caja delantera y triciclos. Se usan en ciudad y no para ocio ni terreno irregular [10].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>22. ¿Qué es una MTB «mullet» o «MX»?</summary>
+          <div class="acc-body">Una con 29" delante y 27,5" detrás. Mezcla el rodar de la grande con la agilidad de la pequeña [17].</div>
+        </details>
+
+        <!-- NIVEL 3 -->
+        <h3>Nivel 3: avanzado (preguntas 23 a 33)</h3>
+
+        <details class="accordion qa-item">
+          <summary>23. Calcula el diámetro exterior aproximado de un 700 × 28c y de un 29 × 2,3.</summary>
+          <div class="acc-body">En el primero, $622 + 28 + 28 = 678\text{ mm}$ [5]. En el segundo, 2,3" son unos 58 mm, así que $622 + 58 + 58 = \text{unos } 738\text{ mm}$. Son cálculos aproximados: la altura real del neumático depende de la llanta y de la presión.</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>24. ¿Puedo montar 650B en un cuadro hecho para 700c?</summary>
+          <div class="acc-body">A veces. Un 584 con neumático de unos 47 mm queda con casi el mismo diámetro exterior que un 622 con uno de 28 mm [6]. Pero hay que comprobar holgura en horquilla y cuadro, geometría del pedalier y, sobre todo, los frenos: si son de llanta, la llanta queda 19 mm más cerca del centro y las pinzas pueden no llegar. Con frenos de disco el alcance no es problema.</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>25. ¿Por qué no son intercambiables dos ruedas llamadas «20 pulgadas»?</summary>
+          <div class="acc-body">Porque una usa 406 mm y la otra 451 mm de BSD. El nombre en pulgadas viene del diámetro exterior del neumático antiguo, no de la llanta, y un neumático ancho en 406 mide casi lo mismo por fuera que uno estrecho en 451 [30][32].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>26. ¿Por qué una «16 pulgadas» puede ser 305 o 349?</summary>
+          <div class="acc-body">Por la misma razón: el nombre es una convención histórica. La 349 es la de Brompton y suele ser de alta presión y neumático estrecho; la 305 es más común en infantiles y plegables baratos, con neumático más ancho y de menor presión [32].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>27. ¿Cómo condicionan las normas de la UCI el diseño de bicis de carretera y ciclocross?</summary>
+          <div class="acc-body">Fijan, entre otras cosas, un peso mínimo de 6,8 kg [27], un diámetro de rueda con neumático entre 550 y 700 mm, una altura máxima de llanta de 65 mm [29] y 33 mm de ancho máximo de neumático en ciclocross [26]. Estos topes empujan a los fabricantes a diseñar las bicis de competición dentro de ese marco, y por eso las gravel, que no tienen esas limitaciones, ofrecen más holgura. La regla de los 6,8 kg está en revisión [28].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>28. ¿Por qué hay gravel con ruedas 650B?</summary>
+          <div class="acc-body">Porque con 584 mm se puede montar un neumático muy ancho (de unos 47 mm o más) sin que la rueda crezca demasiado y sin chocar con el cuadro. Se gana volumen de aire y comodidad en pista, y el diámetro exterior queda cerca del 700c con neumático estrecho [6][23].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>29. ¿Cómo se relacionan ancho de neumático, presión y terreno?</summary>
+          <div class="acc-body">Terreno blando o roto pide más ancho y menos presión, para agarrar y absorber; asfalto liso permite menos ancho y más presión, para rodar mejor. Una fat bike (4" a 5–8 psi) está en un extremo; una de carretera (25–32 mm a presión alta) en el otro [4][19][20].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>30. Un motor de 350 W que corta a 25 km/h, ¿es una bici?</summary>
+          <div class="acc-body">No según el criterio estándar de EPAC: pasa del límite de 250 W de potencia nominal continua. Pasaría a una categoría de vehículo de motor, con obligaciones de seguro y permiso según el caso. Lo mismo ocurre con un motor de 250 W que asista por encima de 25 km/h, o que tenga acelerador [37][39][41].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>31. Vas a trabajar 15 km al día, 60 % asfalto y 40 % camino de tierra, con portátil. ¿Qué eliges y por qué?</summary>
+          <div class="acc-body">Una híbrida o una gravel con neumáticos de unos 38–45 mm, frenos de disco, guardabarros y portaequipajes. El neumático ancho aguanta la tierra, los anclajes permiten llevar carga y el manillar elegido (plano o de cabra) depende de tu postura preferida [11][12][21].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>32. ¿Por qué no existe «la mejor bici»?</summary>
+          <div class="acc-body">Porque cada ventaja se paga con otra cosa. Menos peso suele significar menos robustez; más neumático da comodidad pero resta eficacia en asfalto; más suspensión mejora el control y añade peso y mantenimiento. La mejor es la que encaja con tu terreno principal [17][19].</div>
+        </details>
+
+        <details class="accordion qa-item">
+          <summary>33. Describe un método para elegir tipo, rueda y neumático de una bici desde cero.</summary>
+          <div class="acc-body">Primero, define terreno principal, distancia y carga. Segundo, elige el tipo que encaje: carretera, gravel, híbrida, urbana, MTB, fat, plegable, cargo, o su versión eléctrica. Tercero, con el tipo salen las ruedas habituales (700c, 650B, 26", 20", etc.). Cuarto, escoge el ancho de neumático según la superficie y la comodidad que busques. Quinto, comprueba la talla, la holgura del cuadro y el código ETRTO antes de comprar nada [4][9][17].</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 8: ERRORES -->
+    <section class="tab-panel" data-t="Errores" id="sec-8">
+      <div class="card">
+        <h2>Errores Frecuentes al Elegir Ruedas y Bicicletas</h2>
+        <p>Evita estos fallos habituales documentados en la guía técnica:</p>
+
+        <div class="bike-grid">
+          <article class="bike-card">
+            <h3>Error 1 · Comprar neumáticos solo por «pulgadas»</h3>
+            <p><strong>Fallo:</strong> Pedir una cubierta «de 20 pulgadas» o «de 16 pulgadas» sin comprobar el BSD.</p>
+            <p><strong>Solución:</strong> Verificar siempre el código ETRTO impreso en el lateral (406 vs 451 en 20"; 305 vs 349 en 16") [4][30][32].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Error 2 · Confundir 27" antigua (630) con 700c (622)</h3>
+            <p><strong>Fallo:</strong> Intentar montar cubiertas modernas de 700c (622 mm) en llantas antiguas de 27" (630 mm).</p>
+            <p><strong>Solución:</strong> Respetar la diferencia de 8 mm en BSD; no encajan entre sí [6].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Error 3 · Elegir la bici para el terreno del «algún día»</h3>
+            <p><strong>Fallo:</strong> Comprar una MTB de doble suspensión para rodar casi siempre por carril bici urbano.</p>
+            <p><strong>Solución:</strong> Basar la compra en el terreno que pisarás el 80 % del tiempo (Paso 1).</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Error 4 · Elegir bici infantil por edad en lugar de medida</h3>
+            <p><strong>Fallo:</strong> Comprar una rueda de 24" o 26" demasiado grande «para que le dure más años».</p>
+            <p><strong>Solución:</strong> Medir entrepierna y estatura para garantizar control y seguridad [35][36].</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Error 5 · Ignorar los frenos al pasar de 700c a 650B</h3>
+            <p><strong>Fallo:</strong> Montar ruedas 650B (584) en cuadros antiguos con frenos de llanta diseñados para 700c (622).</p>
+            <p><strong>Solución:</strong> Recordar que la llanta queda 19 mm más cerca del eje y las zapatas no alcanzan; solo viable con frenos de disco o pinzas de alcance largo.</p>
+          </article>
+
+          <article class="bike-card">
+            <h3>Error 6 · Confundir un ciclomotor eléctrico con una EPAC</h3>
+            <p><strong>Fallo:</strong> Circular sin seguro ni matrícula con motores de más de 250 W, corte superior a 25 km/h o acelerador autónomo.</p>
+            <p><strong>Solución:</strong> Verificar el cumplimiento estricto de la norma EN 15194 antes de comprar [37][39][41].</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 9: FUENTES -->
+    <section class="tab-panel" data-t="Fuentes" id="sec-9">
+      <div class="card">
+        <h2>9. Fuentes Documentales Verificadas (1 a 41)</h2>
+        <p>Todas las referencias originales del tutorial, organizadas por bloque temático con botón para abrir cada enlace en una ventana nueva y botón para copiar la URL.</p>
+        <div id="sourcesContainer"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 10: CRÉDITOS -->
+    <section class="tab-panel" data-t="Créditos" id="sec-10">
+      <div class="card" style="text-align:center;">
+        <h2>Créditos del Tutorial</h2>
+
+        <!-- SVG Animado Compartido con INICIO -->
+        <div class="svg-stage" id="creditsSvgContainer"></div>
+
+        <p style="max-width:600px;margin:10px auto 18px;font-size:0.92rem;">
+          <em>Representación vectorial animada de los estándares ISO 5775 / ETRTO (622 mm y 584 mm), perfil topográfico multicapa y geometría de bicicleta.</em>
+        </p>
+
+        <div style="padding:20px 14px;background:linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);border-radius:16px;border:1px solid #F99490;margin:14px 0;">
+          <div style="font-size:clamp(1.7rem, 6vw, 2.5rem);font-weight:900;color:#FFFFFF;letter-spacing:0.03em;line-height:1.2;">
+            Rubén Sbarsky
+          </div>
+          <div style="font-size:1.05rem;font-weight:700;color:#FFD7D9;margin-top:6px;">
+            Autor del tutorial
+          </div>
+        </div>
+
+        <div style="text-align:left;max-width:640px;margin:16px auto 0;background:var(--bg-subtle);padding:16px;border-radius:12px;border:1px solid var(--border-default);">
+          <p><strong>Título de la obra:</strong> Tipos de bicicletas: ruedas, características, usos y terrenos</p>
+          <p><strong>Metodología de desarrollo:</strong> Tutorial HTML interactivo autónomo con verificación documental estricta sobre las 41 fuentes técnicas y normativas del documento base.</p>
+          <p><strong>Fecha y hora de generación:</strong> 15/12/2026 — 04:28:15</p>
+          <p style="margin-bottom:0;"><strong>Versión del producto:</strong> <code>tutorial_tipos_de_bicicletas_V001.html</code> (V001)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegación Fija Inferior entre Pestañas -->
+    <div class="tab-footer-nav" id="tabFooterNav">
+      <button class="btn btn-secondary" id="btnPrevTab">← Anterior</button>
+      <span id="tabIndicator" style="font-size:0.84rem;font-weight:700;color:var(--text-accent);">1 / 11</span>
+      <button class="btn btn-primary" id="btnNextTab">Siguiente →</button>
+    </div>
+
+    <!-- Firma obligatoria al final de todas las pestañas -->
+    <footer class="author-signature">
+      RUBÉN SBARSKY<br />
+      VENI, VIDI, COGITAVI.
+    </footer>
+  </main>
+
+  <!-- Botones Flotantes Arrastrables -->
+  <button class="fab-draggable" id="fabHome" aria-label="Ir a la pestaña Inicio" title="Arrastra o pulsa para ir a Inicio">🏠 INICIO</button>
+  <button class="fab-draggable" id="fabTop" aria-label="Subir al comienzo de la pestaña actual" title="Arrastra o pulsa para subir arriba">⬆️ ARRIBA</button>
+
+  <!-- Toast de confirmación -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. DATOS DE FUENTES (41 referencias íntegras)
+         ========================================================================= */
+      const SOURCES_DATA = [
+        { cat: "Ruedas y neumáticos", items: [
+          { n: 1, title: "ISO 5775-1:2023, Bicycle tyres and rims, Part 1: Tyre designations and dimensions.", url: "https://www.iso.org/standard/80740.html" },
+          { n: 2, title: "Wikipedia, ISO 5775.", url: "https://en.wikipedia.org/wiki/ISO_5775" },
+          { n: 3, title: "Markus Kuhn, Metric bicycle tire and rim designations (tablas ISO 5775).", url: "https://www.cl.cam.ac.uk/~mgk25/iso-5775.html" },
+          { n: 4, title: "BikeRadar, Bike tyre sizes explained.", url: "https://www.bikeradar.com/advice/buyers-guides/bike-tyre-sizes" },
+          { n: 5, title: "Cycling UK, A guide to cycle tyre sizes.", url: "https://www.cyclinguk.org/cyclists-library/components/wheels-tyres/tyre-sizes" },
+          { n: 6, title: "Sheldon Brown, 650B.", url: "https://www.sheldonbrown.com/650b.html" },
+          { n: 7, title: "Michelin, Bike tyre sizes.", url: "https://www.michelin.co.uk/bicycle/advice-bicycle/bike-tyre-basics/bike-tyre-sizes" },
+          { n: 8, title: "Halfords, guía de tallas de neumáticos (ETRTO).", url: "https://blog.halfords.com/?p=41026" }
+        ]},
+        { cat: "Tipos de bicicleta", items: [
+          { n: 9, title: "REI, How to Choose a Bike.", url: "https://www.rei.com/learn/expert-advice/bicycle/" },
+          { n: 10, title: "Cyclingnews, Types of bike.", url: "https://www.cyclingnews.com/features/types-of-bike-everything-you-need-to-know-and-how-to-pick-the-right-bike-for-you" },
+          { n: 11, title: "road.cc, A beginner's guide to bike types.", url: "https://road.cc/content/buyers-guide/beginners-guide-bike-types-170749" },
+          { n: 12, title: "BikeRadar, Best bike buyer's guide.", url: "https://www.bikeradar.com/beginners/gear/article/best-bike-buyers-guide-39627/" },
+          { n: 13, title: "GCN, Every type of bicycle explained.", url: "https://globalcyclingnetwork.com/how-to/buying-advice/every-type-of-bicycle-explained" },
+          { n: 14, title: "Academy Sports, Types of bikes.", url: "https://academy.com/expert-advice/types-of-bikes" },
+          { n: 15, title: "Wikipedia, List of bicycle types.", url: "https://en.wikipedia.org/wiki/List_of_bicycle_types" },
+          { n: 16, title: "Bike MN, Six types of bikes.", url: "https://www.bikemn.org/ride-minnesota/six-types-of-bikes/" }
+        ]},
+        { cat: "Montaña y fat bike", items: [
+          { n: 17, title: "Trek, Mountain bike buyer's guide.", url: "https://www.trekbikes.com/mountain_buyers_guide/" },
+          { n: 18, title: "Red Bull, How to choose a mountain bike.", url: "https://www.redbull.com/ie-en/how-to-choose-a-mtb" },
+          { n: 19, title: "Competitive Cyclist, Fat bike tires.", url: "https://www.competitivecyclist.com/cat/fat-bike-tires" },
+          { n: 20, title: "Schwalbe, Jumbo Jim (ETRTO 100-559, 26 × 4,00).", url: "https://www.schwalbetires.com/Jumbo-Jim-11601021" }
+        ]},
+        { cat: "Gravel, ciclocross y normas de competición", items: [
+          { n: 21, title: "BikeRadar, Gravel bike vs cyclocross bike.", url: "https://www.bikeradar.com/advice/buyers-guides/gravel-bike-vs-cyclocross-bike" },
+          { n: 22, title: "Cycling Weekly, Gravel vs cyclocross bike.", url: "https://cyclingweekly.com/news/gravel-vs-cyclocross-bike-what-is-the-difference-463580" },
+          { n: 23, title: "BikeRadar, Gravel bike geometry and sizing.", url: "https://www.bikeradar.com/advice/buyers-guides/gravel-bike-geometry-sizing/" },
+          { n: 24, title: "The Pro's Closet, Gravel vs cyclocross.", url: "https://theproscloset.com/blogs/news/gravel-bikes-vs-cyclocross-bikes-5-key-differences" },
+          { n: 25, title: "Ribble Cycles, Cyclocross vs gravel.", url: "https://www.ribblecycles.co.uk/blog/cyclocross-bikes-vs-gravel-bikes" },
+          { n: 26, title: "Cycling Weekly, regla de 33 mm del ciclocross.", url: "https://www.cyclingweekly.com/news/were-not-racing-gravel-or-mountain-bike-the-traditional-cyclo-cross-set-up-is-there-for-a-reason-says-british-cx-star" },
+          { n: 27, title: "road.cc, El límite UCI de 6,8 kg.", url: "https://road.cc/?p=11397" },
+          { n: 28, title: "BikeRadar, UCI to rewrite the Lugano Charter.", url: "https://www.bikeradar.com/news/uci-to-rewrite-the-lugano-charter" },
+          { n: 29, title: "Cyclingnews, regla de 65 mm de llanta y diámetro de rueda UCI.", url: "https://www.cyclingnews.com/cycling-tech-components/wheels-tyres/this-65mm-rule-is-totally-stupid-newmens-66mm-deep-rims-are-uci-compliant-and-can-still-be-used-in-races/" }
+        ]},
+        { cat: "Plegables", items: [
+          { n: 30, title: "Dahon, 16, 20 or 24 inch folding bike.", url: "https://de.dahon.com/blogs/news/16-20-24-inch-folding-bike" },
+          { n: 31, title: "Dahon, Folded size by model.", url: "https://de.dahon.com/blogs/news/folding-bike-folded-size-by-model" },
+          { n: 32, title: "Where the Road Forks, 16 vs 20 inch.", url: "https://wheretheroadforks.com/16-vs-20-inch-the-best-folding-bike-wheel-size/" },
+          { n: 33, title: "Brompton, Folding bike buyer's guide.", url: "https://us.brompton.com/stories/guides/folding-bike-buyers-guide" }
+        ]},
+        { cat: "Bicicletas infantiles", items: [
+          { n: 34, title: "REI, Kids' bikes: how to choose.", url: "https://www.rei.com/learn/expert-advice/kids-bikes-how-to-choose.html" },
+          { n: 35, title: "BikeRadar, Bike sizes for kids.", url: "https://www.bikeradar.com/advice/sizing-and-fit/bike-sizes-for-kids" },
+          { n: 36, title: "Trek, Kids' bike buyer's guide.", url: "https://trekbikes.com/kids_buyers_guide" }
+        ]},
+        { cat: "Bicicletas eléctricas y normativa", items: [
+          { n: 37, title: "BSI, BS EN 15194, Electrically power assisted cycles (EPAC).", url: "https://knowledge.bsigroup.com/products/cycles-electrically-power-assisted-cycles-epac-bicycles-1" },
+          { n: 38, title: "Wikipedia, Pedelec.", url: "https://en.wikipedia.org/wiki/Pedelec" },
+          { n: 39, title: "Ministerio del Interior / DGT, Las bicicletas eléctricas con pedaleo asistido no requieren homologación ni matriculación.", url: "https://www.interior.gob.es/opencms/es/detalle/articulo/Las-bicicletas-electricas-con-pedaleo-asistido-no-requieren-ni-homologacion-ni-matriculacion-para-su-circulacion/" },
+          { n: 40, title: "BOE-A-2025-15231, modificación del Reglamento General de Vehículos.", url: "https://www.boe.es/boe/dias/2025/07/23/pdfs/BOE-A-2025-15231.pdf" },
+          { n: 41, title: "Motor.es, Normativa de bicicletas eléctricas en España (2026).", url: "https://www.motor.es/movilidad/normativa-bicicletas-electricas-espana-casco-seguro-multas-2026114924.html" }
+        ]}
+      ];
+
+      /* =========================================================================
+         2. UTILIDADES DE ALMACENAMIENTO Y NOTIFICACIONES
+         ========================================================================= */
+      const storage = {
+        get(key, fallback) {
+          try {
+            const val = localStorage.getItem(key);
+            return val !== null ? JSON.parse(val) : fallback;
+          } catch (_) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (_) { /* Ignorar bloqueo de almacenamiento */ }
+        }
+      };
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      /* =========================================================================
+         3. GESTIÓN DE SVG ÚNICO COMPARTIDO (INICIO Y CRÉDITOS)
+         ========================================================================= */
+      const tpl = document.getElementById("heroSvgTemplate");
+      const rawSvgMarkup = tpl ? tpl.innerHTML.trim() : "";
+      if (tpl) tpl.remove();
+
+      function buildUniqueSvg(prefix) {
+        return rawSvgMarkup
+          .replace(/__GRAD_SKY__/g, prefix + "_sky")
+          .replace(/__GRAD_TERRAIN__/g, prefix + "_terrain")
+          .replace(/__GRAD_GLOW__/g, prefix + "_glow")
+          .replace(/__GLOW_FILTER__/g, prefix + "_filter");
+      }
+
+      function mountSvgInstances() {
+        const heroBox = document.getElementById("heroSvgContainer");
+        const credBox = document.getElementById("creditsSvgContainer");
+
+        if (heroBox && !heroBox.querySelector("svg")) {
+          heroBox.innerHTML = buildUniqueSvg("hero_inst");
+        }
+        if (credBox && !credBox.querySelector("svg")) {
+          credBox.innerHTML = buildUniqueSvg("cred_inst");
+        }
+      }
+
+      mountSvgInstances();
+      setInterval(mountSvgInstances, 3000);
+
+      const btnToggleAnim = document.getElementById("btnToggleAnim");
+      let animPaused = false;
+      if (btnToggleAnim) {
+        btnToggleAnim.addEventListener("click", () => {
+          animPaused = !animPaused;
+          document.body.classList.toggle("paused-anim", animPaused);
+          btnToggleAnim.textContent = animPaused ? "▶ Reanudar animación" : "⏸ Pausar animación";
+        });
+      }
+
+      /* =========================================================================
+         4. NAVEGACIÓN SPA, PESTAÑAS E ÍNDICE DRAWER
+         ========================================================================= */
+      const sections = Array.from(document.querySelectorAll("section.tab-panel"));
+      const tabChips = Array.from(document.querySelectorAll("#tabsNav .chip[data-tab]"));
+      const dr = document.getElementById("dr");
+      const drList = document.getElementById("dr-list");
+      const mb = document.getElementById("mb");
+      const btnPrevTab = document.getElementById("btnPrevTab");
+      const btnNextTab = document.getElementById("btnNextTab");
+      const tabIndicator = document.getElementById("tabIndicator");
+
+      let currentTabIndex = 0;
+
+      function toggleDrawer(forceState) {
+        const isOpen = typeof forceState === "boolean" ? forceState : !dr.classList.contains("o");
+        dr.classList.toggle("o", isOpen);
+        mb.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      // Generación dinámica de entradas del Índice desde sections reales
+      sections.forEach((sec, idx) => {
+        const link = document.createElement("a");
+        link.href = "#sec-" + idx;
+        const label = sec.dataset.t || (sec.querySelector("h2") ? sec.querySelector("h2").textContent : "Sección " + idx);
+        link.textContent = (idx ? idx + ". " : "") + label;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          goTab(idx);
+          toggleDrawer(false);
+        });
+        drList.appendChild(link);
+      });
+
+      function goTab(idx) {
+        if (idx < 0 || idx >= sections.length) return;
+        currentTabIndex = idx;
+
+        sections.forEach((sec, i) => sec.classList.toggle("active", i === idx));
+        tabChips.forEach((chip, i) => {
+          const active = i === idx;
+          chip.classList.toggle("active", active);
+          if (active) {
+            chip.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        });
+
+        Array.from(drList.children).forEach((a, j) => a.classList.toggle("on", j === idx));
+
+        btnPrevTab.style.visibility = idx > 0 ? "visible" : "hidden";
+        btnNextTab.style.visibility = idx < sections.length - 1 ? "visible" : "hidden";
+        tabIndicator.textContent = (idx + 1) + " / " + sections.length;
+
+        mountSvgInstances();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        storage.set("bici_last_tab", idx);
+      }
+
+      window.goTab = goTab;
+
+      tabChips.forEach((chip) => {
+        chip.addEventListener("click", () => goTab(Number(chip.dataset.tab)));
+      });
+
+      mb.addEventListener("click", () => toggleDrawer());
+      document.getElementById("btnCloseDrawer").addEventListener("click", () => toggleDrawer(false));
+      const ixBtn = document.getElementById("ix");
+      if (ixBtn) ixBtn.addEventListener("click", () => toggleDrawer(true));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleDrawer(false);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#dr, #mb, #ix")) toggleDrawer(false);
+      });
+
+      btnPrevTab.addEventListener("click", () => goTab(currentTabIndex - 1));
+      btnNextTab.addEventListener("click", () => goTab(currentTabIndex + 1));
+
+      /* =========================================================================
+         5. RENDERIZADO DE FUENTES CON BOTÓN ABRIR EN NUEVA VENTANA Y COPIAR
+         ========================================================================= */
+      function renderSources() {
+        const container = document.getElementById("sourcesContainer");
+        if (!container) return;
+
+        SOURCES_DATA.forEach((group) => {
+          const h3 = document.createElement("h3");
+          h3.textContent = group.cat;
+          container.appendChild(h3);
+
+          group.items.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "source-item";
+
+            const titleDiv = document.createElement("div");
+            titleDiv.innerHTML = "<strong>[" + item.n + "]</strong> " + item.title + "<br><span style='font-size:0.8rem;word-break:break-all;color:var(--text-accent);'>" + item.url + "</span>";
+
+            const actions = document.createElement("div");
+            actions.className = "source-actions";
+
+            const openBtn = document.createElement("a");
+            openBtn.href = item.url;
+            openBtn.target = "_blank";
+            openBtn.rel = "noopener noreferrer";
+            openBtn.className = "btn btn-primary btn-sm";
+            openBtn.textContent = "Abrir enlace en nueva ventana ↗";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "btn btn-secondary btn-sm";
+            copyBtn.textContent = "Copiar URL";
+            copyBtn.addEventListener("click", () => copyText(item.url));
+
+            actions.appendChild(openBtn);
+            actions.appendChild(copyBtn);
+            card.appendChild(titleDiv);
+            card.appendChild(actions);
+            container.appendChild(card);
+          });
+        });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("Enlace copiado al portapapeles"))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Enlace copiado al portapapeles");
+        } catch (_) {
+          showToast("No se pudo copiar automáticamente: " + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      renderSources();
+
+      /* =========================================================================
+         6. CONTROLES Q&A (33 PREGUNTAS)
+         ========================================================================= */
+      const qaItems = Array.from(document.querySelectorAll("details.qa-item"));
+      document.getElementById("btnExpandAllQA").addEventListener("click", () => {
+        qaItems.forEach((d) => { d.open = true; });
+      });
+      document.getElementById("btnCollapseAllQA").addEventListener("click", () => {
+        qaItems.forEach((d) => { d.open = false; });
+      });
+
+      /* =========================================================================
+         7. CALCULADORA INTERACTIVA ETRTO Y ASISTENTE DE ELECCIÓN
+         ========================================================================= */
+      const calcWidth = document.getElementById("calcWidth");
+      const calcBsd = document.getElementById("calcBsd");
+      const calcOutput = document.getElementById("calcOutput");
+
+      function updateEtrtoCalc() {
+        const w = Math.max(15, Math.min(140, Number(calcWidth.value) || 28));
+        const bsd = Number(calcBsd.value) || 622;
+        const ext = bsd + (2 * w);
+        calcOutput.innerHTML =
+          "Código ETRTO: <span style='color:var(--text-accent);'>" + w + "-" + bsd + "</span> · " +
+          "Diámetro exterior aproximado: <span style='color:var(--text-accent);'>" + ext + " mm</span> (" + bsd + " + " + w + " + " + w + ")";
+      }
+
+      calcWidth.addEventListener("input", updateEtrtoCalc);
+      calcBsd.addEventListener("change", updateEtrtoCalc);
+      updateEtrtoCalc();
+
+      document.getElementById("btnRecommend").addEventListener("click", () => {
+        const t = document.getElementById("selTerrain").value;
+        const c = document.getElementById("selConstraint").value;
+        let rec = "";
+
+        if (c === "tren") {
+          rec = "<strong>Bicicleta Plegable:</strong> Elige 16\" (349 mm, tipo Brompton) si priorizas compacidad máxima en tren/bus, o 20\" (406 mm) para mayor estabilidad en trayectos más largos [30][32].";
+        } else if (c === "carga") {
+          rec = "<strong>Bicicleta de Carga (Cargo) o Viaje:</strong> Para ciudad con niños o compra, usa una Cargo (longtail o caja delantera) [10]. Para rutas de varios días con alforjas, una bici de Viaje (700c o 26\") [10].";
+        } else if (t === "asfalto") {
+          rec = "<strong>Bicicleta de Carretera (700c / 622):</strong> Neumáticos de 25–32 mm para rodar rápido y con mínimo esfuerzo sobre asfalto [4][9].";
+        } else if (t === "mixto") {
+          rec = "<strong>Gravel o Híbrida (700c o 650B):</strong> Gravel con manillar de cabra y neumáticos de 40–45 mm si buscas velocidad deportiva; Híbrida con manillar plano (32–47 mm) para postura más erguida [11][12][23].";
+        } else if (t === "ciudad") {
+          rec = "<strong>Urbana / Holandesa (28\" = 622) o Híbrida:</strong> Neumáticos de 37–47 mm, guardabarros y postura cómoda para asfalto y carril bici [3][9].";
+        } else if (t === "montana") {
+          rec = "<strong>Bicicleta de Montaña (MTB 29\" o 27,5\"):</strong> Rígida XC (90–120 mm) para senderos rápidos, o doble suspensión Trail (110–140 mm) si hay raíces y piedras [17][18].";
+        } else if (t === "blando") {
+          rec = "<strong>Fat Bike (26\" BSD 559):</strong> Neumáticos de 4,0\" (100-559) o más con presión inicial de 5–8 psi para flotar en nieve, arena o barro [19][20].";
+        }
+
+        if (c === "cuestas") {
+          rec += "<br><br><em>Extra por cuestas:</em> Considera su versión eléctrica <strong>EPAC</strong> (hasta 250 W y asistencia hasta 25 km/h según norma EN 15194) [37].";
+        }
+
+        document.getElementById("recOutput").innerHTML = rec;
+      });
+
+      /* =========================================================================
+         8. PERSISTENCIA DE CHECKLIST, TEMA OSCURO (DEFAULT) Y TAMAÑO DE FUENTE
+         ========================================================================= */
+      const stepChecks = Array.from(document.querySelectorAll(".step-check"));
+      const savedSteps = storage.get("bici_steps", {});
+      stepChecks.forEach((cb) => {
+        const id = cb.dataset.step;
+        if (savedSteps[id]) cb.checked = true;
+        cb.addEventListener("change", () => {
+          savedSteps[id] = cb.checked;
+          storage.set("bici_steps", savedSteps);
+        });
+      });
+
+      // Tema oscuro por defecto
+      const btnThemeToggle = document.getElementById("btnThemeToggle");
+      let isDark = storage.get("bici_dark", true);
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark", isDark);
+        btnThemeToggle.textContent = isDark ? "☀️" : "🌙";
+      }
+      applyTheme();
+      btnThemeToggle.addEventListener("click", () => {
+        isDark = !isDark;
+        storage.set("bici_dark", isDark);
+        applyTheme();
+      });
+
+      // Tamaño de letra
+      let fontSize = storage.get("bici_font", 16);
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--base-font-size", fontSize + "px");
+      }
+      applyFontSize();
+      document.getElementById("btnFontInc").addEventListener("click", () => {
+        fontSize = Math.min(21, fontSize + 1);
+        storage.set("bici_font", fontSize);
+        applyFontSize();
+      });
+      document.getElementById("btnFontDec").addEventListener("click", () => {
+        fontSize = Math.max(13, fontSize - 1);
+        storage.set("bici_font", fontSize);
+        applyFontSize();
+      });
+
+      /* =========================================================================
+         9. BUSCADOR INTERNO
+         ========================================================================= */
+      const searchDrawer = document.getElementById("searchDrawer");
+      const searchInput = document.getElementById("searchInput");
+      const searchResults = document.getElementById("searchResults");
+
+      document.getElementById("btnSearchToggle").addEventListener("click", () => {
+        searchDrawer.classList.toggle("open");
+        if (searchDrawer.classList.contains("open")) searchInput.focus();
+      });
+      document.getElementById("btnCloseSearch").addEventListener("click", () => {
+        searchDrawer.classList.remove("open");
+      });
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        searchResults.innerHTML = "";
+        if (q.length < 2) return;
+
+        sections.forEach((sec, idx) => {
+          const text = sec.textContent;
+          const pos = text.toLowerCase().indexOf(q);
+          if (pos !== -1) {
+            const snippet = text.substring(Math.max(0, pos - 40), Math.min(text.length, pos + 90)).replace(/\s+/g, " ");
+            const hit = document.createElement("div");
+            hit.className = "search-hit";
+            hit.innerHTML = "<strong>" + (sec.dataset.t || "Sección") + ":</strong> …" + snippet + "…";
+            hit.addEventListener("click", () => {
+              goTab(idx);
+              searchDrawer.classList.remove("open");
+            });
+            searchResults.appendChild(hit);
+          }
+        });
+
+        if (!searchResults.children.length) {
+          searchResults.innerHTML = "<div style='padding:8px;color:var(--text-secondary);'>Sin coincidencias para «" + q + "».</div>";
+        }
+      });
+
+      /* =========================================================================
+         10. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ========================================================================= */
+      function makeDraggableFab(el, onClickAction) {
+        let dragging = false;
+        let moved = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        el.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const rect = el.getBoundingClientRect();
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          if (!moved) return;
+
+          const maxX = window.innerWidth - el.offsetWidth - 6;
+          const maxY = window.innerHeight - el.offsetHeight - 6;
+          const nextLeft = Math.max(6, Math.min(maxX, origLeft + dx));
+          const nextTop = Math.max(6, Math.min(maxY, origTop + dy));
+
+          el.style.left = nextLeft + "px";
+          el.style.top = nextTop + "px";
+          el.style.right = "auto";
+          el.style.bottom = "auto";
+        });
+
+        el.addEventListener("pointerup", (e) => {
+          dragging = false;
+          el.releasePointerCapture(e.pointerId);
+          if (!moved) onClickAction();
+        });
+      }
+
+      makeDraggableFab(document.getElementById("fabHome"), () => goTab(0));
+      makeDraggableFab(document.getElementById("fabTop"), () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* =========================================================================
+         11. BARRA DE PROGRESO DE LECTURA E IMPRESIÓN SEGURA
+         ========================================================================= */
+      const progressBar = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+      }, { passive: true });
+
+      document.getElementById("btnPrint").addEventListener("click", () => {
+        mountSvgInstances();
+        const allDetails = Array.from(document.querySelectorAll("details"));
+        const closedBefore = allDetails.filter((d) => !d.open);
+        allDetails.forEach((d) => { d.open = true; });
+        document.body.classList.add("paused-anim");
+
+        try {
+          window.print();
+        } catch (_) {
+          showToast("Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P");
+        }
+
+        setTimeout(() => {
+          closedBefore.forEach((d) => { d.open = false; });
+          if (!animPaused) document.body.classList.remove("paused-anim");
+        }, 600);
+      });
+
+      // Inicializar estado de pestaña inicial
+      goTab(0);
+    })();
+  </script>
+</body>
+</html>
