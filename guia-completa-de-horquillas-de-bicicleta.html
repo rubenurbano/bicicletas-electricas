@@ -1,0 +1,2850 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Guía Completa de Horquillas de Bicicleta by Rubén Sbarsky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            palette: {
+              pastel: '#FFD7D9',
+              salmon: '#F99490',
+              terracotta: '#DD6450',
+              sienna: '#A74926',
+              espresso: '#603218',
+              cream: '#FFF8F7',
+              blush: '#FFECEE',
+              bark: '#1F1008',
+              barkCard: '#2D170C',
+              barkBorder: '#4D2815',
+              mahogany: '#7D361C',
+              clay: '#C4553B',
+              rust: '#843B1F',
+              darkText: '#FFF1F0',
+              darkTextMuted: '#F8DDDC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-accent: #A74926;
+    }
+
+    html.dark {
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1F1008;
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Gradientes de marca */
+    .hero-gradient {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+    }
+
+    .progress-gradient {
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+    }
+
+    /* Scrollbar limpio */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1F1008;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A74926;
+      border-radius: 9999px;
+    }
+
+    /* Ocultar scrollbar en barra horizontal de pestañas pero permitir scroll táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animaciones SVG Hero Multicapa */
+    @keyframes pistonCompress {
+      0%, 100% { transform: translateY(0px); }
+      35% { transform: translateY(34px); }
+      55% { transform: translateY(12px); }
+      75% { transform: translateY(26px); }
+    }
+
+    @keyframes springSquash {
+      0%, 100% { transform: scaleY(1); }
+      35% { transform: scaleY(0.68); }
+      55% { transform: scaleY(0.88); }
+      75% { transform: scaleY(0.75); }
+    }
+
+    @keyframes terrainScroll {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-240px); }
+    }
+
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes oilFlow {
+      0% { stroke-dashoffset: 60; opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.4; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
+    @keyframes dataFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-piston {
+      animation: pistonCompress 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .anim-spring {
+      transform-origin: center top;
+      animation: springSquash 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .anim-terrain {
+      animation: terrainScroll 4.5s linear infinite;
+    }
+
+    .anim-wheel {
+      transform-origin: 200px 355px;
+      animation: wheelSpin 2.4s linear infinite;
+    }
+
+    .anim-oil {
+      stroke-dasharray: 12 8;
+      animation: oilFlow 1.8s linear infinite;
+    }
+
+    .anim-glow {
+      transform-origin: center;
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    .anim-float {
+      animation: dataFloat 4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-piston, .anim-spring, .anim-terrain, .anim-wheel, .anim-oil, .anim-glow, .anim-float {
+        animation: none !important;
+      }
+    }
+
+    /* Botones flotantes arrastrables */
+    .floating-draggable {
+      touch-action: none;
+      user-select: none;
+      z-index: 45;
+      transition: box-shadow 0.2s ease, transform 0.1s ease;
+    }
+    .floating-draggable:active {
+      transform: scale(0.95);
+    }
+
+    /* Transición de pestañas */
+    .tab-panel {
+      display: none;
+      animation: fadeInPanel 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-palette-pastel selection:text-palette-espresso">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="sticky top-0 z-40 w-full border-b border-palette-pastel dark:border-palette-barkBorder bg-white/95 dark:bg-palette-bark/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Botón Menú Sándwich Índice + Logo SVG -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="openDrawerBtn" type="button" aria-label="Abrir índice de navegación"
+          class="p-2 rounded-xl bg-palette-pastel/50 dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-sienna hover:text-white transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Logo IA Tutoriales integrado en SVG -->
+        <button type="button" onclick="navigateToTab('inicio')" class="flex items-center gap-2 text-left min-w-0 group">
+          <svg class="w-9 h-9 shrink-0 rounded-xl shadow-sm" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IA Tutoriales">
+            <defs>
+              <linearGradient id="logoBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#061224"/>
+                <stop offset="100%" stop-color="#0B1F3A"/>
+              </linearGradient>
+              <linearGradient id="logoCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#67E8F9"/>
+                <stop offset="50%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#818CF8"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="url(#logoBgGrad)"/>
+            <!-- Escudo exterior -->
+            <path d="M50 10 C70 10 83 18 83 18 L83 45 C83 68 50 82 50 82 C50 82 17 68 17 45 L17 18 C17 18 30 10 50 10 Z" fill="none" stroke="url(#logoCyanGrad)" stroke-width="3.2"/>
+            <!-- Hemisferio izquierdo cerebro -->
+            <path d="M47 24 C36 24 30 31 31 39 C26 42 26 51 32 54 C31 61 38 66 47 64" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M44 31 C37 32 36 38 41 41 M43 49 C36 50 36 56 43 58" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <!-- Hemisferio derecho circuito -->
+            <path d="M53 24 L61 24 L66 30 M53 34 L67 34 L71 39 M53 45 L69 45 M53 56 L64 56 L68 51" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="66" cy="30" r="2.3" fill="#67E8F9"/>
+            <circle cx="71" cy="39" r="2.3" fill="#67E8F9"/>
+            <circle cx="69" cy="45" r="2.3" fill="#C084FC"/>
+            <circle cx="68" cy="51" r="2.3" fill="#67E8F9"/>
+            <!-- Botón Play central -->
+            <circle cx="50" cy="44" r="10.5" fill="#061224" stroke="#67E8F9" stroke-width="2.2"/>
+            <polygon points="47,39 56,44 47,49" fill="url(#logoCyanGrad)"/>
+            <!-- Siglas IA -->
+            <text x="50" y="92" text-anchor="middle" fill="url(#logoCyanGrad)" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="1">IA</text>
+          </svg>
+          <div class="truncate">
+            <span class="block text-xs sm:text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate group-hover:text-palette-terracotta transition-colors">
+              Guía de Horquillas MTB y Ruta
+            </span>
+            <span class="block text-[10px] text-palette-sienna dark:text-palette-salmon font-medium truncate">
+              Sincronizado: 15/12/2026 · 14:38:15
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Botón Alternar Tema Claro/Oscuro -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="themeToggleBtn" type="button" aria-label="Cambiar tema claro u oscuro"
+          class="p-2 rounded-xl bg-palette-pastel/50 dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-sienna hover:text-white transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE PESTAÑAS HORIZONTAL -->
+    <nav aria-label="Pestañas del tutorial" class="border-t border-palette-pastel/60 dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-barkCard">
+      <div id="tabBarContainer" class="max-w-6xl mx-auto px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Renderizado dinámicamente por JS para sincronía perfecta -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- MENÚ SÁNDWICH LATERAL (DRAWER ÍNDICE) -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="navigationDrawer" aria-label="Menú índice completo"
+    class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-white dark:bg-palette-barkCard border-r border-palette-pastel dark:border-palette-barkBorder transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 hero-gradient text-white flex items-center justify-between">
+      <div>
+        <p class="text-[11px] uppercase tracking-wider text-palette-pastel font-semibold">Navegación Rápida</p>
+        <h2 class="text-base font-bold">Índice del Tutorial</h2>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Cerrar menú"
+        class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="drawerLinksList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <!-- Enlaces generados dinámicamente -->
+    </div>
+    <div class="p-3 border-t border-palette-pastel dark:border-palette-barkBorder text-center text-[11px] text-palette-sienna dark:text-palette-salmon font-semibold">
+      RUBÉN SBARSKY · VENI, VIDI, COGITAVI.
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main id="mainContentArea" class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- =====================================================================
+         PESTAÑA 1: INICIO (CON HERO SVG ANIMADO + LOGO SVG + CRÉDITOS AUTOR)
+    ====================================================================== -->
+    <section id="tab-inicio" class="tab-panel active space-y-6">
+      <!-- Tarjeta Hero Principal -->
+      <div class="rounded-2xl overflow-hidden border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-xl">
+        <div class="hero-gradient p-5 sm:p-8 text-white">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">
+              Aprendizaje desde cero
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-palette-pastel">
+              Edición Técnica 15/12/2026
+            </span>
+          </div>
+
+          <!-- Título principal con logo SVG integrado a la izquierda (único lugar con "by Rubén Sbarsky") -->
+          <div class="flex items-start sm:items-center gap-3 sm:gap-4 mb-4">
+            <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl shadow-lg border border-cyan-400/40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Tutoriales IA">
+              <defs>
+                <linearGradient id="heroLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#050E1D"/>
+                  <stop offset="100%" stop-color="#0D2544"/>
+                </linearGradient>
+                <linearGradient id="heroLogoNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#67E8F9"/>
+                  <stop offset="55%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#A855F7"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#heroLogoBg)"/>
+              <path d="M50 9 C71 9 84 17 84 17 L84 44 C84 66 50 79 50 79 C50 79 16 66 16 44 L16 17 C16 17 29 9 50 9 Z" fill="none" stroke="url(#heroLogoNeon)" stroke-width="3"/>
+              <path d="M47 23 C36 23 30 30 31 38 C26 41 26 50 32 53 C31 60 38 64 47 62" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 30 C37 31 36 37 41 40 M43 48 C36 49 36 55 43 57" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M53 23 L61 23 L66 29 M53 33 L67 33 L71 38 M53 43 L69 43 M53 54 L64 54 L68 49" fill="none" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="66" cy="29" r="2.2" fill="#67E8F9"/>
+              <circle cx="71" cy="38" r="2.2" fill="#67E8F9"/>
+              <circle cx="69" cy="43" r="2.2" fill="#C084FC"/>
+              <circle cx="68" cy="49" r="2.2" fill="#67E8F9"/>
+              <circle cx="50" cy="42" r="10" fill="#050E1D" stroke="#67E8F9" stroke-width="2"/>
+              <polygon points="47,37 56,42 47,47" fill="url(#heroLogoNeon)"/>
+              <text x="50" y="88" text-anchor="middle" fill="url(#heroLogoNeon)" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.8">IA</text>
+              <text x="50" y="96" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-weight="700" font-size="6.5" letter-spacing="0.6">TUTORIALES</text>
+            </svg>
+
+            <div>
+              <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+                Guía completa de horquillas de bicicleta by Rubén Sbarsky
+              </h1>
+              <p class="text-sm sm:text-base text-palette-pastel mt-1 font-medium">
+                Tipos, funcionamiento, recorridos y elección — aprendizaje desde cero
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-black/25 rounded-xl p-3.5 border border-white/15 text-xs sm:text-sm">
+            <div>
+              <span class="font-bold text-palette-salmon">Autoría:</span>
+              <span class="text-palette-darkText"> material didáctico para aprendizaje autónomo</span>
+            </div>
+            <div>
+              <span class="font-bold text-palette-salmon">Objetivo:</span>
+              <span class="text-palette-darkText"> comprender qué horquilla necesita cada clase de bicicleta, por qué se elige, cuánto recorrido suele utilizar y qué hay que comprobar antes de comprar o cambiar una.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG HERO ESPECTACULAR Y ANIMADO (FORMATO 4:5 VERTICAL ADAPTADO A MÓVIL Y DESKTOP) -->
+        <div class="p-4 sm:p-6 bg-palette-cream dark:bg-palette-bark flex flex-col items-center">
+          <div class="w-full max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-palette-terracotta/50 shadow-2xl bg-[#160B05]">
+            <svg viewBox="0 0 400 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulación animada de horquilla telescópica de bicicleta absorbiendo impactos en terreno técnico">
+              <defs>
+                <!-- Gradientes técnicos -->
+                <linearGradient id="skyBackdrop" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1F1008"/>
+                  <stop offset="55%" stop-color="#3B1D0E"/>
+                  <stop offset="100%" stop-color="#603218"/>
+                </linearGradient>
+                <linearGradient id="stanchionGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#A74926"/>
+                  <stop offset="35%" stop-color="#F99490"/>
+                  <stop offset="70%" stop-color="#DD6450"/>
+                  <stop offset="100%" stop-color="#603218"/>
+                </linearGradient>
+                <linearGradient id="lowerLegGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2D170C"/>
+                  <stop offset="50%" stop-color="#4D2815"/>
+                  <stop offset="100%" stop-color="#1F1008"/>
+                </linearGradient>
+                <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#DD6450"/>
+                  <stop offset="100%" stop-color="#7D361C"/>
+                </linearGradient>
+                <radialGradient id="impactAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F99490" stop-opacity="0.7"/>
+                  <stop offset="60%" stop-color="#DD6450" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#1F1008" stop-opacity="0"/>
+                </radialGradient>
+                <clipPath id="terrainClip">
+                  <rect x="0" y="380" width="400" height="120"/>
+                </clipPath>
+              </defs>
+
+              <!-- Fondo atmosférico -->
+              <rect width="400" height="500" fill="url(#skyBackdrop)"/>
+
+              <!-- Rejilla telemétrica de fondo -->
+              <g stroke="#F99490" stroke-opacity="0.12" stroke-width="1">
+                <line x1="0" y1="80" x2="400" y2="80"/>
+                <line x1="0" y1="160" x2="400" y2="160"/>
+                <line x1="0" y1="240" x2="400" y2="240"/>
+                <line x1="0" y1="320" x2="400" y2="320"/>
+                <line x1="80" y1="0" x2="80" y2="420"/>
+                <line x1="160" y1="0" x2="160" y2="420"/>
+                <line x1="240" y1="0" x2="240" y2="420"/>
+                <line x1="320" y1="0" x2="320" y2="420"/>
+              </g>
+
+              <!-- Aura de absorción de impacto -->
+              <circle cx="200" cy="355" r="95" fill="url(#impactAura)" class="anim-glow"/>
+
+              <!-- HUD Superior Izquierdo: Telemetría en tiempo real -->
+              <g class="anim-float">
+                <rect x="18" y="18" width="142" height="66" rx="12" fill="#2D170C" fill-opacity="0.9" stroke="#DD6450" stroke-width="1.5"/>
+                <text x="30" y="37" fill="#F99490" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8">SISTEMA TELESCÓPICO</text>
+                <text x="30" y="54" fill="#FFF1F0" font-family="Inter, sans-serif" font-size="13" font-weight="800">AIRE + HIDRÁULICO</text>
+                <text x="30" y="71" fill="#FFD7D9" font-family="Inter, sans-serif" font-size="10" font-weight="600">SAG: 20% · REBOTE ACTIVO</text>
+              </g>
+
+              <!-- HUD Superior Derecho: Indicador de Recorrido -->
+              <g class="anim-float">
+                <rect x="242" y="18" width="140" height="66" rx="12" fill="#2D170C" fill-opacity="0.9" stroke="#F99490" stroke-width="1.5"/>
+                <text x="254" y="37" fill="#F99490" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8">RECORRIDO ÚTIL</text>
+                <text x="254" y="55" fill="#DD6450" font-family="Inter, sans-serif" font-size="15" font-weight="800">120 – 180 mm</text>
+                <text x="254" y="71" fill="#FFD7D9" font-family="Inter, sans-serif" font-size="10" font-weight="600">EJE PASANTE 15×110</text>
+              </g>
+
+              <!-- Rueda Delantera Giratoria -->
+              <g class="anim-wheel">
+                <!-- Neumático exterior con tacos -->
+                <circle cx="200" cy="355" r="78" fill="none" stroke="#180C06" stroke-width="16"/>
+                <circle cx="200" cy="355" r="78" fill="none" stroke="#DD6450" stroke-width="2" stroke-dasharray="10 8"/>
+                <!-- Llanta -->
+                <circle cx="200" cy="355" r="64" fill="none" stroke="#A74926" stroke-width="5"/>
+                <circle cx="200" cy="355" r="60" fill="none" stroke="#FFD7D9" stroke-width="1" stroke-opacity="0.5"/>
+                <!-- Radios -->
+                <g stroke="#F8DDDC" stroke-width="1.3" stroke-opacity="0.65">
+                  <line x1="200" y1="295" x2="200" y2="415"/>
+                  <line x1="140" y1="355" x2="260" y2="355"/>
+                  <line x1="158" y1="313" x2="242" y2="397"/>
+                  <line x1="242" y1="313" x2="158" y2="397"/>
+                  <line x1="170" y1="303" x2="230" y2="407"/>
+                  <line x1="230" y1="303" x2="170" y2="407"/>
+                </g>
+                <!-- Disco de freno -->
+                <circle cx="200" cy="355" r="32" fill="none" stroke="#FFD7D9" stroke-width="3" stroke-dasharray="6 4"/>
+              </g>
+
+              <!-- Botellas Inferiores (Lower Legs) Fijas al Eje de Rueda -->
+              <g>
+                <!-- Botella Izquierda -->
+                <rect x="163" y="218" width="24" height="145" rx="8" fill="url(#lowerLegGrad)" stroke="#DD6450" stroke-width="1.8"/>
+                <!-- Botella Derecha -->
+                <rect x="213" y="218" width="24" height="145" rx="8" fill="url(#lowerLegGrad)" stroke="#DD6450" stroke-width="1.8"/>
+                <!-- Puente de unión (Arch) -->
+                <path d="M165 232 Q200 202 235 232 L235 246 Q200 218 165 246 Z" fill="#A74926" stroke="#FFD7D9" stroke-width="1.2"/>
+                <!-- Retenes y Guardapolvos -->
+                <rect x="161" y="214" width="28" height="8" rx="3" fill="#DD6450"/>
+                <rect x="211" y="214" width="28" height="8" rx="3" fill="#DD6450"/>
+                <!-- Eje Pasante Central -->
+                <circle cx="200" cy="355" r="14" fill="#603218" stroke="#F99490" stroke-width="2.5"/>
+                <circle cx="200" cy="355" r="6" fill="#FFD7D9"/>
+                <line x1="163" y1="355" x2="237" y2="355" stroke="#F99490" stroke-width="4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Conjunto Superior Móvil (Tubo de Dirección + Corona + Barras + Muelle/Aceite) -->
+              <g class="anim-piston">
+                <!-- Tubo de dirección (Tapered Steerer) -->
+                <path d="M190 78 L210 78 L213 132 L187 132 Z" fill="url(#stanchionGold)" stroke="#FFD7D9" stroke-width="1.2"/>
+                <!-- Diales superiores (Compresión y Aire) -->
+                <rect x="165" y="122" width="18" height="10" rx="3" fill="#DD6450" stroke="#FFF1F0" stroke-width="1"/>
+                <rect x="217" y="122" width="18" height="10" rx="3" fill="#F99490" stroke="#FFF1F0" stroke-width="1"/>
+
+                <!-- Corona (Crown) -->
+                <path d="M158 132 L242 132 L238 152 L162 152 Z" fill="url(#crownGrad)" stroke="#FFD7D9" stroke-width="1.5"/>
+
+                <!-- Barras Superiores (Stanchions) -->
+                <rect x="166" y="152" width="18" height="95" rx="2" fill="url(#stanchionGold)"/>
+                <rect x="216" y="152" width="18" height="95" rx="2" fill="url(#stanchionGold)"/>
+
+                <!-- Corte transversal animado: Muelle Helicoidal / Cámara (Izquierda) -->
+                <g class="anim-spring">
+                  <path d="M170 158 L180 166 L170 174 L180 182 L170 190 L180 198 L170 206 L180 214"
+                    fill="none" stroke="#FFF1F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Corte transversal animado: Flujo de Aceite Hidráulico (Derecha) -->
+                <line x1="225" y1="158" x2="225" y2="215" stroke="#67E8F9" stroke-width="3" stroke-linecap="round" class="anim-oil"/>
+
+                <!-- Anillo indicador de SAG (O-Ring) -->
+                <rect x="165" y="196" width="20" height="3.5" rx="1.5" fill="#DD6450"/>
+              </g>
+
+              <!-- Terreno Irregular Animado en la Base -->
+              <g clip-path="url(#terrainClip)">
+                <g class="anim-terrain">
+                  <path d="M0 432 Q30 415 60 432 T120 432 Q150 408 180 432 T240 432 Q270 415 300 432 T360 432 Q390 408 420 432 T480 432 Q510 415 540 432 T600 432 L640 432 L640 500 L0 500 Z"
+                    fill="#2D170C" stroke="#DD6450" stroke-width="3"/>
+                  <!-- Piedras y raíces en el sendero -->
+                  <polygon points="50,432 68,418 86,432" fill="#A74926"/>
+                  <polygon points="170,432 192,412 214,432" fill="#DD6450"/>
+                  <polygon points="290,432 308,418 326,432" fill="#A74926"/>
+                  <polygon points="410,432 432,412 454,432" fill="#DD6450"/>
+                  <polygon points="530,432 548,418 566,432" fill="#A74926"/>
+                </g>
+              </g>
+
+              <!-- Etiqueta Inferior -->
+              <rect x="24" y="452" width="352" height="34" rx="10" fill="#1F1008" fill-opacity="0.92" stroke="#4D2815" stroke-width="1.2"/>
+              <text x="200" y="473" text-anchor="middle" fill="#FFD7D9" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">
+                PRIMERO COMPATIBILIDAD · DESPUÉS USO · RECORRIDO Y AJUSTES
+              </text>
+            </svg>
+          </div>
+          <p class="text-xs text-center text-palette-sienna dark:text-palette-salmon mt-3 font-medium">
+            Ilustración vectorial interactiva: compresión telescópica, cámara elástica, circuito hidráulico y absorción sobre terreno irregular.
+          </p>
+        </div>
+      </div>
+
+      <!-- Resumen rápido de acceso -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" onclick="navigateToTab('indice')" class="p-4 rounded-2xl border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard hover:border-palette-terracotta text-left transition-all shadow-xs">
+          <span class="text-xs font-bold uppercase text-palette-terracotta">Mapa del curso</span>
+          <h2 class="text-base font-bold mt-1">Índice Completo</h2>
+          <p class="text-xs text-palette-espresso/80 dark:text-palette-darkTextMuted mt-1">Explora los 15 bloques estructurados y salta directo a cualquier tema.</p>
+        </button>
+
+        <button type="button" onclick="navigateToTab('preguntas')" class="p-4 rounded-2xl border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard hover:border-palette-terracotta text-left transition-all shadow-xs">
+          <span class="text-xs font-bold uppercase text-palette-terracotta">Evaluación gradual</span>
+          <h2 class="text-base font-bold mt-1">33 Preguntas (Q&amp;A)</h2>
+          <p class="text-xs text-palette-espresso/80 dark:text-palette-darkTextMuted mt-1">Ordenadas en Nivel 1, Nivel 2 y Nivel 3 con desplegables interactivos.</p>
+        </button>
+
+        <button type="button" onclick="navigateToTab('elegir')" class="p-4 rounded-2xl border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard hover:border-palette-terracotta text-left transition-all shadow-xs">
+          <span class="text-xs font-bold uppercase text-palette-terracotta">Guía de compra</span>
+          <h2 class="text-base font-bold mt-1">Elección y Medidas</h2>
+          <p class="text-xs text-palette-espresso/80 dark:text-palette-darkTextMuted mt-1">10 pasos prácticos y las 8 medidas críticas de compatibilidad.</p>
+        </button>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 2: ÍNDICE
+    ====================================================================== -->
+    <section id="tab-indice" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso mb-2">Estructura General</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Índice del Tutorial</h2>
+        <p class="text-sm text-palette-espresso/80 dark:text-palette-darkTextMuted mt-2">
+          Índice completo basado en la guía técnica. Pulsa cualquier apartado para ir directamente a su pestaña correspondiente.
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <button type="button" onclick="navigateToTab('fundamentos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-bold text-sm">Qué es una horquilla y qué hace</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">1.1 Rígida · 1.2 Suspensión</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('fundamentos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-bold text-sm">Las dos grandes familias: rígidas y de suspensión</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">2.1 Rígida y materiales · 2.2 Suspensión</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('funcionamiento')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-bold text-sm">Cómo funciona una horquilla de suspensión</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">3.1 Muelle · 3.2 Amortiguador · 3.3 Chasis · 3.4 Bache</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('tipos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <div>
+              <p class="font-bold text-sm">Tipos según el sistema de muelle</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Coil, Aire, Elastómero, Híbridos y Comparación</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('tipos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">5</span>
+            <div>
+              <p class="font-bold text-sm">Tipos según la arquitectura</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Telescópica, Invertida, Monobrazo, Paralelogramo, Doble corona</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('disciplinas')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">6</span>
+            <div>
+              <p class="font-bold text-sm">Horquillas para cada tipo de bicicleta</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Las 27 modalidades desde carretera hasta cargo bikes y tándem</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('recorridos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">7</span>
+            <div>
+              <p class="font-bold text-sm">Recorridos: qué significan y cómo se interpretan</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Rangos por disciplina, límites y diferencia con el sag</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('elegir')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">8</span>
+            <div>
+              <p class="font-bold text-sm">Cómo elegir una horquilla paso a paso</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Los 10 pasos obligatorios antes de comprar</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('elegir')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">9</span>
+            <div>
+              <p class="font-bold text-sm">Compatibilidad: medidas que no se pueden ignorar</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Tubo, axle-to-crown, offset, eje, freno, rueda y carga</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('ajustes')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">10</span>
+            <div>
+              <p class="font-bold text-sm">Ajustes básicos de una horquilla de suspensión</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Presión, precarga, rebote, compresión, bloqueo y tokens</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('errores')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">11</span>
+            <div>
+              <p class="font-bold text-sm">Mantenimiento, señales de desgaste y errores habituales</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Cuidados básicos, alertas mecánicas y los 12 errores críticos</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('recorridos')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">12</span>
+            <div>
+              <p class="font-bold text-sm">Tabla comparativa general</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Resumen maestro de 15 tipos de horquilla y uso principal</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('preguntas')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-terracotta text-white font-bold text-xs flex items-center justify-center shrink-0">13</span>
+            <div>
+              <p class="font-bold text-sm">33 Preguntas (Q&amp;A) por dificultad</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Nivel 1 Principiante · Nivel 2 Intermedio · Nivel 3 Avanzado</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('glosario')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">14</span>
+            <div>
+              <p class="font-bold text-sm">Glosario técnico</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">Los 63 términos esenciales explicados desde cero</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateToTab('fuentes')" class="flex items-start gap-3 p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta text-left transition-all">
+            <span class="w-7 h-7 rounded-lg bg-palette-sienna text-white font-bold text-xs flex items-center justify-center shrink-0">15</span>
+            <div>
+              <p class="font-bold text-sm">Fuentes y documentación</p>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-darkTextMuted">12 manuales oficiales y guías técnicas verificadas</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 3: FUNDAMENTOS Y FAMILIAS (SECCIONES 1 Y 2)
+    ====================================================================== -->
+    <section id="tab-fundamentos" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Secciones 1 y 2</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">1. Qué es una horquilla y qué hace</h2>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          La <strong>horquilla</strong> es la pieza situada en la parte delantera de la bicicleta. Une el cuadro con la rueda delantera y permite dirigirla. En una bicicleta convencional tiene dos brazos que sujetan el eje de la rueda; por arriba se conecta al cuadro mediante el tubo de dirección.
+        </p>
+
+        <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="font-bold text-sm sm:text-base text-palette-sienna dark:text-palette-salmon">Sus funciones principales son:</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Sujetar la rueda delantera</strong> y transmitir las fuerzas de frenado y dirección.</li>
+            <li><strong>Permitir girar</strong> la rueda cuando movemos el manillar.</li>
+            <li><strong>Mantener la geometría</strong> de la bicicleta, es decir, los ángulos y distancias que influyen en su comportamiento.</li>
+            <li>En las horquillas de suspensión, <strong>absorber impactos y vibraciones</strong> para mejorar el control y la comodidad.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl border-l-4 border-palette-terracotta bg-palette-terracotta/10 text-sm">
+          <strong>Una idea importante:</strong> una horquilla no se elige únicamente porque tenga más o menos recorrido. Debe ser adecuada para el cuadro, la rueda, los frenos, el peso y el uso previsto. Una horquilla que físicamente entra en el cuadro puede ser incompatible o peligrosa.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-bark">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon mb-2">1.1 ¿Qué significa que una horquilla sea rígida?</h3>
+            <p class="text-sm leading-relaxed mb-2">
+              Una horquilla rígida no se comprime para absorber baches. Su estructura es fija. Puede estar fabricada en acero, aluminio, carbono, titanio u otros materiales.
+            </p>
+            <p class="text-sm leading-relaxed">
+              No significa que sea necesariamente incómoda o de baja calidad. Una horquilla rígida bien diseñada puede ser la mejor solución para carretera, ciudad, cicloturismo y muchas bicicletas gravel.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-bark">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon mb-2">1.2 ¿Qué significa que tenga suspensión?</h3>
+            <p class="text-sm leading-relaxed mb-2">
+              Una horquilla de suspensión permite que la rueda delantera se desplace hacia arriba con respecto al cuadro cuando encuentra un obstáculo. Después vuelve a extenderse de forma controlada.
+            </p>
+            <p class="text-sm leading-relaxed">
+              La distancia útil de ese movimiento se llama <strong>recorrido</strong> y normalmente se expresa en milímetros (mm).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección 2 -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">2. Las dos grandes familias: rígidas y de suspensión</h2>
+
+        <!-- 2.1 Horquilla rígida -->
+        <div class="space-y-3">
+          <h3 class="text-xl font-bold text-palette-sienna dark:text-palette-salmon">2.1 Horquilla rígida</h3>
+          <p class="text-sm sm:text-base">Es una estructura fija, sin muelle ni amortiguador.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <h4 class="font-bold text-sm uppercase tracking-wide text-palette-sienna dark:text-palette-salmon mb-2">Ventajas</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm">
+                <li>Menor peso y menor complejidad, en términos generales.</li>
+                <li>No consume energía moviéndose al pedalear.</li>
+                <li>Dirección directa y comportamiento predecible.</li>
+                <li>Mantenimiento sencillo.</li>
+                <li>Suele ser más económica a igualdad de calidad.</li>
+                <li>Permite diseños con anclajes para guardabarros, portabultos y bolsas.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <h4 class="font-bold text-sm uppercase tracking-wide text-palette-terracotta mb-2">Desventajas</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm">
+                <li>Transmite más vibraciones e impactos al ciclista.</li>
+                <li>En terreno roto puede reducir la comodidad y el control.</li>
+                <li>No mantiene el mismo nivel de contacto de la rueda con el suelo que una suspensión bien ajustada en ciertos terrenos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-sm bg-palette-cream dark:bg-palette-bark p-3.5 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <strong>Usos típicos:</strong> carretera, pista lisa, ciudad, trekking, cicloturismo, gravel, BMX rígida, bicicletas infantiles y muchas bicicletas de paseo.
+          </p>
+
+          <h4 class="text-base font-bold pt-2">Materiales habituales de las horquillas rígidas</h4>
+          <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-palette-sienna text-white">
+                <tr>
+                  <th class="p-3 font-bold">Material</th>
+                  <th class="p-3 font-bold">Características generales</th>
+                  <th class="p-3 font-bold">Usos frecuentes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+                <tr>
+                  <td class="p-3 font-bold">Acero</td>
+                  <td class="p-3">Resistente, reparable en ciertos casos y con cierta flexibilidad; puede pesar más</td>
+                  <td class="p-3">Urbana, trekking, touring, BMX</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">Aluminio</td>
+                  <td class="p-3">Ligero y rígido; suele transmitir más vibración que diseños de acero equivalentes</td>
+                  <td class="p-3">Urbana, híbrida, gravel y algunas MTB</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">Carbono</td>
+                  <td class="p-3">Muy ligero; permite controlar la rigidez y la forma mediante el diseño; exige inspección cuidadosa tras golpes</td>
+                  <td class="p-3">Carretera, gravel y competición</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">Titanio</td>
+                  <td class="p-3">Resistente a la corrosión y con buena combinación de resistencia y elasticidad; costoso</td>
+                  <td class="p-3">Bicicletas especiales, touring y gama alta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm italic text-palette-espresso/80 dark:text-palette-darkTextMuted">
+            El material por sí solo no garantiza comodidad ni seguridad. El diseño, la fabricación, el estado y la compatibilidad importan tanto o más.
+          </p>
+        </div>
+
+        <!-- 2.2 Horquilla de suspensión -->
+        <div class="space-y-3 pt-4 border-t border-palette-pastel dark:border-palette-barkBorder">
+          <h3 class="text-xl font-bold text-palette-sienna dark:text-palette-salmon">2.2 Horquilla de suspensión</h3>
+          <p class="text-sm sm:text-base">Contiene un sistema que permite comprimir y extender la parte delantera.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <h4 class="font-bold text-sm uppercase tracking-wide text-palette-sienna dark:text-palette-salmon mb-2">Ventajas</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm">
+                <li>Reduce los impactos que llegan a las manos y brazos.</li>
+                <li>Ayuda a mantener la rueda en contacto con el suelo en terreno irregular.</li>
+                <li>Mejora el control en piedras, raíces, baches y descensos.</li>
+                <li>Puede aumentar la confianza en terrenos difíciles.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <h4 class="font-bold text-sm uppercase tracking-wide text-palette-terracotta mb-2">Desventajas</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm">
+                <li>Añade peso, coste y mantenimiento.</li>
+                <li>Si está mal ajustada puede hundirse demasiado, rebotar o resultar poco sensible.</li>
+                <li>El recorrido y la longitud afectan a la geometría de la bicicleta.</li>
+                <li>Una suspensión básica y mal mantenida puede funcionar peor que una horquilla rígida adecuada.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 4: FUNCIONAMIENTO INTERNO (SECCIÓN 3)
+    ====================================================================== -->
+    <section id="tab-funcionamiento" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 3 · Ingeniería</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">3. Cómo funciona una horquilla de suspensión</h2>
+        <p class="text-sm sm:text-base">
+          Para entenderla hay que distinguir tres elementos. No son lo mismo:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <span class="text-xs font-extrabold text-palette-terracotta">ELEMENTO 1</span>
+            <h3 class="font-bold text-base mt-0.5">Muelle</h3>
+            <p class="text-xs sm:text-sm mt-1">Soporta el peso y se comprime ante un impacto.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <span class="text-xs font-extrabold text-palette-terracotta">ELEMENTO 2</span>
+            <h3 class="font-bold text-base mt-0.5">Amortiguador</h3>
+            <p class="text-xs sm:text-sm mt-1">Controla la velocidad de compresión y extensión.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <span class="text-xs font-extrabold text-palette-terracotta">ELEMENTO 3</span>
+            <h3 class="font-bold text-base mt-0.5">Chasis</h3>
+            <p class="text-xs sm:text-sm mt-1">Estructura exterior que guía el movimiento y soporta las cargas.</p>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-palette-espresso/80 dark:text-palette-darkTextMuted">
+          La guía técnica de RockShox explica estos tres elementos como partes fundamentales del sistema de suspensión.
+        </p>
+
+        <!-- 3.1 -->
+        <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="text-lg font-bold text-palette-sienna dark:text-palette-salmon">3.1 El muelle: recibe y devuelve la energía</h3>
+          <p class="text-sm">Cuando la rueda golpea una piedra, la horquilla se comprime. El muelle almacena energía y después empuja la horquilla hacia su posición extendida.</p>
+          <p class="text-sm font-semibold">Los muelles pueden ser:</p>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li>De acero helicoidal.</li>
+            <li>De aire.</li>
+            <li>De elastómero.</li>
+            <li>De sistemas híbridos o menos habituales.</li>
+          </ul>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="text-lg font-bold text-palette-sienna dark:text-palette-salmon">3.2 El amortiguador: evita el rebote descontrolado</h3>
+          <p class="text-sm">Imagina que presionas un muelle y lo sueltas: rebotaría varias veces. En una bicicleta eso sería incómodo y podría hacer perder control.</p>
+          <p class="text-sm">El amortiguador regula ese movimiento. En muchas horquillas utiliza aceite que atraviesa conductos y válvulas. La resistencia al paso del aceite controla la velocidad.</p>
+          <p class="text-sm font-semibold">Dos funciones importantes:</p>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li><strong>Compresión:</strong> regula cómo se hunde la horquilla.</li>
+            <li><strong>Rebote:</strong> regula la velocidad con la que vuelve a extenderse.</li>
+          </ul>
+          <p class="text-xs sm:text-sm text-palette-espresso/80 dark:text-palette-darkTextMuted">
+            No todas las horquillas tienen ajustes externos para ambas funciones. Las horquillas sencillas pueden tener amortiguación limitada o no regulable.
+          </p>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="text-lg font-bold text-palette-sienna dark:text-palette-salmon">3.3 El chasis: la estructura que soporta las cargas</h3>
+          <p class="text-sm">En una horquilla telescópica habitual se reconocen:</p>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li><strong>Tubo de dirección:</strong> tubo superior que entra en el cuadro.</li>
+            <li><strong>Corona:</strong> pieza que une el tubo de dirección con las barras.</li>
+            <li><strong>Barras o tubos superiores:</strong> piezas que se deslizan dentro de las botellas.</li>
+            <li><strong>Botellas o brazos inferiores:</strong> alojan las barras y parte del sistema.</li>
+            <li><strong>Retenes y guardapolvos:</strong> ayudan a mantener el aceite dentro y la suciedad fuera.</li>
+            <li><strong>Eje:</strong> sujeta la rueda delantera.</li>
+            <li><strong>Puente:</strong> unión entre las botellas en algunos diseños.</li>
+          </ul>
+        </div>
+
+        <!-- 3.4 -->
+        <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-3">
+          <h3 class="text-lg font-bold text-palette-sienna dark:text-palette-salmon">3.4 Qué ocurre al pasar por un bache</h3>
+          <ol class="list-decimal pl-5 text-sm space-y-1.5">
+            <li>La rueda encuentra el obstáculo.</li>
+            <li>La fuerza se transmite al eje y a la horquilla.</li>
+            <li>La horquilla se comprime.</li>
+            <li>El muelle absorbe y almacena parte de la energía.</li>
+            <li>El amortiguador controla la velocidad de compresión.</li>
+            <li>Al superar el obstáculo, el muelle empuja la horquilla hacia fuera.</li>
+            <li>El amortiguador controla el rebote para evitar que la bicicleta salga disparada hacia arriba.</li>
+          </ol>
+          <p class="text-sm font-bold text-palette-terracotta pt-1">
+            La suspensión no elimina el impacto: lo gestiona y modifica cómo llega al ciclista y al cuadro.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 5: TIPOS DE MUELLES Y ARQUITECTURAS (SECCIONES 4 Y 5)
+    ====================================================================== -->
+    <section id="tab-tipos" class="tab-panel space-y-6">
+      <!-- Sección 4 -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Secciones 4 y 5</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">4. Tipos de horquilla según el sistema de muelle</h2>
+        <p class="text-sm sm:text-base">
+          Esta clasificación describe <strong>qué elemento produce la fuerza elástica</strong>. No debe confundirse con la arquitectura de la horquilla: una horquilla telescópica puede ser de aire o de muelle metálico.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 4.1 -->
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-lg text-palette-sienna dark:text-palette-salmon">4.1 Horquilla de muelle helicoidal (coil)</h3>
+            <p class="text-sm">Utiliza un muelle metálico enrollado, normalmente de acero.</p>
+            <p class="text-sm"><strong>Cómo funciona:</strong> el muelle se comprime cuando la rueda recibe un impacto y se expande para devolver la horquilla a su posición.</p>
+            <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon pt-1">Por qué se elige</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Funcionamiento sencillo y consistente.</li>
+              <li>Buena sensibilidad ante impactos pequeños en diseños bien realizados.</li>
+              <li>No necesita una cámara de aire para sostener al ciclista.</li>
+              <li>Puede ser una opción robusta y fácil de entender.</li>
+            </ul>
+            <p class="text-xs font-bold uppercase text-palette-terracotta pt-1">Limitaciones</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Puede pesar más que una horquilla de aire equivalente.</li>
+              <li>Para cambiar de dureza puede ser necesario sustituir el muelle.</li>
+              <li>La regulación depende del diseño: precarga no equivale a cambiar la dureza real del muelle.</li>
+            </ul>
+            <p class="text-xs pt-1"><strong>Usos:</strong> MTB de distintas gamas, bicicletas de descenso, algunas horquillas urbanas y modelos económicos.</p>
+          </div>
+
+          <!-- 4.2 -->
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-lg text-palette-sienna dark:text-palette-salmon">4.2 Horquilla de aire (air)</h3>
+            <p class="text-sm">Utiliza una cámara presurizada. El aire comprimido funciona como muelle.</p>
+            <p class="text-sm"><strong>Cómo funciona:</strong> al comprimirse la horquilla, disminuye el volumen de aire y aumenta la presión, que empuja para recuperar la extensión.</p>
+            <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon pt-1">Por qué se elige</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Permite ajustar la presión al peso del ciclista y a sus preferencias.</li>
+              <li>Suele ofrecer menor peso que una solución metálica comparable.</li>
+              <li>Puede permitir ajustes finos mediante presión y espaciadores de volumen.</li>
+            </ul>
+            <p class="text-xs font-bold uppercase text-palette-terracotta pt-1">Limitaciones</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Necesita una bomba específica de alta presión para ajustar la cámara.</li>
+              <li>Puede perder presión lentamente y requiere mantenimiento de retenes y lubricación.</li>
+              <li>El tacto depende de la cámara, los sellos y el diseño interno.</li>
+            </ul>
+            <p class="text-xs pt-1"><strong>Usos:</strong> MTB XC, downcountry, trail, enduro, algunas e-MTB y horquillas gravel con suspensión.</p>
+          </div>
+
+          <!-- 4.3 -->
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-lg text-palette-sienna dark:text-palette-salmon">4.3 Horquilla de elastómero</h3>
+            <p class="text-sm">Emplea un bloque o cilindro de material flexible, como poliuretano, que se deforma al recibir un impacto.</p>
+            <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon pt-1">Por qué se elige</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Construcción sencilla y puede ser económica.</li>
+              <li>En diseños concretos tiene pocas piezas.</li>
+            </ul>
+            <p class="text-xs font-bold uppercase text-palette-terracotta pt-1">Limitaciones</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>El material puede endurecerse o degradarse con el tiempo.</li>
+              <li>Su comportamiento cambia con la temperatura y el envejecimiento.</li>
+              <li>El recorrido y la regulación suelen ser limitados.</li>
+            </ul>
+            <p class="text-xs pt-1"><strong>Usos:</strong> bicicletas antiguas, horquillas económicas y algunos diseños especiales. Es menos habitual en MTB moderna de alto rendimiento.</p>
+          </div>
+
+          <!-- 4.4 -->
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-lg text-palette-sienna dark:text-palette-salmon">4.4 Sistemas híbridos</h3>
+            <p class="text-sm">Combinan más de un elemento, por ejemplo aire y muelle, o muelle y elastómero. El diseño concreto determina qué elemento soporta el peso y cuál aporta progresividad o control.</p>
+            <p class="text-sm font-medium text-palette-terracotta pt-2">
+              No se debe asumir que todas las horquillas híbridas funcionan igual: hay que consultar el manual del modelo.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4.5 Tabla Aire vs Muelle -->
+        <h3 class="text-lg font-bold pt-2">4.5 ¿Muelle de aire o metálico? Comparación sencilla</h3>
+        <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-palette-sienna text-white">
+              <tr>
+                <th class="p-3 font-bold">Característica</th>
+                <th class="p-3 font-bold">Aire</th>
+                <th class="p-3 font-bold">Muelle helicoidal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+              <tr><td class="p-3 font-bold">Ajuste al peso</td><td class="p-3">Cambiando presión</td><td class="p-3">Cambiando el muelle o usando el rango previsto</td></tr>
+              <tr><td class="p-3 font-bold">Peso</td><td class="p-3">Normalmente menor</td><td class="p-3">Normalmente mayor</td></tr>
+              <tr><td class="p-3 font-bold">Sensibilidad</td><td class="p-3">Depende mucho del diseño y fricción</td><td class="p-3">Puede ser muy buena</td></tr>
+              <tr><td class="p-3 font-bold">Mantenimiento</td><td class="p-3">Cámara, retenes y lubricación</td><td class="p-3">Muelle, casquillos, retenes y amortiguador</td></tr>
+              <tr><td class="p-3 font-bold">Personalización</td><td class="p-3">Presión y, a veces, volumen</td><td class="p-3">Dureza mediante muelle adecuado</td></tr>
+              <tr><td class="p-3 font-bold">Bomba especial</td><td class="p-3">Sí, para ajustar</td><td class="p-3">No</td></tr>
+              <tr><td class="p-3 font-bold">Comportamiento</td><td class="p-3">A menudo progresivo</td><td class="p-3">A menudo más lineal, según el muelle</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm font-semibold">
+          <strong>Conclusión:</strong> no existe un ganador universal. Importan la calidad del conjunto, el peso del ciclista, el uso y la posibilidad de conseguir repuestos.
+        </p>
+      </div>
+
+      <!-- Sección 5 -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">5. Tipos según la arquitectura de la horquilla</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.1 Telescópica convencional</h3>
+            <p class="text-sm mt-1">Es la más común en MTB. Tiene dos barras superiores que se deslizan dentro de dos botellas inferiores.</p>
+            <p class="text-xs mt-2"><strong>Ventajas:</strong> diseño extendido, gran variedad de recorridos, repuestos y servicios disponibles.<br><strong>Usos:</strong> XC, trail, enduro, descenso, trekking con suspensión y algunas e-bikes.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.2 Telescópica invertida (upside-down)</h3>
+            <p class="text-sm mt-1">La disposición de los tubos está invertida respecto de la telescópica convencional: las piezas de mayor diámetro y las botellas quedan arriba, mientras que los tubos inferiores se desplazan.</p>
+            <p class="text-xs mt-2"><strong>Por qué se utiliza:</strong> puede reducir ciertas fricciones y ofrecer características de rigidez y respuesta interesantes, según el diseño.<br><strong>Limitaciones:</strong> no es automáticamente más rígida ni mejor; la rigidez depende de toda la estructura, uniones y eje. Puede requerir soluciones específicas de protección y mantenimiento.<br><strong>Usos:</strong> diseños especializados, algunas bicicletas de montaña y prototipos o modelos de nicho.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.3 Horquilla de un solo brazo (monobrazo)</h3>
+            <p class="text-sm mt-1">Tiene un único brazo estructural que guía la rueda. El ejemplo más conocido en bicicletas de producción es la familia Lefty de Cannondale.</p>
+            <p class="text-xs mt-2"><strong>Por qué se elige:</strong> diseño específico de la marca, reducción de ciertos elementos y características propias de rigidez, peso y mantenimiento.<br><strong>Limitaciones:</strong> componentes, ruedas o ejes pueden ser específicos; la compatibilidad no es universal.<br><strong>Usos:</strong> determinadas bicicletas Cannondale y aplicaciones concretas.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.4 Horquilla de paralelogramo o articulada</h3>
+            <p class="text-sm mt-1">En lugar de que dos tubos se deslicen uno dentro del otro, utiliza brazos y articulaciones que permiten un movimiento guiado de la rueda.</p>
+            <p class="text-xs mt-2"><strong>Por qué se elige:</strong> permite diseñar una trayectoria de movimiento y una respuesta diferentes de la telescópica.<br><strong>Limitaciones:</strong> más articulaciones y puntos de mantenimiento; suele ser más compleja y menos común.<br><strong>Usos:</strong> bicicletas urbanas, trekking, cicloturismo y modelos especiales orientados al confort.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.5 Horquilla con elastómero o elemento flexible integrado</h3>
+            <p class="text-sm mt-1">Algunos diseños utilizan una pieza flexible o un elemento de deformación controlada, sin el formato telescópico convencional.</p>
+            <p class="text-xs mt-2"><strong>Usos:</strong> bicicletas urbanas, plegables o diseños especiales. El recorrido suele ser corto.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.6 Horquillas de suspensión de recorrido variable</h3>
+            <p class="text-sm mt-1">Permiten modificar el recorrido dentro de un rango previsto por el fabricante. Algunas utilizan un mando o ajuste interno.</p>
+            <p class="text-xs mt-2"><strong>Para qué sirven:</strong> adaptar la altura del frontal o el comportamiento a una subida o bajada.<br><strong>Precaución:</strong> reducir el recorrido no convierte cualquier horquilla en compatible con cualquier cuadro. Hay que respetar los límites del fabricante.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder md:col-span-2">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">5.7 Horquillas de doble corona</h3>
+            <p class="text-sm mt-1">La horquilla tiene dos coronas que abrazan el tubo de dirección, una por encima y otra por debajo del tubo de dirección del cuadro.</p>
+            <p class="text-xs mt-2"><strong>Por qué se eligen:</strong> ofrecen una estructura adecuada para cargas muy elevadas y grandes recorridos. <strong>Usos:</strong> descenso (DH) y algunas bicicletas de freeride. <strong>Limitaciones:</strong> requieren un cuadro diseñado expresamente para esa horquilla. No se deben instalar en una bicicleta convencional por simple adaptación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 6: HORQUILLAS POR TIPO DE BICICLETA (SECCIÓN 6 - 27 TIPOS)
+    ====================================================================== -->
+    <section id="tab-disciplinas" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 6 · 27 Modalidades</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">6. Horquillas para cada tipo de bicicleta</h2>
+        <p class="text-sm sm:text-base">
+          Los recorridos que aparecen a continuación son <strong>rangos orientativos</strong>, no normas universales. Cada fabricante diseña el cuadro alrededor de una longitud, recorrido y geometría concretos. Hay modelos que quedan fuera de estos intervalos.
+        </p>
+
+        <!-- Buscador rápido de modalidad -->
+        <div>
+          <label for="disciplineSearchInput" class="sr-only">Filtrar tipo de bicicleta</label>
+          <input id="disciplineSearchInput" type="text" placeholder="Buscar modalidad (ej. gravel, enduro, cargo, e-bike, infantil...)"
+            class="w-full p-3 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-bark text-sm focus:outline-hidden focus:border-palette-terracotta">
+        </div>
+
+        <div id="disciplinesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Renderizado completo desde los datos exactos del documento -->
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 7: RECORRIDOS Y TABLA COMPARATIVA (SECCIONES 7 Y 12)
+    ====================================================================== -->
+    <section id="tab-recorridos" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Secciones 7 y 12</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">7. Recorridos: qué significan y cómo se interpretan</h2>
+
+        <p class="text-sm sm:text-base">
+          El <strong>recorrido</strong> es la distancia que puede comprimirse la suspensión desde su posición extendida hasta el límite previsto por el diseño. Se expresa en milímetros.
+        </p>
+        <p class="text-sm sm:text-base">
+          Ejemplo sencillo: una horquilla de 120 mm puede comprimirse hasta 120 mm en las condiciones de diseño. Eso no significa que deba permanecer hundida 120 mm mientras pedaleamos.
+        </p>
+
+        <h3 class="text-lg font-bold">7.1 Rangos orientativos por disciplina</h3>
+        <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-palette-sienna text-white">
+              <tr>
+                <th class="p-3 font-bold">Uso / disciplina</th>
+                <th class="p-3 font-bold text-right">Recorrido delantero orientativo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+              <tr><td class="p-2.5">Carretera, contrarreloj, ciclocross</td><td class="p-2.5 text-right font-bold">0 mm</td></tr>
+              <tr><td class="p-2.5">Gravel convencional</td><td class="p-2.5 text-right font-bold">0 mm</td></tr>
+              <tr><td class="p-2.5">Gravel con suspensión específica</td><td class="p-2.5 text-right font-bold">30–50 mm</td></tr>
+              <tr><td class="p-2.5">Ciudad rígida</td><td class="p-2.5 text-right font-bold">0 mm</td></tr>
+              <tr><td class="p-2.5">Híbrida / confort</td><td class="p-2.5 text-right font-bold">40–75 mm</td></tr>
+              <tr><td class="p-2.5">Trekking</td><td class="p-2.5 text-right font-bold">0–80 mm</td></tr>
+              <tr><td class="p-2.5">XC</td><td class="p-2.5 text-right font-bold">80–120 mm</td></tr>
+              <tr><td class="p-2.5">Downcountry</td><td class="p-2.5 text-right font-bold">120–130 mm</td></tr>
+              <tr><td class="p-2.5">Trail</td><td class="p-2.5 text-right font-bold">120–150 mm</td></tr>
+              <tr><td class="p-2.5">All-mountain</td><td class="p-2.5 text-right font-bold">140–160 mm</td></tr>
+              <tr><td class="p-2.5">Enduro</td><td class="p-2.5 text-right font-bold">150–180 mm</td></tr>
+              <tr><td class="p-2.5">Freeride</td><td class="p-2.5 text-right font-bold">160–200 mm</td></tr>
+              <tr><td class="p-2.5">Downhill</td><td class="p-2.5 text-right font-bold">180–203 mm</td></tr>
+              <tr><td class="p-2.5">Dirt jump</td><td class="p-2.5 text-right font-bold">0–100 mm</td></tr>
+              <tr><td class="p-2.5">Fat bike</td><td class="p-2.5 text-right font-bold">0 mm o 80–120 mm</td></tr>
+              <tr><td class="p-2.5">Infantil</td><td class="p-2.5 text-right font-bold">0 mm o 30–60 mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs sm:text-sm italic">Estos valores sirven para orientarse, no para decidir una compra sin consultar el manual del cuadro.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">7.2 ¿Más recorrido significa mejor horquilla?</h3>
+            <p class="text-sm">No. Más recorrido significa más capacidad potencial para absorber grandes impactos, pero también suele implicar más peso, mayor altura delantera y cambios en la geometría.</p>
+            <p class="text-sm">Una horquilla de 200 mm en una bicicleta diseñada para 100 mm puede:</p>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+              <li>Elevar demasiado el frontal.</li>
+              <li>Modificar el ángulo de dirección.</li>
+              <li>Cambiar la distancia entre ejes y el comportamiento.</li>
+              <li>Alterar la distribución del peso.</li>
+              <li>Sobrecargar el cuadro o la dirección.</li>
+            </ul>
+            <p class="text-xs sm:text-sm font-bold pt-1">La horquilla correcta es la que encaja con el diseño y el uso, no la que anuncia el número más grande.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-1.5">
+              <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">7.3 ¿Qué recorrido necesito?</h3>
+              <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+                <li><strong>Asfalto y ciudad lisa:</strong> normalmente ninguno.</li>
+                <li><strong>Adoquines y caminos compactos:</strong> neumáticos adecuados o suspensión corta si el diseño lo contempla.</li>
+                <li><strong>Pistas y senderos sencillos:</strong> XC o híbrida según bicicleta.</li>
+                <li><strong>Senderos variados con piedras y raíces:</strong> XC, downcountry o trail.</li>
+                <li><strong>Montaña técnica y descensos fuertes:</strong> trail, all-mountain o enduro.</li>
+                <li><strong>Descenso extremo y bike park:</strong> DH.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-1.5">
+              <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">7.4 Recorrido no es lo mismo que hundimiento (sag)</h3>
+              <p class="text-xs sm:text-sm">El <strong>sag</strong> es cuánto se hunde la horquilla simplemente por el peso del ciclista equipado, estando quieto en posición de conducción.</p>
+              <p class="text-xs sm:text-sm">Se expresa en milímetros o como porcentaje del recorrido. Por ejemplo, 20% de sag en una horquilla de 100 mm equivale a 20 mm de hundimiento inicial. El porcentaje apropiado depende del fabricante, la disciplina y el diseño.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección 12: Tabla comparativa general -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-4">
+        <h2 class="text-2xl font-extrabold">12. Tabla comparativa general</h2>
+        <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-palette-sienna text-white">
+              <tr>
+                <th class="p-3 font-bold">Tipo de horquilla</th>
+                <th class="p-3 font-bold text-right">Recorrido habitual</th>
+                <th class="p-3 font-bold">Uso principal</th>
+                <th class="p-3 font-bold">Razón de elección</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+              <tr><td class="p-2.5 font-bold">Rígida carretera</td><td class="p-2.5 text-right">0 mm</td><td class="p-2.5">Carretera</td><td class="p-2.5">Eficiencia y precisión</td></tr>
+              <tr><td class="p-2.5 font-bold">Rígida gravel</td><td class="p-2.5 text-right">0 mm</td><td class="p-2.5">Gravel y aventura</td><td class="p-2.5">Sencillez y anclajes</td></tr>
+              <tr><td class="p-2.5 font-bold">Suspensión gravel</td><td class="p-2.5 text-right">30–50 mm</td><td class="p-2.5">Gravel muy roto</td><td class="p-2.5">Control y confort</td></tr>
+              <tr><td class="p-2.5 font-bold">Rígida urbana</td><td class="p-2.5 text-right">0 mm</td><td class="p-2.5">Ciudad</td><td class="p-2.5">Bajo mantenimiento</td></tr>
+              <tr><td class="p-2.5 font-bold">Suspensión confort</td><td class="p-2.5 text-right">40–75 mm</td><td class="p-2.5">Ciudad y trekking</td><td class="p-2.5">Absorber baches</td></tr>
+              <tr><td class="p-2.5 font-bold">XC</td><td class="p-2.5 text-right">80–120 mm</td><td class="p-2.5">MTB rápida</td><td class="p-2.5">Ligereza y eficiencia</td></tr>
+              <tr><td class="p-2.5 font-bold">Downcountry</td><td class="p-2.5 text-right">120–130 mm</td><td class="p-2.5">XC agresivo</td><td class="p-2.5">Más margen en bajadas</td></tr>
+              <tr><td class="p-2.5 font-bold">Trail</td><td class="p-2.5 text-right">120–150 mm</td><td class="p-2.5">Senderos variados</td><td class="p-2.5">Equilibrio general</td></tr>
+              <tr><td class="p-2.5 font-bold">All-mountain</td><td class="p-2.5 text-right">140–160 mm</td><td class="p-2.5">Montaña técnica</td><td class="p-2.5">Más control y resistencia</td></tr>
+              <tr><td class="p-2.5 font-bold">Enduro</td><td class="p-2.5 text-right">150–180 mm</td><td class="p-2.5">Descensos técnicos</td><td class="p-2.5">Absorción y robustez</td></tr>
+              <tr><td class="p-2.5 font-bold">Freeride</td><td class="p-2.5 text-right">160–200 mm</td><td class="p-2.5">Saltos y bajadas</td><td class="p-2.5">Resistencia a impactos</td></tr>
+              <tr><td class="p-2.5 font-bold">Downhill</td><td class="p-2.5 text-right">180–203 mm</td><td class="p-2.5">Descenso extremo</td><td class="p-2.5">Máxima capacidad de absorción</td></tr>
+              <tr><td class="p-2.5 font-bold">Dirt jump</td><td class="p-2.5 text-right">0–100 mm</td><td class="p-2.5">Saltos y pump track</td><td class="p-2.5">Control y robustez</td></tr>
+              <tr><td class="p-2.5 font-bold">Fat bike</td><td class="p-2.5 text-right">0 o 80–120 mm</td><td class="p-2.5">Nieve, arena y terreno técnico</td><td class="p-2.5">Flotación y/o suspensión</td></tr>
+              <tr><td class="p-2.5 font-bold">Infantil</td><td class="p-2.5 text-right">0 o 30–60 mm</td><td class="p-2.5">Uso infantil</td><td class="p-2.5">Peso y necesidades del niño</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 8: ELECCIÓN Y COMPATIBILIDAD (SECCIONES 8 Y 9)
+    ====================================================================== -->
+    <section id="tab-elegir" class="tab-panel space-y-6">
+      <!-- Sección 8 -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Secciones 8 y 9 · Protocolo Técnico</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">8. Cómo elegir una horquilla paso a paso</h2>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 1. Identificar la bicicleta y su uso real</h3>
+            <p class="text-sm mt-1">No basta con decir “tengo una bicicleta de montaña”. Hay que saber si es XC, trail, enduro, descenso, urbana, gravel, etc. Preguntas: ¿Se usa en asfalto, pistas o senderos? ¿Hay piedras, raíces, escalones o saltos? ¿Se priorizan subidas, velocidad, comodidad o descensos? ¿Se transporta carga? ¿Es eléctrica?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 2. Consultar el límite de horquilla del cuadro</h3>
+            <p class="text-sm mt-1">Busca el manual o la ficha técnica del fabricante del cuadro o bicicleta. Comprueba: recorrido máximo permitido, longitud entre eje y corona (axle-to-crown), diámetro y tipo de tubo de dirección, tipo de eje delantero, tamaño de rueda y compatibilidad con freno y disco. <strong>No compres primero y preguntes después.</strong> El cuadro determina qué horquillas son admisibles.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 3. Elegir rígida o suspensión</h3>
+            <p class="text-sm mt-1">Si el uso es principalmente asfalto y eficiencia, considera rígida. Si hay terreno irregular y el cuadro está diseñado para ello, considera suspensión. Si solo buscas comodidad en ciudad, evalúa primero neumáticos y presión adecuada.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 4. Elegir el recorrido dentro del rango aprobado</h3>
+            <p class="text-sm mt-1">No excedas el recorrido máximo del fabricante. Tampoco reduzcas arbitrariamente el recorrido si eso cambia la longitud o el comportamiento de forma no prevista.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 5. Elegir el sistema de muelle</h3>
+            <p class="text-sm mt-1">Aire: ajuste flexible al peso y normalmente menor peso. Muelle metálico: tacto consistente y configuración sencilla, pero hay que elegir la dureza correcta. Elastómero: solución simple de recorrido corto o de diseños específicos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 6. Elegir la calidad de amortiguación</h3>
+            <p class="text-sm mt-1">En una horquilla de suspensión, no mires solo el recorrido. Revisa: si tiene amortiguación hidráulica, ajuste de rebote, ajuste de compresión o bloqueo si corresponde, facilidad y coste de mantenimiento, y disponibilidad de retenes, casquillos y repuestos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 7. Comprobar la rueda y el eje</h3>
+            <p class="text-sm mt-1">Los estándares más habituales incluyen: eje delantero de cierre rápido de 9 mm en bicicletas antiguas o sencillas, y ejes pasantes de 12, 15 o 20 mm según disciplina y modelo. El diámetro no es suficiente: también importan la longitud y el paso de rosca del eje. La rueda y la horquilla deben coincidir exactamente.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 8. Comprobar el freno</h3>
+            <p class="text-sm mt-1">Hay horquillas con soportes para: freno de llanta, freno de disco con anclaje Post Mount, freno de disco con anclaje IS, y estándares específicos o adaptadores permitidos. También hay que respetar el diámetro máximo de disco indicado por el fabricante de la horquilla.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 9. Comprobar el espacio para el neumático</h3>
+            <p class="text-sm mt-1">La horquilla debe admitir el diámetro de rueda correcto, el ancho del neumático y el espacio necesario para barro, piedras o nieve según uso.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Paso 10. Revisar la instalación profesionalmente</h3>
+            <p class="text-sm mt-1">La instalación implica dirección, potencia, tubo de dirección, freno, rueda y pares de apriete. Un error puede provocar pérdida de control. Si no tienes experiencia, debe hacerlo un taller competente.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección 9 -->
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">9. Compatibilidad: medidas que no se pueden ignorar</h2>
+        <p class="text-sm">Esta sección es especialmente importante al sustituir una horquilla.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.1 Diámetro y forma del tubo de dirección</h3>
+            <p class="text-xs sm:text-sm mt-1">El tubo de dirección atraviesa los rodamientos del cuadro. Formatos habituales: recto de 1 pulgada en bicicletas antiguas, recto de 1 1/8 pulgadas, y cónico o tapered, con diámetro mayor en la parte inferior. No todos los cuadros aceptan todos los tubos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.2 Longitud eje-corona (axle-to-crown)</h3>
+            <p class="text-xs sm:text-sm mt-1">Es la distancia entre el centro del eje delantero y la zona de apoyo de la corona. En una horquilla de suspensión cambia según el modelo y el recorrido. Una longitud diferente puede alterar la altura del frontal y la geometría aunque el recorrido anunciado parezca similar.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.3 Offset o avance de horquilla</h3>
+            <p class="text-xs sm:text-sm mt-1">Es la distancia entre el eje de la rueda y el eje imaginario de dirección, medida según la definición del fabricante. Influye en el comportamiento de la dirección junto con el ángulo de dirección, el tamaño de rueda y otros factores.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.4 Eje delantero</h3>
+            <p class="text-xs sm:text-sm mt-1">Debe coincidir el estándar completo: diámetro, longitud, paso de rosca y sistema de cierre. Un eje pasante de 15 × 110 mm no es intercambiable sin más con uno de 15 × 100 mm.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.5 Anclaje del freno</h3>
+            <p class="text-xs sm:text-sm mt-1">El soporte de freno de la horquilla debe coincidir con la pinza o con un adaptador aprobado. También hay límites de tamaño de disco.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.6 Rueda y neumático</h3>
+            <p class="text-xs sm:text-sm mt-1">Comprueba el diámetro de rueda (por ejemplo, 26", 27,5", 29", 700C) y la anchura máxima de neumático admitida. En fat bikes hay que prestar especial atención al volumen del neumático.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.7 Longitud de tubo de dirección</h3>
+            <p class="text-xs sm:text-sm mt-1">Una horquilla usada puede tener el tubo cortado demasiado corto. Debe quedar longitud suficiente para el cuadro, los espaciadores y la potencia, siguiendo las instrucciones de montaje.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">9.8 Carga y categoría de uso</h3>
+            <p class="text-xs sm:text-sm mt-1">Una horquilla puede estar diseñada para XC, trail, enduro, uso urbano o e-bike. No se debe deducir su categoría solo por el aspecto o el recorrido.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 9: AJUSTES DE SUSPENSIÓN (SECCIÓN 10)
+    ====================================================================== -->
+    <section id="tab-ajustes" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 10 · Puesta a Punto</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">10. Ajustes básicos de una horquilla de suspensión</h2>
+        <p class="text-sm sm:text-base">Los ajustes dependen del modelo. El manual de la horquilla siempre tiene prioridad.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.1 Presión de aire</h3>
+            <p class="text-sm mt-1">En horquillas de aire se utiliza una bomba específica para suspensión. Se parte de la presión recomendada por el fabricante para el peso del ciclista y después se afina según el sag y el comportamiento. No utilices una bomba de neumáticos común como sustituto de una bomba de suspensión.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.2 Precarga en muelle</h3>
+            <p class="text-sm mt-1">Algunas horquillas permiten aplicar una precarga inicial al muelle. Sirve para ajustar el hundimiento inicial dentro de un margen, pero no transforma un muelle blando en uno duro. Si el muelle no corresponde al peso, puede ser necesario cambiarlo.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.3 Rebote</h3>
+            <p class="text-sm mt-1">Controla la velocidad con la que la horquilla vuelve a extenderse.<br>• <strong>Demasiado rápido:</strong> la horquilla puede rebotar y desestabilizar.<br>• <strong>Demasiado lento:</strong> puede quedarse hundida después de varios impactos seguidos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.4 Compresión</h3>
+            <p class="text-sm mt-1">Controla la velocidad o facilidad con la que la horquilla se comprime. Algunos modelos ofrecen ajustes de baja y alta velocidad. Esos términos se refieren a la velocidad del movimiento de la suspensión, no a la velocidad de la bicicleta.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.5 Bloqueo</h3>
+            <p class="text-sm mt-1">Reduce mucho el movimiento de la horquilla para pedalear sobre superficies lisas o subir. No siempre es un bloqueo absoluto y no debe usarse como sustituto de una horquilla rígida. En terrenos con impactos importantes, utiliza la configuración indicada por el fabricante.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">10.6 Espaciadores de volumen</h3>
+            <p class="text-sm mt-1">En algunas horquillas de aire se instalan espaciadores dentro de la cámara positiva para modificar la progresividad. No aumentan el recorrido: cambian cómo se endurece la horquilla al acercarse al final de la compresión.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl border-2 border-palette-sienna bg-palette-cream dark:bg-palette-bark space-y-2">
+          <h3 class="font-bold text-lg text-palette-sienna dark:text-palette-salmon">10.7 Método básico de puesta a punto</h3>
+          <ol class="list-decimal pl-5 text-sm space-y-1.5">
+            <li>Lee el manual del modelo exacto.</li>
+            <li>Infla o selecciona el muelle recomendado.</li>
+            <li>Mide el sag con el equipo habitual de conducción.</li>
+            <li>Ajusta la presión o el muelle según el manual.</li>
+            <li>Empieza con el rebote recomendado.</li>
+            <li>Prueba en un terreno seguro y conocido.</li>
+            <li>Cambia una sola regulación cada vez.</li>
+            <li>Anota el resultado.</li>
+            <li>No desmontes cámaras presurizadas ni cartuchos sin formación y herramientas adecuadas.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 10: 33 PREGUNTAS (Q&A) — ANTES DE LA PESTAÑA ERRORES
+    ====================================================================== -->
+    <section id="tab-preguntas" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso mb-1">Sección 13 · Evaluación</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">33 Preguntas (Q&amp;A)</h2>
+            <p class="text-xs sm:text-sm text-palette-espresso/80 dark:text-palette-darkTextMuted mt-1">
+              Ordenadas por nivel de dificultad: Nivel 1 (Principiante), Nivel 2 (Intermedio) y Nivel 3 (Avanzado).
+            </p>
+          </div>
+
+          <!-- Botones obligatorios con texto exacto y default plegado -->
+          <div class="flex flex-wrap gap-2">
+            <button id="expandAllQaBtn" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs sm:text-sm font-bold transition-colors shadow-xs">
+              + Desplegar todas respuestas
+            </button>
+            <button id="collapseAllQaBtn" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-palette-pastel/60 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-terracotta hover:text-white text-xs sm:text-sm font-bold transition-colors">
+              - Plegar todas las respuestas
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenedor de las 33 preguntas agrupadas por nivel -->
+        <div id="qaAccordionContainer" class="space-y-6">
+          <!-- Renderizado dinámicamente en estado cerrado por defecto -->
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 11: ERRORES Y MANTENIMIENTO (SECCIÓN 11)
+    ====================================================================== -->
+    <section id="tab-errores" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 11 · Seguridad y Fiabilidad</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">11. Mantenimiento, señales de desgaste y errores habituales</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">11.1 Mantenimiento básico del usuario</h3>
+            <ul class="list-disc pl-5 text-sm space-y-1.5">
+              <li>Limpiar las barras y los guardapolvos después de rodar.</li>
+              <li>Evitar dirigir chorros de agua a presión a retenes y rodamientos.</li>
+              <li>Revisar golpes, arañazos y fugas de aceite.</li>
+              <li>Comprobar que no hay holguras.</li>
+              <li>Seguir los intervalos de servicio del fabricante.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-base text-palette-terracotta">11.2 Señales de que necesita revisión</h3>
+            <ul class="list-disc pl-5 text-sm space-y-1">
+              <li>Fuga de aceite.</li>
+              <li>Barras rayadas o picadas.</li>
+              <li>Holgura o golpeteo.</li>
+              <li>Pérdida repetida de presión.</li>
+              <li>Hundimiento excesivo o recorrido que no se recupera.</li>
+              <li>Rebote descontrolado.</li>
+              <li>Ruidos nuevos.</li>
+              <li>Bloqueo o ajustes que dejan de funcionar.</li>
+            </ul>
+            <p class="text-xs font-bold text-palette-terracotta pt-1">
+              Si hay daño estructural, holgura importante o fuga, deja de usar la bicicleta hasta que se revise.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl border border-palette-terracotta/50 bg-palette-cream dark:bg-palette-bark space-y-3">
+          <h3 class="font-bold text-lg text-palette-terracotta">11.3 Errores frecuentes (los 12 fallos críticos)</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>1.</strong> Comprar por recorrido sin comprobar el cuadro.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>2.</strong> Pensar que más recorrido siempre es mejor.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>3.</strong> Confundir muelle con amortiguador.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>4.</strong> Creer que el bloqueo convierte una horquilla en rígida.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>5.</strong> No comprobar el eje delantero.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>6.</strong> Ignorar el estándar de freno.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>7.</strong> Montar una horquilla de descenso en un cuadro XC.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>8.</strong> No comprobar el ancho del neumático.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>9.</strong> Inflar una horquilla de aire con una bomba inadecuada.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>10.</strong> Abrir una cámara de aire sin descargar la presión.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>11.</strong> No realizar mantenimiento.</li>
+            <li class="p-2.5 rounded-lg bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder"><strong>12.</strong> Instalar una horquilla de e-bike en una bicicleta convencional o al revés sin verificar la aprobación del fabricante.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 12: PROMPTS
+    ====================================================================== -->
+    <section id="tab-prompts" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Biblioteca de Prompts</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">PROMPTS</h2>
+        <p class="text-sm sm:text-base">
+          Colección completa de prompts técnicos derivados de las reglas de decisión del tutorial, con explicación detallada de dónde y cómo emplearlos para diagnosticar compatibilidad, ajuste y compra de horquillas.
+        </p>
+
+        <div id="promptsListContainer" class="space-y-4">
+          <!-- Prompts renderizados con botón de copiado seguro -->
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 13: 10 CASOS PRÁCTICOS
+    ====================================================================== -->
+    <section id="tab-casos" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Aplicación Real</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">10 Casos Prácticos</h2>
+        <p class="text-sm sm:text-base">
+          Escenarios reales de diagnóstico, compatibilidad y puesta a punto resueltos aplicando estrictamente los criterios técnicos de la guía.
+        </p>
+
+        <div id="casesListContainer" class="space-y-4">
+          <!-- 10 Casos Prácticos renderizados dinámicamente -->
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 14: 10 PROYECTOS
+    ====================================================================== -->
+    <section id="tab-proyectos" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Taller y Aprendizaje Activo</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">10 Proyectos</h2>
+        <p class="text-sm sm:text-base">
+          Proyectos prácticos paso a paso para dominar la auditoría geométrica, el ajuste de suspensión, el mantenimiento preventivo y la selección de componentes.
+        </p>
+
+        <div id="projectsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 10 Proyectos renderizados dinámicamente -->
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 15: GLOSARIO (SECCIÓN 14 - 63 TÉRMINOS)
+    ====================================================================== -->
+    <section id="tab-glosario" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 14 · Diccionario Técnico</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Glosario técnico</h2>
+        <p class="text-sm sm:text-base">
+          Este glosario está pensado para alguien que empieza desde cero. Cada palabra se explica con lenguaje cotidiano.
+        </p>
+
+        <div>
+          <label for="glossarySearchInput" class="sr-only">Buscar término en el glosario</label>
+          <input id="glossarySearchInput" type="text" placeholder="Filtrar término técnico (ej. sag, tapered, offset, post mount...)"
+            class="w-full p-3 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-bark text-sm focus:outline-hidden focus:border-palette-terracotta">
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-palette-sienna text-white">
+              <tr>
+                <th class="p-3 font-bold w-1/3">Término</th>
+                <th class="p-3 font-bold">Explicación sencilla</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTableBody" class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+              <!-- 63 términos renderizados dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 16: FUENTES (SECCIÓN 15 + IDEA FINAL)
+    ====================================================================== -->
+    <section id="tab-fuentes" class="tab-panel space-y-6">
+      <div class="rounded-2xl p-5 sm:p-7 border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-sm space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">Sección 15 · Documentación Oficial</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">FUENTES y documentación</h2>
+        <p class="text-sm sm:text-base">
+          Las fuentes siguientes permiten ampliar la información y, especialmente, comprobar compatibilidades y mantenimiento. Para comprar o mantener una horquilla, el manual del modelo exacto tiene prioridad sobre cualquier tabla general.
+        </p>
+
+        <div id="sourcesListContainer" class="space-y-3">
+          <!-- 12 Fuentes con botón obligatorio "Abrir enlace en nueva ventana" -->
+        </div>
+
+        <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Cómo utilizar las fuentes</h3>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li>Para conocer qué recorrido admite un cuadro, consulta primero el manual del <strong>cuadro o bicicleta</strong>.</li>
+            <li>Para ajustar presión, sag, rebote o compresión, consulta el manual de la <strong>horquilla exacta</strong>.</li>
+            <li>Para intervalos de mantenimiento, sigue las instrucciones de su <strong>fabricante y modelo</strong>.</li>
+            <li>Las tablas de este tutorial son orientativas: las gamas y los recorridos se solapan entre marcas y generaciones.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-xl hero-gradient text-white space-y-2">
+          <h3 class="font-bold text-lg text-palette-pastel">Idea final</h3>
+          <p class="text-sm leading-relaxed">
+            La horquilla correcta no es la más cara ni la que tiene más recorrido. Es la que está diseñada para el cuadro, se adapta al terreno y al ciclista, permite mantener la rueda bajo control y puede recibir el mantenimiento adecuado.
+          </p>
+          <p class="text-sm sm:text-base font-extrabold text-palette-pastel pt-1">
+            Primero compatibilidad. Después uso. Finalmente, recorrido y ajustes.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 17: CRÉDITOS
+    ====================================================================== -->
+    <section id="tab-creditos" class="tab-panel space-y-6">
+      <div class="rounded-2xl overflow-hidden border border-palette-pastel dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard shadow-xl">
+        <div class="hero-gradient p-6 sm:p-8 text-white space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-palette-pastel text-palette-espresso">
+            Autoría y Propiedad Intelectual
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">CRÉDITOS</h2>
+          <p class="text-sm sm:text-base text-palette-pastel leading-relaxed">
+            Edición digital interactiva desarrollada con estándares de ingeniería editorial y diseño adaptativo para aprendizaje autónomo.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-1">
+              <span class="text-xs font-bold uppercase text-palette-terracotta">Autor y Dirección Editorial</span>
+              <h3 class="text-lg font-extrabold text-palette-espresso dark:text-palette-darkText">Rubén Sbarsky</h3>
+              <p class="text-xs sm:text-sm text-palette-espresso/85 dark:text-palette-darkTextMuted">
+                Divisa oficial: <strong>VENI, VIDI, COGITAVI.</strong>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-1">
+              <span class="text-xs font-bold uppercase text-palette-terracotta">Sincronización del Producto</span>
+              <h3 class="text-lg font-extrabold text-palette-espresso dark:text-palette-darkText">15/12/2026 · 14:38:15</h3>
+              <p class="text-xs sm:text-sm text-palette-espresso/85 dark:text-palette-darkTextMuted">
+                Versión integral verificada sin omisiones técnicas.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">Especificaciones Técnicas de la Edición</h3>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1.5 text-palette-espresso/90 dark:text-palette-darkTextMuted">
+              <li><strong>Contenido técnico base:</strong> 100% de la <em>Guía completa de horquillas de bicicleta: Tipos, funcionamiento, recorridos y elección — aprendizaje desde cero</em>.</li>
+              <li><strong>Arquitectura visual:</strong> Sistema cromático Terracota y Expreso en modo oscuro predeterminado con gráficos vectoriales SVG animados y responsivos.</li>
+              <li><strong>Compatibilidad móvil:</strong> Interfaz táctil optimizada para pantallas compactas como Samsung Galaxy A02s, tabletas y escritorio.</li>
+              <li><strong>Documentación y rigor:</strong> Basado en manuales oficiales de RockShox/SRAM, SR Suntour, FOX, Öhlins, Cannondale y Sutherland’s Handbook of Bicycle Mechanics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav"></div>
+    </section>
+
+  </main>
+
+  <!-- NOTIFICACIÓN TOAST NO INTRUSIVA (SIN ALERT) -->
+  <div id="toastNotification" role="status" aria-live="polite"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-palette-espresso text-white text-xs sm:text-sm font-semibold shadow-xl border border-palette-salmon opacity-0 pointer-events-none transition-opacity duration-200">
+  </div>
+
+  <!-- BOTÓN FLOTANTE ARRASTRABLE: IR A INICIO -->
+  <button id="floatHomeBtn" type="button" aria-label="Ir a pestaña Inicio (arrastrable)"
+    style="bottom: 76px; right: 14px;"
+    class="floating-draggable fixed px-3.5 py-2.5 rounded-full bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-xs shadow-xl border border-palette-pastel/60 flex items-center gap-1.5">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+    </svg>
+    <span>INICIO</span>
+  </button>
+
+  <!-- BOTÓN FLOTANTE ARRASTRABLE: ARRIBA (COMIENZO DE LA PESTAÑA ACTUAL) -->
+  <button id="floatTopBtn" type="button" aria-label="Subir al comienzo de la pestaña actual (arrastrable)"
+    style="bottom: 22px; right: 14px;"
+    class="floating-draggable fixed px-3.5 py-2.5 rounded-full bg-palette-terracotta hover:bg-palette-espresso text-white font-bold text-xs shadow-xl border border-palette-pastel/60 flex items-center gap-1.5">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+    <span>ARRIBA</span>
+  </button>
+
+  <script>
+    'use strict';
+
+    /**
+     * Configuración de pestañas en orden exacto solicitado.
+     * Nombres descriptivos vinculados al contenido real; "33 Preguntas (Q&A)" precede a "Errores y Cuidado".
+     */
+    const TABS_CONFIG = [
+      { id: 'inicio', label: 'Inicio' },
+      { id: 'indice', label: 'Índice' },
+      { id: 'fundamentos', label: 'Fundamentos y Familias' },
+      { id: 'funcionamiento', label: 'Funcionamiento Interno' },
+      { id: 'tipos', label: 'Muelles y Arquitecturas' },
+      { id: 'disciplinas', label: 'Por Tipo de Bicicleta' },
+      { id: 'recorridos', label: 'Recorridos y Tabla' },
+      { id: 'elegir', label: 'Elección y Medidas' },
+      { id: 'ajustes', label: 'Ajustes de Suspensión' },
+      { id: 'preguntas', label: '33 Preguntas (Q&A)' },
+      { id: 'errores', label: 'Errores y Mantenimiento' },
+      { id: 'prompts', label: 'PROMPTS' },
+      { id: 'casos', label: '10 Casos Prácticos' },
+      { id: 'proyectos', label: '10 Proyectos' },
+      { id: 'glosario', label: 'Glosario' },
+      { id: 'fuentes', label: 'FUENTES' },
+      { id: 'creditos', label: 'CRÉDITOS' }
+    ];
+
+    /**
+     * Datos completos de la Sección 6: las 27 categorías de bicicleta sin omisiones.
+     */
+    const DISCIPLINES_DATA = [
+      {
+        num: '6.1',
+        title: 'Bicicleta de carretera (road)',
+        details: [
+          'Elección habitual: horquilla rígida',
+          'Recorrido habitual: 0 mm.',
+          'Materiales frecuentes: carbono, aluminio y acero.',
+          'Por qué: se busca poco peso, dirección precisa, eficiencia y una respuesta directa sobre asfalto.',
+          'Uso: entrenamiento, competición, rutas y desplazamientos por carretera.',
+          'La suspensión delantera convencional no suele ser necesaria en una bicicleta de carretera. La absorción de vibraciones se consigue mediante neumáticos, presión adecuada, geometría, materiales y flexión controlada de algunos componentes.'
+        ]
+      },
+      {
+        num: '6.2',
+        title: 'Bicicleta de contrarreloj y triatlón',
+        details: [
+          'Elección: horquilla rígida específica, a menudo de carbono.',
+          'Recorrido: 0 mm.',
+          'Por qué: aerodinámica, rigidez y precisión.',
+          'Atención: la forma y el diseño de la horquilla pueden ser específicos del cuadro.'
+        ]
+      },
+      {
+        num: '6.3',
+        title: 'Gravel',
+        details: [
+          'Elección habitual: horquilla rígida',
+          'Recorrido: 0 mm en la mayoría.',
+          'Alternativa: horquilla de suspensión corta, aproximadamente 30–50 mm en modelos diseñados para ello.',
+          'Por qué rígida: eficiencia, menor peso, sencillez y espacio para neumáticos anchos.',
+          'Por qué suspensión: rutas con pistas muy rotas, piedras, raíces y largas jornadas donde el control y la comodidad importan mucho.',
+          'Algunas horquillas gravel incluyen anclajes para bolsas, portabultos ligeros o guardabarros. No todos los anclajes permiten transportar cualquier carga: hay que comprobar el límite indicado por el fabricante.'
+        ]
+      },
+      {
+        num: '6.4',
+        title: 'Ciclocross',
+        details: [
+          'Elección: rígida.',
+          'Recorrido: 0 mm.',
+          'Por qué: ligereza, precisión y respuesta rápida en circuitos de competición.',
+          'Uso: hierba, barro, arena, obstáculos y tramos cortos fuera del asfalto.'
+        ]
+      },
+      {
+        num: '6.5',
+        title: 'Bicicleta urbana o city',
+        details: [
+          'Elección: rígida o suspensión básica.',
+          'Recorrido: 0 mm si es rígida; aproximadamente 40–63 mm en algunas horquillas de confort.',
+          'Por qué rígida: bajo mantenimiento, eficiencia y menor peso.',
+          'Por qué suspensión: calles deterioradas, adoquines y baches frecuentes.',
+          'Una horquilla de suspensión barata, pesada o con poco mantenimiento no siempre aporta una mejora real. Neumáticos adecuados pueden ser una solución más simple.'
+        ]
+      },
+      {
+        num: '6.6',
+        title: 'Bicicleta híbrida o fitness',
+        details: [
+          'Elección: rígida o telescópica de recorrido corto.',
+          'Recorrido orientativo: 0–63 mm; algunos modelos llegan aproximadamente a 75 mm.',
+          'Uso: ciudad, carril bici, caminos compactos y desplazamientos mixtos.',
+          'Por qué: equilibrio entre eficiencia y comodidad.'
+        ]
+      },
+      {
+        num: '6.7',
+        title: 'Trekking, trekking urbano y cicloturismo',
+        details: [
+          'Elección: rígida o suspensión corta.',
+          'Recorrido orientativo: 0–80 mm; algunos modelos de trekking emplean alrededor de 63–80 mm.',
+          'Por qué rígida: fiabilidad, menor mantenimiento y mejor capacidad para instalar equipaje.',
+          'Por qué suspensión: pistas irregulares y comodidad en recorridos largos.',
+          'Si se transportan alforjas, hay que comprobar los anclajes y límites de carga. La horquilla debe estar aprobada para el uso con equipaje.'
+        ]
+      },
+      {
+        num: '6.8',
+        title: 'Bicicleta de montaña XC (Cross-Country)',
+        details: [
+          'Elección: telescópica, normalmente de aire en modelos modernos.',
+          'Recorrido orientativo: 80–120 mm.',
+          'Uso: rutas rápidas, subidas, senderos, competición y terrenos variados.',
+          'Por qué: se busca bajo peso y eficiencia al pedalear, pero suficiente absorción para obstáculos.',
+          'Las bicicletas XC rígidas de atrás (hardtail) suelen llevar horquilla delantera de suspensión. También existen bicicletas XC de doble suspensión.'
+        ]
+      },
+      {
+        num: '6.9',
+        title: 'Downcountry',
+        details: [
+          'Elección: telescópica ligera.',
+          'Recorrido orientativo: 120–130 mm.',
+          'Uso: rutas largas con descensos más exigentes que los de XC clásico.',
+          'Por qué: mantiene buena capacidad de pedaleo y añade margen de control en bajadas.'
+        ]
+      },
+      {
+        num: '6.10',
+        title: 'Trail',
+        details: [
+          'Elección: telescópica de aire o muelle, según diseño y preferencias.',
+          'Recorrido orientativo: 120–150 mm.',
+          'Uso: senderos variados, subidas, bajadas, raíces, piedras y curvas.',
+          'Por qué: busca equilibrio entre comodidad, control, capacidad de descenso y eficiencia.',
+          'Es una categoría polivalente. No hay un recorrido único que defina todas las bicicletas trail.'
+        ]
+      },
+      {
+        num: '6.11',
+        title: 'All-mountain',
+        details: [
+          'Elección: telescópica robusta.',
+          'Recorrido orientativo: 140–160 mm.',
+          'Uso: montaña técnica, descensos exigentes y subidas por medios propios.',
+          'Por qué: más capacidad de absorción y resistencia que una horquilla XC.',
+          'All-mountain y trail se solapan; las etiquetas comerciales no son idénticas entre marcas.'
+        ]
+      },
+      {
+        num: '6.12',
+        title: 'Enduro',
+        details: [
+          'Elección: telescópica robusta, normalmente de aire o muelle.',
+          'Recorrido orientativo: 150–180 mm.',
+          'Uso: descensos técnicos, terreno abrupto, saltos y subidas para alcanzar los descensos.',
+          'Por qué: prioriza control, rigidez y resistencia en bajadas fuertes.'
+        ]
+      },
+      {
+        num: '6.13',
+        title: 'Descenso (Downhill o DH)',
+        details: [
+          'Elección: telescópica de doble corona en la mayoría de bicicletas específicas.',
+          'Recorrido orientativo: 180–203 mm, aproximadamente.',
+          'Uso: descensos muy empinados, saltos, circuitos y bike parks.',
+          'Por qué: soportar grandes impactos y ofrecer control a alta velocidad.',
+          'Una horquilla DH no es apropiada para instalar en una MTB de paseo o XC. La geometría y el cuadro deben estar diseñados para ella.'
+        ]
+      },
+      {
+        num: '6.14',
+        title: 'Freeride',
+        details: [
+          'Elección: horquilla de gran recorrido, de una o doble corona según modelo y uso.',
+          'Recorrido orientativo: 160–200 mm.',
+          'Uso: saltos grandes, cortados, descensos y conducción agresiva.',
+          'Por qué: robustez y absorción de impactos importantes.'
+        ]
+      },
+      {
+        num: '6.15',
+        title: 'Dirt jump y pump track',
+        details: [
+          'Elección: rígida o suspensión corta muy robusta.',
+          'Recorrido orientativo: 0–100 mm; muchos modelos de suspensión usan alrededor de 80–100 mm.',
+          'Uso: saltos, peraltes, pump tracks y trucos.',
+          'Por qué: se necesita una bicicleta resistente y manejable. El recorrido excesivo puede alterar la respuesta y no suele ser deseable.'
+        ]
+      },
+      {
+        num: '6.16',
+        title: 'BMX race',
+        details: [
+          'Elección: rígida, generalmente de aluminio, acero o carbono según categoría.',
+          'Recorrido: 0 mm.',
+          'Por qué: peso, aceleración, precisión y sencillez en pista.',
+          'Nota: existen diseños especializados, pero la suspensión delantera no es la solución habitual.'
+        ]
+      },
+      {
+        num: '6.17',
+        title: 'BMX freestyle',
+        details: [
+          'Elección: rígida y robusta.',
+          'Recorrido: 0 mm.',
+          'Por qué: resistencia, control y ausencia de piezas móviles que puedan interferir con trucos y golpes.',
+          'Materiales: acero cromoly y otros materiales según gama y disciplina.'
+        ]
+      },
+      {
+        num: '6.18',
+        title: 'Bicicleta de paseo y holandesa',
+        details: [
+          'Elección: rígida o suspensión corta de confort.',
+          'Recorrido orientativo: 0–50 mm en los modelos con suspensión.',
+          'Por qué: comodidad, mantenimiento bajo y posición relajada.',
+          'Uso: ciudad y desplazamientos tranquilos.'
+        ]
+      },
+      {
+        num: '6.19',
+        title: 'Bicicleta plegable',
+        details: [
+          'Elección: normalmente rígida; existen modelos con soluciones de suspensión compactas.',
+          'Recorrido: 0 mm o recorrido corto, a menudo inferior a 50 mm.',
+          'Por qué: peso, tamaño plegado, sencillez y compatibilidad con el mecanismo de plegado.'
+        ]
+      },
+      {
+        num: '6.20',
+        title: 'Bicicleta infantil',
+        details: [
+          'Elección: rígida en muchas bicicletas pequeñas; suspensión sencilla en algunas MTB infantiles.',
+          'Recorrido: 0 mm o aproximadamente 30–60 mm en modelos con suspensión.',
+          'Por qué: el peso del niño es bajo y una horquilla demasiado dura puede no comprimirse correctamente.',
+          'Importante: la suspensión debe ser adecuada al peso infantil; no basta con que parezca una horquilla de adulto en miniatura.'
+        ]
+      },
+      {
+        num: '6.21',
+        title: 'Fat bike',
+        details: [
+          'Elección: rígida o suspensión específica para neumáticos muy anchos.',
+          'Recorrido orientativo: 0 mm o aproximadamente 80–120 mm en modelos de suspensión.',
+          'Por qué rígida: el gran volumen de aire de los neumáticos ya aporta amortiguación y flotación.',
+          'Por qué suspensión: terreno muy irregular, nieve compacta, raíces y uso técnico.',
+          'La horquilla debe dejar espacio suficiente para el ancho real del neumático y, en su caso, para nieve o barro.'
+        ]
+      },
+      {
+        num: '6.22',
+        title: 'Bicicleta eléctrica urbana (e-bike)',
+        details: [
+          'Elección: rígida o suspensión reforzada y aprobada para el modelo.',
+          'Recorrido orientativo: 0–100 mm según diseño.',
+          'Por qué: comodidad y control, especialmente por el mayor peso del conjunto.',
+          'Atención: una horquilla no es compatible con una e-bike solo por tener el mismo diámetro de rueda. Hay que respetar la categoría de uso y las cargas autorizadas.'
+        ]
+      },
+      {
+        num: '6.23',
+        title: 'E-MTB',
+        details: [
+          'Elección: suspensión según la categoría: XC, trail, enduro o descenso.',
+          'Recorridos orientativos: similares a la MTB equivalente, aunque el fabricante puede especificar horquillas y chasis reforzados.',
+          'Por qué: el motor y la batería aumentan el peso total y pueden elevar las cargas sobre la horquilla.',
+          'Regla: comprobar expresamente que la horquilla está aprobada para el tipo de e-bike y uso.'
+        ]
+      },
+      {
+        num: '6.24',
+        title: 'Bicicleta de carga (cargo bike)',
+        details: [
+          'Elección: rígida reforzada o suspensión específica, según el diseño.',
+          'Recorrido: 0 mm o recorrido corto, si el fabricante lo contempla.',
+          'Por qué: capacidad de carga, estabilidad, durabilidad y geometría particular.',
+          'Precaución: no instalar una horquilla MTB convencional sin aprobación. Las cargo bikes pueden tener cargas y geometrías muy distintas.'
+        ]
+      },
+      {
+        num: '6.25',
+        title: 'Tándem',
+        details: [
+          'Elección: rígida reforzada o suspensión específicamente diseñada para el tándem.',
+          'Recorrido: 0 mm o recorrido moderado en modelos especiales.',
+          'Por qué: debe soportar las cargas y fuerzas de dos personas y equipaje.',
+          'Precaución: una horquilla estándar de bicicleta individual no debe darse por válida.'
+        ]
+      },
+      {
+        num: '6.26',
+        title: 'Bicicleta de turismo de expedición',
+        details: [
+          'Elección: frecuentemente rígida de acero o aluminio; algunas llevan suspensión corta.',
+          'Recorrido: 0 mm o aproximadamente 50–80 mm si el cuadro y la carga lo permiten.',
+          'Por qué: fiabilidad, facilidad de reparación, anclajes y capacidad de soportar equipaje.',
+          'Criterio: priorizar la compatibilidad con portabultos, guardabarros y carga.'
+        ]
+      },
+      {
+        num: '6.27',
+        title: 'Monociclo y bicicletas especiales',
+        details: [
+          'Un monociclo convencional no tiene horquilla delantera como una bicicleta de dos ruedas. En bicicletas reclinadas, handbikes, bicicletas de pista, triciclos y diseños especiales, la horquilla o el sistema equivalente depende de la arquitectura. No se deben extrapolar las medidas de una MTB convencional.'
+        ]
+      }
+    ];
+
+    /**
+     * Las 33 preguntas y respuestas ordenadas exactamente por Nivel 1, Nivel 2 y Nivel 3.
+     */
+    const QA_LEVELS_DATA = [
+      {
+        levelTitle: 'Nivel 1 — Principiante',
+        badge: 'Preguntas 1 a 10',
+        items: [
+          { q: '1. ¿Qué es exactamente una horquilla?', a: 'Es la pieza delantera que une el cuadro con la rueda delantera y permite dirigirla. Puede ser rígida o tener suspensión.' },
+          { q: '2. ¿Todas las bicicletas tienen horquilla?', a: 'Las bicicletas convencionales de dos ruedas suelen tener una horquilla delantera. En diseños especiales, como algunos triciclos, reclinadas o handbikes, la estructura puede ser diferente.' },
+          { q: '3. ¿Qué diferencia hay entre una horquilla rígida y una de suspensión?', a: 'La rígida no se comprime. La de suspensión permite que la rueda se desplace al recibir un impacto y después regrese de forma controlada.' },
+          { q: '4. ¿Qué es el recorrido?', a: 'Es la distancia que puede comprimirse la suspensión, normalmente medida en milímetros. Una horquilla de 100 mm tiene más recorrido que una de 80 mm.' },
+          { q: '5. ¿Una horquilla con más recorrido es siempre mejor?', a: 'No. El recorrido debe coincidir con el diseño del cuadro y el terreno. Demasiado recorrido puede cambiar la geometría y perjudicar la seguridad y el manejo.' },
+          { q: '6. ¿Por qué una bicicleta de carretera suele tener horquilla rígida?', a: 'Porque en asfalto se priorizan peso bajo, precisión, eficiencia y respuesta directa. La suspensión normalmente no aporta suficiente beneficio para justificar su peso y complejidad.' },
+          { q: '7. ¿Por qué las bicicletas de montaña utilizan suspensión?', a: 'Porque piedras, raíces, baches y descensos producen impactos. La suspensión ayuda a controlar la rueda y reduce parte de las fuerzas que llegan al ciclista.' },
+          { q: '8. ¿Qué significa que una horquilla tenga 120 mm?', a: 'Significa que su recorrido de compresión nominal es de 120 milímetros. No significa que la horquilla esté hundida 120 mm al pedalear.' },
+          { q: '9. ¿Qué es una horquilla de aire?', a: 'Es una horquilla cuyo muelle principal es una cámara de aire comprimido. La presión se ajusta para adaptar el funcionamiento al ciclista y al uso.' },
+          { q: '10. ¿Qué es una horquilla de muelle?', a: 'Es una horquilla que utiliza un muelle metálico, normalmente helicoidal, para comprimirse y recuperar su longitud.' }
+        ]
+      },
+      {
+        levelTitle: 'Nivel 2 — Intermedio',
+        badge: 'Preguntas 11 a 22',
+        items: [
+          { q: '11. ¿Qué diferencia hay entre el muelle y el amortiguador?', a: 'El muelle almacena energía y empuja la horquilla para que vuelva a extenderse. El amortiguador controla la velocidad de compresión y rebote para evitar movimientos descontrolados.' },
+          { q: '12. ¿Qué es una horquilla telescópica?', a: 'Es una horquilla en la que dos tubos se deslizan dentro de dos piezas inferiores llamadas botellas. Es la arquitectura más habitual en MTB.' },
+          { q: '13. ¿Qué es una horquilla invertida?', a: 'Es una telescópica con la disposición de sus tubos invertida respecto del diseño convencional. Puede ofrecer ventajas particulares, pero no es automáticamente superior.' },
+          { q: '14. ¿Qué es una horquilla monobrazo?', a: 'Es una horquilla que sujeta y guía la rueda con un solo brazo estructural. Cannondale Lefty es un ejemplo conocido. Puede requerir componentes específicos.' },
+          { q: '15. ¿Qué es una horquilla de paralelogramo?', a: 'Es una suspensión articulada que guía el movimiento de la rueda mediante brazos y pivotes, en lugar de tubos telescópicos convencionales.' },
+          { q: '16. ¿Qué horquilla suele utilizar una bicicleta XC?', a: 'Normalmente una telescópica de unos 80–120 mm. Busca un equilibrio entre bajo peso, eficiencia al subir y control en senderos.' },
+          { q: '17. ¿Qué horquilla suele utilizar una bicicleta trail?', a: 'Habitualmente una telescópica de aproximadamente 120–150 mm. Es una categoría polivalente para subir y bajar por senderos variados.' },
+          { q: '18. ¿Qué horquilla suele utilizar una bicicleta enduro?', a: 'Una horquilla robusta de aproximadamente 150–180 mm, diseñada para descensos técnicos y fuertes impactos.' },
+          { q: '19. ¿Qué horquilla suele utilizar una bicicleta de descenso?', a: 'Una horquilla de gran recorrido, aproximadamente 180–203 mm, a menudo de doble corona y diseñada para un cuadro DH.' },
+          { q: '20. ¿Por qué una gravel puede tener horquilla rígida o de suspensión?', a: 'La rígida es más ligera y sencilla para pistas y caminos moderados. La suspensión corta puede ayudar en rutas muy rotas, siempre que el cuadro esté diseñado para ella.' },
+          { q: '21. ¿Qué es el sag?', a: 'Es el hundimiento inicial de la suspensión causado por el peso del ciclista equipado. Se mide en milímetros o como porcentaje del recorrido.' },
+          { q: '22. ¿Qué hace el ajuste de rebote?', a: 'Controla la velocidad con la que la horquilla vuelve a extenderse después de comprimirse. Un rebote demasiado rápido o demasiado lento puede empeorar el control.' }
+        ]
+      },
+      {
+        levelTitle: 'Nivel 3 — Avanzado',
+        badge: 'Preguntas 23 a 33',
+        items: [
+          { q: '23. ¿Qué es el ajuste de compresión?', a: 'Regula la resistencia o velocidad con la que la horquilla se comprime. Algunos modelos separan compresión de baja y alta velocidad de movimiento.' },
+          { q: '24. ¿Qué significa bloqueo de horquilla?', a: 'Es un ajuste que limita mucho la compresión para reducir el movimiento al pedalear en superficies lisas. No convierte la horquilla en una estructura rígida y debe utilizarse según el manual.' },
+          { q: '25. ¿Por qué una horquilla más larga cambia la geometría?', a: 'Al aumentar la longitud entre eje y corona, suele elevarse el frontal y cambiar el ángulo de dirección, el reparto de peso y el comportamiento de la bicicleta.' },
+          { q: '26. ¿Qué es el offset?', a: 'Es el avance entre el eje de la rueda y el eje de dirección. Influye en la sensación de dirección junto con el ángulo de dirección y otros parámetros.' },
+          { q: '27. ¿Qué significa axle-to-crown?', a: 'Es la distancia entre el centro del eje delantero y la zona de apoyo de la corona. Es una medida importante para comparar horquillas y conservar la geometría del cuadro.' },
+          { q: '28. ¿Qué debo comprobar para cambiar una horquilla?', a: 'Como mínimo: aprobación del cuadro, recorrido, longitud eje-corona, tubo de dirección, eje, rueda, freno, offset, espacio para neumático y categoría de uso.' },
+          { q: '29. ¿Puedo poner una horquilla de 160 mm en una bicicleta que trae 100 mm?', a: 'No debe hacerse salvo que el fabricante del cuadro autorice expresamente esa configuración. El aumento puede alterar mucho la geometría y someter el cuadro a cargas no previstas.' },
+          { q: '30. ¿Por qué una horquilla de e-MTB puede ser diferente?', a: 'Una e-bike suele pesar más y puede generar cargas mayores. Algunas horquillas están diseñadas y aprobadas para esas condiciones; hay que verificar la categoría exacta del modelo.' },
+          { q: '31. ¿Qué diferencia hay entre una horquilla de aire progresiva y una de muelle más lineal?', a: 'En una respuesta progresiva la fuerza necesaria aumenta más al acercarse al final del recorrido. Un muelle helicoidal tradicional suele tener una respuesta más lineal, aunque el diseño y los topes pueden modificarla.' },
+          { q: '32. ¿Qué mantenimiento necesita una horquilla de suspensión?', a: 'Limpieza de barras y retenes, inspección de daños y holguras, control de presión cuando corresponda y servicios periódicos de lubricación, retenes y amortiguador según los intervalos del fabricante.' },
+          { q: '33. ¿Cómo sé cuál es la horquilla correcta para mi bicicleta?', a: 'Identifica el modelo exacto del cuadro y consulta su manual. Después compara recorrido permitido, longitud eje-corona, tubo de dirección, eje, freno, rueda, offset, neumático y categoría de uso. Si una sola de esas medidas no coincide, no compres hasta verificarlo con el fabricante o un taller.' }
+        ]
+      }
+    ];
+
+    /**
+     * Prompts estructurados con ubicación de uso en el tutorial.
+     */
+    const PROMPTS_DATA = [
+      {
+        title: 'Prompt 1 · Auditoría de Compatibilidad Cuadro–Horquilla',
+        where: 'Se emplea en la Sección 8 (Pasos 1 a 9) y Sección 9 (Medidas críticas) antes de adquirir o sustituir una horquilla.',
+        prompt: 'Actúa como mecánico especialista en geometría y suspensiones de bicicletas. Tengo un cuadro [MARCA Y MODELO EXACTO] con recorrido original de [X] mm, tubo de dirección [RECTO 1 1/8 / TAPERED], eje delantero [9 MM QR / 15x100 / 15x110 BOOST], rueda [27.5 / 29 / 700C] y freno [POST MOUNT / IS / LLANTA]. Evalúa si la horquilla [MODELO DE HORQUILLA CANDIDATA] es 100% compatible verificando: 1) límite de recorrido del cuadro, 2) variación de longitud axle-to-crown, 3) offset, 4) paso de rueda y 5) categoría de uso aprobada.'
+      },
+      {
+        title: 'Prompt 2 · Selección de Horquilla por Disciplina y Terreno Real',
+        where: 'Se emplea en la Sección 6 (Horquillas para cada tipo de bicicleta) y Sección 7 (Recorridos orientativos).',
+        prompt: 'Necesito elegir entre horquilla rígida (acero, aluminio, carbono o titanio) y horquilla de suspensión (aire o muelle helicoidal). Mi bicicleta es de tipo [CARRETERA / GRAVEL / XC / TRAIL / ENDURO / E-MTB / URBANA], ruedo principalmente por [TIPO DE TERRENO], peso [PESO CON EQUIPO] kg y llevo/no llevo equipaje de [PESO CARGA] kg. Recomienda el rango exacto de recorrido en mm, el sistema de muelle adecuado y justifica la elección priorizando compatibilidad y fiabilidad.'
+      },
+      {
+        title: 'Prompt 3 · Protocolo de Puesta a Punto (Sag, Rebote, Compresión y Tokens)',
+        where: 'Se emplea en la Sección 10 (Ajustes básicos de una horquilla de suspensión, apartados 10.1 a 10.7).',
+        prompt: 'Guíame paso a paso en la puesta a punto inicial de mi horquilla [MARCA Y MODELO DE HORQUILLA] de [RECORRIDO] mm para un ciclista equipado de [PESO] kg en disciplina [XC / TRAIL / ENDURO / DH]. Indica: 1) presión de aire inicial recomendada o dureza de muelle, 2) porcentaje y milímetros objetivo de sag, 3) punto de partida de clics de rebote y compresión, y 4) cuándo añadir o quitar espaciadores de volumen si hago tope o no aprovecho el recorrido.'
+      },
+      {
+        title: 'Prompt 4 · Diagnóstico de Fallos Mecánicos y Seguridad',
+        where: 'Se emplea en la Sección 11 (Mantenimiento, señales de desgaste y los 12 errores habituales).',
+        prompt: 'Mi horquilla de suspensión presenta los siguientes síntomas: [DESCRIBIR SÍNTOMAS: fuga de aceite, holgura, pérdida de presión, rebote descontrolado, bloqueo inoperativo o barras rayadas]. Clasifica el nivel de riesgo estructural, indica si debo detener inmediatamente el uso de la bicicleta y detalla qué intervención corresponde al usuario frente a qué mantenimiento requiere servicio técnico especializado.'
+      },
+      {
+        title: 'Prompt 5 · Verificación de Horquilla Usada o de Segunda Mano',
+        where: 'Se emplea en la Sección 9.7 (Longitud de tubo de dirección) y Sección 11.2 (Señales de revisión).',
+        prompt: 'Voy a inspeccionar una horquilla de segunda mano modelo [MODELO] para montarla en mi cuadro cuya pipa de dirección mide [MM] mm más [MM] mm de dirección y [MM] mm de espaciadores y potencia. Calcula la longitud mínima segura de tubo de dirección cortado y dame una lista de comprobación física de barras, retenes, roscas de eje, anclaje de freno y diales hidráulicos.'
+      }
+    ];
+
+    /**
+     * 10 Casos Prácticos basados en el contenido técnico del tutorial.
+     */
+    const CASES_DATA = [
+      {
+        title: 'Caso 1 · Montar una horquilla de 160 mm en un cuadro XC de 100 mm',
+        situation: 'Un usuario quiere ganar comodidad bajando e intenta instalar una horquilla de enduro de 160 mm en su bicicleta XC diseñada para 100 mm.',
+        resolution: 'Inviable y peligroso (Pregunta 29 y Sección 7.2). Aumentar 60 mm el recorrido incrementa excesivamente la longitud axle-to-crown, relaja el ángulo de dirección, eleva el pedalier y somete la pipa de dirección del cuadro a palancas para las que no fue homologado.'
+      },
+      {
+        title: 'Caso 2 · Ciclista urbano con horquilla de suspensión económica bloqueada o pesada',
+        situation: 'Bicicleta urbana con horquilla de elastómero/muelle básico que añade mucho peso y apenas absorbe adoquines.',
+        resolution: 'Según la Sección 6.5 y Paso 3, una suspensión barata y sin mantenimiento funciona peor que una horquilla rígida bien diseñada combinada con neumáticos de mayor balón a la presión correcta.'
+      },
+      {
+        title: 'Caso 3 · Sustitución de rueda delantera de 15×100 mm a horquilla Boost 15×110 mm',
+        situation: 'Al cambiar de horquilla, el ciclista conserva su rueda delantera antigua con buje de 100 mm de ancho.',
+        resolution: 'Incompatibilidad directa (Sección 9.4). Aunque ambos ejes tengan 15 mm de diámetro, la longitud del buje (100 mm frente a 110 mm) y el paso de rosca del eje pasante deben coincidir exactamente.'
+      },
+      {
+        title: 'Caso 4 · Ciclista ligero (52 kg) con horquilla de muelle helicoidal estándar',
+        situation: 'El ciclista apenas logra hundir la horquilla un 8% al subirse y siente los baches muy secos, incluso quitando toda la precarga.',
+        resolution: 'Según la Sección 4.1 y 10.2, la precarga no convierte un muelle duro en uno blando. Debe sustituirse el muelle helicoidal por uno de constante elástica más blanda acorde a su peso.'
+      },
+      {
+        title: 'Caso 5 · Rebote demasiado rápido tras un salto o serie de raíces',
+        situation: 'La horquilla absorbe el primer impacto pero catapulta la rueda delantera hacia arriba tras pasar el obstáculo.',
+        resolution: 'Desajuste de hidráulico de extensión (Sección 10.3). Hay que cerrar el dial de rebote (hacerlo más lento) paso a paso hasta que la rueda recupere extensión sin rebotar ni quedarse hundida.'
+      },
+      {
+        title: 'Caso 6 · Gravel de bikepacking con bolsas en las botellas',
+        situation: 'Ciclista que planea cargar 6 kg por lado en los tornillos laterales de una horquilla rígida de carbono gravel.',
+        resolution: 'Precaución obligatoria (Sección 6.3). No todos los anclajes permiten cualquier carga; hay que verificar el límite máximo de peso autorizado por el fabricante de la horquilla para evitar rotura estructural.'
+      },
+      {
+        title: 'Caso 7 · E-MTB de 24 kg usando horquilla de XC convencional ligera',
+        situation: 'Propietario de e-MTB busca ahorrar peso montando una horquilla de XC estándar con barras finas.',
+        resolution: 'Error crítico nº 12 (Sección 6.23 y 11.3). El motor y la batería elevan las fuerzas de frenado e impacto; se requiere una horquilla expresamente aprobada por el fabricante para categoría e-MTB.'
+      },
+      {
+        title: 'Caso 8 · Compra de horquilla usada con tubo de dirección cortado a 155 mm',
+        situation: 'La pipa de dirección del cuadro mide 130 mm, la dirección integrada 10 mm y la abrazadera de la potencia 40 mm.',
+        resolution: 'Incompatible (Sección 9.7). La suma mínima requerida es de 180 mm sin espaciadores; un tubo de 155 mm no permite sujetar la potencia con seguridad.'
+      },
+      {
+        title: 'Caso 9 · Horquilla de aire que hace tope metálico en impactos fuertes con el sag correcto',
+        situation: 'Con un 20% de sag la sensibilidad inicial es buena, pero en cortados la horquilla agota todo su recorrido bruscamente.',
+        resolution: 'Ajuste de progresividad mediante espaciadores de volumen (Sección 10.6). Añadir tokens en la cámara positiva endurece el tramo final sin alterar la sensibilidad inicial.'
+      },
+      {
+        title: 'Caso 10 · Inflado de horquilla de aire con bomba de pie de neumáticos',
+        situation: 'Al desconectar una bomba convencional de taller, se escapa casi todo el aire de la cámara positiva.',
+        resolution: 'Error frecuente nº 9 (Sección 10.1). Las cámaras de suspensión tienen muy poco volumen y alta presión; requieren una bomba específica con válvula de purga sin pérdida de presión.'
+      }
+    ];
+
+    /**
+     * 10 Proyectos prácticos para aprendizaje autónomo.
+     */
+    const PROJECTS_DATA = [
+      { num: 'Proyecto 1', title: 'Ficha Técnica de Compatibilidad de tu Bicicleta', desc: 'Mide y documenta las 8 variables de la Sección 9 en tu bicicleta actual: tubo de dirección, axle-to-crown, offset, estándar de eje, anclaje de freno, diámetro máximo de disco, paso de rueda y recorrido.' },
+      { num: 'Proyecto 2', title: 'Protocolo de Medición Exacta de Sag Estático y Dinámico', desc: 'Equípate con casco, mochila y calzado habitual, coloca la junta tórica en la barra y registra el hundimiento inicial en milímetros y porcentaje según la Sección 7.4 y 10.7.' },
+      { num: 'Proyecto 3', title: 'Prueba Controlada de Rebote en Circuito de Escalones', desc: 'En un tramo conocido de 50 metros con baches seguidos, realiza 3 pasadas modificando únicamente el rebote (rápido, medio, lento) y anota el comportamiento de la rueda delantera.' },
+      { num: 'Proyecto 4', title: 'Auditoría de Seguridad y Desgaste en 10 Puntos', desc: 'Inspecciona retenes, barras, juego de dirección, pares de apriete de eje y pinza de freno siguiendo la lista de señales de revisión de la Sección 11.2.' },
+      { num: 'Proyecto 5', title: 'Comparativa Rígida vs. Suspensión en Ruta Mixta', desc: 'Evalúa eficiencia de pedaleo, fatiga en manos y tiempo en subida/bajada comparando una horquilla rígida con neumático optimizado frente a una telescópica de recorrido corto.' },
+      { num: 'Proyecto 6', title: 'Cálculo de Longitud Mínima de Tubo de Dirección', desc: 'Mide pipa de dirección, cazoletas de dirección, espaciadores y altura de potencia para determinar la cota exacta antes de cortar un tubo nuevo o comprar uno usado.' },
+      { num: 'Proyecto 7', title: 'Mapa de Presiones y Terrenos para Horquilla de Aire', desc: 'Crea una tabla personal registrando presión PSI, clics de rebote y compresión para pista rápida, sendero técnico seco y terreno húmedo.' },
+      { num: 'Proyecto 8', title: 'Verificación de Holguras en Casquillos y Dirección', desc: 'Aplica el freno delantero en parado y balancea suavemente la bicicleta adelante y atrás para diferenciar holgura en rodamientos de dirección frente a holgura entre barras y botellas.' },
+      { num: 'Proyecto 9', title: 'Plan de Mantenimiento Preventivo por Horas de Uso', desc: 'Consulta el manual oficial de tu modelo (Sección 15) y programa las limpiezas tras cada salida, el servicio de bajos y la revisión completa del cartucho hidráulico.' },
+      { num: 'Proyecto 10', title: 'Simulación de Compra de Horquilla de Reemplazo', desc: 'Ejecuta los 10 pasos de la Sección 8 para seleccionar dos candidatos reales del mercado que respeten al 100% la geometría y homologación de tu cuadro.' }
+    ];
+
+    /**
+     * Glosario Técnico Completo (Sección 14 - los 63 términos íntegros).
+     */
+    const GLOSSARY_DATA = [
+      { term: 'Amortiguador', def: 'Sistema que frena y controla la velocidad con la que la horquilla se comprime y vuelve a extenderse.' },
+      { term: 'Anclaje de freno', def: 'Punto de la horquilla donde se fija la pinza o el sistema de freno.' },
+      { term: 'Air / aire', def: 'Sistema que utiliza aire comprimido como muelle.' },
+      { term: 'All-mountain', def: 'Categoría de MTB para rutas de montaña técnicas, con capacidad de subir y bajar.' },
+      { term: 'Axle-to-crown', def: 'Distancia entre el centro del eje de la rueda y la zona de la corona de la horquilla.' },
+      { term: 'Barras', def: 'Tubos superiores de una horquilla telescópica que se deslizan dentro de las botellas.' },
+      { term: 'Botellas', def: 'Partes inferiores de una horquilla telescópica que alojan las barras y componentes internos.' },
+      { term: 'Buje', def: 'Centro de la rueda; contiene el eje y los rodamientos.' },
+      { term: 'Cámara de aire', def: 'Espacio sellado con aire a presión que actúa como muelle.' },
+      { term: 'Cartucho', def: 'Unidad interna que puede contener el sistema hidráulico de amortiguación.' },
+      { term: 'Chasis', def: 'Estructura resistente de la horquilla: corona, barras, botellas y uniones.' },
+      { term: 'Compresión', def: 'Movimiento de la horquilla cuando se acorta al recibir un impacto.' },
+      { term: 'Corona', def: 'Pieza que une el tubo de dirección con las barras de la horquilla.' },
+      { term: 'Downcountry', def: 'MTB que combina eficiencia de XC con más capacidad para bajar por senderos.' },
+      { term: 'Downhill (DH)', def: 'Disciplina centrada en descender por circuitos muy técnicos.' },
+      { term: 'Eje pasante', def: 'Eje que atraviesa el buje y se fija a la horquilla, normalmente con rosca o sistema de cierre.' },
+      { term: 'Elastómero', def: 'Material flexible, parecido a una goma técnica, que se deforma y recupera su forma.' },
+      { term: 'Enduro', def: 'Modalidad de MTB con descensos técnicos y tramos de subida.' },
+      { term: 'Espaciador de volumen', def: 'Pieza interna que cambia la progresividad de una cámara de aire.' },
+      { term: 'Freeride', def: 'Modalidad de montaña que incluye saltos, cortados y descensos exigentes.' },
+      { term: 'Hardtail', def: 'Bicicleta de montaña con suspensión delantera y parte trasera rígida.' },
+      { term: 'Horquilla rígida', def: 'Horquilla sin suspensión; no se comprime para absorber impactos.' },
+      { term: 'Horquilla telescópica', def: 'Horquilla cuyos tubos se deslizan uno dentro del otro.' },
+      { term: 'Horquilla invertida', def: 'Horquilla telescópica con los tubos dispuestos al revés respecto del diseño convencional.' },
+      { term: 'Horquilla monobrazo', def: 'Horquilla que sostiene la rueda con un solo brazo estructural.' },
+      { term: 'Horquilla de doble corona', def: 'Horquilla con dos coronas que sujetan el tubo de dirección; común en descenso.' },
+      { term: 'Híbrida', def: 'Bicicleta que combina características de carretera y montaña para usos variados.' },
+      { term: 'Muelle', def: 'Elemento que se comprime y empuja para recuperar su forma.' },
+      { term: 'Muelle helicoidal', def: 'Muelle metálico enrollado en forma de espiral.' },
+      { term: 'Offset / avance', def: 'Distancia entre el eje de la rueda y el eje de dirección, según la medición del fabricante.' },
+      { term: 'Paralelogramo', def: 'Sistema articulado de brazos que guía el movimiento de la rueda.' },
+      { term: 'Precarga', def: 'Tensión inicial aplicada al muelle antes de que la horquilla reciba un impacto.' },
+      { term: 'Presión', def: 'Cantidad de presión de aire dentro de la cámara de una horquilla de aire.' },
+      { term: 'Progresividad', def: 'Aumento de la resistencia de la suspensión a medida que se comprime.' },
+      { term: 'Recorrido', def: 'Distancia máxima de compresión disponible en la horquilla.' },
+      { term: 'Rebote', def: 'Movimiento de retorno de la horquilla hacia su posición extendida.' },
+      { term: 'Retén', def: 'Junta que ayuda a mantener el aceite dentro de la horquilla y la suciedad fuera.' },
+      { term: 'Sag', def: 'Hundimiento inicial de la suspensión causado por el peso del ciclista equipado.' },
+      { term: 'Suspensión', def: 'Sistema que permite movimiento controlado para gestionar baches e impactos.' },
+      { term: 'Tapered', def: 'Tubo de dirección cónico: más ancho abajo que arriba.' },
+      { term: 'Telescópica', def: 'Ver horquilla telescópica.' },
+      { term: 'Trail', def: 'Categoría de MTB polivalente para senderos variados. También existe un concepto geométrico llamado trail o avance de dirección; el contexto indica cuál es.' },
+      { term: 'Tubo de dirección', def: 'Tubo superior de la horquilla que pasa por los rodamientos del cuadro.' },
+      { term: 'Tubo de dirección del cuadro', def: 'Parte del cuadro que aloja los rodamientos y por donde gira la horquilla.' },
+      { term: 'XC (Cross-Country)', def: 'Modalidad de MTB que combina subidas, terreno variado y eficiencia.' },
+      { term: 'Baja velocidad (compresión)', def: 'Movimiento lento de la suspensión, por ejemplo el hundimiento al frenar o transferir peso.' },
+      { term: 'Alta velocidad (compresión)', def: 'Movimiento rápido de la suspensión ante impactos bruscos; no significa que la bicicleta vaya rápido.' },
+      { term: 'Guardapolvo', def: 'Cubierta que protege la zona de deslizamiento contra el polvo y la suciedad.' },
+      { term: 'Holgura', def: 'Movimiento no deseado entre piezas que deberían estar firmes.' },
+      { term: 'Post Mount', def: 'Estándar de soporte de freno de disco con fijación directa mediante tornillos.' },
+      { term: 'IS (International Standard)', def: 'Estándar de montaje de freno de disco con anclajes laterales.' },
+      { term: 'Cierre rápido', def: 'Sistema de sujeción de rueda mediante una varilla con palanca, común en bicicletas antiguas o sencillas.' },
+      { term: '29 pulgadas', def: 'Tamaño comercial de rueda de MTB; no es una medida exacta del diámetro exterior del neumático.' },
+      { term: '700C', def: 'Tamaño de rueda habitual en carretera y gravel, relacionado con el diámetro de asiento del neumático.' },
+      { term: 'Fat bike', def: 'Bicicleta con neumáticos muy anchos para arena, nieve y terrenos blandos.' },
+      { term: 'E-bike', def: 'Bicicleta con asistencia eléctrica al pedaleo.' },
+      { term: 'E-MTB', def: 'Bicicleta de montaña con asistencia eléctrica.' },
+      { term: 'Carga máxima', def: 'Peso o carga que el fabricante autoriza para un componente o bicicleta.' },
+      { term: 'Geometría', def: 'Conjunto de ángulos y distancias que determinan la posición y el comportamiento de la bicicleta.' },
+      { term: 'Ángulo de dirección', def: 'Ángulo que forma el eje de dirección con el suelo; influye en la estabilidad y rapidez de giro.' },
+      { term: 'Rigidez lateral', def: 'Resistencia de la horquilla a doblarse hacia los lados.' },
+      { term: 'Fricción', def: 'Resistencia al movimiento entre superficies en contacto.' },
+      { term: 'Mantenimiento de bajos', def: 'Servicio de las botellas inferiores, lubricación y revisión de retenes y piezas asociadas.' }
+    ];
+
+    /**
+     * Las 12 Fuentes oficiales de la Sección 15.
+     */
+    const SOURCES_DATA = [
+      {
+        num: '1',
+        title: 'SRAM / RockShox — Suspension Theory Guide',
+        desc: 'Explica muelle, amortiguación, chasis, recorrido y geometría.',
+        url: 'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/suspension-theory-guide.pdf'
+      },
+      {
+        num: '2',
+        title: 'SR Suntour — Manual general de horquillas MY26',
+        desc: 'Incluye categorías de uso y limitaciones para diferentes clases de bicicletas, incluidas e-bikes.',
+        url: 'https://www.srsuntour.com/fileadmin/user_upload/Downloads/Consumer/Bike/Owners%20manuals/MY_26_Suspension_Fork_Manuals/MY26_General_Fork_Manual_English_20250421.pdf'
+      },
+      {
+        num: '3',
+        title: 'REI Expert Advice — Mountain Bike Suspension Basics',
+        desc: 'Explicación introductoria de componentes, recorridos, tipos de suspensión y compatibilidad.',
+        url: 'https://www.rei.com/learn/expert-advice/suspension.html'
+      },
+      {
+        num: '4',
+        title: 'Öhlins — Bicycle Suspension',
+        desc: 'Relaciona las disciplinas XC, downcountry, trail, enduro y downhill con las necesidades de suspensión.',
+        url: 'https://www.ohlins.com/en-us/bicycle'
+      },
+      {
+        num: '5',
+        title: 'BikeRadar — RockShox suspension fork guide',
+        desc: 'Guía de categorías y familias de horquillas de suspensión.',
+        url: 'https://www.bikeradar.com/advice/buyers-guides/rockshox-suspension-fork-guide'
+      },
+      {
+        num: '6',
+        title: 'JE James Cycles — Bicycle Fork Buying Guide',
+        desc: 'Resume las comprobaciones de compatibilidad: geometría, eje, dirección, freno, neumático y recorrido.',
+        url: 'https://www.jejamescycles.com/bicycle-fork-buying-guide/'
+      },
+      {
+        num: '7',
+        title: 'Bike-components — MTB suspension glossary',
+        desc: 'Glosario de conceptos de suspensión, muelles, telescópicas y ejes pasantes.',
+        url: 'https://www.bike-components.de/blog/en/guides/mtb-suspension-all-important-terms-explained/'
+      },
+      {
+        num: '8',
+        title: 'Sutherland’s Handbook of Bicycle Mechanics — Suspension Forks',
+        desc: 'Material técnico de mecánica sobre tipos de suspensión, muelles, amortiguación y arquitectura telescópica o articulada.',
+        url: 'https://paulinoposada.github.io/bike/documents/epdf.pub_sutherlands-handbook-for-bicycle-mechanics.pdf'
+      },
+      {
+        num: '9',
+        title: 'Cannondale — sitio oficial',
+        desc: 'Para consultar manuales y especificaciones de diseños propios, incluida la familia Lefty.',
+        url: 'https://www.cannondale.com/'
+      },
+      {
+        num: '10',
+        title: 'FOX — sitio oficial de suspensiones para bicicletas',
+        desc: 'Manuales, especificaciones y mantenimiento de horquillas FOX.',
+        url: 'https://www.ridefox.com/'
+      },
+      {
+        num: '11',
+        title: 'RockShox — sitio oficial',
+        desc: 'Manuales de usuario, tablas de compatibilidad y procedimientos de servicio de horquillas RockShox.',
+        url: 'https://www.sram.com/en/rockshox'
+      },
+      {
+        num: '12',
+        title: 'SR SUNTOUR — sitio oficial',
+        desc: 'Manuales y documentación técnica de horquillas SR Suntour.',
+        url: 'https://www.srsuntour.com/'
+      }
+    ];
+
+    let activeTabId = 'inicio';
+
+    /**
+     * Muestra notificación temporal en pantalla sin utilizar alert().
+     */
+    function showToastMessage(message) {
+      const toastEl = document.getElementById('toastNotification');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastEl._hideTimer);
+      toastEl._hideTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /**
+     * Copia texto al portapapeles de forma compatible con iFrame y móviles.
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToastMessage('Prompt copiado al portapapeles');
+      } catch (err) {
+        showToastMessage('No se pudo copiar automáticamente');
+      }
+    }
+
+    /**
+     * Abre cualquier URL en una nueva pestaña de forma segura.
+     */
+    function openUrlInNewWindow(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Renderiza la barra horizontal de pestañas y los enlaces del menú sándwich.
+     */
+    function renderNavigationMenus() {
+      const tabBar = document.getElementById('tabBarContainer');
+      const drawerList = document.getElementById('drawerLinksList');
+      if (!tabBar || !drawerList) return;
+
+      tabBar.innerHTML = '';
+      drawerList.innerHTML = '';
+
+      TABS_CONFIG.forEach((tab, idx) => {
+        const isActive = tab.id === activeTabId;
+
+        // Botón en barra superior horizontal
+        const tabBtn = document.createElement('button');
+        tabBtn.type = 'button';
+        tabBtn.dataset.tabId = tab.id;
+        tabBtn.textContent = tab.label;
+        tabBtn.className = isActive
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-palette-sienna text-white shadow-xs transition-all'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel/60 dark:hover:bg-palette-bark transition-all';
+        tabBtn.addEventListener('click', () => navigateToTab(tab.id));
+        tabBar.appendChild(tabBtn);
+
+        // Botón en menú sándwich lateral
+        const drawerBtn = document.createElement('button');
+        drawerBtn.type = 'button';
+        drawerBtn.className = isActive
+          ? 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-palette-sienna text-white text-xs sm:text-sm font-bold text-left shadow-xs'
+          : 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-palette-blush dark:bg-palette-bark hover:bg-palette-pastel/70 dark:hover:bg-palette-sienna/30 text-palette-espresso dark:text-palette-darkText text-xs sm:text-sm font-medium text-left transition-colors';
+        drawerBtn.innerHTML = `<span>${idx + 1}. ${tab.label}</span><span class="text-[11px] opacity-75">→</span>`;
+        drawerBtn.addEventListener('click', () => {
+          navigateToTab(tab.id);
+          closeNavigationDrawer();
+        });
+        drawerList.appendChild(drawerBtn);
+      });
+    }
+
+    /**
+     * Renderiza el pie fijo de cada pestaña: botones Anterior / Siguiente + firma obligatoria.
+     */
+    function renderTabFooters() {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach((panel) => {
+        const tabId = panel.id.replace('tab-', '');
+        const currentIndex = TABS_CONFIG.findIndex((t) => t.id === tabId);
+        const footerContainer = panel.querySelector('.tab-footer-nav');
+        if (!footerContainer || currentIndex === -1) return;
+
+        const prevTab = currentIndex > 0 ? TABS_CONFIG[currentIndex - 1] : null;
+        const nextTab = currentIndex < TABS_CONFIG.length - 1 ? TABS_CONFIG[currentIndex + 1] : null;
+
+        footerContainer.innerHTML = `
+          <div class="mt-8 pt-5 border-t border-palette-pastel dark:border-palette-barkBorder space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              ${
+                prevTab
+                  ? `<button type="button" onclick="navigateToTab('${prevTab.id}')"
+                      class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-palette-pastel/60 dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-sienna hover:text-white text-xs sm:text-sm font-bold transition-colors text-left">
+                      ← Anterior: ${prevTab.label}
+                    </button>`
+                  : `<div></div>`
+              }
+              ${
+                nextTab
+                  ? `<button type="button" onclick="navigateToTab('${nextTab.id}')"
+                      class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs sm:text-sm font-bold transition-colors text-right shadow-sm ml-auto">
+                      Siguiente: ${nextTab.label} →
+                    </button>`
+                  : `<div></div>`
+              }
+            </div>
+
+            <footer class="rounded-2xl p-4 text-center bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder">
+              <p class="text-xs sm:text-sm font-extrabold tracking-widest text-palette-espresso dark:text-palette-pastel">RUBÉN SBARSKY</p>
+              <p class="text-[11px] sm:text-xs font-bold tracking-wider text-palette-sienna dark:text-palette-salmon mt-0.5">VENI, VIDI, COGITAVI.</p>
+            </footer>
+          </div>
+        `;
+      });
+    }
+
+    /**
+     * Cambia la pestaña activa, desplaza al comienzo y centra el botón de pestaña en móvil.
+     */
+    function navigateToTab(tabId) {
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (!targetPanel) return;
+
+      activeTabId = tabId;
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.remove('active');
+      });
+      targetPanel.classList.add('active');
+
+      renderNavigationMenus();
+      scrollToCurrentTabTop();
+
+      const activeBtn = document.querySelector(`#tabBarContainer button[data-tab-id="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    /**
+     * Desplaza suavemente al comienzo de la pestaña actual.
+     */
+    function scrollToCurrentTabTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Control del menú sándwich lateral.
+     */
+    function openNavigationDrawer() {
+      const drawer = document.getElementById('navigationDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (!drawer || !backdrop) return;
+      backdrop.classList.remove('hidden');
+      drawer.classList.remove('-translate-x-full');
+    }
+
+    function closeNavigationDrawer() {
+      const drawer = document.getElementById('navigationDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (!drawer || !backdrop) return;
+      drawer.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    /**
+     * Renderiza las 27 modalidades de bicicleta (Sección 6) con buscador.
+     */
+    function renderDisciplines(filterQuery = '') {
+      const container = document.getElementById('disciplinesGrid');
+      if (!container) return;
+      const q = filterQuery.trim().toLowerCase();
+
+      const filtered = DISCIPLINES_DATA.filter((item) => {
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.num.toLowerCase().includes(q) ||
+          item.details.some((d) => d.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-sm text-palette-terracotta col-span-full">No se encontraron modalidades para "${filterQuery}".</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-palette-sienna text-white text-xs font-bold">${item.num}</span>
+              <h3 class="font-bold text-base text-palette-espresso dark:text-palette-darkText">${item.title}</h3>
+            </div>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 text-palette-espresso/90 dark:text-palette-darkTextMuted">
+              ${item.details.map((line) => `<li>${line}</li>`).join('')}
+            </ul>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * Renderiza las 33 Preguntas y Respuestas por Nivel 1, 2 y 3 (plegadas por defecto).
+     */
+    function renderQaAccordion() {
+      const container = document.getElementById('qaAccordionContainer');
+      if (!container) return;
+
+      container.innerHTML = QA_LEVELS_DATA.map(
+        (group) => `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-palette-sienna text-white">
+            <h3 class="font-bold text-sm sm:text-base">${group.levelTitle}</h3>
+            <span class="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">${group.badge}</span>
+          </div>
+          <div class="space-y-2">
+            ${group.items
+              .map(
+                (qa) => `
+              <details class="qa-item group rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-cream dark:bg-palette-bark overflow-hidden">
+                <summary class="cursor-pointer list-none p-3.5 font-bold text-xs sm:text-sm flex items-center justify-between gap-3 hover:bg-palette-pastel/40 dark:hover:bg-palette-barkCard transition-colors">
+                  <span>${qa.q}</span>
+                  <span class="qa-indicator text-palette-terracotta font-extrabold text-base shrink-0">+</span>
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-1 text-xs sm:text-sm text-palette-espresso/90 dark:text-palette-darkTextMuted border-t border-palette-pastel/60 dark:border-palette-barkBorder">
+                  ${qa.a}
+                </div>
+              </details>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      ).join('');
+
+      // Actualizar indicador +/- en apertura individual
+      container.querySelectorAll('details.qa-item').forEach((det) => {
+        det.addEventListener('toggle', () => {
+          const ind = det.querySelector('.qa-indicator');
+          if (ind) ind.textContent = det.open ? '−' : '+';
+        });
+      });
+    }
+
+    /**
+     * Despliega o pliega todas las respuestas de las 33 preguntas.
+     */
+    function setAllQaAnswersOpen(shouldOpen) {
+      document.querySelectorAll('details.qa-item').forEach((det) => {
+        det.open = shouldOpen;
+        const ind = det.querySelector('.qa-indicator');
+        if (ind) ind.textContent = shouldOpen ? '−' : '+';
+      });
+    }
+
+    /**
+     * Renderiza la pestaña PROMPTS.
+     */
+    function renderPromptsList() {
+      const container = document.getElementById('promptsListContainer');
+      if (!container) return;
+
+      container.innerHTML = PROMPTS_DATA.map(
+        (item, idx) => `
+        <article class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">${item.title}</h3>
+            <button type="button" onclick="copyTextToClipboard(PROMPTS_DATA[${idx}].prompt)"
+              class="px-3 py-1.5 rounded-lg bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold transition-colors">
+              Copiar Prompt
+            </button>
+          </div>
+          <p class="text-xs font-semibold text-palette-terracotta">
+            Dónde se emplea: <span class="font-normal text-palette-espresso dark:text-palette-darkTextMuted">${item.where}</span>
+          </p>
+          <pre class="p-3 rounded-xl bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-xs leading-relaxed whitespace-pre-wrap font-mono text-palette-espresso dark:text-palette-darkText">${item.prompt}</pre>
+        </article>
+      `
+      ).join('');
+    }
+
+    /**
+     * Renderiza los 10 Casos Prácticos.
+     */
+    function renderCasesList() {
+      const container = document.getElementById('casesListContainer');
+      if (!container) return;
+
+      container.innerHTML = CASES_DATA.map(
+        (c) => `
+        <article class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2">
+          <h3 class="font-bold text-base text-palette-sienna dark:text-palette-salmon">${c.title}</h3>
+          <p class="text-xs sm:text-sm"><strong>Situación:</strong> ${c.situation}</p>
+          <p class="text-xs sm:text-sm text-palette-espresso/90 dark:text-palette-darkTextMuted"><strong>Resolución técnica:</strong> ${c.resolution}</p>
+        </article>
+      `
+      ).join('');
+    }
+
+    /**
+     * Renderiza los 10 Proyectos.
+     */
+    function renderProjectsList() {
+      const container = document.getElementById('projectsListContainer');
+      if (!container) return;
+
+      container.innerHTML = PROJECTS_DATA.map(
+        (p) => `
+        <article class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-1.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-palette-terracotta text-white text-xs font-bold">${p.num}</span>
+          <h3 class="font-bold text-base text-palette-espresso dark:text-palette-darkText">${p.title}</h3>
+          <p class="text-xs sm:text-sm text-palette-espresso/85 dark:text-palette-darkTextMuted">${p.desc}</p>
+        </article>
+      `
+      ).join('');
+    }
+
+    /**
+     * Renderiza el Glosario Técnico (63 términos) con filtro instantáneo.
+     */
+    function renderGlossary(filterQuery = '') {
+      const tbody = document.getElementById('glossaryTableBody');
+      if (!tbody) return;
+      const q = filterQuery.trim().toLowerCase();
+
+      const filtered = GLOSSARY_DATA.filter(
+        (entry) => entry.term.toLowerCase().includes(q) || entry.def.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" class="p-3 text-palette-terracotta">Sin resultados para "${filterQuery}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (entry) => `
+          <tr>
+            <td class="p-3 font-bold text-palette-sienna dark:text-palette-salmon align-top">${entry.term}</td>
+            <td class="p-3 align-top">${entry.def}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * Renderiza las 12 Fuentes con el botón obligatorio "Abrir enlace en nueva ventana".
+     */
+    function renderSourcesList() {
+      const container = document.getElementById('sourcesListContainer');
+      if (!container) return;
+
+      container.innerHTML = SOURCES_DATA.map(
+        (src) => `
+        <article class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <h3 class="font-bold text-sm sm:text-base text-palette-espresso dark:text-palette-darkText">${src.num}. ${src.title}</h3>
+            <p class="text-xs sm:text-sm text-palette-espresso/85 dark:text-palette-darkTextMuted">${src.desc}</p>
+            <p class="text-[11px] font-mono text-palette-sienna dark:text-palette-salmon break-all">${src.url}</p>
+          </div>
+          <button type="button" onclick="openUrlInNewWindow('${src.url}')"
+            class="px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors shadow-xs">
+            Abrir enlace en nueva ventana
+          </button>
+        </article>
+      `
+      ).join('');
+    }
+
+    /**
+     * Habilita el arrastre libre (táctil y ratón) en botones flotantes manteniendo su acción de clic.
+     */
+    function makeFloatingButtonDraggable(buttonEl, onClickCallback) {
+      if (!buttonEl) return;
+      let isDragging = false;
+      let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let initialLeft = 0;
+      let initialTop = 0;
+
+      const onPointerDown = (e) => {
+        isDragging = true;
+        hasMoved = false;
+        const rect = buttonEl.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        buttonEl.setPointerCapture(e.pointerId);
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+          hasMoved = true;
+        }
+        if (!hasMoved) return;
+
+        const maxLeft = window.innerWidth - buttonEl.offsetWidth - 8;
+        const maxTop = window.innerHeight - buttonEl.offsetHeight - 8;
+        const nextLeft = Math.max(8, Math.min(maxLeft, initialLeft + dx));
+        const nextTop = Math.max(8, Math.min(maxTop, initialTop + dy));
+
+        buttonEl.style.left = `${nextLeft}px`;
+        buttonEl.style.top = `${nextTop}px`;
+        buttonEl.style.right = 'auto';
+        buttonEl.style.bottom = 'auto';
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        buttonEl.releasePointerCapture(e.pointerId);
+        if (!hasMoved && typeof onClickCallback === 'function') {
+          onClickCallback();
+        }
+      };
+
+      buttonEl.addEventListener('pointerdown', onPointerDown);
+      buttonEl.addEventListener('pointermove', onPointerMove);
+      buttonEl.addEventListener('pointerup', onPointerUp);
+    }
+
+    /**
+     * Inicialización general al cargar la página.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavigationMenus();
+      renderTabFooters();
+      renderDisciplines();
+      renderQaAccordion();
+      renderPromptsList();
+      renderCasesList();
+      renderProjectsList();
+      renderGlossary();
+      renderSourcesList();
+
+      // Eventos menú sándwich
+      document.getElementById('openDrawerBtn')?.addEventListener('click', openNavigationDrawer);
+      document.getElementById('closeDrawerBtn')?.addEventListener('click', closeNavigationDrawer);
+      document.getElementById('drawerBackdrop')?.addEventListener('click', closeNavigationDrawer);
+
+      // Alternar modo oscuro / claro (Default: oscuro)
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Botones desplegar / plegar todas las respuestas (Q&A)
+      document.getElementById('expandAllQaBtn')?.addEventListener('click', () => setAllQaAnswersOpen(true));
+      document.getElementById('collapseAllQaBtn')?.addEventListener('click', () => setAllQaAnswersOpen(false));
+
+      // Filtros en tiempo real
+      document.getElementById('disciplineSearchInput')?.addEventListener('input', (e) => {
+        renderDisciplines(e.target.value);
+      });
+      document.getElementById('glossarySearchInput')?.addEventListener('input', (e) => {
+        renderGlossary(e.target.value);
+      });
+
+      // Botones flotantes arrastrables: INICIO y ARRIBA
+      makeFloatingButtonDraggable(document.getElementById('floatHomeBtn'), () => navigateToTab('inicio'));
+      makeFloatingButtonDraggable(document.getElementById('floatTopBtn'), () => scrollToCurrentTabTop());
+    });
+  </script>
+</body>
+</html>
