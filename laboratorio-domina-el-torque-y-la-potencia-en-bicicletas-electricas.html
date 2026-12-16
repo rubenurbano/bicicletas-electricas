@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1530">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Laboratorio interactivo del torque y la potencia en bicicletas eléctricas, por Rubén Sbarsky. Física en tiempo real, sin conexión.">
+<title>Laboratorio del Torque · E-Bike · Rubén Sbarsky</title>
+<link rel="icon" href="data:image/jpeg;base64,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">
+<style>
+/* ==========================================================================
+   LABORATORIO DEL TORQUE · sistema de diseño
+   Color = magnitud física: ámbar = torque · cian = potencia · violeta = pérdidas
+   ========================================================================== */
+:root{
+  --ink-950:#050C1F; --ink-900:#0A1530; --ink-800:#101E45; --ink-700:#182A5C;
+  --line:#243872; --line-soft:#1A2B5E;
+  --text:#EAF1FF; --dim:#B3C0E2; --muted:#93A3CE;
+  --ui:#7C97FF; --ui-strong:#9BB0FF; --on-ui:#04102E;
+  --torque:#FFAA4D; --power:#35D8F5; --loss:#B096FF;
+  --ok:#4ADE9A; --warn:#F5D547; --bad:#FF6580;
+  --r-panel:16px; --r-well:10px; --r-btn:12px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --cond:"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",sans-serif-condensed,system-ui,sans-serif;
+  --serif:"Cambria Math",Cambria,Georgia,"Noto Serif",serif;
+  --hdr:56px; --touch:48px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;background:var(--ink-950);color:var(--text);overflow-x:hidden;scroll-padding-top:calc(var(--hdr) + 56px);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);line-height:1.55;background:var(--ink-950);min-height:100vh;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .view{animation:none!important}
+}
+
+/* ---------- Cabecera ---------- */
+.app-header{position:sticky;top:0;z-index:60;height:var(--hdr);background:var(--ink-900);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.header-inner{height:calc(var(--hdr) - 3px);max-width:880px;margin:0 auto;padding:0 10px;display:flex;align-items:center;gap:8px}
+.icon-btn{flex:none;width:var(--touch);height:var(--touch);border-radius:var(--r-btn);border:1px solid var(--line);background:var(--ink-800);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-family:var(--serif);font-style:italic}
+.icon-btn:hover{border-color:var(--ui)}
+.icon-btn:active{background:var(--ink-700)}
+.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand{flex:1;min-width:0;line-height:1.2}
+.brand .t{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-track{height:3px;background:var(--line-soft)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--torque),var(--power));transition:width .3s}
+
+/* ---------- Menú lateral ---------- */
+.scrim{position:fixed;inset:0;background:rgba(2,6,18,.78);z-index:90;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.scrim.open{opacity:1;visibility:visible;transition-delay:0s}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:310px;max-width:88vw;background:var(--ink-900);border-right:1px solid var(--line);z-index:100;display:flex;flex-direction:column;transform:translateX(-102%);visibility:hidden;transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s .26s}
+.drawer.open{transform:none;visibility:visible;transition-delay:0s}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line)}
+.drawer-head img{width:40px;height:47px;border-radius:8px;object-fit:cover}
+.drawer-head strong{flex:1;font-size:15px;line-height:1.25}
+.drawer-nav{flex:1;overflow-y:auto;padding:8px 0;overscroll-behavior:contain}
+.nav-item{width:100%;display:flex;align-items:center;gap:12px;min-height:var(--touch);padding:6px 14px;background:none;border:0;border-left:4px solid transparent;text-align:left;color:var(--dim);font-size:15px}
+.nav-item:hover{background:rgba(124,151,255,.08);color:var(--text)}
+.nav-item[aria-current="page"]{background:rgba(124,151,255,.14);border-left-color:var(--ui);color:var(--text);font-weight:700}
+.nav-num{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font:700 13px var(--cond);color:var(--ui-strong)}
+.nav-item[aria-current="page"] .nav-num{background:var(--ui);color:var(--on-ui);border-color:var(--ui)}
+.nav-done{margin-left:auto;color:var(--ok);font-size:14px;font-weight:700}
+.drawer-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--ink-950)}
+.tool{min-height:var(--touch);border-radius:var(--r-btn);border:1px solid var(--line);background:var(--ink-800);color:var(--dim);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.tool:hover{border-color:var(--ui);color:var(--text)}
+.tool svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Estructura ---------- */
+main{max-width:880px;margin:0 auto;padding:14px 14px 28px}
+.view{display:none}
+.view.active{display:block;animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+.module-head{padding:6px 2px 14px}
+.module-head .step{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.module-head h2{font-size:25px;line-height:1.18;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.module-head p{font-size:15px;color:var(--dim);max-width:62ch}
+.panel{background:var(--ink-900);border:1px solid var(--line);border-radius:var(--r-panel);padding:16px;margin-bottom:14px}
+.panel h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.panel > p{font-size:14.5px;color:var(--dim)}
+.well{background:var(--ink-950);border:1px solid var(--line-soft);border-radius:var(--r-well);padding:8px;margin-bottom:14px;overflow:hidden}
+.well svg{display:block;width:100%;height:auto;max-height:290px}
+.well canvas{display:block;width:100%;height:210px}
+
+/* ---------- Lectura en vivo (se queda visible al mover controles) ---------- */
+.live{position:sticky;top:var(--hdr);z-index:40;display:flex;gap:8px;overflow:hidden;margin:0 -14px;padding:7px 14px;background:var(--ink-950);border-bottom:1px solid var(--line)}
+.chip{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:5px;padding:4px 8px;border-left:3px solid var(--c,var(--ui));background:var(--ink-900);border-radius:4px 8px 8px 4px;white-space:nowrap;overflow:hidden}
+.chip i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.chip.s{flex:0 0 auto}
+.chip.s b{font:700 16px/1.3 var(--sans)}
+.chip b{font:700 19px/1.2 var(--cond);color:var(--c,var(--text));font-variant-numeric:tabular-nums}
+.chip small{font-size:12.5px;color:var(--muted)}
+.live + .panel,.quiz-bar + #quizEnd,.quiz-bar + div{margin-top:12px}
+#quizWrap{margin-top:12px}
+h2[tabindex]:focus,.fb:focus,main:focus{outline:none}
+
+/* ---------- Controles ---------- */
+.control{margin-bottom:14px}
+.control:last-child{margin-bottom:0}
+.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.control-head label{font-size:15px;font-weight:600}
+.control-val{font:700 18px/1 var(--cond);color:var(--ui-strong);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--muted);margin-top:1px}
+input[type=range]{--pct:0%;--fill:var(--ui);-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--fill) var(--pct),var(--line) var(--pct))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:5px solid var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--fill)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--fill)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--warn);outline-offset:2px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--warn);outline-offset:2px}
+select.field,input.field{width:100%;min-height:var(--touch);background:var(--ink-950);color:var(--text);border:1px solid var(--line);border-radius:var(--r-well);padding:10px 12px;font-size:15px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch);padding:10px 16px;border-radius:var(--r-btn);border:1px solid transparent;font-size:15px;font-weight:700;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--ui);color:var(--on-ui)}
+.btn-primary:hover{background:var(--ui-strong)}
+.btn-secondary{background:var(--ink-800);border-color:var(--line);color:var(--text)}
+.btn-secondary:hover{border-color:var(--ui)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn-row .btn{flex:1 1 140px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:14px}
+.seg button{min-height:var(--touch);padding:8px 10px;border-radius:var(--r-well);border:1px solid var(--line);background:var(--ink-950);color:var(--dim);font-size:14px;font-weight:600;line-height:1.25}
+.seg button small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:1px}
+.seg button[aria-pressed="true"]{background:var(--ui);border-color:var(--ui);color:var(--on-ui)}
+.seg button[aria-pressed="true"] small{color:var(--on-ui)}
+
+/* ---------- Fórmulas, lecturas y avisos ---------- */
+.formula{background:var(--ink-950);border:1px solid var(--line-soft);border-radius:var(--r-well);padding:10px 12px;margin:14px 0;font-family:var(--serif);font-size:17px;line-height:1.7;text-align:center}
+.formula div + div{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}
+.formula .v{color:var(--ui-strong);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.kpi{--c:var(--text);background:var(--ink-950);border:1px solid var(--line-soft);border-left:4px solid var(--c);border-radius:4px var(--r-well) var(--r-well) 4px;padding:8px 12px}
+.kpi.t{--c:var(--torque)} .kpi.p{--c:var(--power)} .kpi.l{--c:var(--loss)}
+.kpi.ok{--c:var(--ok)} .kpi.warn{--c:var(--warn)} .kpi.bad{--c:var(--bad)}
+.kpi-l{font-size:13px;color:var(--muted);line-height:1.3}
+.kpi-v{font:700 28px/1.15 var(--cond);color:var(--c);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.kpi-v u{text-decoration:none;font:600 14px var(--sans);color:var(--muted);margin-left:4px}
+.insight{margin-top:14px;padding:12px 14px;border-radius:4px var(--r-well) var(--r-well) 4px;border-left:4px solid var(--ui);background:rgba(124,151,255,.1);font-size:15px;color:var(--dim)}
+.insight strong{color:var(--text)}
+.note{margin-top:12px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--r-well);font-size:14px;color:var(--dim)}
+.note strong{color:var(--warn)}
+.meter{margin-top:14px}
+.meter-l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.meter-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--ink-950);border:1px solid var(--line)}
+.meter-bar i{display:block;height:100%;transition:width .2s}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:13px;color:var(--ui-strong);font-weight:700}
+td{color:var(--dim)} td:first-child{color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* ---------- Inicio ---------- */
+.hero{background:linear-gradient(160deg,var(--ink-800),var(--ink-900) 70%);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;margin-bottom:14px;overflow:hidden}
+.hero h2{font-size:29px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:10px 0}
+.hero .by{font-size:14px;color:var(--ui-strong);font-weight:600}
+.hero p{font-size:15.5px;color:var(--dim);max-width:60ch;margin-bottom:16px}
+.art{border-radius:12px;background:var(--ink-950);border:1px solid var(--line-soft);position:relative;overflow:hidden}
+.art svg{display:block;width:100%;height:auto}
+.art-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px;font-size:13.5px;color:var(--muted);line-height:1.35;text-align:left}
+.art-toggle{flex:none;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--ink-800);font-size:14px;font-weight:600;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:14px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.list-head{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}
+.list-head h3{font-size:17px}
+.list-head span{font-size:14px;color:var(--ui-strong);font-weight:600}
+.hub{display:grid;grid-template-columns:1fr;gap:8px}
+.hub-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;background:var(--ink-900);border:1px solid var(--line);border-radius:14px;min-height:64px}
+.hub-card:hover{border-color:var(--ui)}
+.hub-card .nav-num{width:38px;height:38px;font-size:16px;border-radius:10px}
+.hub-card.done .nav-num{border-color:var(--ok);color:var(--ok)}
+.hub-card strong{display:block;font-size:15.5px;line-height:1.25}
+.hub-card span.d{display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.hub-card .chev{margin-left:auto;color:var(--muted);font-size:22px}
+
+/* ---------- Desafíos ---------- */
+.quiz-bar{position:sticky;top:var(--hdr);z-index:40;margin:0 -14px;padding:9px 14px;background:var(--ink-950);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-bar b{font:700 20px var(--cond);color:var(--ok)}
+.q{background:var(--ink-900);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.q h3{font-size:15.5px;line-height:1.4;margin-bottom:10px}
+.q-opts{display:grid;gap:8px}
+.opt{width:100%;min-height:var(--touch);padding:10px 14px;text-align:left;border-radius:var(--r-well);border:1px solid var(--line);background:var(--ink-950);color:var(--dim);font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--ui);color:var(--text)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(74,222,154,.12);color:var(--text);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:rgba(255,101,128,.12);color:var(--text)}
+.opt .mk{flex:none;width:18px;font-weight:800}
+.fb{margin-top:10px;padding:10px 12px;border-radius:var(--r-well);font-size:14.5px;color:var(--dim)}
+.fb.ok{background:rgba(74,222,154,.1);border-left:4px solid var(--ok)}
+.fb.ko{background:rgba(255,101,128,.1);border-left:4px solid var(--bad)}
+.fb strong{color:var(--text)}
+.done-box{margin:6px 0 14px;padding:14px;border-radius:14px;background:rgba(74,222,154,.1);border:1px solid var(--ok);font-size:15px}
+
+/* ---------- Paginador, créditos, pie ---------- */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pager .btn{flex:1 1 0;padding:10px 8px}
+.pager small{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.credits{text-align:center}
+.credits .logo{width:150px;height:auto;border-radius:16px;margin:16px auto 14px;display:block;border:1px solid var(--line)}
+.credits h3{font-size:20px;margin-bottom:6px}
+.credits p{font-size:15.5px;color:var(--dim);margin:4px auto;max-width:48ch}
+.credits .stamp{font-size:16px;font-weight:700;color:var(--text);line-height:1.7;margin-top:12px}
+.app-footer{max-width:880px;margin:0 auto;padding:18px 14px calc(30px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
+.app-footer strong{color:var(--text)}
+
+/* ---------- Ventanas emergentes ---------- */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;background:rgba(2,6,18,.84)}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:720px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--ink-900);border:1px solid var(--line);border-radius:20px 20px 0 0;overflow:hidden}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
+.sheet-head h3{font-size:18px}
+.sheet-body{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0));overflow-y:auto;overscroll-behavior:contain}
+.ref{background:var(--ink-950);border:1px solid var(--line-soft);border-radius:var(--r-well);padding:12px 14px;margin-bottom:10px}
+.ref h4{font-size:15px;color:var(--ui-strong);margin-bottom:6px}
+.ref .expr{font-family:var(--serif);font-size:17px;background:rgba(124,151,255,.07);border-radius:8px;padding:8px 10px;text-align:center;margin:6px 0;overflow-x:auto}
+.ref p{font-size:14.5px;color:var(--dim)}
+.ref .ex{display:block;margin-top:6px;font-size:13.5px;color:var(--ok);font-weight:600}
+.help p{font-size:15px;color:var(--dim);margin-bottom:12px}
+.help strong{color:var(--text)}
+
+@media (min-width:640px){
+  .chip{flex:0 1 auto;padding:4px 12px}
+  main{padding:22px 22px 36px}
+  .live{margin:0 -22px 14px;padding:8px 22px}
+  .quiz-bar{margin:0 -22px 14px;padding:9px 22px}
+  .hub{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .modal{align-items:center;padding:20px}
+  .sheet{border-radius:20px}
+  .hero{padding:26px}
+  .hero h2{font-size:36px}
+}
+@media (min-width:860px){
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .two-col .panel{margin-bottom:0}
+}
+@media (max-width:359px){
+  .module-head h2{font-size:22px}
+  .chip b{font-size:18px}
+  .kpi-v{font-size:25px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  :root{--hdr:50px;--touch:44px}
+  .live{position:static}
+  .quiz-bar{position:static}
+}
+
+/* ---------- Estilos de los esquemas SVG ---------- */
+.gr{stroke:var(--line);stroke-width:.6;opacity:.7;fill:none}
+.sv-t{fill:var(--dim);font:600 15px var(--sans)}
+.sv-s{fill:var(--muted);font:500 14px var(--sans)}
+.k-t{stroke:var(--torque)} .f-t{fill:var(--torque)}
+.k-p{stroke:var(--power)} .f-p{fill:var(--power)}
+.k-l{stroke:var(--loss)} .f-l{fill:var(--loss)}
+.k-u{stroke:var(--ui-strong)} .f-u{fill:var(--ui-strong)}
+.k-n{stroke:var(--dim)} .f-n{fill:var(--dim)}
+.k-m{stroke:var(--muted)} .f-m{fill:var(--muted)}
+.k-x{stroke:var(--text)} .f-x{fill:var(--text)}
+.k-b{stroke:var(--bad)} .f-b{fill:var(--bad)}
+.k-line{stroke:var(--line)} .f-well{fill:var(--ink-800)} .f-bg{fill:var(--ink-950)}
+.tx-t{fill:var(--torque);font:700 16px var(--sans)}
+.tx-p{fill:var(--power);font:700 16px var(--sans)}
+.tx-l{fill:var(--loss);font:700 16px var(--sans)}
+.tx-u{fill:var(--ui-strong);font:700 14px var(--sans)}
+.tx-x{fill:var(--text);font:700 16px var(--sans)}
+.tx-b{fill:var(--bad);font:700 14px var(--sans)}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header class="app-header">
+  <div class="header-inner">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir menú de módulos" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="brand">
+      <h1 class="t">Laboratorio del Torque</h1>
+      <span id="hdrSub">Inicio</span>
+    </div>
+    <button class="icon-btn" type="button" data-open="formulasModal" aria-label="fx, abrir fórmulas">fx</button>
+    <button class="icon-btn" type="button" data-go="home" aria-label="Ir al inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+    </button>
+  </div>
+  <div class="progress-track" id="progress" role="progressbar" aria-label="Módulos visitados" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ INICIO ============ -->
+<section class="view active" id="v-home" aria-labelledby="h-home">
+  <div class="hero">
+    <div data-art><div class="art"><div class="art-host"></div></div><div class="art-row"><span>La fuerza pesa igual; el torque cambia con la posición.</span><button class="art-toggle" type="button" data-art-toggle aria-pressed="false">Pausar animación</button></div></div>
+    <h2 id="h-home">Domina el torque y la potencia en bicicletas eléctricas</h2>
+    <div class="by">Laboratorio interactivo de Rubén Sbarsky</div>
+    <p style="margin-top:10px">Mueve fuerzas, bielas, marchas, motores y pendientes. Cada control recalcula las ecuaciones y los esquemas al instante. Funciona sin conexión.</p>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-primary" type="button" id="startBtn" data-go="1">Empezar por el módulo 1</button>
+      <button class="btn btn-secondary" type="button" data-go="10">Ir al simulador libre</button>
+    </div>
+  </div>
+  <div class="legend" aria-label="Código de colores">
+    <span style="--c:var(--torque)"><i></i>Torque (N·m)</span>
+    <span style="--c:var(--power)"><i></i>Potencia (W)</span>
+    <span style="--c:var(--loss)"><i></i>Pérdidas</span>
+  </div>
+  <div class="list-head"><h3>Recorrido de 10 módulos</h3><span id="visitedCount">0 de 10 vistos</span></div>
+  <div class="hub" id="hub"></div>
+</section>
+
+<!-- ============ MÓDULO 1 ============ -->
+<section class="view" id="v-1" aria-labelledby="h-1">
+  <div class="module-head">
+    <div class="step">Módulo 1 de 10</div>
+    <h2 id="h-1" tabindex="-1">¿Qué es el torque?</h2>
+    <p>Es el «efecto de giro» que produce una fuerza aplicada a cierta distancia de un eje. Se mide en newton·metro (N·m).</p>
+  </div>
+  <div class="live" data-live="m1" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Llave sobre una tuerca</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Diagrama de una llave que aplica una fuerza sobre una tuerca. Cambia con los controles.">
+        <defs>
+          <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern>
+          <marker id="a1f" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-x" d="M0,0L12,6L0,12Z"/></marker>
+          <marker id="a1p" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-u" d="M0,0L12,6L0,12Z"/></marker>
+        </defs>
+        <rect width="400" height="260" fill="url(#g1)"/>
+        <line class="k-line" x1="85" y1="150" x2="385" y2="150" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path id="m1RotArc" class="k-t" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <circle class="f-well k-t" cx="85" cy="150" r="20" stroke-width="3"/>
+        <circle class="f-bg" cx="85" cy="150" r="7"/>
+        <line id="m1Lever" class="k-n" x1="85" y1="150" x2="190" y2="150" stroke-width="11" stroke-linecap="round"/>
+        <circle id="m1Tip" class="f-x" cx="190" cy="150" r="6"/>
+        <line id="m1PerpVec" class="k-u" x1="190" y1="150" x2="190" y2="95" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#a1p)"/>
+        <line id="m1ForceVec" class="k-x" x1="190" y1="150" x2="190" y2="95" stroke-width="3.4" marker-end="url(#a1f)"/>
+        <path id="m1AngleArc" class="k-x" fill="none" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text class="sv-t" x="85" y="196" text-anchor="middle">Eje de giro</text>
+        <text id="m1LblR" class="tx-x" x="138" y="176" text-anchor="middle">r</text>
+        <text id="m1LblF" class="tx-x" x="204" y="105">F</text>
+        <text id="m1LblT" class="tx-x" x="225" y="138">θ</text>
+        <text class="tx-u" x="12" y="24">- - F útil = F·sen(θ)</text>
+      </svg>
+    </div>
+    <div data-ctl="m1"></div>
+    <div class="formula"><div>τ = <span class="v">r</span> × <span class="v">F</span> × sen(<span class="v">θ</span>)</div></div>
+    <div class="kpis" data-kpi="m1"></div>
+    <div class="insight" id="m1-ex" aria-live="polite"></div>
+    <div class="btn-row"><button class="btn btn-secondary" type="button" data-reset="m1">↺ Reiniciar experimento</button></div>
+  </div>
+  <div class="panel">
+    <h3>Casos límite para comprobar</h3>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-secondary" type="button" data-set="m1|F=20,r=1,theta=90">F pequeña, brazo largo</button>
+      <button class="btn btn-secondary" type="button" data-set="m1|F=200,r=0.1,theta=90">F grande, brazo corto</button>
+      <button class="btn btn-secondary" type="button" data-set="m1|F=100,r=0.4,theta=90">Perpendicular (90°)</button>
+      <button class="btn btn-secondary" type="button" data-set="m1|F=100,r=0.4,theta=0">Paralela (0°)</button>
+    </div>
+    <div class="note"><strong>Clave física:</strong> a 90° el seno vale 1 y se aprovecha el 100 % de la fuerza. A 0° o 180° la fuerza es paralela al brazo y no produce giro.</div>
+  </div>
+  <div class="pager" data-pager="1"></div>
+</section>
+
+<!-- ============ MÓDULO 2 ============ -->
+<section class="view" id="v-2" aria-labelledby="h-2">
+  <div class="module-head">
+    <div class="step">Módulo 2 de 10</div>
+    <h2 id="h-2" tabindex="-1">Del torque de la llave al torque de los pedales</h2>
+    <p>En la bicicleta, el torque se genera en el eje del pedalier mediante las bielas. La fuerza del pie (N) y el torque en el eje (N·m) son magnitudes distintas.</p>
+  </div>
+  <div class="live" data-live="m2" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Biela, pedal y eje del pedalier</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Biela con pedal que gira alrededor del eje del pedalier, con el vector de fuerza sobre el pedal.">
+        <defs>
+          <pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern>
+          <marker id="a2f" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-x" d="M0,0L12,6L0,12Z"/></marker>
+        </defs>
+        <rect width="400" height="260" fill="url(#g2)"/>
+        <circle class="k-m" cx="200" cy="130" r="46" fill="none" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle class="f-well k-t" cx="200" cy="130" r="19" stroke-width="3"/>
+        <circle class="f-bg" cx="200" cy="130" r="6"/>
+        <line id="m2CrankArm" class="k-n" x1="200" y1="130" x2="275" y2="130" stroke-width="11" stroke-linecap="round"/>
+        <rect id="m2Pedal" class="f-well k-u" x="260" y="124" width="30" height="12" rx="4" stroke-width="2"/>
+        <line id="m2ForceVec" class="k-x" x1="275" y1="130" x2="275" y2="205" stroke-width="3.4" marker-end="url(#a2f)"/>
+        <text id="m2LblL" class="tx-t" x="236" y="116">L</text>
+        <text id="m2LblF" class="tx-x" x="288" y="185">F</text>
+        <text class="sv-t" x="200" y="246" text-anchor="middle">Eje del pedalier (vista lateral)</text>
+      </svg>
+    </div>
+    <div data-ctl="m2"></div>
+    <div class="formula"><div>τ = <span class="v">F</span> × <span class="v">L</span> × sen(<span class="v">θ</span>)</div></div>
+    <div class="kpis" data-kpi="m2"></div>
+    <div class="insight" id="m2-ex" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="m2-anim" aria-pressed="false">▶ Animar pedaleo</button>
+      <button class="btn btn-secondary" type="button" data-reset="m2">↺ Reiniciar</button>
+    </div>
+  </div>
+  <div class="pager" data-pager="2"></div>
+</section>
+
+<!-- ============ MÓDULO 3 ============ -->
+<section class="view" id="v-3" aria-labelledby="h-3">
+  <div class="module-head">
+    <div class="step">Módulo 3 de 10</div>
+    <h2 id="h-3" tabindex="-1">Las marchas: la magia de la transmisión</h2>
+    <p>Cambiar los dientes del plato y del piñón modifica la relación entre torque y velocidad en la rueda. No se crea energía: se intercambia velocidad por fuerza de giro.</p>
+  </div>
+  <div class="live" data-live="m3" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Plato, cadena y piñón</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 230" role="img" aria-label="Plato delantero, cadena y piñón trasero. Los tamaños cambian con los dientes.">
+        <defs><pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern></defs>
+        <rect width="400" height="230" fill="url(#g3)"/>
+        <g id="m3FrontG"><circle id="m3RingF" class="k-u" cx="110" cy="115" r="46" fill="rgba(124,151,255,.1)" stroke-width="5"/>
+          <line id="m3SpokeF1" class="k-u" x1="110" y1="69" x2="110" y2="161" stroke-width="2.5" opacity=".7"/>
+          <line id="m3SpokeF2" class="k-u" x1="64" y1="115" x2="156" y2="115" stroke-width="2.5" opacity=".7"/></g>
+        <circle class="f-x" cx="110" cy="115" r="6"/>
+        <g id="m3RearG"><circle id="m3RingR" class="k-n" cx="290" cy="115" r="28" fill="rgba(179,192,226,.1)" stroke-width="5"/>
+          <line id="m3SpokeR1" class="k-n" x1="290" y1="87" x2="290" y2="143" stroke-width="2.5" opacity=".7"/>
+          <line id="m3SpokeR2" class="k-n" x1="262" y1="115" x2="318" y2="115" stroke-width="2.5" opacity=".7"/></g>
+        <circle class="f-x" cx="290" cy="115" r="5"/>
+        <line id="m3ChainTop" class="k-m" x1="110" y1="69" x2="290" y2="87" stroke-width="4" stroke-dasharray="7 5"/>
+        <line id="m3ChainBot" class="k-m" x1="110" y1="161" x2="290" y2="143" stroke-width="4" stroke-dasharray="7 5"/>
+        <text id="m3FrontLbl" class="sv-t" x="110" y="212" text-anchor="middle">Plato (Z₁ = 38)</text>
+        <text id="m3RearLbl" class="sv-t" x="290" y="212" text-anchor="middle">Piñón (Z₂ = 22)</text>
+      </svg>
+    </div>
+    <div class="seg" role="group" aria-label="Desarrollos predefinidos">
+      <button type="button" data-gear="32,42" aria-pressed="false">Marcha corta<small>32 / 42 · subida</small></button>
+      <button type="button" data-gear="38,22" aria-pressed="true">Marcha media<small>38 / 22 · mixto</small></button>
+      <button type="button" data-gear="50,11" aria-pressed="false">Marcha larga<small>50 / 11 · llano</small></button>
+    </div>
+    <div data-ctl="m3"></div>
+    <div class="formula">
+      <div>i = <span class="v">Z₂</span> / <span class="v">Z₁</span></div>
+      <div>τ<sub>rueda</sub> = τ<sub>ent</sub> × i × η</div>
+      <div>RPM<sub>rueda</sub> = RPM<sub>ent</sub> / i</div>
+    </div>
+    <div class="kpis" data-kpi="m3"></div>
+    <div class="insight" id="m3-ex" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="m3-anim" aria-pressed="false">▶ Animar cadena</button>
+      <button class="btn btn-secondary" type="button" data-reset="m3">↺ Reiniciar</button>
+    </div>
+  </div>
+  <div class="pager" data-pager="3"></div>
+</section>
+
+<!-- ============ MÓDULO 4 ============ -->
+<section class="view" id="v-4" aria-labelledby="h-4">
+  <div class="module-head">
+    <div class="step">Módulo 4 de 10</div>
+    <h2 id="h-4" tabindex="-1">Torque y potencia: no son lo mismo</h2>
+    <p>El torque es la «fuerza de giro». La potencia es la rapidez con la que se entrega energía. Un motor puede tener mucho torque y poca potencia si gira despacio.</p>
+  </div>
+  <div class="live" data-live="m4" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Eje del motor y curva P(RPM)</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 140" role="img" aria-label="Eje del motor que gira a una velocidad proporcional a las RPM.">
+        <defs><pattern id="g4" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern></defs>
+        <rect width="400" height="140" fill="url(#g4)"/>
+        <circle class="f-well k-line" cx="200" cy="66" r="48" stroke-width="2.5"/>
+        <g id="m4ShaftG">
+          <rect class="f-u" x="195" y="22" width="10" height="44" rx="4"/>
+          <rect class="f-m" x="195" y="66" width="10" height="44" rx="4"/>
+          <circle class="f-x" cx="200" cy="30" r="3.5"/>
+        </g>
+        <circle class="f-x" cx="200" cy="66" r="6"/>
+        <text id="m4ShaftLbl" class="sv-t" x="200" y="132" text-anchor="middle">Eje en rotación · 100 RPM</text>
+      </svg>
+    </div>
+    <div data-ctl="m4"></div>
+    <div class="formula"><div>P = <span class="v">τ</span> × <span class="v">ω</span></div><div>ω = 2π × RPM / 60</div></div>
+    <div class="kpis" data-kpi="m4"></div>
+    <div class="well" style="margin-top:14px"><canvas id="m4Graph" role="img" aria-label="Gráfica de la potencia en vatios según las RPM, para el torque elegido."></canvas></div>
+    <div class="insight" id="m4-ex" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="m4-anim" aria-pressed="false">⏸ Pausar giro del eje</button>
+      <button class="btn btn-secondary" type="button" data-reset="m4">↺ Reiniciar</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Compara dos escenarios reales</h3>
+    <div class="seg">
+      <button type="button" id="m4-expA" data-set="m4|tau=200,rpm=50" aria-pressed="false">Experimento A<small>200 N·m · 50 RPM</small></button>
+      <button type="button" id="m4-expB" data-set="m4|tau=50,rpm=400" aria-pressed="false">Experimento B<small>50 N·m · 400 RPM</small></button>
+    </div>
+    <div class="kpis">
+      <div class="kpi p"><div class="kpi-l">Potencia A</div><div class="kpi-v"><span id="m4-pA">1047</span><u>W</u></div></div>
+      <div class="kpi p"><div class="kpi-l">Potencia B</div><div class="kpi-v"><span id="m4-pB">2094</span><u>W</u></div></div>
+    </div>
+    <div class="note"><strong>Conclusión:</strong> el motor A tiene 4 veces más torque que el B, pero el B entrega el <strong style="color:var(--text)">doble de potencia</strong> porque gira 8 veces más rápido. Más torque no equivale a más potencia.</div>
+  </div>
+  <div class="pager" data-pager="4"></div>
+</section>
+
+<!-- ============ MÓDULO 5 ============ -->
+<section class="view" id="v-5" aria-labelledby="h-5">
+  <div class="module-head">
+    <div class="step">Módulo 5 de 10</div>
+    <h2 id="h-5" tabindex="-1">El motor eléctrico de una e-bike</h2>
+    <p>La potencia eléctrica que sale de la batería nunca llega íntegra a la rueda: parte se disipa en calor, electrónica y rozamientos mecánicos.</p>
+  </div>
+  <div class="live" data-live="m5" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Flujo de energía en una e-bike</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 214" role="img" aria-label="Flujo de potencia: batería, controlador y motor. Sale potencia mecánica útil y se pierde calor.">
+        <defs>
+          <marker id="a5p" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-p" d="M0,0L12,6L0,12Z"/></marker>
+          <marker id="a5l" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-l" d="M0,0L12,6L0,12Z"/></marker>
+        </defs>
+        <rect class="f-well k-p" x="6" y="62" width="80" height="56" rx="9" stroke-width="2.5"/>
+        <text class="tx-x" x="46" y="86" text-anchor="middle">Batería</text>
+        <text id="m5SvgVI" class="sv-s" x="46" y="105" text-anchor="middle">48 V · 10 A</text>
+        <rect class="f-well k-n" x="126" y="62" width="100" height="56" rx="9" stroke-width="2.5"/>
+        <text class="tx-x" x="176" y="86" text-anchor="middle" style="font-size:14px">Controlador</text>
+        <text class="sv-s" x="176" y="105" text-anchor="middle">regula</text>
+        <rect class="f-well k-t" x="266" y="62" width="110" height="56" rx="9" stroke-width="2.5"/>
+        <text class="tx-x" x="321" y="86" text-anchor="middle">Motor</text>
+        <text class="sv-s" x="321" y="105" text-anchor="middle">central o buje</text>
+        <line id="m5Ar1" class="k-p" x1="88" y1="90" x2="124" y2="90" stroke-width="5" marker-end="url(#a5p)"/>
+        <line id="m5Ar2" class="k-p" x1="228" y1="90" x2="264" y2="90" stroke-width="5" marker-end="url(#a5p)"/>
+        <text id="m5SvgBat" class="tx-p" x="106" y="52" text-anchor="middle">480 W</text>
+        <line id="m5ArOut" class="k-p" x1="321" y1="120" x2="321" y2="166" stroke-width="5" marker-end="url(#a5p)"/>
+        <text id="m5SvgMot" class="tx-p" x="321" y="196" text-anchor="middle">408 W mecánicos</text>
+        <line id="m5ArLoss" class="k-l" x1="321" y1="60" x2="321" y2="28" stroke-width="5" marker-end="url(#a5l)"/>
+        <text id="m5SvgLoss" class="tx-l" x="321" y="18" text-anchor="middle">72 W en calor</text>
+      </svg>
+    </div>
+    <div data-ctl="m5"></div>
+    <div class="formula"><div>P<sub>eléc</sub> = <span class="v">V</span> × <span class="v">I</span></div><div>P<sub>mec</sub> = P<sub>eléc</sub> × <span class="v">η</span></div><div>τ<sub>máx</sub> = P<sub>mec</sub> / ω</div></div>
+    <div class="kpis" data-kpi="m5"></div>
+    <div class="meter" role="img" aria-label="Reparto entre potencia útil y pérdidas">
+      <div class="meter-l"><span style="color:var(--power)">Útil: <strong id="m5-okL">85 %</strong></span><span style="color:var(--loss)">Pérdidas: <strong id="m5-lossL">15 %</strong></span></div>
+      <div class="meter-bar"><i id="m5-bOk" style="width:85%;background:var(--power)"></i><i id="m5-bLoss" style="width:15%;background:var(--loss)"></i></div>
+    </div>
+    <div class="insight" id="m5-ex" aria-live="polite"></div>
+    <div class="note"><strong>Importante:</strong> V × I solo da potencia eléctrica, no torque. Para hallar el torque hay que conocer también la velocidad de giro (ω) y el rendimiento en ese punto de trabajo.</div>
+    <div class="btn-row"><button class="btn btn-secondary" type="button" data-reset="m5">↺ Reiniciar</button></div>
+  </div>
+  <div class="panel">
+    <h3>Corriente de batería y corriente de fase</h3>
+    <p>La <strong style="color:var(--text)">corriente de batería</strong> va de la batería al controlador y la limitan el BMS y el propio controlador. La <strong style="color:var(--text)">corriente de fase</strong> circula por los bobinados del motor y puede ser varias veces mayor que la de batería cuando el motor gira despacio. No son intercambiables.</p>
+  </div>
+  <div class="pager" data-pager="5"></div>
+</section>
+
+<!-- ============ MÓDULO 6 ============ -->
+<section class="view" id="v-6" aria-labelledby="h-6">
+  <div class="module-head">
+    <div class="step">Módulo 6 de 10</div>
+    <h2 id="h-6" tabindex="-1">Motor central vs motor de buje</h2>
+    <p>Dos arquitecturas eléctricas distintas. Ninguna es mejor en todo: la elección depende del relieve, el uso y el mantenimiento esperado.</p>
+  </div>
+  <div class="panel">
+    <h3>Arquitectura comparada</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 190" role="img" aria-label="A la izquierda una bicicleta con motor central en el pedalier. A la derecha una con motor de buje en la rueda trasera.">
+        <path class="k-line" d="M200 16V150" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle class="k-m" cx="52" cy="112" r="28" fill="none" stroke-width="3.5"/><circle class="k-m" cx="164" cy="112" r="28" fill="none" stroke-width="3.5"/>
+        <path class="k-n" fill="none" stroke-width="3" d="M52 112L88 74H138L164 112M88 74L102 112H52M102 112L138 74"/>
+        <rect class="f-u" x="90" y="101" width="24" height="22" rx="5" stroke="var(--text)" stroke-width="1.5"/>
+        <text class="tx-x" x="108" y="170" text-anchor="middle">Motor central</text>
+        <circle class="k-m" cx="236" cy="112" r="28" fill="none" stroke-width="3.5"/><circle class="k-m" cx="348" cy="112" r="28" fill="none" stroke-width="3.5"/>
+        <path class="k-n" fill="none" stroke-width="3" d="M236 112L272 74H322L348 112M272 74L286 112H236M286 112L322 74"/>
+        <circle class="f-u" cx="348" cy="112" r="13" stroke="var(--text)" stroke-width="1.5"/>
+        <text class="tx-x" x="292" y="170" text-anchor="middle">Motor de buje</text>
+      </svg>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla comparativa; desliza hacia los lados para ver todas las columnas">
+      <table>
+        <thead><tr><th scope="col">Aspecto</th><th scope="col">Motor central</th><th scope="col">Motor de buje</th></tr></thead>
+        <tbody>
+          <tr><td>Ubicación</td><td>En el eje del pedalier</td><td>En el buje de la rueda</td></tr>
+          <tr><td>Uso de marchas</td><td>Sí, la cadena multiplica el torque</td><td>No (salvo reductora interna fija)</td></tr>
+          <tr><td>Torque en rueda</td><td>Variable según el desarrollo</td><td>Fijo (o por reductora interna)</td></tr>
+          <tr><td>Reparto de peso</td><td>Centrado y bajo</td><td>Concentrado en una rueda</td></tr>
+          <tr><td>Desgaste de cadena</td><td>Mayor tensión y desgaste</td><td>Menor tensión en la transmisión</td></tr>
+          <tr><td>Escenario ideal</td><td>Subidas fuertes y montaña</td><td>Ciudad y terreno llano</td></tr>
+          <tr><td>Limitación</td><td>Coste y complejidad mecánica</td><td>Menos eficiencia en rampas duras</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Ojo al comparar N·m:</strong> un motor de buje de 80 N·m entrega esos 80 N·m directamente en la rueda. Un motor central de 80 N·m en el pedalier, con una marcha corta, puede superar los 100 N·m en la rueda. Son puntos de medición distintos y no se comparan directamente.</div>
+  </div>
+  <div class="panel">
+    <h3>Selector orientativo por terreno</h3>
+    <div class="seg" role="group" aria-label="Tipo de uso">
+      <button type="button" data-use="montana" aria-pressed="true">Montaña y rampas</button>
+      <button type="button" data-use="ciudad" aria-pressed="false">Ciudad llana</button>
+      <button type="button" data-use="carga" aria-pressed="false">Carga y mixto</button>
+    </div>
+    <div class="insight" id="m6-ex" aria-live="polite" style="margin-top:0"></div>
+  </div>
+  <div class="pager" data-pager="6"></div>
+</section>
+
+<!-- ============ MÓDULO 7 ============ -->
+<section class="view" id="v-7" aria-labelledby="h-7">
+  <div class="module-head">
+    <div class="step">Módulo 7 de 10</div>
+    <h2 id="h-7" tabindex="-1">Subir una cuesta</h2>
+    <p>La gravedad tira hacia abajo a lo largo de la pendiente. Cuanto mayor sea la masa total y la inclinación, más torque necesita la rueda para avanzar.</p>
+  </div>
+  <div class="live" data-live="m7" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Pendiente y equilibrio de fuerzas</h3>
+    <div class="well">
+      <svg viewBox="0 0 400 220" role="img" aria-label="Bicicleta subiendo una pendiente con la fuerza del motor hacia arriba y la de la gravedad hacia abajo.">
+        <defs>
+          <pattern id="g7" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern>
+          <marker id="a7g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-b" d="M0,0L12,6L0,12Z"/></marker>
+          <marker id="a7m" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-t" d="M0,0L12,6L0,12Z"/></marker>
+        </defs>
+        <rect width="400" height="220" fill="url(#g7)"/>
+        <line class="k-line" x1="24" y1="196" x2="376" y2="196" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="m7SlopeLine" class="k-u" x1="30" y1="196" x2="370" y2="168" stroke-width="4" stroke-linecap="round"/>
+        <path id="m7SlopeArc" class="k-x" d="" fill="none" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text id="m7SlopeLbl" class="tx-x" x="40" y="214">8 %</text>
+        <g id="m7BikeG" transform="translate(200 182) rotate(-4.6) scale(1.4)">
+          <circle class="k-n" cx="-26" cy="-14" r="14" fill="none" stroke-width="2.5"/><circle class="k-n" cx="26" cy="-14" r="14" fill="none" stroke-width="2.5"/>
+          <path class="k-x" fill="none" stroke-width="2.2" stroke-linejoin="round" d="M-26 -14L-6 -32H18L26 -14M-6 -32L2 -14H-26M2 -14L18 -32"/>
+          <line id="m7FUp" class="k-t" x1="0" y1="-48" x2="55" y2="-48" stroke-width="3.4" marker-end="url(#a7m)"/>
+          <line id="m7FDown" class="k-b" x1="0" y1="-48" x2="-40" y2="-48" stroke-width="3.4" marker-end="url(#a7g)"/>
+        </g>
+        <text class="tx-t" x="12" y="22">→ F motor = τ / R</text>
+        <text class="tx-b" x="12" y="42">← F gravedad = m·g·sen β</text>
+      </svg>
+    </div>
+    <div class="seg" role="group" aria-label="Pendientes predefinidas">
+      <button type="button" data-set="m7|pend=4">Suave<small>4 %</small></button>
+      <button type="button" data-set="m7|pend=10">Media<small>10 %</small></button>
+      <button type="button" data-set="m7|pend=18">Fuerte<small>18 %</small></button>
+      <button type="button" data-set="m7|pend=25">Extrema<small>25 %</small></button>
+    </div>
+    <div data-ctl="m7"></div>
+    <div class="formula"><div>F<sub>pend</sub> = m × g × sen(β)</div><div>β = arctan(P / 100)</div><div>τ<sub>req</sub> = F<sub>pend</sub> × R</div></div>
+    <div class="kpis" data-kpi="m7"></div>
+    <div class="insight" id="m7-ex" aria-live="polite"></div>
+    <div class="note"><strong>Alcance del modelo:</strong> el cálculo es ideal y desprecia el aire, la rodadura y la aceleración. «Sube» exige un margen del 15 % sobre el torque requerido; «Justo» es entre el 0 % y el 15 %. En la realidad también pesan la adherencia del neumático y la temperatura del motor.</div>
+    <div class="btn-row"><button class="btn btn-secondary" type="button" data-reset="m7">↺ Reiniciar</button></div>
+  </div>
+  <div class="pager" data-pager="7"></div>
+</section>
+
+<!-- ============ MÓDULO 8 ============ -->
+<section class="view" id="v-8" aria-labelledby="h-8">
+  <div class="module-head">
+    <div class="step">Módulo 8 de 10</div>
+    <h2 id="h-8" tabindex="-1">El laboratorio de los 40, 80, 120 y 240 N·m</h2>
+    <p>El torque anunciado por un fabricante no es automáticamente el que llega a la rueda. Depende del punto de medición y de la relación de transmisión.</p>
+  </div>
+  <div class="live" data-live="m8" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Configuraciones típicas del mercado</h3>
+    <div class="seg" role="group" aria-label="Valores de torque típicos">
+      <button type="button" data-set="m8|tau=40">40 N·m<small>Urbana ligera</small></button>
+      <button type="button" data-set="m8|tau=80">80 N·m<small>MTB estándar</small></button>
+      <button type="button" data-set="m8|tau=120">120 N·m<small>Alta potencia</small></button>
+      <button type="button" data-set="m8|tau=240">240 N·m<small>Carga y extremo</small></button>
+    </div>
+    <div data-ctl="m8"></div>
+    <div class="kpis" data-kpi="m8"></div>
+    <div class="insight" id="m8-ex" aria-live="polite"></div>
+    <div class="note"><strong>Aclaración técnica:</strong> «nominal», «máximo» y «pico» son etiquetas que define cada fabricante en su ficha técnica. Aquí no se inventan duraciones: el selector solo cambia la etiqueta que se muestra, no el cálculo.</div>
+    <div class="btn-row"><button class="btn btn-secondary" type="button" data-reset="m8">↺ Reiniciar</button></div>
+  </div>
+  <div class="pager" data-pager="8"></div>
+</section>
+
+<!-- ============ MÓDULO 9 ============ -->
+<section class="view" id="v-9" aria-labelledby="h-9">
+  <div class="module-head">
+    <div class="step">Módulo 9 de 10</div>
+    <h2 id="h-9" tabindex="-1">Desafíos interactivos</h2>
+    <p>Pon a prueba lo aprendido. Cada respuesta muestra enseguida la explicación física.</p>
+  </div>
+  <div class="quiz-bar">
+    <div>Aciertos: <b id="quizScore">0</b> de <strong id="quizTotal">10</strong> · Respondidas: <strong id="quizDone">0</strong></div>
+    <button class="btn btn-secondary" type="button" id="quizReset" style="padding:6px 14px">↺ Reiniciar</button>
+  </div>
+  <div id="quizEnd" role="status"></div>
+  <div id="quizWrap"></div>
+  <div class="pager" data-pager="9"></div>
+</section>
+
+<!-- ============ MÓDULO 10 ============ -->
+<section class="view" id="v-10" aria-labelledby="h-10">
+  <div class="module-head">
+    <div class="step">Módulo 10 de 10</div>
+    <h2 id="h-10" tabindex="-1">Simulador libre integrado</h2>
+    <p>Combina fuerza, brazo de palanca, velocidad de entrada, transmisión y pendiente. Todas las magnitudes están acopladas en tiempo real.</p>
+  </div>
+  <div class="live" data-live="m10" aria-hidden="true"></div>
+  <div class="panel">
+    <h3>Resultados en tiempo real</h3>
+    <div class="kpis" data-kpi="m10"></div>
+    <div class="insight" id="m10-ex" aria-live="polite"></div>
+    <div class="note">Modelo ideal: la entrada es una fuerza sobre un brazo (por ejemplo, el pie en la biela) que pasa por una reducción con rendimiento η. No incluye aire ni rodadura.</div>
+    <div class="btn-row"><button class="btn btn-secondary" type="button" data-reset="m10">↺ Restablecer simulador</button></div>
+  </div>
+  <div class="two-col">
+    <div class="panel"><h3>1. Fuerza y brazo</h3><div data-ctl="m10" data-g="a"></div></div>
+    <div class="panel"><h3>2. Motor y transmisión</h3><div data-ctl="m10" data-g="b"></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>3. Terreno y bicicleta</h3><div data-ctl="m10" data-g="c"></div></div>
+  <div class="pager" data-pager="10"></div>
+</section>
+
+<!-- ============ CRÉDITOS ============ -->
+<section class="view" id="v-credits" aria-labelledby="h-credits">
+  <div class="module-head"><h2 id="h-credits" tabindex="-1">Créditos</h2></div>
+  <div class="panel credits">
+    <div data-art><div class="art"><div class="art-host"></div></div><div class="art-row"><span>La fuerza pesa igual; el torque cambia con la posición.</span><button class="art-toggle" type="button" data-art-toggle aria-pressed="false">Pausar animación</button></div></div>
+    <img class="logo" src="data:image/jpeg;base64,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" width="150" height="176" alt="Logotipo de IA Tutoriales: un cerebro mitad orgánico, mitad circuito, con un botón de reproducir, dentro de un escudo">
+    <h3>Laboratorio del Torque</h3>
+    <p>Física aplicada a la bicicleta eléctrica: torque, potencia, transmisión, motor y pendiente.</p>
+    <div class="stamp">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 12/12/2026.<br>HORA 🕰: 14:22:38.<br>VALENCIA</div>
+    <p style="margin-top:12px">Versión V002 · archivo único, sin conexión.</p>
+  </div>
+  <div class="pager" data-pager="credits"></div>
+</section>
+
+</main>
+
+<footer class="app-footer">
+  <div><strong>Laboratorio del Torque</strong> · by Rubén Sbarsky</div>
+  <div>Física aplicada a la bicicleta eléctrica · funciona sin conexión</div>
+  <button class="btn btn-ghost" type="button" data-go="credits" style="margin-top:10px;min-height:44px">Ver créditos</button>
+</footer>
+</div>
+
+<!-- ============ MENÚ LATERAL ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Navegación de módulos">
+  <div class="drawer-head">
+    <img src="data:image/jpeg;base64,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" width="40" height="47" alt="">
+    <strong>Módulos del laboratorio</strong>
+    <button class="icon-btn" type="button" id="closeDrawer" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav" aria-label="Módulos"></nav>
+  <div class="drawer-tools">
+    <button class="tool" type="button" data-open="formulasModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/></svg>Fórmulas</button>
+    <button class="tool" type="button" data-open="glossaryModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glosario</button>
+    <button class="tool" type="button" data-open="helpModal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Ayuda</button>
+  </div>
+</aside>
+
+<!-- ============ VENTANAS ============ -->
+<div class="modal" id="formulasModal" role="dialog" aria-modal="true" aria-labelledby="formulasT">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="formulasT">Fórmulas del laboratorio</h3><button class="icon-btn" type="button" data-close aria-label="Cerrar fórmulas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body" id="formulasList" tabindex="0"></div>
+  </div>
+</div>
+<div class="modal" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryT">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="glossaryT">Glosario técnico</h3><button class="icon-btn" type="button" data-close aria-label="Cerrar glosario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <label for="glossarySearch" class="sr-only">Buscar término en el glosario</label>
+      <input type="search" class="field" id="glossarySearch" placeholder="Buscar: torque, potencia, RPM…" autocomplete="off" style="margin:0 0 12px">
+      <div id="glossaryList" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="helpT">Ayuda</h3><button class="icon-btn" type="button" data-close aria-label="Cerrar ayuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body help">
+      <p><strong>Cómo navegar.</strong> Con el botón ☰ saltas a cualquier módulo. Al final de cada módulo tienes «Anterior» y «Siguiente». El botón de la casa te lleva al inicio. El botón «Atrás» del móvil también funciona.</p>
+      <p><strong>Lectura en vivo.</strong> En cada módulo, la barra que queda fija bajo la cabecera muestra el resultado principal mientras mueves los controles, aunque estén lejos del esquema.</p>
+      <p><strong>Colores.</strong> Ámbar es torque (N·m), cian es potencia (W) y violeta son pérdidas. En los resultados de estado, además del color, se escribe el texto.</p>
+      <p><strong>Unidades.</strong> N (newton), m (metro), N·m (newton·metro), W (vatio), kW (kilovatio), rad/s (radianes por segundo), RPM (revoluciones por minuto).</p>
+      <p><strong>Idea esencial.</strong> El torque mide el efecto de giro; la potencia mide la energía entregada por segundo. Un motor con mucho torque a 0 RPM entrega 0 W.</p>
+      <p><strong>Progreso.</strong> Los módulos vistos y tus respuestas de los desafíos se recuerdan en este navegador si lo permite.</p>
+      <button class="btn btn-secondary" type="button" id="resetProgress" style="width:100%;margin-top:4px">Borrar mi progreso</button>
+    </div>
+  </div>
+</div>
+
+<noscript><div style="padding:16px;margin:16px;border:1px solid #FFAA4D;border-radius:10px;color:#EAF1FF;background:#0A1530">Este laboratorio necesita JavaScript activado para calcular y dibujar los esquemas.</div></noscript>
+<script>
+(function(){
+'use strict';
+/* ==========================================================================
+   1. DATOS (desafíos, fórmulas, glosario)
+   ========================================================================== */
+const CHALLENGES = [
+    {
+      q: '¿Qué produce más torque: una llave de 20 cm o una de 40 cm con la misma fuerza perpendicular?',
+      opts: ['La de 20 cm', 'La de 40 cm', 'Producen lo mismo'],
+      ok: 1,
+      expl: 'A igual fuerza perpendicular, duplicar el brazo de palanca duplica el torque (τ = r × F).'
+    },
+    {
+      q: 'Aplicas una fuerza de 100 N paralela al brazo de la llave. ¿Cuál es el torque?',
+      opts: ['100 N·m', '0 N·m', 'Depende del largo de la llave'],
+      ok: 1,
+      expl: 'Si la fuerza es paralela al brazo, θ = 0° o 180°, sen(θ) = 0 y el torque es 0 N·m.'
+    },
+    {
+      q: '¿Qué motor entrega más potencia girando a 100 RPM?',
+      opts: ['Uno con 200 N·m', 'Uno con 50 N·m', 'Entregan la misma potencia'],
+      ok: 0,
+      expl: 'P = τ × ω. A igual velocidad angular (mismas RPM), mayor torque implica mayor potencia (2094 W frente a 524 W).'
+    },
+    {
+      q: '¿Qué marcha conviene para subir una cuesta pronunciada?',
+      opts: ['Marcha corta (piñón grande, mayor reducción)', 'Marcha larga (piñón pequeño)', 'Es indiferente'],
+      ok: 0,
+      expl: 'La marcha corta multiplica el torque que llega a la rueda a costa de reducir su velocidad de giro.'
+    },
+    {
+      q: 'Si aumentas la reducción poniendo un piñón trasero más grande, ¿qué ocurre con el torque en la rueda?',
+      opts: ['Aumenta', 'Disminuye', 'No cambia'],
+      ok: 0,
+      expl: 'Al aumentar Z₂ (piñón), crece la relación i = Z₂ / Z₁ y el torque en la rueda aumenta proporcionalmente.'
+    },
+    {
+      q: '¿Qué diferencia fundamental hay entre 120 N·m y 120 W?',
+      opts: ['Son unidades equivalentes', 'N·m mide torque y W mide potencia', 'N·m mide potencia y W mide torque'],
+      ok: 1,
+      expl: 'El newton·metro (N·m) mide el efecto de giro (torque) y el vatio (W) mide la energía entregada por segundo (potencia).'
+    },
+    {
+      q: 'Si aumenta la masa total de bicicleta + ciclista + carga, ¿qué ocurre al subir una cuesta?',
+      opts: ['Se requiere menos torque', 'Se requiere más torque', 'La masa no influye'],
+      ok: 1,
+      expl: 'F_pend = m × g × sen(β). Al aumentar la masa crece la fuerza gravitatoria y el torque necesario en la rueda.'
+    },
+    {
+      q: '¿Qué significa exactamente una pendiente del 20 %?',
+      opts: ['20° de inclinación', 'Sube 20 m por cada 100 m horizontales', 'Velocidad máxima de 20 km/h'],
+      ok: 1,
+      expl: 'Una pendiente del 20 % indica un desnivel vertical de 20 m por cada 100 m de avance horizontal (≈ 11,3°).'
+    },
+    {
+      q: '¿Por qué una marcha corta reduce la velocidad de giro de la rueda?',
+      opts: ['Porque la cadena pesa más', 'Porque el motor se frena eléctricamente', 'Por conservación de energía: más torque implica menos velocidad angular'],
+      ok: 2,
+      expl: 'La transmisión no crea energía: si multiplica el torque por un factor i, divide las RPM por ese mismo factor.'
+    },
+    {
+      q: '¿Por qué no basta con mirar los N·m anunciados de un motor?',
+      opts: ['Porque los fabricantes mienten siempre', 'Porque importa en qué punto se miden y bajo qué condiciones', 'Porque el torque no afecta a las subidas'],
+      ok: 1,
+      expl: 'No es lo mismo 80 N·m en el pedalier (que luego pasan por las marchas) que 80 N·m en el buje, ni un valor nominal frente a un pico breve.'
+    }
+  ];
+const FORMULAS = [
+    { name: 'Torque general', expr: 'τ = r × F × sen(θ)', desc: 'τ: torque (N·m). r: brazo (m). F: fuerza (N). θ: ángulo entre brazo y fuerza (°).', ex: 'r = 0,3 m, F = 100 N, θ = 90° ⇒ τ = 30 N·m.' },
+    { name: 'Torque perpendicular', expr: 'τ = F × r  (θ = 90°)', desc: 'Cuando la fuerza es perpendicular al brazo, sen(90°) = 1 y se obtiene el máximo efecto de giro.', ex: 'F = 10 N, r = 1 m ⇒ τ = 10 N·m.' },
+    { name: 'Torque resultante', expr: 'τ_total = Σ τ_i', desc: 'Los torques en el mismo sentido se suman y los opuestos se restan.', ex: '+20 N·m − 5 N·m = +15 N·m.' },
+    { name: 'Equilibrio rotacional', expr: 'Σ τ = 0', desc: 'Sin torque neto no hay aceleración angular (reposo o velocidad de giro constante).', ex: 'F₁·r₁ = F₂·r₂ en una palanca equilibrada.' },
+    { name: '2ª ley de Newton rotacional', expr: 'Σ τ = I × α', desc: 'I: momento de inercia (kg·m²). α: aceleración angular (rad/s²).', ex: 'I = 0,5 kg·m², τ = 2 N·m ⇒ α = 4 rad/s².' },
+    { name: 'Velocidad angular', expr: 'ω = 2π × RPM / 60', desc: 'Convierte revoluciones por minuto a radianes por segundo (rad/s).', ex: '100 RPM ⇒ ω ≈ 10,47 rad/s.' },
+    { name: 'Potencia mecánica', expr: 'P = τ × ω', desc: 'P: potencia en vatios (W). Energía entregada por segundo mediante giro.', ex: 'τ = 100 N·m, ω = 10,47 rad/s ⇒ P ≈ 1047 W.' },
+    { name: 'Potencia en kW (práctica)', expr: 'P(kW) = τ(N·m) × RPM / 9550', desc: 'Forma directa con RPM. El factor 9550 proviene de 60 × 1000 / (2π).', ex: 'τ = 100 N·m, 100 RPM ⇒ P ≈ 1,05 kW.' },
+    { name: 'Relación de reducción', expr: 'i = Z_piñón / Z_plato', desc: 'i > 1 indica marcha corta (multiplica torque y reduce RPM); i < 1 indica marcha larga.', ex: 'Piñón 42 / Plato 32 ⇒ i = 1,31.' },
+    { name: 'Torque y RPM en la rueda', expr: 'τ_rueda = τ_ent × i × η  ·  RPM_rueda = RPM_ent / i', desc: 'η es el rendimiento de la transmisión (habitualmente 0,85–0,97 en bicicleta).', ex: 'τ = 30 N·m, i = 1,31, η = 0,95 ⇒ 37,3 N·m.' },
+    { name: 'Potencia eléctrica', expr: 'P_eléc = V × I', desc: 'V: tensión (V). I: corriente de batería (A). Potencia que entrega la batería.', ex: '48 V × 10 A = 480 W.' },
+    { name: 'Rendimiento', expr: 'η = P_salida / P_entrada', desc: 'Fracción aprovechada de la energía de entrada. Siempre menor que 1 en sistemas reales.', ex: '408 W / 480 W = 0,85 (85 %).' },
+    { name: 'Fuerza en pendiente', expr: 'F_pend = m × g × sen(β)', desc: 'Componente del peso que se opone al ascenso (g = 9,81 m/s²).', ex: 'm = 100 kg, β = 10° ⇒ F_pend ≈ 170 N.' },
+    { name: 'Ángulo de pendiente', expr: 'β = arctan(pendiente% / 100)', desc: 'Relaciona el porcentaje de rampa con el ángulo geométrico.', ex: '20 % ⇒ β ≈ 11,3°.' },
+    { name: 'Torque requerido en rueda', expr: 'τ_req = F_pend × R', desc: 'R: radio de la rueda (m). Par mínimo para vencer la gravedad en la rampa.', ex: 'F = 170 N, R = 0,35 m ⇒ τ ≈ 59,5 N·m.' },,
+{ name: 'Torque máximo sostenible', expr: 'τ_máx = P_mec / ω', desc: 'Torque más alto que el motor puede mantener a unas RPM dadas con la potencia mecánica disponible.', ex: 'P_mec = 408 W, ω = 8,38 rad/s ⇒ τ_máx ≈ 48,7 N·m.' },
+{ name: 'Velocidad de la bicicleta', expr: 'v = ω_rueda × R  ·  v(km/h) = v(m/s) × 3,6', desc: 'ω_rueda = 2π × RPM_rueda / 60. R es el radio de la rueda en metros.', ex: '120 RPM, R = 0,35 m ⇒ v ≈ 4,40 m/s ≈ 15,8 km/h.' }
+];
+const GLOSSARY = [
+    ['Torque', 'Efecto de giro que produce una fuerza aplicada a cierta distancia de un eje. Se mide en N·m.'],
+    ['Par motor', 'Sinónimo de torque aplicado al eje de salida de un motor.'],
+    ['Newton (N)', 'Unidad de fuerza del Sistema Internacional.'],
+    ['Newton·metro (N·m)', 'Unidad de torque: fuerza de 1 N aplicada perpendicularmente a 1 m del eje.'],
+    ['Fuerza', 'Empuje o tracción capaz de acelerar o deformar un cuerpo (N).'],
+    ['Brazo de palanca', 'Distancia perpendicular entre el eje de giro y el punto donde se aplica la fuerza.'],
+    ['Eje', 'Línea fija respecto a la cual gira un cuerpo.'],
+    ['RPM', 'Revoluciones por minuto: número de vueltas completas en 60 segundos.'],
+    ['Velocidad angular (ω)', 'Rapidez de giro medida en radianes por segundo (rad/s).'],
+    ['Aceleración angular (α)', 'Variación de la velocidad angular por unidad de tiempo (rad/s²).'],
+    ['Momento de inercia (I)', 'Resistencia de un cuerpo a cambiar su estado de rotación (kg·m²).'],
+    ['Potencia (P)', 'Cantidad de energía entregada por segundo. Se mide en vatios (W).'],
+    ['Vatio (W)', 'Unidad de potencia equivalente a 1 julio por segundo (1 J/s).'],
+    ['Kilovatio (kW)', 'Equivale a 1000 vatios.'],
+    ['Transmisión', 'Conjunto de plato, cadena y piñón que lleva el giro del motor/pedales a la rueda.'],
+    ['Relación de transmisión', 'Cociente entre dientes del piñón y del plato que ajusta torque y velocidad.'],
+    ['Reducción', 'Relación i > 1 que disminuye las RPM de salida para multiplicar el torque.'],
+    ['Rendimiento (η)', 'Porcentaje de energía de entrada que se convierte en trabajo útil.'],
+    ['Motor central', 'Motor integrado en el pedalier que aprovecha las marchas de la bicicleta.'],
+    ['Motor de buje', 'Motor alojado en el centro de la rueda que actúa directamente sobre ella.'],
+    ['Corriente (I)', 'Intensidad de flujo eléctrico, medida en amperios (A).'],
+    ['Tensión (V)', 'Diferencia de potencial eléctrico de la batería, medida en voltios (V).'],
+    ['Controlador', 'Electrónica de potencia que regula la energía entregada al motor.'],
+    ['Torque nominal', 'Par sostenido especificado por el fabricante para uso continuo.'],
+    ['Torque máximo', 'Par máximo admisible bajo las condiciones definidas por el fabricante.'],
+    ['Torque de pico', 'Par puntual y breve cuya duración depende del diseño térmico del motor.'],
+    ['Pendiente porcentual', 'Metros ascendidos en vertical por cada 100 metros de avance horizontal.'],
+    ['Adherencia', 'Capacidad del neumático para transmitir fuerza al firme sin deslizar.'],
+    ['Corriente de fase', 'Corriente que recorre los bobinados del motor; puede multiplicar la de batería a baja velocidad.'],
+    ['Corriente de batería', 'Corriente total extraída de la batería hacia el controlador.'],
+  ];
+
+const MODS=[
+ [1,'¿Qué es el torque?','Fuerza, brazo de palanca y ángulo óptimo de aplicación.'],
+ [2,'Torque en los pedales','De la fuerza del pie al par motor en el pedalier.'],
+ [3,'Las marchas y la transmisión','Relación entre plato, piñón, torque y velocidad.'],
+ [4,'Torque y potencia','Por qué son magnitudes distintas y curva P(RPM).'],
+ [5,'El motor eléctrico','Potencia eléctrica, pérdidas térmicas y salida mecánica.'],
+ [6,'Motor central vs buje','Arquitecturas, reparto de peso y comparación real de N·m.'],
+ [7,'Subir una cuesta','Pendiente porcentual, masa total y torque requerido.'],
+ [8,'40, 80, 120 y 240 N·m','Qué significan las cifras anunciadas al pasar por la transmisión.'],
+ [9,'Desafíos interactivos','10 preguntas con explicación física inmediata.'],
+ [10,'Simulador libre','Todos los parámetros acoplados en un solo panel.']
+];
+
+/* ==========================================================================
+   2. UTILIDADES
+   ========================================================================== */
+const $=id=>document.getElementById(id);
+const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+const rd=x=>Math.round(x*1000)/1000;
+const fmt=(n,d)=>{ if(d===undefined)d=1; let s=Number(n).toFixed(d); if(Number(s)===0&&s.charAt(0)==='-')s=s.slice(1); return s.replace('.',','); };
+const fmt0=n=>fmt(n,0);
+const reduced=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const setT=(id,v)=>{const n=$(id); if(n&&n.textContent!==String(v))n.textContent=v;};
+const T_='var(--torque)',P_='var(--power)',L_='var(--loss)',N_='var(--text)';
+
+const physics={
+  rad:d=>d*Math.PI/180,
+  torque:(F,r,th)=>F*r*Math.sin(th*Math.PI/180),
+  rpm2w:rpm=>2*Math.PI*rpm/60,
+  power:(tau,rpm)=>tau*2*Math.PI*rpm/60,
+  beta:pct=>Math.atan(pct/100)*180/Math.PI,
+  slopeF:(m,pct)=>m*9.81*Math.sin(Math.atan(pct/100))
+};
+
+/* ==========================================================================
+   3. PERSISTENCIA (opcional, nunca rompe la app)
+   ========================================================================== */
+const KEY='lab-torque-ebike-v2';
+const P={visited:[],quiz:{},last:0};
+function loadP(){
+  try{
+    const o=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!o||typeof o!=='object')return;
+    if(Array.isArray(o.visited))P.visited=o.visited.map(Number).filter(n=>n>=1&&n<=10);
+    if(o.quiz&&typeof o.quiz==='object'){Object.keys(o.quiz).forEach(k=>{const q=+k,a=+o.quiz[k];if(CHALLENGES[q]&&CHALLENGES[q].opts[a]!==undefined)P.quiz[q]=a;});}
+    if(+o.last>=1&&+o.last<=10)P.last=+o.last;
+  }catch(e){}
+}
+function saveP(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+
+/* ==========================================================================
+   4. CONTROLES (se generan desde una sola tabla: mismas reglas en todos los módulos)
+   k clave · l etiqueta · h ayuda · min/max/st rango · v valor inicial · s escala · d decimales · u unidad
+   ========================================================================== */
+const CTRL={
+ m1:[
+  {k:'F',l:'Fuerza aplicada (F)',h:'Cuánto empujas en el extremo de la llave.',min:0,max:200,st:1,v:50,s:1,d:0,u:' N'},
+  {k:'r',l:'Longitud de la llave (r)',h:'Distancia entre el eje y el punto de empuje.',min:10,max:100,st:1,v:30,s:.01,d:2,u:' m'},
+  {k:'theta',l:'Ángulo de aplicación (θ)',h:'Dirección del empuje respecto al brazo. 90° es lo óptimo.',min:0,max:180,st:1,v:90,s:1,d:0,u:'°'}],
+ m2:[
+  {k:'F',l:'Fuerza sobre el pedal (F)',h:'Cuánto pisa el pie.',min:0,max:400,st:5,v:200,s:1,d:0,u:' N'},
+  {k:'L',l:'Longitud de la biela (L)',h:'Brazo de palanca del pedal. Las bielas comunes miden 17 cm.',min:12,max:22,st:1,v:17,s:.01,d:2,u:' m'},
+  {k:'theta',l:'Ángulo entre fuerza y biela (θ)',h:'A 90° toda la fuerza se convierte en giro.',min:0,max:180,st:1,v:90,s:1,d:0,u:'°'}],
+ m3:[
+  {k:'Zp',l:'Dientes del plato (Z₁, entrada)',h:'Piñón delantero unido a los pedales.',min:22,max:56,st:1,v:38,s:1,d:0,u:' dientes'},
+  {k:'Zg',l:'Dientes del piñón (Z₂, salida)',h:'Piñón trasero unido a la rueda.',min:11,max:46,st:1,v:22,s:1,d:0,u:' dientes'},
+  {k:'tauIn',l:'Torque de entrada en el pedalier',h:'Lo que llega desde los pedales o el motor central.',min:5,max:100,st:1,v:30,s:1,d:0,u:' N·m'},
+  {k:'rpmIn',l:'Cadencia de entrada',h:'Vueltas por minuto del pedalier.',min:30,max:120,st:1,v:60,s:1,d:0,u:' RPM'},
+  {k:'eta',l:'Rendimiento de la transmisión (η)',h:'Parte del torque que no se pierde por fricción.',min:70,max:100,st:1,v:95,s:1,d:0,u:' %'}],
+ m4:[
+  {k:'tau',l:'Torque del eje (τ)',h:'Fuerza de giro del motor.',min:0,max:200,st:1,v:100,s:1,d:0,u:' N·m'},
+  {k:'rpm',l:'Velocidad de giro',h:'Revoluciones por minuto del eje.',min:0,max:2000,st:10,v:100,s:1,d:0,u:' RPM'}],
+ m5:[
+  {k:'V',l:'Tensión de batería (V)',h:'Voltaje nominal del pack.',sel:[[36,'36 V · urbana estándar'],[48,'48 V · e-bike media o alta'],[60,'60 V · alta potencia']],v:48},
+  {k:'I',l:'Corriente de batería (I)',h:'Amperios que salen de la batería hacia el controlador.',min:0,max:40,st:1,v:10,s:1,d:0,u:' A'},
+  {k:'eta',l:'Rendimiento del sistema (η)',h:'Fracción de la potencia eléctrica que se vuelve giro útil.',min:50,max:100,st:1,v:85,s:1,d:0,u:' %'},
+  {k:'tau',l:'Torque del motor (τ)',h:'Torque que quieres comprobar en el eje del motor.',min:0,max:150,st:1,v:45,s:1,d:0,u:' N·m'},
+  {k:'rpm',l:'Velocidad del motor',h:'RPM del eje en ese punto de trabajo.',min:0,max:2000,st:10,v:80,s:1,d:0,u:' RPM'}],
+ m7:[
+  {k:'mc',l:'Masa del ciclista',h:'Peso de la persona.',min:40,max:120,st:1,v:75,s:1,d:0,u:' kg'},
+  {k:'mb',l:'Masa de la bicicleta',h:'Incluye motor y batería.',min:10,max:40,st:1,v:22,s:1,d:0,u:' kg'},
+  {k:'mx',l:'Carga adicional',h:'Mochila, alforjas o niño.',min:0,max:40,st:1,v:5,s:1,d:0,u:' kg'},
+  {k:'pend',l:'Pendiente',h:'Metros que se sube por cada 100 m en horizontal.',min:0,max:30,st:1,v:8,s:1,d:0,u:' %'},
+  {k:'R',l:'Radio de la rueda (R)',h:'Una rueda de 28″ tiene unos 0,35 m de radio.',min:26,max:40,st:1,v:35,s:.01,d:2,u:' m'},
+  {k:'tauD',l:'Torque disponible en la rueda',h:'Lo que el motor y la marcha entregan en la rueda.',min:10,max:200,st:1,v:80,s:1,d:0,u:' N·m'}],
+ m8:[
+  {k:'tau',l:'Torque base en el eje',h:'Cifra que anuncia el fabricante.',min:10,max:300,st:1,v:40,s:1,d:0,u:' N·m'},
+  {k:'i',l:'Relación de reducción (i)',h:'Cuánto multiplica el torque la transmisión.',min:5,max:50,st:1,v:25,s:.1,d:2,u:''},
+  {k:'eta',l:'Rendimiento (η)',h:'Pérdidas de la transmisión.',min:70,max:100,st:1,v:90,s:1,d:0,u:' %'},
+  {k:'type',l:'Tipo de valor anunciado',h:'Solo cambia la etiqueta; el cálculo es el mismo.',sel:[['nominal','Nominal (continuo)'],['max','Máximo'],['pico','Pico']],v:'nominal'}],
+ m10:[
+  {g:'a',k:'F',l:'Fuerza aplicada (F)',h:'Empuje sobre el brazo.',min:0,max:300,st:1,v:100,s:1,d:0,u:' N'},
+  {g:'a',k:'r',l:'Brazo de palanca (r)',h:'Longitud del brazo.',min:10,max:100,st:1,v:30,s:.01,d:2,u:' m'},
+  {g:'a',k:'theta',l:'Ángulo (θ)',h:'Entre fuerza y brazo.',min:0,max:180,st:1,v:90,s:1,d:0,u:'°'},
+  {g:'b',k:'rpm',l:'RPM de entrada',h:'Velocidad de giro de entrada.',min:0,max:2000,st:10,v:60,s:1,d:0,u:' RPM'},
+  {g:'b',k:'i',l:'Relación de reducción (i)',h:'Multiplica el torque y divide las RPM.',min:5,max:60,st:1,v:25,s:.1,d:2,u:''},
+  {g:'b',k:'eta',l:'Rendimiento (η)',h:'Pérdidas del sistema.',min:50,max:100,st:1,v:90,s:1,d:0,u:' %'},
+  {g:'c',k:'masa',l:'Masa total',h:'Ciclista, bicicleta y carga.',min:40,max:200,st:1,v:100,s:1,d:0,u:' kg'},
+  {g:'c',k:'pend',l:'Pendiente',h:'Metros de subida por cada 100 m.',min:0,max:30,st:1,v:5,s:1,d:0,u:' %'},
+  {g:'c',k:'R',l:'Radio de rueda (R)',h:'Radio exterior del neumático.',min:26,max:40,st:1,v:35,s:.01,d:2,u:' m'}]
+};
+/* Lecturas: [clave, etiqueta, unidad, color] */
+const KPI={
+ m1:[['Tau','Torque (τ)','N·m','t'],['Fu','Fuerza útil','N',''],['Sin','sen(θ)','','']],
+ m2:[['Tau','Torque en el pedalier','N·m','t'],['F','Fuerza en el pedal','N',''],['L','Brazo de biela','m','']],
+ m3:[['I','Relación i','',''],['Tau','Torque en la rueda','N·m','t'],['RpmIn','Cadencia de entrada','RPM',''],['Rpm','RPM de la rueda','RPM','']],
+ m4:[['T','Torque','N·m','t'],['W','Velocidad angular','rad/s',''],['P','Potencia','W','p'],['Pkw','Potencia','kW','p']],
+ m5:[['Pel','Potencia eléctrica','W','p'],['Pmec','Potencia mecánica','W','p'],['Loss','Pérdidas','W','l'],['PTau','τ × ω elegido','W','p'],['TauMax','τ máximo sostenible','N·m','t']],
+ m7:[['Mt','Masa total','kg',''],['Beta','Ángulo β','°',''],['Req','τ requerido','N·m','t'],['Status','Estado','','']],
+ m8:[['Base','Torque base','N·m','t'],['I','Relación i','',''],['Wheel','Torque en la rueda','N·m','t']],
+ m10:[['Tau','τ generado','N·m','t'],['W','ω de entrada','rad/s',''],['PowIn','P de entrada','W','p'],['Pow','P útil en la rueda','W','p'],['Tw','τ en la rueda','N·m','t'],['Rpm','RPM de la rueda','RPM',''],['V','Velocidad','km/h',''],['Treq','τ requerido','N·m','t'],['Status','Estado','','']]
+};
+
+const S={},DEF={};
+Object.keys(CTRL).forEach(m=>{S[m]={};CTRL[m].forEach(c=>{S[m][c.k]=c.sel?c.v:rd(c.v*c.s);});DEF[m]=Object.assign({},S[m]);});
+const ctlOf=(m,k)=>CTRL[m].filter(c=>c.k===k)[0];
+
+function ctlHTML(m,c){
+  const id=m+'-'+c.k;
+  if(c.sel){
+    return '<div class="control"><label for="'+id+'" style="font-size:15px;font-weight:600;display:block">'+c.l+'</label><div class="hint" id="'+id+'-h">'+c.h+'</div>'
+      +'<select class="field" id="'+id+'" data-m="'+m+'" data-k="'+c.k+'" aria-describedby="'+id+'-h">'
+      +c.sel.map(o=>'<option value="'+o[0]+'"'+(String(o[0])===String(c.v)?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';
+  }
+  return '<div class="control"><div class="control-head"><label for="'+id+'">'+c.l+'</label><span class="control-val" id="'+id+'-v"></span></div>'
+    +'<div class="hint" id="'+id+'-h">'+c.h+'</div>'
+    +'<input type="range" id="'+id+'" data-m="'+m+'" data-k="'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+c.st+'" value="'+c.v+'" aria-describedby="'+id+'-h"></div>';
+}
+function paint(inp){
+  const mn=+inp.min,mx=+inp.max,v=+inp.value;
+  inp.style.setProperty('--pct',(mx>mn?(v-mn)/(mx-mn)*100:0)+'%');
+}
+function showVal(m,c){
+  if(c.sel)return;
+  const t=fmt(S[m][c.k],c.d)+c.u,el=$(m+'-'+c.k+'-v'),inp=$(m+'-'+c.k);
+  if(el)el.textContent=t;
+  if(inp){inp.setAttribute('aria-valuetext',t);paint(inp);}
+}
+function buildControls(){
+  $$('[data-ctl]').forEach(el=>{
+    const m=el.dataset.ctl,g=el.dataset.g;
+    el.innerHTML=CTRL[m].filter(c=>!g||c.g===g).map(c=>ctlHTML(m,c)).join('');
+  });
+  $$('[data-kpi]').forEach(el=>{
+    const m=el.dataset.kpi;
+    el.innerHTML=KPI[m].map(k=>'<div class="kpi '+k[3]+'" id="'+m+'-k-'+k[0]+'"><div class="kpi-l">'+k[1]+'</div><div class="kpi-v"><span id="'+m+'-o-'+k[0]+'">—</span>'+(k[2]?'<u>'+k[2]+'</u>':'')+'</div></div>').join('');
+  });
+}
+function onCtl(t){
+  const m=t.dataset.m,k=t.dataset.k,c=ctlOf(m,k);
+  if(!c)return;
+  if(c.sel)S[m][k]=typeof c.v==='number'?Number(t.value):t.value;
+  else{S[m][k]=rd(Number(t.value)*c.s);showVal(m,c);}
+  refresh(m);
+}
+function setVals(m,vals){
+  Object.keys(vals).forEach(k=>{
+    const c=ctlOf(m,k);if(!c)return;
+    S[m][k]=vals[k];
+    const inp=$(m+'-'+k);
+    if(inp){inp.value=c.sel?vals[k]:rd(vals[k]/(c.s||1));}
+    showVal(m,c);
+  });
+  refresh(m);
+}
+function resetMod(m){
+  setVals(m,DEF[m]);
+  if(m==='m2'){A.m2=false;ang.m2=0;syncBtn('m2-anim',false,'▶ Animar pedaleo','⏸ Pausar pedaleo');drawM2();}
+  if(m==='m3'){A.m3=false;ang.f=0;ang.r=0;ang.ph=0;syncBtn('m3-anim',false,'▶ Animar cadena','⏸ Pausar cadena');paintGears();}
+  if(m==='m4'){A.m4=!reduced();syncBtn('m4-anim',A.m4,'▶ Girar eje','⏸ Pausar giro del eje');}
+  syncAnim();
+}
+function syncBtn(id,on,off,onTxt){const b=$(id);if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?onTxt:off;}
+
+/* ---------- Salidas ---------- */
+const out=(m,o)=>Object.keys(o).forEach(k=>setT(m+'-o-'+k,o[k]));
+const kcls=(m,k,c)=>{const e=$(m+'-k-'+k);if(e)e.className='kpi '+c;};
+function live(m,items){
+  const el=document.querySelector('[data-live="'+m+'"]');if(!el)return;
+  el.innerHTML=items.map(i=>'<span class="chip'+(i[0]===''?' s':'')+'" style="--c:'+i[3]+'"><i>'+i[0]+'</i><b>'+i[1]+'</b>'+(i[2]?'<small>'+i[2]+'</small>':'')+'</span>').join('');
+}
+const say=(m,html)=>{const e=$(m+'-ex');if(e)e.innerHTML=html;};
+const A={m2:false,m3:false,m4:true};
+const ang={m2:0,f:0,r:0,ph:0,m4:0};
+
+/* ==========================================================================
+   5. MÓDULOS
+   ========================================================================== */
+const sa=(id,k,v)=>{const e=$(id);if(e)e.setAttribute(k,typeof v==='number'?+v.toFixed(2):v);};
+
+function updateM1(){
+  const {F,r,theta}=S.m1,rad=physics.rad(theta),sinT=Math.sin(rad);
+  const fu=F*sinT,tau=physics.torque(F,r,theta);
+  out('m1',{Tau:fmt(tau,1),Fu:fmt(fu,1),Sin:fmt(sinT,2)});
+  live('m1',[['τ',fmt(tau,1),'N·m',T_],['F útil',fmt(fu,1),'N',N_]]);
+  const cx=85,cy=150,rPx=55+r*175,tipX=cx+rPx,tipY=cy;
+  const fLen=F>0?18+(F/200)*62:0,fx=tipX+fLen*Math.cos(rad),fy=tipY-fLen*Math.sin(rad),perp=fLen*sinT;
+  sa('m1Lever','x2',tipX);sa('m1Tip','cx',tipX);
+  sa('m1ForceVec','x1',tipX);sa('m1ForceVec','y1',tipY);sa('m1ForceVec','x2',fx);sa('m1ForceVec','y2',fy);sa('m1ForceVec','opacity',F>0?'1':'0');
+  sa('m1PerpVec','x1',tipX);sa('m1PerpVec','y1',tipY);sa('m1PerpVec','x2',tipX);sa('m1PerpVec','y2',tipY-perp);sa('m1PerpVec','opacity',perp>6?'1':'0');
+  const arcR=32;
+  sa('m1AngleArc','d',(F>0&&theta>2&&theta<178)?'M '+(tipX+arcR)+' '+tipY+' A '+arcR+' '+arcR+' 0 0 0 '+(tipX+arcR*Math.cos(rad))+' '+(tipY-arcR*Math.sin(rad)):'');
+  const tn=Math.min(1,tau/80);
+  if(tn>.02){
+    const R=32,a0=-Math.PI/2,a1=a0-physics.rad(35+tn*145);
+    sa('m1RotArc','d','M '+(cx+R*Math.cos(a0))+' '+(cy+R*Math.sin(a0))+' A '+R+' '+R+' 0 0 0 '+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1)));
+  }else sa('m1RotArc','d','');
+  sa('m1LblR','x',cx+rPx/2);
+  sa('m1LblF','x',Math.min(380,Math.max(20,fx+10)));sa('m1LblF','y',Math.max(22,fy-4));sa('m1LblF','opacity',F>0?'1':'0');
+  sa('m1LblT','x',Math.min(376,tipX+38));sa('m1LblT','y',tipY-12);sa('m1LblT','opacity',(F>0&&theta>5&&theta<175)?'1':'0');
+  let msg;
+  if(F===0)msg='Sin fuerza aplicada no existe torque.';
+  else if(theta===0||theta===180)msg='Fuerza paralela al brazo: toda la fuerza empuja o tira del eje sin hacerlo girar (τ = 0).';
+  else if(Math.abs(theta-90)<=2)msg='Ángulo óptimo (90°): el 100 % de tu fuerza se convierte en giro útil.';
+  else msg='Con θ = '+Math.round(theta)+'°, solo aprovechas '+fmt(fu,1)+' N de los '+Math.round(F)+' N aplicados.';
+  say('m1','<strong>'+msg+'</strong> Cálculo: '+fmt(r,2)+' m × '+Math.round(F)+' N × sen('+Math.round(theta)+'°) = <strong>'+fmt(tau,1)+' N·m</strong>.');
+}
+
+function drawM2(){
+  const {F,L,theta}=S.m2,cx=200,cy=130,len=45+(L-.12)*350,a=physics.rad(ang.m2);
+  const px=cx+len*Math.cos(a),py=cy+len*Math.sin(a);
+  sa('m2CrankArm','x2',px);sa('m2CrankArm','y2',py);sa('m2Pedal','x',px-15);sa('m2Pedal','y',py-6);
+  const fl=F>0?18+(F/400)*56:0,fd=a+physics.rad(theta),fx=px+fl*Math.cos(fd),fy=py+fl*Math.sin(fd);
+  sa('m2ForceVec','x1',px);sa('m2ForceVec','y1',py);sa('m2ForceVec','x2',fx);sa('m2ForceVec','y2',fy);sa('m2ForceVec','opacity',F>0?'1':'0');
+  sa('m2LblL','x',cx+len*.5*Math.cos(a)-12);sa('m2LblL','y',cy+len*.5*Math.sin(a)-10);
+  sa('m2LblF','x',Math.min(380,Math.max(15,fx+8)));sa('m2LblF','y',Math.min(236,Math.max(20,fy+4)));sa('m2LblF','opacity',F>0?'1':'0');
+}
+function updateM2(){
+  const {F,L,theta}=S.m2,tau=physics.torque(F,L,theta);
+  out('m2',{Tau:fmt(tau,1),F:fmt0(F),L:fmt(L,2)});
+  live('m2',[['τ pedalier',fmt(tau,1),'N·m',T_],['F',fmt0(F),'N',N_]]);
+  drawM2();
+  const msg=tau<10?'Torque muy bajo: el eje del pedalier apenas recibe empuje de giro.':tau<30?'Torque moderado: adecuado para ir tranquilo en llano.':tau<55?'Buen torque: empuje sólido para acelerar o subir repechos.':'Torque alto: mucha fuerza aplicada con un buen brazo de biela.';
+  say('m2','<strong>'+msg+'</strong> El pie aplica fuerza ('+fmt0(F)+' N) y la biela la convierte en torque ('+fmt(tau,1)+' N·m) en el eje.');
+}
+
+const GEARS={'32,42':'corta','38,22':'media','50,11':'larga'};
+function paintGears(){
+  $$('[data-gear]').forEach(b=>{const z=b.dataset.gear.split(',').map(Number);b.setAttribute('aria-pressed',z[0]===S.m3.Zp&&z[1]===S.m3.Zg?'true':'false');});
+}
+function updateM3(){
+  const {Zp,Zg,tauIn,rpmIn,eta}=S.m3,i=Zg/Zp,tauOut=tauIn*i*(eta/100),rpmOut=rpmIn/i;
+  out('m3',{I:fmt(i,2),Tau:fmt(tauOut,1),RpmIn:fmt0(rpmIn),Rpm:fmt0(rpmOut)});
+  live('m3',[['τ rueda',fmt(tauOut,1),'N·m',T_],['RPM rueda',fmt0(rpmOut),'',N_]]);
+  setT('m3FrontLbl','Plato (Z₁ = '+Zp+')');setT('m3RearLbl','Piñón (Z₂ = '+Zg+')');
+  const rF=24+(Zp/56)*34,rR=14+(Zg/46)*34;
+  sa('m3RingF','r',rF);sa('m3RingR','r',rR);
+  sa('m3SpokeF1','y1',115-rF);sa('m3SpokeF1','y2',115+rF);sa('m3SpokeF2','x1',110-rF);sa('m3SpokeF2','x2',110+rF);
+  sa('m3SpokeR1','y1',115-rR);sa('m3SpokeR1','y2',115+rR);sa('m3SpokeR2','x1',290-rR);sa('m3SpokeR2','x2',290+rR);
+  sa('m3ChainTop','y1',115-rF);sa('m3ChainTop','y2',115-rR);sa('m3ChainBot','y1',115+rF);sa('m3ChainBot','y2',115+rR);
+  paintGears();
+  const msg=i>1.05?'Marcha corta (reducción > 1): el piñón es más grande que el plato. La rueda gira más despacio pero recibe más torque. Ideal para subir cuestas.':i<.45?'Marcha larga (multiplicación): el plato es mucho mayor que el piñón. La rueda gira muy rápido con menos torque. Ideal para ir en llano.':'Desarrollo intermedio: equilibrio práctico entre cadencia y fuerza en la rueda.';
+  say('m3','<strong>'+msg+'</strong> Con un rendimiento del '+eta+' %, la rueda recibe <strong>'+fmt(tauOut,1)+' N·m</strong> a <strong>'+fmt0(rpmOut)+' RPM</strong>.');
+}
+
+function updateM4(){
+  const {tau,rpm}=S.m4,w=physics.rpm2w(rpm),Pw=tau*w;
+  out('m4',{T:fmt0(tau),W:fmt(w,2),P:fmt0(Pw),Pkw:fmt(Pw/1000,2)});
+  live('m4',[['P',fmt0(Pw),'W',P_],['τ',fmt0(tau),'N·m',T_]]);
+  setT('m4ShaftLbl',rpm>0?'Eje en rotación · '+Math.round(rpm)+' RPM':'Eje detenido · 0 RPM');
+  $('m4-expA').setAttribute('aria-pressed',tau===200&&rpm===50?'true':'false');
+  $('m4-expB').setAttribute('aria-pressed',tau===50&&rpm===400?'true':'false');
+  let msg;
+  if(rpm===0)msg='Con 0 RPM la potencia es exactamente 0 W, aunque el torque sea máximo: sin movimiento no hay entrega de energía.';
+  else if(tau===0)msg='Sin torque no hay potencia, aunque el eje gire libremente.';
+  else if(Pw<250)msg='Potencia baja: típica de una asistencia suave en ciudad.';
+  else if(Pw<750)msg='Potencia media: asistencia enérgica para subidas moderadas.';
+  else msg='Potencia elevada: alta entrega de energía por segundo.';
+  say('m4','<strong>'+msg+'</strong> P = '+fmt0(tau)+' N·m × '+fmt(w,2)+' rad/s = <strong>'+fmt0(Pw)+' W</strong>.');
+  const cv=$('m4Graph');if(cv)cv.setAttribute('aria-label','Gráfica de potencia según las RPM con '+fmt0(tau)+' N·m. Punto actual: '+fmt0(Pw)+' W a '+fmt0(rpm)+' RPM.');
+  drawM4();
+}
+function drawM4(){
+  const cv=$('m4Graph');if(!cv)return;
+  const rect=cv.getBoundingClientRect(),W=Math.max(260,Math.floor(rect.width||320)),H=210,dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  const g=cv.getContext('2d');if(!g)return;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  g.fillStyle='#050C1F';g.fillRect(0,0,W,H);
+  const pL=50,pR=14,pT=16,pB=40,pw=W-pL-pR,ph=H-pT-pB,maxR=[500,1000,2000].filter(x=>S.m4.rpm<=x*.9)[0]||2000,maxP=Math.max(500,S.m4.tau*physics.rpm2w(maxR));
+  g.font='12px system-ui,sans-serif';g.lineWidth=1;
+  for(let n=0;n<=4;n++){
+    const y=pT+ph*n/4,v=Math.round(maxP*(1-n/4));
+    g.strokeStyle='#1A2B5E';g.beginPath();g.moveTo(pL,y);g.lineTo(W-pR,y);g.stroke();
+    g.fillStyle='#93A3CE';g.textAlign='right';g.fillText(v>=1000?(v/1000).toFixed(1).replace('.',',')+'k':String(v),pL-6,y+4);
+  }
+  [0,.25,.5,.75,1].map(f=>Math.round(maxR*f)).forEach(v=>{
+    const x=pL+pw*v/maxR;g.strokeStyle='#1A2B5E';g.beginPath();g.moveTo(x,pT);g.lineTo(x,pT+ph);g.stroke();
+    g.fillStyle='#93A3CE';g.textAlign=v===0?'left':v===maxR?'right':'center';g.fillText(String(v),x,H-22);
+  });
+  g.fillStyle='#B3C0E2';g.textAlign='center';g.fillText('RPM',pL+pw/2,H-6);
+  g.save();g.translate(12,pT+ph/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText('Potencia (W)',0,0);g.restore();
+  g.strokeStyle='#4A5F9C';g.lineWidth=1.5;g.beginPath();g.moveTo(pL,pT);g.lineTo(pL,pT+ph);g.lineTo(W-pR,pT+ph);g.stroke();
+  g.strokeStyle='#35D8F5';g.lineWidth=3;g.beginPath();
+  for(let r=0;r<=maxR;r+=maxR/50){const p=S.m4.tau*physics.rpm2w(r),x=pL+pw*r/maxR,y=pT+ph-ph*p/maxP;if(r===0)g.moveTo(x,y);else g.lineTo(x,y);}
+  g.stroke();
+  const pc=S.m4.tau*physics.rpm2w(S.m4.rpm),px=pL+pw*S.m4.rpm/maxR,py=pT+ph-ph*pc/maxP;
+  g.fillStyle='#FFAA4D';g.beginPath();g.arc(px,py,6.5,0,Math.PI*2);g.fill();g.strokeStyle='#EAF1FF';g.lineWidth=2;g.stroke();
+  const left=px>W-90;g.fillStyle='#EAF1FF';g.font='bold 13px system-ui,sans-serif';g.textAlign=left?'right':'left';
+  g.fillText(Math.round(pc)+' W',left?px-11:px+11,Math.max(pT+14,py-9));
+}
+
+function updateM5(){
+  const {V,I,eta,tau,rpm}=S.m5,pEl=V*I,pMec=pEl*eta/100,loss=pEl-pMec,w=physics.rpm2w(rpm),pT=tau*w;
+  const tauMax=w>0?pMec/w:null,over=pT>pMec+.5;
+  out('m5',{Pel:fmt0(pEl),Pmec:fmt0(pMec),Loss:fmt0(loss),PTau:fmt0(pT),TauMax:tauMax===null?'—':fmt(tauMax,1)});
+  kcls('m5','PTau',over?'bad':'p');
+  live('m5',[['P mec',fmt0(pMec),'W',P_],['Pérd.',fmt0(loss),'W',L_],['',over?'✗ excede':'✓ viable','',over?'var(--bad)':'var(--ok)']]);
+  setT('m5SvgVI',V+' V · '+I+' A');setT('m5SvgBat',fmt0(pEl)+' W');setT('m5SvgMot',fmt0(pMec)+' W mecánicos');setT('m5SvgLoss',fmt0(loss)+' W en calor');
+  const wd=p=>(2.5+6.5*Math.min(1,p/2400)).toFixed(1);
+  sa('m5Ar1','stroke-width',wd(pEl));sa('m5Ar2','stroke-width',wd(pEl));sa('m5ArOut','stroke-width',wd(pMec));sa('m5ArLoss','stroke-width',wd(loss));
+  sa('m5ArOut','opacity',pMec>0?'1':'0');sa('m5ArLoss','opacity',loss>.5?'1':'0');sa('m5Ar1','opacity',pEl>0?'1':'.25');sa('m5Ar2','opacity',pEl>0?'1':'.25');
+  setT('m5-okL',eta+' %');setT('m5-lossL',(100-eta)+' %');
+  $('m5-bOk').style.width=eta+'%';$('m5-bLoss').style.width=(100-eta)+'%';
+  let msg;
+  if(pEl===0)msg='Con 0 A no entra potencia eléctrica desde la batería.';
+  else if(rpm===0)msg='Con el eje parado (0 RPM) no sale potencia mecánica. En la realidad toda la potencia eléctrica acabaría en calor. Este modelo usa el rendimiento η que fijas tú, así que conviene subir las RPM.';
+  else if(over)msg='τ·ω ('+fmt0(pT)+' W) supera la potencia mecánica disponible ('+fmt0(pMec)+' W). Con '+V+' V, '+I+' A y η = '+eta+' %, a '+rpm+' RPM el torque máximo sostenible es '+fmt(tauMax,1)+' N·m.';
+  else msg='De los '+fmt0(pEl)+' W eléctricos, '+fmt0(pMec)+' W se convierten en giro útil y '+fmt0(loss)+' W se disipan como calor y rozamiento. A '+rpm+' RPM el torque máximo sostenible es '+fmt(tauMax,1)+' N·m.';
+  say('m5','<strong>'+(over?'Atención física: ':'')+msg+'</strong>');
+}
+
+const ADVICE={
+  montana:'<strong>Recomendación: motor central.</strong> Al aprovechar el cambio de marchas, multiplica su torque en pendientes duras y mantiene el motor en su zona de mayor rendimiento sin sobrecalentarse.',
+  ciudad:'<strong>Recomendación: motor de buje.</strong> En recorridos mayormente llanos es silencioso, económico, desgasta menos la cadena y pide menos mantenimiento.',
+  carga:'<strong>Recomendación: motor central (o buje con reductora reforzada).</strong> Si hay cuestas con peso extra, el motor central gestiona mejor la entrega de par y el reparto de masas.'
+};
+let use='montana';
+function updateM6(){
+  $$('[data-use]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.use===use?'true':'false'));
+  say('m6',ADVICE[use]);
+}
+
+const shortSt=s=>s[1]==='ok'?'✓ Sube':s[1]==='warn'?'△ Justo':'✗ No sube';
+const stCol=s=>s[1]==='ok'?'var(--ok)':s[1]==='warn'?'var(--warn)':'var(--bad)';
+function stat(t,req){return t>=req*1.15?['✓ Sube','ok']:t>=req?['△ Justo','warn']:['✗ Insuficiente','bad'];}
+function updateM7(){
+  const {mc,mb,mx,pend,R,tauD}=S.m7,mt=mc+mb+mx,beta=physics.beta(pend),fp=physics.slopeF(mt,pend),req=fp*R,fm=tauD/R,st=stat(tauD,req);
+  out('m7',{Mt:fmt0(mt),Beta:fmt(beta,1),Req:fmt(req,1),Status:st[0]});kcls('m7','Status',st[1]);
+  live('m7',[['τ req',fmt(req,1),'',T_],['τ disp',fmt0(tauD),'',T_],['',shortSt(st),'',stCol(st)]]);
+  $$('[data-set^="m7|pend="]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.set.split('=')[1]===pend?'true':'false'));
+  const x1=30,y1=196,x2=370,rise=Math.min(130,(x2-x1)*Math.tan(physics.rad(beta))),y2=y1-rise;
+  sa('m7SlopeLine','x2',x2);sa('m7SlopeLine','y2',y2);setT('m7SlopeLbl',pend+' %');
+  if(pend>0){const ar=44;sa('m7SlopeArc','d','M '+(x1+ar)+' '+y1+' A '+ar+' '+ar+' 0 0 0 '+(x1+ar*Math.cos(physics.rad(beta)))+' '+(y1-ar*Math.sin(physics.rad(beta))));}else sa('m7SlopeArc','d','');
+  sa('m7BikeG','transform','translate('+((x1+x2)/2).toFixed(1)+' '+((y1+y2)/2).toFixed(1)+') rotate('+(-beta).toFixed(2)+') scale(1.4)');
+  const up=Math.min(90,Math.max(12,fm*.16)),dn=fp>1?Math.min(90,Math.max(12,fp*.16)):0;
+  sa('m7FUp','x2',up.toFixed(1));sa('m7FDown','x2',(-dn).toFixed(1));sa('m7FDown','opacity',dn>0?'1':'0');
+  let msg=pend===0?'En llano (0 %) no hay componente gravitatoria contraria al avance.':pend<7?'Pendiente suave: la exigencia de torque es moderada.':pend<15?'Pendiente media o fuerte: conviene una marcha corta para multiplicar el par.':'Pendiente muy exigente: atención a la tracción del neumático y al calentamiento.';
+  const cmp=tauD>=req?'El torque disponible ('+fmt0(tauD)+' N·m) cubre el requerido ('+fmt(req,1)+' N·m).':'El torque disponible ('+fmt0(tauD)+' N·m) es inferior al requerido ('+fmt(req,1)+' N·m): en este modelo no lograría subir.';
+  say('m7','<strong>'+msg+'</strong> '+cmp);
+}
+
+const TYPE_TXT={nominal:'Nominal: par sostenido que el fabricante especifica para uso continuo.',max:'Máximo: par máximo admisible en las condiciones que define el fabricante.',pico:'Pico: par puntual y breve; cuánto dura depende del diseño térmico del motor.'};
+function updateM8(){
+  const {tau,i,eta,type}=S.m8,wheel=tau*i*eta/100;
+  out('m8',{Base:fmt0(tau),I:fmt(i,2),Wheel:fmt0(wheel)});
+  live('m8',[['τ rueda',fmt0(wheel),'N·m',T_]]);
+  $$('[data-set^="m8|tau="]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.set.split('=')[1]===tau?'true':'false'));
+  const lb={nominal:'nominal (continuo)',max:'máximo',pico:'de pico'};
+  say('m8','<strong>Un motor con torque '+lb[type]+' de '+fmt0(tau)+' N·m</strong> y una relación de '+fmt(i,2)+' (η = '+eta+' %) entrega <strong>'+fmt0(wheel)+' N·m</strong> efectivos en la rueda.<br><span style="font-size:14px">'+TYPE_TXT[type]+'</span>');
+}
+
+/* ---------- Desafíos ---------- */
+function quizCard(i){
+  const c=CHALLENGES[i];
+  return '<div class="q" id="q-'+i+'"><h3>'+(i+1)+'. '+c.q+'</h3><div class="q-opts">'
+    +c.opts.map((o,oi)=>'<button class="opt" type="button" data-q="'+i+'" data-o="'+oi+'"><span class="mk" aria-hidden="true"></span><span>'+o+'</span></button>').join('')
+    +'</div><div class="fb" id="fb-'+i+'" tabindex="-1" style="display:none"></div></div>';
+}
+function paintQuiz(i,focus){
+  const c=CHALLENGES[i],a=P.quiz[i],done=a!==undefined,card=$('q-'+i);if(!card)return;
+  $$('.opt',card).forEach((b,oi)=>{
+    b.disabled=done;b.classList.remove('right','wrong');const mk=b.firstChild;mk.textContent='';
+    if(done){if(oi===c.ok){b.classList.add('right');mk.textContent='✓';}else if(oi===a){b.classList.add('wrong');mk.textContent='✗';}}
+  });
+  const fb=$('fb-'+i);
+  if(done){fb.style.display='block';fb.className='fb '+(a===c.ok?'ok':'ko');fb.innerHTML=(a===c.ok?'<strong>✓ Correcto.</strong> ':'<strong>✗ No exactamente.</strong> ')+c.expl;if(focus)fb.focus({preventScroll:true});}
+  else{fb.style.display='none';fb.innerHTML='';}
+}
+function quizSummary(){
+  const ks=Object.keys(P.quiz),score=ks.filter(k=>CHALLENGES[k].ok===P.quiz[k]).length,n=CHALLENGES.length;
+  setT('quizScore',String(score));setT('quizDone',String(ks.length));setT('quizTotal',String(n));
+  $('quizEnd').innerHTML=ks.length===n?'<div class="done-box"><strong>Desafíos completados: '+score+' de '+n+'.</strong> '+(score===n?'Perfecto. Dominas la relación entre torque, potencia y transmisión.':score>=7?'Muy buen resultado. Repasa las explicaciones de las que fallaste.':'Repasa los módulos 1 a 8 y vuelve a intentarlo con «Reiniciar».')+'</div>':'';
+}
+function renderQuiz(){
+  $('quizWrap').innerHTML=CHALLENGES.map((c,i)=>quizCard(i)).join('');
+  CHALLENGES.forEach((c,i)=>paintQuiz(i,false));quizSummary();
+}
+
+/* ---------- Simulador libre ---------- */
+function updateM10(){
+  const {F,r,theta,rpm,i,eta,masa,pend,R}=S.m10;
+  const tIn=physics.torque(F,r,theta),w=physics.rpm2w(rpm),pIn=tIn*w,pOut=pIn*eta/100,tW=tIn*i*eta/100,rpmO=rpm/i;
+  const fp=physics.slopeF(masa,pend),req=fp*R,v=physics.rpm2w(rpmO)*R*3.6,st=stat(tW,req);
+  out('m10',{Tau:fmt(tIn,1),W:fmt(w,2),PowIn:fmt0(pIn),Pow:fmt0(pOut),Tw:fmt(tW,1),Rpm:fmt0(rpmO),V:fmt(v,1),Treq:fmt(req,1),Status:st[0]});
+  kcls('m10','Status',st[1]);
+  live('m10',[['P útil',fmt0(pOut),'W',P_],['τ rueda',fmt(tW,1),'',T_],['',shortSt(st),'',stCol(st)]]);
+  let msg=rpm===0?'Con 0 RPM no hay potencia mecánica aunque exista torque estático.':pOut<150?'Potencia útil baja en la rueda: avance suave o poca exigencia.':pOut<550?'Potencia útil moderada: rango habitual de asistencia en una e-bike.':'Potencia útil alta: exige buena disipación térmica y una transmisión sólida.';
+  const cl=tW>=req?'El torque en la rueda ('+fmt(tW,1)+' N·m) supera al requerido ('+fmt(req,1)+' N·m).':'El torque en la rueda ('+fmt(tW,1)+' N·m) es insuficiente frente al requerido ('+fmt(req,1)+' N·m).';
+  say('m10','<strong>'+msg+'</strong> '+cl);
+}
+
+const UPD={m1:updateM1,m2:updateM2,m3:updateM3,m4:updateM4,m5:updateM5,m7:updateM7,m8:updateM8,m10:updateM10};
+function refresh(m){if(UPD[m])UPD[m]();}
+
+/* ==========================================================================
+   6. FÓRMULAS Y GLOSARIO
+   ========================================================================== */
+function renderFormulas(){
+  $('formulasList').innerHTML=FORMULAS.map(f=>'<div class="ref"><h4>'+f.name+'</h4><div class="expr">'+f.expr+'</div><p>'+f.desc+'</p><span class="ex">Ejemplo: '+f.ex+'</span></div>').join('');
+}
+function esc(s){return s.replace(/[<>&"']/g,'');}
+function renderGlossary(q){
+  q=(q||'').trim().toLowerCase();
+  const list=GLOSSARY.filter(g=>!q||g[0].toLowerCase().indexOf(q)>-1||g[1].toLowerCase().indexOf(q)>-1);
+  $('glossaryList').innerHTML=list.length?list.map(g=>'<div class="ref"><h4>'+g[0]+'</h4><p>'+g[1]+'</p></div>').join(''):'<div class="ref"><p>No hay términos para «'+esc(q)+'». Prueba con otra palabra, por ejemplo «torque» o «rueda».</p></div>';
+}
+
+
+/* ==========================================================================
+   7. ESQUEMA ANIMADO DE INICIO Y CRÉDITOS (misma plantilla, se monta de nuevo cada vez)
+   ========================================================================== */
+let artUid=0,artPaused=false;
+function artSvg(u){
+  return '<svg viewBox="0 0 400 200" role="img" aria-label="Biela que gira con una fuerza constante hacia abajo sobre el pedal. El torque es máximo con la biela horizontal y cero en los puntos muertos.">'
+  +'<defs><marker id="'+u+'m" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path class="f-x" d="M0,0L12,6L0,12Z"/></marker>'
+  +'<pattern id="'+u+'g" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern></defs>'
+  +'<rect width="400" height="200" fill="url(#'+u+'g)"/>'
+  +'<g transform="translate(104 98)">'
+  +'<circle r="60" class="k-m" fill="none" stroke-width="2.5" stroke-dasharray="5 4"/>'
+  +'<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>'
+  +'<line x1="0" y1="0" x2="60" y2="0" class="k-n" stroke-width="10" stroke-linecap="round"/>'
+  +'<g transform="translate(60 0)"><rect x="-15" y="-6" width="30" height="12" rx="4" class="f-well k-u" stroke-width="2"/>'
+  +'<g><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="8s" repeatCount="indefinite"/>'
+  +'<line x1="0" y1="8" x2="0" y2="40" class="k-x" stroke-width="3.6" marker-end="url(#'+u+'m)"/></g></g></g>'
+  +'<circle r="17" class="f-well k-t" stroke-width="3"/><circle r="6" class="f-bg"/></g>'
+  +'<text class="tx-t" x="206" y="82" font-size="20">τ = F × L × sen θ</text>'
+  +'<text class="sv-t" x="206" y="108">F: fuerza del pie</text>'
+  +'<text class="sv-t" x="206" y="130">L: largo de biela</text>'
+  +'<text class="sv-t" x="206" y="152">θ: ángulo fuerza-biela</text>'
+  +'</svg>';
+}
+function mountArt(){
+  $$('[data-art]').forEach(box=>{
+    const host=box.querySelector('.art-host');if(!host)return;
+    host.innerHTML=artSvg('a'+(++artUid));
+    const sv=host.firstElementChild;
+    try{if(sv.setCurrentTime)sv.setCurrentTime(0);if(artPaused&&sv.pauseAnimations)sv.pauseAnimations();}catch(e){}
+  });
+}
+function ensureArt(){
+  const v=$('v-'+cur);if(!v)return;
+  $$('[data-art]',v).forEach(box=>{if(!box.querySelector('svg'))mountArt();});
+}
+function toggleArt(){
+  artPaused=!artPaused;
+  $$('[data-art]').forEach(box=>{
+    const sv=box.querySelector('svg'),b=box.querySelector('[data-art-toggle]');
+    try{if(sv)artPaused?sv.pauseAnimations():sv.unpauseAnimations();}catch(e){}
+    if(b){b.setAttribute('aria-pressed',artPaused?'true':'false');b.textContent=artPaused?'Reanudar animación':'Pausar animación';}
+  });
+}
+
+/* ==========================================================================
+   8. ANIMACIONES BAJO DEMANDA (solo giran si tú lo pides; cero consumo en reposo)
+   ========================================================================== */
+let raf=null,lastTs=0;
+function needsAnim(){
+  if(document.hidden||ov)return false;
+  return (cur===2&&A.m2)||(cur===3&&A.m3)||(cur===4&&A.m4&&S.m4.rpm>0);
+}
+function syncAnim(){
+  const need=needsAnim();
+  if(need&&raf===null){lastTs=performance.now();raf=requestAnimationFrame(tick);}
+  else if(!need&&raf!==null){cancelAnimationFrame(raf);raf=null;}
+}
+function tick(ts){
+  if(!needsAnim()){raf=null;return;}
+  const dt=Math.min(.05,Math.max(0,(ts-lastTs)/1000));lastTs=ts;
+  if(cur===2&&A.m2){ang.m2=(ang.m2+110*dt)%360;drawM2();}
+  if(cur===3&&A.m3){
+    const i=S.m3.Zg/S.m3.Zp,fd=(S.m3.rpmIn/60)*120,rd_=fd/i;
+    ang.f=(ang.f+fd*dt)%360;ang.r=(ang.r+rd_*dt)%360;ang.ph=(ang.ph+75*dt)%240;
+    sa('m3FrontG','transform','rotate('+ang.f.toFixed(1)+' 110 115)');sa('m3RearG','transform','rotate('+ang.r.toFixed(1)+' 290 115)');
+    sa('m3ChainTop','stroke-dashoffset',(-ang.ph).toFixed(1));sa('m3ChainBot','stroke-dashoffset',ang.ph.toFixed(1));
+  }
+  if(cur===4&&A.m4&&S.m4.rpm>0){
+    ang.m4=(ang.m4+Math.min(720,35+S.m4.rpm*.45)*dt)%360;
+    sa('m4ShaftG','transform','rotate('+ang.m4.toFixed(1)+' 200 66)');
+  }
+  raf=requestAnimationFrame(tick);
+}
+
+/* ==========================================================================
+   9. NAVEGACIÓN, HISTORIAL Y VENTANAS
+   ========================================================================== */
+let cur='home';
+const hashFor=t=>t==='home'?'#inicio':t==='credits'?'#creditos':'#m'+t;
+function parseHash(){
+  const h=(location.hash||'').replace('#','');
+  if(h==='creditos')return 'credits';
+  const m=/^m(\d{1,2})$/.exec(h);
+  if(m){const n=+m[1];if(n>=1&&n<=10)return n;}
+  return 'home';
+}
+const nameOf=t=>t==='home'?'Inicio':t==='credits'?'Créditos':'Módulo '+t+' · '+MODS[t-1][1];
+
+function buildNav(){
+  const items=[['home','⌂','Inicio · vista general']].concat(MODS.map(m=>[m[0],String(m[0]).padStart(2,'0'),m[1]])).concat([['credits','©','Créditos']]);
+  $('drawerNav').innerHTML=items.map(it=>'<button class="nav-item" type="button" data-go="'+it[0]+'"><span class="nav-num" aria-hidden="true">'+it[1]+'</span><span>'+it[2]+'</span><span class="nav-done" data-done="'+it[0]+'" hidden><span aria-hidden="true">✓</span><span class="sr-only">visto</span></span></button>').join('');
+  $('hub').innerHTML=MODS.map(m=>'<button class="hub-card" type="button" data-go="'+m[0]+'" data-hub="'+m[0]+'"><span class="nav-num" aria-hidden="true">'+String(m[0]).padStart(2,'0')+'</span><span><strong>'+m[1]+'</strong><span class="d">'+m[2]+'</span></span><span class="chev" aria-hidden="true">›</span></button>').join('');
+  $$('.pager').forEach(el=>{
+    const id=el.dataset.pager;
+    if(id==='credits'){el.innerHTML='<button class="btn btn-secondary" type="button" data-go="home">← Volver al inicio</button>';return;}
+    const n=+id;
+    const prev=n>1?'<button class="btn btn-secondary" type="button" data-go="'+(n-1)+'">← Módulo '+(n-1)+'</button>':'<button class="btn btn-ghost" type="button" data-go="home">← Inicio</button>';
+    const next=n<10?'<button class="btn btn-primary" type="button" data-go="'+(n+1)+'">Módulo '+(n+1)+' →</button>':'<button class="btn btn-primary" type="button" data-go="home">Terminar</button>';
+    el.innerHTML=prev+'<small>'+n+' de 10</small>'+next;
+  });
+}
+function paintProgress(){
+  const n=P.visited.length;
+  $$('[data-done]').forEach(e=>{const k=e.dataset.done;e.hidden=!(k!=='home'&&k!=='credits'&&P.visited.indexOf(+k)>-1);});
+  $$('[data-hub]').forEach(e=>e.classList.toggle('done',P.visited.indexOf(+e.dataset.hub)>-1));
+  setT('visitedCount',n+' de 10 vistos');
+  $('progressFill').style.width=(n*10)+'%';
+  const pb=$('progress');pb.setAttribute('aria-valuenow',String(n));pb.setAttribute('aria-valuetext',n+' de 10 módulos vistos');
+  const sb=$('startBtn');
+  if(sb){if(P.last>0&&P.last<10){sb.textContent='Continuar en el módulo '+(P.last+1);sb.dataset.go=String(P.last+1);}else{sb.textContent='Empezar por el módulo 1';sb.dataset.go='1';}}
+}
+function show(t,initial){
+  cur=t;
+  $$('.view').forEach(v=>v.classList.remove('active'));
+  const v=$('v-'+t)||$('v-home');v.classList.add('active');
+  if(typeof t==='number'){
+    if(P.visited.indexOf(t)<0)P.visited.push(t);
+    P.last=Math.max(P.last,t);saveP();
+  }
+  $$('#drawerNav .nav-item').forEach(b=>{if(String(b.dataset.go)===String(t))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  paintProgress();
+  setT('hdrSub',t==='home'?'Inicio':t==='credits'?'Créditos':'Módulo '+t+' de 10');
+  document.title=(t==='home'?'':nameOf(t)+' · ')+'Laboratorio del Torque · E-Bike · Rubén Sbarsky';
+  if(t==='home'||t==='credits')mountArt();
+  if(t===4)requestAnimationFrame(drawM4);
+  window.scrollTo(0,0);
+  if(!initial){const h=v.querySelector('h2');if(h&&!ov)h.focus({preventScroll:true});}
+  syncAnim();
+}
+function go(t){
+  const key=(t==='home'||t==='credits')?t:+t;
+  if(key!=='home'&&key!=='credits'&&!(key>=1&&key<=10))return;
+  const hash=hashFor(key);
+  if(ov){
+    const had=ovPushed;hideOv(true);ovPushed=false;
+    if(had){try{history.replaceState({v:key},'',hash);}catch(e){}}
+    else{try{if(location.hash!==hash)history.pushState({v:key},'',hash);}catch(e){}}
+    show(key);return;
+  }
+  try{if(location.hash!==hash)history.pushState({v:key},'',hash);}catch(e){}
+  show(key);
+}
+
+/* ---------- Ventanas y menú lateral ---------- */
+let ov=null,ovPushed=false,skipPop=0,lastFocus=null;
+function setInert(on){
+  const app=$('app');
+  if('inert' in app){app.inert=on;}
+  else{if(on)app.setAttribute('aria-hidden','true');else app.removeAttribute('aria-hidden');}
+}
+function showOv(el){
+  el.classList.add('open');
+  if(el.id==='drawer'){$('scrim').classList.add('open');$('menuBtn').setAttribute('aria-expanded','true');}
+}
+function hideOv(keepFocus){
+  if(!ov)return;
+  const el=ov;ov=null;
+  el.classList.remove('open');
+  if(el.id==='drawer'){$('scrim').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');}
+  document.body.classList.remove('lock');setInert(false);
+  if(!keepFocus&&lastFocus&&document.contains(lastFocus)){try{lastFocus.focus({preventScroll:true});}catch(e){}}
+  syncAnim();
+}
+function openOv(id){
+  const el=$(id);if(!el)return;
+  if(ov&&ov!==el){const keep=ovPushed;hideOv(true);ovPushed=keep;}
+  else if(!ov){
+    lastFocus=document.activeElement;
+    try{history.pushState({ov:1},'');ovPushed=true;}catch(e){ovPushed=false;}
+  }
+  ov=el;showOv(el);document.body.classList.add('lock');setInert(true);syncAnim();
+  const f=el.querySelector('[aria-current="page"],[data-close],#closeDrawer,input,button');
+  if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},30);
+}
+function closeOv(fromPop){
+  if(!ov)return;
+  hideOv(false);
+  if(ovPushed){ovPushed=false;if(!fromPop){skipPop++;try{history.back();}catch(e){skipPop=Math.max(0,skipPop-1);}}}
+}
+function trapTab(e){
+  if(!ov||e.key!=='Tab')return;
+  const f=$$('button:not([disabled]),input,select,a[href]',ov).filter(x=>x.offsetParent!==null||x===document.activeElement);
+  if(!f.length)return;
+  const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+}
+
+/* ==========================================================================
+   10. EVENTOS
+   ========================================================================== */
+function bind(){
+  document.addEventListener('click',e=>{
+    const t=e.target;if(!t.closest)return;
+    let b;
+    if((b=t.closest('[data-go]'))){go(b.dataset.go);return;}
+    if((b=t.closest('[data-open]'))){openOv(b.dataset.open);return;}
+    if(t.closest('[data-close]')){closeOv();return;}
+    if((b=t.closest('[data-set]'))){const p=b.dataset.set.split('|'),v={};p[1].split(',').forEach(kv=>{const q=kv.split('=');v[q[0]]=Number(q[1]);});setVals(p[0],v);return;}
+    if((b=t.closest('[data-reset]'))){resetMod(b.dataset.reset);return;}
+    if((b=t.closest('[data-gear]'))){const z=b.dataset.gear.split(',').map(Number);setVals('m3',{Zp:z[0],Zg:z[1]});return;}
+    if((b=t.closest('[data-use]'))){use=b.dataset.use;updateM6();return;}
+    if(t.closest('[data-art-toggle]')){toggleArt();return;}
+    if((b=t.closest('.opt'))&&!b.disabled){const q=+b.dataset.q;P.quiz[q]=+b.dataset.o;saveP();paintQuiz(q,true);quizSummary();return;}
+  });
+  $('menuBtn').addEventListener('click',()=>openOv('drawer'));
+  $('closeDrawer').addEventListener('click',()=>closeOv());
+  $('scrim').addEventListener('click',()=>closeOv());
+  $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeOv();}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov){closeOv();}trapTab(e);});
+  document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.m&&t.type==='range')onCtl(t);});
+  document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.m&&t.tagName==='SELECT')onCtl(t);});
+  $('glossarySearch').addEventListener('input',e=>renderGlossary(e.target.value));
+  $('m2-anim').addEventListener('click',()=>{A.m2=!A.m2;syncBtn('m2-anim',A.m2,'▶ Animar pedaleo','⏸ Pausar pedaleo');syncAnim();});
+  $('m3-anim').addEventListener('click',()=>{A.m3=!A.m3;syncBtn('m3-anim',A.m3,'▶ Animar cadena','⏸ Pausar cadena');syncAnim();});
+  $('m4-anim').addEventListener('click',()=>{A.m4=!A.m4;syncBtn('m4-anim',A.m4,'▶ Girar eje','⏸ Pausar giro del eje');syncAnim();});
+  $('quizReset').addEventListener('click',()=>{P.quiz={};saveP();renderQuiz();});
+  $('resetProgress').addEventListener('click',()=>{P.visited=[];P.quiz={};P.last=0;saveP();renderQuiz();paintProgress();});
+  window.addEventListener('popstate',()=>{
+    if(skipPop>0){skipPop--;return;}
+    if(ov){ovPushed=false;hideOv(false);return;}
+    show(parseHash());
+  });
+  let rt=null;
+  window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur===4)drawM4();},120);});
+  document.addEventListener('visibilitychange',()=>{syncAnim();if(!document.hidden)ensureArt();});
+  setInterval(()=>{if(cur==='home'||cur==='credits')ensureArt();},4000);
+}
+
+/* ==========================================================================
+   11. INICIO
+   ========================================================================== */
+function init(){
+  try{
+    loadP();
+    buildControls();buildNav();renderQuiz();renderFormulas();renderGlossary('');
+    Object.keys(CTRL).forEach(m=>CTRL[m].forEach(c=>showVal(m,c)));
+    A.m4=!reduced();syncBtn('m4-anim',A.m4,'▶ Girar eje','⏸ Pausar giro del eje');
+    out('m4',{});setT('m4-pA',fmt0(physics.power(200,50)));setT('m4-pB',fmt0(physics.power(50,400)));
+    Object.keys(UPD).forEach(m=>UPD[m]());updateM6();
+    bind();
+    show(parseHash(),true);
+  }catch(err){
+    console.error('Error al iniciar el Laboratorio del Torque:',err);
+    const m=$('main');if(m)m.insertAdjacentHTML('afterbegin','<div class="note"><strong>Error al iniciar.</strong> Recarga la página. Si el problema continúa, vuelve a abrir el archivo.</div>');
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+</body>
+</html>
