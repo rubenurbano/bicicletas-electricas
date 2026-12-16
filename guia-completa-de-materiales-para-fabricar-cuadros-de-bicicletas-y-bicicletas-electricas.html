@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Guía completa de materiales para fabricar cuadros de bicicletas y bicicletas eléctricas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Configuración Tailwind con Paleta Oficial Terracota y Expreso -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            palette: {
+              pastel: '#FFD7D9',
+              salmon: '#F99490',
+              terracotta: '#DD6450',
+              sienna: '#A74926',
+              espresso: '#603218',
+              cream: '#FFF8F7',
+              blush: '#FFECEE',
+              bark: '#1F1008',
+              barkCard: '#2D170C',
+              barkBorder: '#4D2815',
+              mahogany: '#7D361C',
+              clay: '#C4553B',
+              rust: '#843B1F',
+              darkText: '#FFF1F0',
+              darkTextMuted: '#F8DDDC',
+              darkAlert: '#FFE7E8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos base y scrollbar personalizado para navegación táctil */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Ocultar barra de desplazamiento en la barra de pestañas manteniendo el scroll táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Gradientes oficiales de marca */
+    .bg-hero-gradient {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+    }
+    .bg-progress-gradient {
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+    }
+    /* Animación suave de entrada de pestaña */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-animate {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Botones flotantes arrastrables */
+    .draggable-fab {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: box-shadow 0.2s ease, transform 0.1s ease;
+    }
+    .draggable-fab:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body class="bg-palette-cream text-palette-espresso dark:bg-palette-bark dark:text-palette-darkText min-h-screen flex flex-col selection:bg-palette-pastel selection:text-palette-espresso">
+
+  <!-- =====================================================================
+       CABECERA FIJA SUPERIOR (Logo SVG + Título + Botón Tema + Botón Índice + Barra de Pestañas)
+       ===================================================================== -->
+  <header id="top-header" class="sticky top-0 z-40 w-full bg-white/95 dark:bg-palette-bark/95 backdrop-blur-md border-b border-palette-pastel dark:border-palette-barkBorder shadow-sm">
+    <!-- Fila superior: Marca, Cambio de tema e Índice Sándwich -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Logo SVG compacto + Nombre corto -->
+      <button onclick="switchTab(0)" class="flex items-center gap-2 text-left focus:outline-none group min-w-0">
+        <!-- SVG recreación fiel de 'logo tutoriales IA.jpeg' -->
+        <svg class="w-9 h-9 shrink-0 rounded-lg shadow-md border border-cyan-400/40 bg-[#050e1d] p-0.5 transition-transform group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+          <defs>
+            <linearGradient id="shieldGradHeader" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="playGradHeader" x1="48" y1="44" x2="74" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#67e8f9"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+          <!-- Escudo exterior -->
+          <path d="M60 8C38 8 20 17 20 17V54C20 82 37 101 60 112C83 101 100 82 100 54V17C100 17 82 8 60 8Z" stroke="url(#shieldGradHeader)" stroke-width="3.5" fill="#07152b"/>
+          <!-- Hemisferio izquierdo orgánico (cerebro) -->
+          <path d="M56 30C46 30 39 36 39 44C34 46 32 52 35 58C32 63 34 70 40 73C41 80 48 84 56 83" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M47 38C43 40 42 45 46 48M43 55C39 57 40 63 45 64M47 71C44 73 46 77 51 77" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Hemisferio derecho circuito IA -->
+          <path d="M64 30H72L78 36M64 42H82L87 47M64 56H86M64 69H81L86 64M64 81H73L79 75" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="79" cy="36" r="2.5" fill="#38bdf8"/>
+          <circle cx="88" cy="47" r="2.5" fill="#c084fc"/>
+          <circle cx="87" cy="56" r="2.5" fill="#38bdf8"/>
+          <circle cx="87" cy="64" r="2.5" fill="#c084fc"/>
+          <circle cx="80" cy="75" r="2.5" fill="#38bdf8"/>
+          <!-- Núcleo Play -->
+          <circle cx="60" cy="56" r="13" fill="#061224" stroke="#38bdf8" stroke-width="2.5"/>
+          <polygon points="56,49 68,56 56,63" fill="url(#playGradHeader)"/>
+          <!-- Texto IA -->
+          <text x="60" y="102" text-anchor="middle" fill="#67e8f9" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="1">IA</text>
+        </svg>
+        <div class="truncate">
+          <span class="block text-xs font-bold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon truncate">Ingeniería de Cuadros</span>
+          <span class="block text-[11px] text-palette-espresso/75 dark:text-palette-darkTextMuted truncate">Bicicletas y E-Bikes</span>
+        </div>
+      </button>
+
+      <!-- Controles derechos: Tema Claro/Oscuro + Botón Índice Sándwich -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo claro u oscuro" class="p-2.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso transition-colors">
+          <!-- Icono Sol (visible en oscuro) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Icono Luna (visible en claro) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button onclick="toggleIndexDrawer(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>ÍNDICE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de progreso de lectura por pestaña -->
+    <div class="w-full h-1 bg-palette-blush dark:bg-palette-barkCard">
+      <div id="tab-progress-bar" class="h-full bg-progress-gradient transition-all duration-300" style="width: 4%;"></div>
+    </div>
+
+    <!-- Barra de pestañas visible permanentemente con desplazamiento táctil horizontal y auto-centrado -->
+    <nav id="tabs-bar" aria-label="Navegación de secciones" class="w-full overflow-x-auto no-scrollbar bg-palette-cream/90 dark:bg-palette-barkCard/90 border-t border-palette-pastel/60 dark:border-palette-barkBorder px-2 py-2 flex items-center gap-1.5 scroll-smooth">
+      <!-- Las pestañas se inyectan dinámicamente vía JS -->
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MENÚ SÁNDWICH LATERAL (DRAWER VERTICAL COMPLETO DEL ÍNDICE)
+       ===================================================================== -->
+  <div id="index-drawer-backdrop" onclick="toggleIndexDrawer(false)" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="index-drawer" aria-label="Índice completo del tutorial" class="fixed top-0 right-0 z-50 h-full w-[86%] max-w-sm bg-palette-cream dark:bg-palette-barkCard border-l border-palette-pastel dark:border-palette-barkBorder shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-palette-pastel dark:border-palette-barkBorder flex items-center justify-between bg-hero-gradient text-white">
+      <div>
+        <h2 class="font-bold text-base tracking-tight">Índice Completo</h2>
+        <p class="text-xs text-palette-pastel/90">25 secciones · Acceso directo</p>
+      </div>
+      <button onclick="toggleIndexDrawer(false)" aria-label="Cerrar índice" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Buscador rápido dentro del índice -->
+    <div class="p-3 border-b border-palette-pastel/60 dark:border-palette-barkBorder">
+      <input id="index-search" type="text" oninput="filterIndexList(this.value)" placeholder="Filtrar tema (ej. Titanio, 6061, E-bike...)" class="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-darkText placeholder-palette-espresso/50 dark:placeholder-palette-darkTextMuted/50 focus:outline-none focus:ring-2 focus:ring-palette-terracotta" />
+    </div>
+
+    <!-- Lista vertical de todas las pestañas -->
+    <div id="index-drawer-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+      <!-- Items generados vía JS -->
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL DE CONTENIDO POR PESTAÑA
+       ===================================================================== -->
+  <main id="main-content" class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-5 pb-28">
+    <!-- Contenido dinámico de la pestaña activa -->
+    <article id="tab-viewport" class="tab-animate"></article>
+
+    <!-- Navegación fija al final de cada pestaña (Anterior / Siguiente) -->
+    <div id="bottom-tab-nav" class="mt-8 pt-5 border-t border-palette-pastel dark:border-palette-barkBorder flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <!-- Botones generados dinámicamente -->
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+       ===================================================================== -->
+  <!-- Botón Flotante Arrastrable: INICIO -->
+  <button id="fab-home" title="Ir a INICIO (Arrastrable)" aria-label="Ir a pestaña Inicio"
+    style="bottom: 84px; left: 14px;"
+    class="draggable-fab fixed z-30 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-xs shadow-lg shadow-black/40 border border-palette-salmon/40">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+    </svg>
+    <span>INICIO</span>
+  </button>
+
+  <!-- Botón Flotante Arrastrable: ARRIBA -->
+  <button id="fab-top" title="Subir al comienzo de esta pestaña (Arrastrable)" aria-label="Subir arriba"
+    style="bottom: 84px; right: 14px;"
+    class="draggable-fab fixed z-30 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-palette-terracotta hover:bg-palette-sienna text-white font-bold text-xs shadow-lg shadow-black/40 border border-palette-pastel/40">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+    <span>ARRIBA</span>
+  </button>
+
+  <!-- =====================================================================
+       DATOS ESTRUCTURADOS AL 100% DEL DOCUMENTO ORIGINAL + LÓGICA DE APP
+       ===================================================================== -->
+  <script>
+    // SVG reutilizable en gran formato para la pestaña de INICIO
+    const HERO_LOGO_SVG = `
+      <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl shadow-xl border-2 border-cyan-400/50 bg-[#050e1d] p-1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+        <defs>
+          <linearGradient id="shieldGradHero" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+          <linearGradient id="playGradHero" x1="48" y1="44" x2="74" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+          <linearGradient id="iaTextGrad" x1="40" y1="88" x2="80" y2="105" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 7C37 7 18 16 18 16V53C18 81 36 100 60 112C84 100 102 81 102 53V16C102 16 83 7 60 7Z" stroke="url(#shieldGradHero)" stroke-width="3.5" fill="#07152b"/>
+        <!-- Red neuronal fondo -->
+        <circle cx="28" cy="36" r="1.5" fill="#38bdf8" opacity="0.7"/>
+        <circle cx="33" cy="68" r="1.5" fill="#38bdf8" opacity="0.7"/>
+        <line x1="28" y1="36" x2="38" y2="44" stroke="#38bdf8" stroke-width="0.8" opacity="0.5"/>
+        <line x1="33" y1="68" x2="40" y2="63" stroke="#38bdf8" stroke-width="0.8" opacity="0.5"/>
+        <!-- Hemisferio izquierdo cerebro -->
+        <path d="M56 28C45 28 38 35 38 43C33 45 31 51 34 57C31 62 33 69 39 72C40 79 47 83 56 82" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M47 36C42 38 41 44 45 47M42 54C38 56 39 62 44 63M46 70C43 72 45 76 50 76" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Hemisferio derecho circuito -->
+        <path d="M64 28H72L78 34M64 40H82L88 46M64 54H87M64 67H81L87 62M64 79H73L79 73" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="79" cy="34" r="2.5" fill="#38bdf8"/>
+        <circle cx="89" cy="46" r="2.5" fill="#c084fc"/>
+        <circle cx="88" cy="54" r="2.5" fill="#38bdf8"/>
+        <circle cx="88" cy="62" r="2.5" fill="#c084fc"/>
+        <circle cx="80" cy="73" r="2.5" fill="#38bdf8"/>
+        <!-- Play central -->
+        <circle cx="60" cy="54" r="13" fill="#061224" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="56,47 68,54 56,61" fill="url(#playGradHero)"/>
+        <!-- Texto IA TUTORIALES -->
+        <text x="60" y="99" text-anchor="middle" fill="url(#iaTextGrad)" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="1">IA</text>
+        <text x="60" y="109" text-anchor="middle" fill="#a5f3fc" font-family="Inter, sans-serif" font-weight="700" font-size="6.8" letter-spacing="0.8">TUTORIALES</text>
+      </svg>
+    `;
+
+    // Helper para tarjetas estándar con estética Terracota y Expreso
+    const card = (title, bodyHtml, badge = '') => `
+      <section class="bg-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder rounded-2xl p-4 sm:p-6 shadow-sm mb-4">
+        ${badge ? `<span class="inline-block px-2.5 py-0.5 mb-2 text-[11px] font-bold uppercase tracking-wider rounded-full bg-palette-pastel/60 dark:bg-palette-bark text-palette-sienna dark:text-palette-salmon border border-palette-pastel dark:border-palette-barkBorder">${badge}</span>` : ''}
+        ${title ? `<h2 class="text-lg sm:text-xl font-bold text-palette-espresso dark:text-palette-pastel mb-3 leading-snug">${title}</h2>` : ''}
+        <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-palette-espresso/90 dark:text-palette-darkTextMuted">
+          ${bodyHtml}
+        </div>
+      </section>
+    `;
+
+    const subBlock = (subtitle, content) => `
+      <div class="pt-2 border-t border-palette-pastel/50 dark:border-palette-barkBorder/80 first:border-t-0 first:pt-0">
+        <h3 class="text-base font-bold text-palette-sienna dark:text-palette-salmon mb-2">${subtitle}</h3>
+        <div class="space-y-2.5">${content}</div>
+      </div>
+    `;
+
+    const bulletList = (items) => `
+      <ul class="space-y-1.5 pl-1">
+        ${items.map(item => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-palette-terracotta mt-2 shrink-0"></span>
+            <span>${item}</span>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+
+    const orderedList = (items) => `
+      <ol class="space-y-2 pl-1">
+        ${items.map((item, idx) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-palette-sienna text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span>${item}</span>
+          </li>
+        `).join('')}
+      </ol>
+    `;
+
+    const callout = (label, text, isWarning = false) => `
+      <div class="p-3.5 sm:p-4 rounded-xl border ${isWarning
+        ? 'bg-palette-terracotta/15 dark:bg-palette-terracotta/20 border-palette-terracotta text-palette-espresso dark:text-palette-darkAlert'
+        : 'bg-palette-blush dark:bg-palette-bark border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-darkText'}">
+        <p class="text-xs sm:text-sm leading-relaxed">
+          <strong class="font-bold text-palette-sienna dark:text-palette-salmon">${label}:</strong> ${text}
+        </p>
+      </div>
+    `;
+
+    // Helper para enlaces externos con botón explícito "Abrir en otra Ventana"
+    const resourceCard = (num, title, desc, url) => `
+      <div class="p-3.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-palette-sienna text-white">${num}</span>
+            <h4 class="font-bold text-sm sm:text-base text-palette-espresso dark:text-palette-pastel">${title}</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-palette-espresso/85 dark:text-palette-darkTextMuted">${desc}</p>
+          <p class="text-[11px] font-mono text-palette-sienna dark:text-palette-salmon break-all">${url}</p>
+        </div>
+        <a href="${url}" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white font-semibold text-xs shadow-sm transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/>
+          </svg>
+        </a>
+      </div>
+    `;
+
+    // Definición completa de las 25 pestañas con nombres temáticos descriptivos
+    const TABS = [
+      {
+        id: 'inicio',
+        tabTitle: 'INICIO',
+        fullTitle: 'Guía completa de materiales para fabricar cuadros de bicicletas y bicicletas eléctricas by Rubén Sbarsky',
+        subtitle: 'Propiedades, aleaciones, procesos de fabricación, aplicaciones y criterios de selección',
+        render: () => `
+          <!-- Hero Editorial con Logo SVG a la izquierda del título principal -->
+          <div class="bg-hero-gradient rounded-2xl p-5 sm:p-7 text-white shadow-lg mb-5 border border-palette-salmon/30">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              ${HERO_LOGO_SVG}
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-white/15 text-palette-pastel">
+                  Ingeniería y Materiales · Guía Autónoma
+                </span>
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight tracking-tight text-white">
+                  Guía completa de materiales para fabricar cuadros de bicicletas y bicicletas eléctricas by Rubén Sbarsky
+                </h1>
+                <p class="text-xs sm:text-sm text-palette-pastel/95 font-medium">
+                  Propiedades, aleaciones, procesos de fabricación, aplicaciones y criterios de selección
+                </p>
+              </div>
+            </div>
+
+            <!-- Metadatos de la guía -->
+            <div class="mt-5 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-black/20 rounded-xl p-2.5">
+                <span class="text-palette-salmon font-bold block">Autoría:</span>
+                <span>Material didáctico de consulta</span>
+              </div>
+              <div class="bg-black/20 rounded-xl p-2.5">
+                <span class="text-palette-salmon font-bold block">Idioma y Nivel:</span>
+                <span>Español · Desde principiante hasta intermedio-avanzado</span>
+              </div>
+              <div class="bg-black/20 rounded-xl p-2.5 sm:col-span-2">
+                <span class="text-palette-salmon font-bold block">Objetivo:</span>
+                <span>Aprender de forma autónoma a identificar, comparar y seleccionar materiales para cuadros de bicicletas convencionales y eléctricas.</span>
+              </div>
+            </div>
+          </div>
+
+          ${card('Mapa general de contenidos de la guía', `
+            <p>Explora las 23 secciones técnicas mediante la barra superior desplazable o pulsa sobre cualquier bloque para acceder directamente:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              ${TABS.slice(1, 24).map((t, i) => `
+                <button onclick="switchTab(${i + 1})" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left bg-palette-blush/60 dark:bg-palette-bark hover:bg-palette-pastel/70 dark:hover:bg-palette-espresso/70 border border-palette-pastel dark:border-palette-barkBorder transition-colors">
+                  <span class="w-6 h-6 rounded-lg bg-palette-sienna text-white text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-palette-espresso dark:text-palette-pastel leading-snug">${t.fullTitle}</span>
+                </button>
+              `).join('')}
+            </div>
+          `, 'Navegación Rápida')}
+        `
+      },
+      {
+        id: 'uso-guia',
+        tabTitle: 'Uso de la guía',
+        fullTitle: '1. Cómo utilizar esta guía',
+        render: () => card('1. Cómo utilizar esta guía', `
+          <p>Esta guía está organizada para que una persona sin formación previa pueda avanzar desde los conceptos básicos hasta los criterios de selección de materiales.</p>
+          <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Se recomienda estudiar en este orden:</p>
+          ${orderedList([
+            'Comprender qué esfuerzos soporta un cuadro.',
+            'Aprender qué significan resistencia, rigidez, densidad y fatiga.',
+            'Conocer las familias de materiales.',
+            'Comparar sus ventajas y limitaciones.',
+            'Relacionar cada material con los tipos de bicicleta.',
+            'Estudiar los procesos de fabricación y las exigencias particulares de una bicicleta eléctrica.'
+          ])}
+          ${callout('Advertencia de seguridad', 'diseñar o fabricar un cuadro que transporte personas es una actividad de ingeniería estructural. Esta guía es educativa; no sustituye cálculos, planos validados, ensayos, procedimientos de soldadura cualificados ni normas aplicables. No debe utilizarse como autorización para construir y circular con un cuadro experimental sin validación profesional.', true)}
+        `, 'Metodología y Seguridad')
+      },
+      {
+        id: 'funcion-cuadro',
+        tabTitle: 'Función del cuadro',
+        fullTitle: '2. Qué debe hacer un cuadro de bicicleta',
+        render: () => card('2. Qué debe hacer un cuadro de bicicleta', `
+          <p>El cuadro es la estructura principal de la bicicleta. Mantiene unidos los componentes, determina la geometría y transmite las cargas entre el ciclista, las ruedas, la suspensión y la transmisión.</p>
+          <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Entre sus funciones están:</p>
+          ${bulletList([
+            'Soportar el peso del ciclista y el equipaje.',
+            'Mantener alineadas las ruedas.',
+            'Resistir las fuerzas de pedaleo.',
+            'Transmitir las fuerzas de frenado.',
+            'Soportar impactos y vibraciones del terreno.',
+            'Mantener la geometría durante el uso.',
+            'Alojar o sujetar componentes como batería y motor en una bicicleta eléctrica.'
+          ])}
+          ${subBlock('2.1 Partes principales de un cuadro', `
+            ${bulletList([
+              '<strong>Tubo de dirección (head tube):</strong> aloja los rodamientos y la dirección.',
+              '<strong>Tubo superior (top tube):</strong> conecta la zona de dirección con la zona del sillín.',
+              '<strong>Tubo diagonal (down tube):</strong> conecta la dirección con la caja de pedalier.',
+              '<strong>Tubo de sillín (seat tube):</strong> aloja la tija del sillín.',
+              '<strong>Caja de pedalier (bottom bracket shell):</strong> aloja el eje o los rodamientos de pedalier.',
+              '<strong>Vainas (chainstays):</strong> conectan la caja de pedalier con la zona de la rueda trasera.',
+              '<strong>Tirantes (seatstays):</strong> conectan la zona del sillín con la parte trasera del cuadro.',
+              '<strong>Punteras (dropouts):</strong> sujetan el eje de la rueda.',
+              '<strong>Anclajes:</strong> puntos de fijación para frenos, portabultos, guardabarros, motor u otros componentes.'
+            ])}
+            <p>En cuadros de suspensión total también existen articulaciones, bieletas, pivotes y puntos de anclaje del amortiguador.</p>
+          `)}
+          ${subBlock('2.2 Esfuerzos que soporta', `
+            <p>Un cuadro no soporta únicamente el peso del ciclista. Recibe cargas cambiantes y combinadas:</p>
+            ${bulletList([
+              '<strong>Tracción:</strong> fuerzas que estiran una pieza.',
+              '<strong>Compresión:</strong> fuerzas que la acortan.',
+              '<strong>Flexión:</strong> tendencia a curvarla.',
+              '<strong>Torsión:</strong> tendencia a retorcerla.',
+              '<strong>Cizalladura:</strong> fuerzas paralelas que tienden a deslizar una sección respecto de otra.',
+              '<strong>Impactos:</strong> cargas de corta duración y elevada intensidad.',
+              '<strong>Fatiga:</strong> daño progresivo debido a cargas repetidas.'
+            ])}
+            <p>La magnitud y dirección de estas cargas cambian al pedalear, frenar, girar, saltar, pasar por baches o transportar carga.</p>
+          `)}
+        `, 'Anatomía y Cargas')
+      },
+      {
+        id: 'propiedades-mecanicas',
+        tabTitle: 'Propiedades mecánicas',
+        fullTitle: '3. Propiedades mecánicas fundamentales',
+        render: () => card('3. Propiedades mecánicas fundamentales', `
+          <p>Para comparar materiales hay que distinguir conceptos que suelen confundirse.</p>
+          ${subBlock('3.1 Densidad', `
+            <p>Es la masa por unidad de volumen. Se expresa habitualmente en kg/m³ o g/cm³.</p>
+            <p>Una densidad baja permite fabricar piezas más ligeras si la geometría y el volumen fueran iguales. Sin embargo, dos cuadros hechos de materiales diferentes no tienen necesariamente el mismo volumen ni el mismo espesor.</p>
+            ${callout('Conclusión', 'un material de menor densidad no garantiza por sí solo un cuadro más ligero.')}
+          `)}
+          ${subBlock('3.2 Resistencia mecánica', `
+            <p>Es la capacidad de soportar esfuerzos sin fallar. Puede hablarse de resistencia a tracción, compresión, flexión o cortadura.</p>
+            <p>La resistencia depende de la aleación, el tratamiento térmico, la orientación del material, la temperatura, los defectos y el proceso de fabricación.</p>
+          `)}
+          ${subBlock('3.3 Límite elástico', `
+            <p>Es el nivel de esfuerzo a partir del cual el material comienza a experimentar deformación permanente significativa.</p>
+            <p>Si una pieza supera su límite elástico, puede quedar doblada aunque no llegue a romperse.</p>
+          `)}
+          ${subBlock('3.4 Rigidez y módulo de elasticidad', `
+            <p>La rigidez describe cuánto se deforma una pieza bajo una carga. En el material se utiliza el módulo de elasticidad o módulo de Young.</p>
+            <p>Un material rígido no es necesariamente más resistente ni más seguro. La rigidez del cuadro depende también de la forma, el diámetro, el espesor y la longitud de los tubos.</p>
+          `)}
+          ${subBlock('3.5 Tenacidad', `
+            <p>Es la capacidad de absorber energía antes de fracturarse. Es importante ante golpes e impactos.</p>
+          `)}
+          ${subBlock('3.6 Ductilidad', `
+            <p>Es la capacidad de deformarse plásticamente antes de romperse. Una pieza dúctil puede mostrar deformación antes de la fractura, aunque eso no significa que sea seguro seguir utilizándola.</p>
+          `)}
+          ${subBlock('3.7 Fatiga', `
+            <p>Es el deterioro producido por cargas repetidas. Una pieza puede romperse por fatiga aunque cada carga individual sea inferior a la que causaría una rotura inmediata.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">La fatiga depende de:</p>
+            ${bulletList([
+              'Amplitud y número de ciclos de carga.',
+              'Concentraciones de tensión.',
+              'Calidad de las uniones.',
+              'Acabado superficial.',
+              'Corrosión.',
+              'Defectos de fabricación.',
+              'Geometría y espesor.'
+            ])}
+          `)}
+          ${subBlock('3.8 Resistencia específica', `
+            <p>Es una forma de comparar resistencia respecto de la densidad. Resulta útil para estudiar estructuras ligeras, pero no reemplaza el análisis del cuadro completo.</p>
+          `)}
+          ${subBlock('3.9 Anisotropía e isotropía', `
+            ${bulletList([
+              '<strong>Isotrópico:</strong> sus propiedades son aproximadamente iguales en todas las direcciones.',
+              '<strong>Anisotrópico:</strong> sus propiedades cambian según la dirección.'
+            ])}
+            <p>Los metales de uso habitual suelen tratarse como aproximadamente isotrópicos en cálculos convencionales, aunque el conformado y la fabricación pueden introducir diferencias. La fibra de carbono es claramente anisotrópica: la orientación de las fibras es determinante.</p>
+          `)}
+        `, 'Ciencia de Materiales')
+      },
+      {
+        id: 'familias-materiales',
+        tabTitle: 'Familias de materiales',
+        fullTitle: '4. Familias de materiales',
+        render: () => card('4. Familias de materiales', `
+          <p>Las familias principales utilizadas en cuadros o estructuras de bicicletas son:</p>
+          ${orderedList([
+            'Aceros.',
+            'Aleaciones de aluminio.',
+            'Titanio y sus aleaciones.',
+            'Materiales compuestos, especialmente fibra de carbono.',
+            'Magnesio y sus aleaciones.',
+            'Polímeros reforzados y materiales de fabricación aditiva.',
+            'Materiales naturales, como bambú y madera.',
+            'Construcciones híbridas que combinan varios materiales.'
+          ])}
+          <p>En la producción comercial, los materiales más extendidos son aluminio, acero y fibra de carbono. El titanio ocupa un segmento especializado. El magnesio, los polímeros y los materiales naturales tienen aplicaciones más limitadas.</p>
+        `, 'Clasificación General')
+      },
+      {
+        id: 'aceros-convencionales',
+        tabTitle: 'Aceros convencionales',
+        fullTitle: '5. Aceros convencionales',
+        render: () => card('5. Aceros convencionales', `
+          <p>El acero es una aleación basada principalmente en hierro y carbono. Se utiliza desde los primeros diseños de bicicletas.</p>
+          ${subBlock('5.1 Características', bulletList([
+            'Densidad típica aproximada: 7,85 g/cm³.',
+            'Buena tenacidad en muchas calidades.',
+            'Amplia disponibilidad.',
+            'Procesos de unión y reparación conocidos.',
+            'Susceptibilidad a la corrosión si no se protege.',
+            'Peso potencialmente elevado frente a aluminio o compuestos, aunque el diseño del tubo influye mucho.'
+          ]))}
+          ${subBlock('5.2 Aplicaciones habituales', bulletList([
+            'Bicicletas económicas.',
+            'Bicicletas infantiles.',
+            'Bicicletas urbanas y de paseo.',
+            'Bicicletas utilitarias.',
+            'Algunas bicicletas de carga.',
+            'Cuadros clásicos y restauraciones.'
+          ]))}
+          ${subBlock('5.3 Ventajas', bulletList([
+            'Coste moderado o bajo.',
+            'Amplia disponibilidad de tubos y accesorios.',
+            'Puede unirse mediante soldadura o soldadura fuerte, según el acero y el diseño.',
+            'Puede repararse en talleres especializados.',
+            'Permite construir cuadros resistentes con tubos de geometría relativamente sencilla.'
+          ]))}
+          ${subBlock('5.4 Limitaciones', `
+            ${bulletList([
+              'Densidad elevada.',
+              'Necesita protección frente a la corrosión.',
+              'El diseño debe evitar espesores y refuerzos innecesarios que aumenten el peso.'
+            ])}
+            <p>No todos los aceros son iguales. La composición química, el tratamiento, el espesor y la calidad del tubo pueden cambiar notablemente sus propiedades.</p>
+          `)}
+        `, 'Aleaciones Férreas')
+      },
+      {
+        id: 'acero-cromoly',
+        tabTitle: 'Acero Cromoly 4130',
+        fullTitle: '6. Acero cromoly 4130',
+        render: () => card('6. Acero cromoly 4130', `
+          <p>El acero AISI 4130 es un acero de baja aleación que contiene cromo y molibdeno. “Chromoly” es una denominación informal derivada de esos elementos.</p>
+          ${subBlock('6.1 Características', bulletList([
+            'Densidad aproximada: 7,85 g/cm³.',
+            'Buena resistencia y tenacidad.',
+            'Buena respuesta para fabricar tubos estructurales.',
+            'Puede suministrarse con diferentes espesores y tratamientos.',
+            'Soldable mediante procedimientos adecuados.',
+            'Requiere protección anticorrosiva.'
+          ]))}
+          ${subBlock('6.2 Aplicaciones', bulletList([
+            'BMX.',
+            'Dirt jump.',
+            'Gravel.',
+            'Touring y cicloturismo.',
+            'Bikepacking.',
+            'Bicicletas de montaña.',
+            'Bicicletas de carga.',
+            'Cuadros artesanales y personalizados.'
+          ]))}
+          ${subBlock('6.3 Ventajas', bulletList([
+            'Buena combinación de resistencia y tenacidad.',
+            'Posibilidad de usar tubos de pared delgada diseñados para cuadros.',
+            'Amplia experiencia industrial y artesanal.',
+            'Reparabilidad razonable cuando el daño y el procedimiento lo permiten.'
+          ]))}
+          ${subBlock('6.4 Limitaciones', bulletList([
+            'Densidad alta frente al aluminio y los compuestos.',
+            'Puede oxidarse.',
+            'La soldadura incorrecta puede crear defectos, tensiones residuales o zonas debilitadas.',
+            'No basta con comprar cualquier tubo 4130: debe ser adecuado para uso estructural y para el proceso previsto.'
+          ]))}
+          ${subBlock('6.5 Soldadura y tratamiento', `
+            <p>El 4130 puede soldarse mediante TIG y, en diseños apropiados, unirse mediante soldadura fuerte. La elección del proceso, material de aporte, preparación, secuencia y tratamiento posterior debe basarse en un procedimiento técnico validado.</p>
+            <p>No se debe aplicar automáticamente un tratamiento térmico genérico a cualquier cuadro 4130: depende del material suministrado, del espesor, del proceso y del diseño.</p>
+          `)}
+        `, 'Acero Aleado')
+      },
+      {
+        id: 'aleaciones-aluminio',
+        tabTitle: 'Aleaciones de aluminio',
+        fullTitle: '7. Aleaciones de aluminio',
+        render: () => card('7. Aleaciones de aluminio', `
+          <p>El aluminio se utiliza ampliamente en cuadros modernos por su baja densidad, disponibilidad y capacidad para fabricar perfiles y geometrías variadas.</p>
+          <p>La densidad de las aleaciones habituales para cuadros ronda 2,7–2,8 g/cm³.</p>
+          ${subBlock('7.1 Aluminio 6061', `
+            <p>La aleación 6061 contiene principalmente aluminio, magnesio y silicio. Se utiliza en tubos, perfiles, piezas mecanizadas y estructuras.</p>
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Temple 6061-T6</h4>
+            <p>La designación T6 indica un tratamiento térmico de solubilización seguido de envejecimiento artificial. No es el nombre de una aleación distinta: describe una condición metalúrgica concreta.</p>
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Características</h4>
+            ${bulletList([
+              'Buena resistencia mecánica para muchas aplicaciones.',
+              'Buena resistencia a la corrosión atmosférica.',
+              'Buena maquinabilidad.',
+              'Soldabilidad generalmente buena con procedimientos adecuados.',
+              'Amplia disponibilidad de perfiles y productos.'
+            ])}
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Aplicaciones en bicicletas</h4>
+            ${bulletList([
+              'Bicicletas urbanas.',
+              'MTB.',
+              'Gravel.',
+              'Bicicletas de carretera de aluminio.',
+              'Bicicletas plegables.',
+              'Bicicletas eléctricas.',
+              'Bicicletas de carga.'
+            ])}
+          `)}
+          ${subBlock('7.2 Aluminio 7005', `
+            <p>La serie 7000 utiliza zinc como principal elemento de aleación, junto con otros elementos como magnesio. La aleación 7005 se ha utilizado en cuadros de bicicleta y otras estructuras.</p>
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Características</h4>
+            ${bulletList([
+              'Buena resistencia mecánica en condiciones adecuadas.',
+              'Respuesta a tratamientos térmicos.',
+              'Densidad aproximada algo superior a la del 6061.',
+              'Requiere controlar el diseño y la fabricación.'
+            ])}
+            <p>No debe asumirse que 7005 siempre es más resistente, más ligero o mejor que 6061: la comparación depende del temple, el producto, el espesor, las uniones y el diseño.</p>
+          `)}
+          ${subBlock('7.3 Otras aleaciones', `
+            <p>También pueden encontrarse otras aleaciones de aluminio en componentes, piezas fundidas, perfiles y estructuras. La serie 6000 y la serie 7000 son especialmente relevantes en cuadros, pero no son las únicas familias posibles.</p>
+          `)}
+          ${subBlock('7.4 Ventajas del aluminio', bulletList([
+            'Baja densidad.',
+            'Buena resistencia a la corrosión en muchos ambientes.',
+            'Amplia disponibilidad industrial.',
+            'Permite extrusión, hidroformado, mecanizado, fundición y soldadura.',
+            'Buena relación entre prestaciones y coste.'
+          ]))}
+          ${subBlock('7.5 Limitaciones del aluminio', bulletList([
+            'Su módulo de elasticidad es menor que el del acero: para lograr determinada rigidez pueden utilizarse tubos de mayor diámetro o geometrías distintas.',
+            'La fatiga debe estudiarse cuidadosamente.',
+            'La soldadura puede reducir la resistencia local de aleaciones tratadas térmicamente.',
+            'Las reparaciones estructurales requieren conocimientos y procedimientos específicos.'
+          ]))}
+          ${subBlock('7.6 El problema de soldar 6061-T6', `
+            <p>La zona afectada por el calor (ZAC o HAZ) puede perder parte importante de la resistencia obtenida mediante el tratamiento T6. La magnitud depende de la aleación, el espesor y el ciclo térmico.</p>
+            <p>Para recuperar propiedades puede ser necesario un tratamiento térmico controlado de la estructura completa, con sus consecuencias dimensionales y de fabricación. No es correcto asumir que enfriar la soldadura o dejarla reposar restaura el temple T6.</p>
+            ${callout('Idea esencial', 'la resistencia indicada para el material base 6061-T6 no se puede atribuir sin más a toda la estructura soldada.', true)}
+          `)}
+        `, 'Series 6000 y 7000')
+      },
+      {
+        id: 'titanio',
+        tabTitle: 'Titanio y aleaciones',
+        fullTitle: '8. Titanio y sus aleaciones',
+        render: () => card('8. Titanio y sus aleaciones', `
+          <p>El titanio se utiliza en cuadros de alta gama, especialmente en bicicletas orientadas a durabilidad, cicloturismo y fabricación personalizada.</p>
+          ${subBlock('8.1 Aleaciones habituales', bulletList([
+            '<strong>Ti-3Al-2.5V (Grade 9):</strong> aleación utilizada en tubos y aplicaciones estructurales; es una referencia importante en cuadros de titanio.',
+            '<strong>Ti-6Al-4V (Grade 5):</strong> aleación de alta resistencia, más común en piezas y componentes específicos que en todos los tubos del cuadro.'
+          ]))}
+          ${subBlock('8.2 Características', bulletList([
+            'Densidad aproximada: 4,4–4,5 g/cm³, según la aleación.',
+            'Excelente resistencia a la corrosión.',
+            'Buena resistencia específica.',
+            'Buena resistencia a la fatiga cuando el diseño y la fabricación son correctos.',
+            'Módulo de elasticidad inferior al del acero.',
+            'Coste elevado de materia prima y fabricación.'
+          ]))}
+          ${subBlock('8.3 Aplicaciones', bulletList([
+            'Carretera de alta gama.',
+            'Gravel.',
+            'Touring.',
+            'Bikepacking.',
+            'MTB.',
+            'Cuadros personalizados.'
+          ]))}
+          ${subBlock('8.4 Ventajas', bulletList([
+            'Muy buena resistencia a la corrosión.',
+            'Larga vida útil potencial.',
+            'Buena relación resistencia/peso.',
+            'Acabado metálico que puede dejarse sin pintura.'
+          ]))}
+          ${subBlock('8.5 Limitaciones', `
+            ${bulletList([
+              'Coste alto.',
+              'Dificultad de mecanizado.',
+              'Soldadura exigente.',
+              'Necesidad de protección frente a oxígeno y contaminación durante la soldadura.',
+              'Menor disponibilidad de talleres especializados.'
+            ])}
+            <p>La soldadura de titanio exige limpieza rigurosa y protección con gas inerte en la zona del cordón y, cuando corresponda, en la cara posterior. La contaminación puede comprometer la integridad de la unión.</p>
+          `)}
+        `, 'Metalurgia Especializada')
+      },
+      {
+        id: 'fibra-carbono',
+        tabTitle: 'Fibra de carbono',
+        fullTitle: '9. Fibra de carbono y materiales compuestos',
+        render: () => card('9. Fibra de carbono y materiales compuestos', `
+          <p>La fibra de carbono no es un metal. Es un material compuesto formado por fibras resistentes y una matriz polimérica, habitualmente resina epoxi.</p>
+          ${subBlock('9.1 Componentes', bulletList([
+            '<strong>Fibras de carbono:</strong> soportan gran parte de las cargas.',
+            '<strong>Matriz de resina:</strong> mantiene las fibras en posición, transfiere esfuerzos y protege el conjunto.',
+            '<strong>Capas o laminados:</strong> se disponen con distintas orientaciones.',
+            '<strong>Núcleos o refuerzos:</strong> pueden utilizarse para dar forma, estabilidad o resistencia local.'
+          ]))}
+          ${subBlock('9.2 Tipos de refuerzo', `
+            ${bulletList([
+              '<strong>Unidireccional (UD):</strong> fibras alineadas en una dirección.',
+              '<strong>Tejido:</strong> fibras entrelazadas en dos o más direcciones.',
+              '<strong>Multiaxial:</strong> capas con orientaciones diferentes.',
+              '<strong>Híbridos:</strong> combinaciones de carbono con vidrio, aramida u otras fibras.'
+            ])}
+            <p>“Alto módulo” describe una fibra con mayor módulo elástico; no significa automáticamente que cualquier cuadro fabricado con ella sea mejor o más resistente a todos los tipos de carga.</p>
+          `)}
+          ${subBlock('9.3 Cómo se fabrica un cuadro', `
+            <p>Un proceso industrial típico puede incluir:</p>
+            ${orderedList([
+              'Diseño del laminado y del molde.',
+              'Corte de las láminas o preimpregnados.',
+              'Colocación de las capas según las orientaciones calculadas.',
+              'Incorporación de refuerzos y elementos internos.',
+              'Compactación y curado mediante un ciclo controlado.',
+              'Desmoldeo y acabado.',
+              'Inspección y controles de calidad.'
+            ])}
+            <p>Existen diferentes tecnologías de moldeo; no todos los cuadros de carbono se fabrican exactamente igual.</p>
+          `)}
+          ${subBlock('9.4 Aplicaciones', bulletList([
+            'Carretera de competición.',
+            'Contrarreloj y triatlón.',
+            'MTB XC, Trail, Enduro y Downhill.',
+            'Gravel.',
+            'Bicicletas eléctricas de alta gama.'
+          ]))}
+          ${subBlock('9.5 Ventajas', bulletList([
+            'Excelente relación rigidez/peso en diseños optimizados.',
+            'Posibilidad de orientar las fibras según las cargas.',
+            'Gran libertad de formas.',
+            'Resistencia a la corrosión.',
+            'Integración de geometrías complejas.'
+          ]))}
+          ${subBlock('9.6 Limitaciones', `
+            ${bulletList([
+              'Coste y complejidad de fabricación.',
+              'Control de calidad exigente.',
+              'Posibilidad de daños internos o delaminación.',
+              'Reparación especializada.',
+              'Sensibilidad a defectos de laminación, impactos y condiciones de uso.'
+            ])}
+            <p>Un cuadro de carbono no se evalúa como un tubo metálico. La orientación de las fibras, el apilamiento, la resina, las uniones y los defectos son determinantes.</p>
+          `)}
+        `, 'Composites')
+      },
+      {
+        id: 'magnesio',
+        tabTitle: 'Magnesio',
+        fullTitle: '10. Magnesio y sus aleaciones',
+        render: () => card('10. Magnesio y sus aleaciones', `
+          <p>El magnesio es un metal estructural muy ligero. Su densidad suele situarse aproximadamente entre 1,7 y 1,9 g/cm³, según la aleación.</p>
+          ${subBlock('10.1 Aleaciones conocidas', `
+            ${bulletList(['AZ31.', 'AZ91.', 'ZK60.'])}
+            <p>No todas estas aleaciones son adecuadas para fabricar tubos de cuadro ni para todos los procesos de unión. Debe comprobarse la especificación concreta.</p>
+          `)}
+          ${subBlock('10.2 Características', bulletList([
+            'Densidad muy baja.',
+            'Buena capacidad de amortiguación de vibraciones en determinadas configuraciones.',
+            'Propiedades mecánicas dependientes de la aleación y del proceso.',
+            'Necesidad de controlar la corrosión.',
+            'Fabricación, mecanizado y unión especializados.'
+          ]))}
+          ${subBlock('10.3 Aplicaciones', `
+            ${bulletList([
+              'Piezas fundidas.',
+              'Componentes ligeros.',
+              'Prototipos.',
+              'Algunos diseños experimentales de bicicletas.'
+            ])}
+            <p>El magnesio no es un material dominante en cuadros de bicicleta comerciales.</p>
+          `)}
+          ${subBlock('10.4 Limitaciones y precauciones', bulletList([
+            'Corrosión galvánica y ambiental si no se protege correctamente.',
+            'Propiedades variables según la aleación.',
+            'Unión y soldadura especializadas.',
+            'El mecanizado puede generar virutas inflamables; requiere procedimientos de seguridad industrial.'
+          ]))}
+        `, 'Metales Ultraligeros')
+      },
+      {
+        id: 'polimeros-3d',
+        tabTitle: 'Polímeros e impresión 3D',
+        fullTitle: '11. Polímeros y fabricación aditiva',
+        render: () => card('11. Polímeros y fabricación aditiva', `
+          <p>Los polímeros son materiales plásticos. Algunos pueden utilizarse como estructura si están diseñados y reforzados para ello; otros son apropiados únicamente para carcasas, cubiertas o prototipos.</p>
+          ${subBlock('11.1 Ejemplos', `
+            ${bulletList([
+              '<strong>PA6 y PA12:</strong> poliamidas o nylons.',
+              '<strong>PA-CF:</strong> poliamida reforzada con fibra de carbono corta.',
+              '<strong>PETG:</strong> termoplástico usado en prototipado.',
+              '<strong>PEEK:</strong> polímero técnico de altas prestaciones.',
+              '<strong>PPS y PPS reforzado:</strong> polímero técnico resistente a determinadas condiciones térmicas y químicas.'
+            ])}
+            <p>Las propiedades varían mucho con la formulación, el refuerzo, la humedad, la temperatura y el proceso.</p>
+          `)}
+          ${subBlock('11.2 Aplicaciones en bicicletas', bulletList([
+            'Prototipos.',
+            'Carcasas y protecciones.',
+            'Soportes y guías.',
+            'Conductos y piezas auxiliares.',
+            'Piezas impresas en 3D.',
+            'Estructuras experimentales especialmente diseñadas y validadas.'
+          ]))}
+          ${subBlock('11.3 Limitaciones', `
+            ${bulletList([
+              'Fluencia: deformación progresiva bajo carga sostenida.',
+              'Sensibilidad a temperatura y humedad.',
+              'Envejecimiento.',
+              'Fatiga.',
+              'Anisotropía de piezas impresas por capas.',
+              'Variabilidad entre impresoras, materiales y parámetros.'
+            ])}
+            ${callout('Nota crítica', 'Que una impresora 3D pueda producir una pieza con forma de cuadro no demuestra que esa pieza sea segura para transportar a una persona.', true)}
+          `)}
+        `, 'Fabricación Aditiva')
+      },
+      {
+        id: 'bambu-madera',
+        tabTitle: 'Bambú y madera',
+        fullTitle: '12. Bambú, madera y materiales naturales',
+        render: () => card('12. Bambú, madera y materiales naturales', `
+          ${subBlock('12.1 Bambú', `
+            <p>El bambú es un material vegetal con fibras orientadas principalmente a lo largo del tallo.</p>
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Características</h4>
+            ${bulletList([
+              'Buena relación resistencia/peso en determinadas direcciones.',
+              'Amortiguación de vibraciones.',
+              'Variabilidad natural.',
+              'Sensibilidad a humedad, hongos y degradación si no se protege.',
+              'Necesidad de uniones y refuerzos diseñados.'
+            ])}
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Aplicaciones</h4>
+            ${bulletList([
+              'Bicicletas artesanales.',
+              'Urbanas.',
+              'Touring.',
+              'Proyectos de diseño sostenible.'
+            ])}
+            <p>Las uniones pueden incorporar resinas, fibras y piezas de conexión. El diseño debe considerar la variación natural del bambú.</p>
+          `)}
+          ${subBlock('12.2 Madera', `
+            <p>Se puede utilizar madera laminada, contrachapado estructural u otras configuraciones diseñadas para soportar cargas.</p>
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Ventajas</h4>
+            ${bulletList([
+              'Material renovable si procede de fuentes gestionadas.',
+              'Posibilidad de orientar capas.',
+              'Estética particular.',
+              'Amortiguación de vibraciones en ciertas construcciones.'
+            ])}
+            <h4 class="font-bold text-sm text-palette-espresso dark:text-palette-pastel mt-2">Limitaciones</h4>
+            ${bulletList([
+              'Sensibilidad a humedad y temperatura.',
+              'Variación entre especies y piezas.',
+              'Necesidad de uniones y protección adecuadas.',
+              'Control estructural exigente.'
+            ])}
+          `)}
+          ${subBlock('12.3 Aplicaciones', `
+            ${bulletList([
+              'Bicicletas experimentales.',
+              'Cuadros artesanales.',
+              'Proyectos de diseño.',
+              'Prototipos.'
+            ])}
+            <p>No son materiales habituales en bicicletas eléctricas comerciales de producción masiva.</p>
+          `)}
+        `, 'Biomateriales')
+      },
+      {
+        id: 'cuadros-hibridos',
+        tabTitle: 'Cuadros híbridos',
+        fullTitle: '13. Cuadros híbridos',
+        render: () => card('13. Cuadros híbridos', `
+          <p>Un cuadro híbrido combina materiales distintos para aprovechar características complementarias.</p>
+          <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Ejemplos:</p>
+          ${bulletList([
+            'Estructura principal de aluminio y elementos de carbono.',
+            'Cuadro de acero con refuerzos o componentes de carbono.',
+            'Estructura de bambú con uniones reforzadas con fibra.',
+            'Cuadro de titanio con piezas de otros materiales.'
+          ])}
+          <p>También es habitual que una bicicleta tenga un cuadro de un material y componentes de otros: horquilla de carbono, manillar de aluminio, tornillería de titanio, etc. Eso no convierte automáticamente al cuadro en híbrido.</p>
+          <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Al combinar materiales hay que estudiar:</p>
+          ${bulletList([
+            'Diferencias de rigidez y expansión térmica.',
+            'Compatibilidad de uniones.',
+            'Corrosión galvánica entre metales.',
+            'Concentraciones de tensión.',
+            'Reparabilidad.',
+            'Durabilidad de adhesivos y uniones.'
+          ])}
+        `, 'Construcción Multimaterial')
+      },
+      {
+        id: 'comparacion-materiales',
+        tabTitle: 'Comparación general',
+        fullTitle: '14. Comparación general de materiales',
+        render: () => {
+          const rows = [
+            ['Acero al carbono', '7,85 g/cm³', 'Extendido', 'Robusto y reparable con procedimientos adecuados'],
+            ['Cromoly 4130', '7,85 g/cm³', 'Extendido en nichos y cuadros de calidad', 'Tubos específicos y buena tenacidad'],
+            ['Aluminio 6061', '2,70 g/cm³', 'Muy extendido', 'Atención a la zona afectada por soldadura'],
+            ['Aluminio 7005', '2,78 g/cm³', 'Utilizado', 'Propiedades dependen del temple y producto'],
+            ['Titanio Grade 9', '~4,48 g/cm³', 'Especializado', 'Muy buena resistencia a corrosión'],
+            ['Titanio Grade 5', '~4,43 g/cm³', 'Piezas y aplicaciones específicas', 'Alta resistencia; no es la elección universal para tubos'],
+            ['Compuesto de carbono', '~1,5–1,9 g/cm³, variable', 'Muy extendido en gama media-alta y alta', 'Densidad efectiva depende del laminado'],
+            ['Magnesio', '~1,7–1,9 g/cm³', 'Limitado', 'Exige controlar corrosión y fabricación'],
+            ['Bambú', 'Variable', 'Artesanal', 'Propiedades naturales variables'],
+            ['Madera laminada', 'Variable', 'Experimental/artesanal', 'Depende de especie y laminado'],
+            ['Polímeros reforzados', 'Muy variable', 'Limitado/experimental', 'Depende de matriz, fibra y proceso']
+          ];
+          return card('14. Comparación general de materiales', `
+            <p>Los valores siguientes son orientativos para familias de materiales. No representan la resistencia de un cuadro terminado ni sustituyen las fichas técnicas de cada producto.</p>
+            <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-palette-sienna text-white">
+                    <th class="p-2.5 sm:p-3 font-bold">Material</th>
+                    <th class="p-2.5 sm:p-3 font-bold whitespace-nowrap">Densidad aprox.</th>
+                    <th class="p-2.5 sm:p-3 font-bold">Uso en cuadros</th>
+                    <th class="p-2.5 sm:p-3 font-bold">Observación</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+                  ${rows.map((r, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-palette-barkCard' : 'bg-palette-blush/50 dark:bg-palette-bark/70'}">
+                      <td class="p-2.5 sm:p-3 font-bold text-palette-espresso dark:text-palette-pastel">${r[0]}</td>
+                      <td class="p-2.5 sm:p-3 font-mono text-palette-sienna dark:text-palette-salmon whitespace-nowrap">${r[1]}</td>
+                      <td class="p-2.5 sm:p-3">${r[2]}</td>
+                      <td class="p-2.5 sm:p-3">${r[3]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${callout('Importante', 'no se debe ordenar la calidad de los materiales por densidad. El peso final depende de geometría, volumen, espesor, refuerzos, uniones y requisitos de rigidez y resistencia.', true)}
+          `, 'Tabla Comparativa');
+        }
+      },
+      {
+        id: 'materiales-por-bici',
+        tabTitle: 'Materiales por bicicleta',
+        fullTitle: '15. Materiales según el tipo de bicicleta',
+        render: () => {
+          const bikes = [
+            ['Carretera de competición', 'Carbono, aluminio'],
+            ['Carretera clásica', 'Acero, cromoly'],
+            ['Gravel', 'Aluminio, carbono, acero, titanio'],
+            ['MTB XC', 'Aluminio, carbono'],
+            ['MTB Trail', 'Aluminio, carbono'],
+            ['MTB Enduro', 'Aluminio, carbono'],
+            ['MTB Downhill', 'Aluminio, carbono'],
+            ['BMX', 'Cromoly, acero'],
+            ['Dirt Jump', 'Cromoly, aluminio'],
+            ['Urbana', 'Aluminio, acero'],
+            ['Paseo', 'Acero, aluminio'],
+            ['Touring', 'Acero, cromoly, titanio'],
+            ['Bikepacking', 'Cromoly, aluminio, titanio, carbono'],
+            ['Plegable', 'Aluminio, acero'],
+            ['Cargo bike', 'Acero, aluminio'],
+            ['Fat bike', 'Aluminio, acero, carbono'],
+            ['Infantil', 'Acero, aluminio'],
+            ['E-urbana', 'Aluminio, acero'],
+            ['E-MTB', 'Aluminio, carbono'],
+            ['E-Gravel', 'Aluminio, carbono'],
+            ['E-Cargo', 'Acero, aluminio'],
+            ['E-Fat bike', 'Aluminio, acero']
+          ];
+          return card('15. Materiales según el tipo de bicicleta', `
+            <p>La tabla indica combinaciones habituales, no reglas obligatorias. Hay excepciones y diseños especializados.</p>
+            <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-palette-sienna text-white">
+                    <th class="p-2.5 sm:p-3 font-bold">Tipo de bicicleta</th>
+                    <th class="p-2.5 sm:p-3 font-bold">Materiales frecuentes</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+                  ${bikes.map((b, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-palette-barkCard' : 'bg-palette-blush/50 dark:bg-palette-bark/70'}">
+                      <td class="p-2.5 sm:p-3 font-bold text-palette-espresso dark:text-palette-pastel">${b[0]}</td>
+                      <td class="p-2.5 sm:p-3">${b[1]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <p>La elección depende de precio, peso objetivo, uso, volumen de producción, disponibilidad de componentes, método de fabricación, durabilidad y servicio posventa.</p>
+          `, 'Aplicaciones por Modalidad');
+        }
+      },
+      {
+        id: 'bicicletas-electricas',
+        tabTitle: 'Bicicletas eléctricas',
+        fullTitle: '16. Particularidades de los cuadros de bicicletas eléctricas',
+        render: () => card('16. Particularidades de los cuadros de bicicletas eléctricas', `
+          <p>Una bicicleta eléctrica comparte muchos requisitos estructurales con una bicicleta convencional, pero incorpora componentes y cargas adicionales.</p>
+          ${subBlock('16.1 Elementos adicionales', bulletList([
+            'Motor eléctrico.',
+            'Batería.',
+            'Controlador, si no está integrado en el motor.',
+            'Cableado y conectores.',
+            'Sensores.',
+            'Pantalla o unidad de mando.',
+            'Soportes y protecciones.',
+            'En algunos diseños, refrigeración o ventilación específica.'
+          ]))}
+          ${subBlock('16.2 Cargas y zonas que requieren atención', `
+            ${bulletList([
+              'Soportes del motor.',
+              'Caja de pedalier en motores centrales.',
+              'Tubo diagonal y alojamiento de batería.',
+              'Anclajes de batería.',
+              'Punteras y eje trasero.',
+              'Soportes de freno.',
+              'Uniones entre tubos.',
+              'Zonas de articulación en cuadros con suspensión.'
+            ])}
+            <p>El motor central transmite esfuerzos al cuadro a través de sus puntos de fijación y de la transmisión. No basta con sujetarlo a cualquier tubo.</p>
+          `)}
+          ${subBlock('16.3 Integración de la batería', `
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Soluciones frecuentes:</p>
+            ${orderedList([
+              'Batería externa fijada al cuadro.',
+              'Batería alojada en el tubo diagonal.',
+              'Batería integrada y extraíble.',
+              'Batería alojada en una estructura central específica.',
+              'Sistemas de doble batería.'
+            ])}
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel mt-2">El diseño debe permitir:</p>
+            ${bulletList([
+              'Fijación mecánica segura.',
+              'Retirada y mantenimiento.',
+              'Protección contra vibraciones e impactos.',
+              'Protección ambiental adecuada.',
+              'Gestión térmica conforme a las especificaciones del fabricante.',
+              'Protección de cables y conectores.',
+              'Evitar que la batería se convierta en un elemento estructural no calculado.'
+            ])}
+            ${callout('Advertencia de manipulación', 'No se debe perforar, soldar ni modificar un tubo que aloja una batería sin un diseño validado. Tampoco se debe modificar una batería para adaptarla a un cuadro.', true)}
+          `)}
+          ${subBlock('16.4 ¿Qué material es mejor para una e-bike?', `
+            <p>No hay una respuesta única:</p>
+            ${bulletList([
+              '<strong>Aluminio:</strong> muy utilizado por su equilibrio entre coste, peso, disponibilidad y facilidad de producción industrial.',
+              '<strong>Acero/cromoly:</strong> interesante para estructuras tubulares, carga, reparación y fabricación artesanal especializada.',
+              '<strong>Carbono:</strong> permite integrar formas complejas y optimizar peso y rigidez, con fabricación y control más exigentes.',
+              '<strong>Titanio:</strong> opción especializada de alto coste.',
+              '<strong>Otros materiales:</strong> se utilizan en piezas, prototipos o diseños de nicho.'
+            ])}
+            <p>El motor, la batería y la potencia no determinan por sí solos el material. La estructura completa debe diseñarse para las cargas y condiciones reales de uso.</p>
+          `)}
+        `, 'Ingeniería E-Bike')
+      },
+      {
+        id: 'tubos-perfiles',
+        tabTitle: 'Tubos y perfiles',
+        fullTitle: '17. Tubos y perfiles para cuadros',
+        render: () => card('17. Tubos y perfiles para cuadros', `
+          <p>El material describe de qué está hecho un tubo. La sección, el espesor y el proceso describen su geometría y fabricación. Son conceptos diferentes.</p>
+          ${subBlock('17.1 Tubo redondo', `
+            <p>Sección circular.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Usos frecuentes:</p>
+            ${bulletList(['Tubo superior.', 'Tubo diagonal.', 'Tirantes.', 'Vainas.', 'Estructuras tubulares.'])}
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Ventajas:</p>
+            ${bulletList(['Fácil disponibilidad.', 'Geometría sencilla.', 'Comportamiento conocido.', 'Uniones relativamente fáciles de preparar.'])}
+          `)}
+          ${subBlock('17.2 Tubo ovalado o elíptico', `
+            <p>Tiene una sección ovalada. Puede ayudar a adaptar la rigidez en diferentes direcciones o resolver restricciones de espacio.</p>
+          `)}
+          ${subBlock('17.3 Tubo rectangular o cuadrado', `
+            <p>Se utiliza en algunas estructuras especiales, bicicletas de carga, prototipos y componentes. Las esquinas pueden generar concentraciones de tensión, por lo que requieren un diseño cuidadoso.</p>
+          `)}
+          ${subBlock('17.4 Tubos conificados (butted)', `
+            <p>Tienen variaciones de espesor a lo largo de su longitud.</p>
+            ${bulletList([
+              '<strong>Single butted:</strong> un extremo tiene mayor espesor.',
+              '<strong>Double butted:</strong> ambos extremos tienen mayor espesor.',
+              '<strong>Triple butted:</strong> se utilizan tres zonas o niveles de espesor.',
+              '<strong>Variable butted:</strong> transición gradual o perfil de espesor variable.'
+            ])}
+            <p>La idea es colocar material donde hace falta y reducirlo donde el análisis permite hacerlo. El conificado no significa automáticamente que el tubo sea más resistente en cualquier condición.</p>
+          `)}
+          ${subBlock('17.5 Tubos extruidos', `
+            <p>La extrusión consiste en forzar material a través de una matriz para producir una sección determinada. Es un proceso habitual para fabricar perfiles de aluminio.</p>
+            <p>Puede producir perfiles sólidos o huecos, según el diseño de la matriz y el proceso.</p>
+          `)}
+          ${subBlock('17.6 Tubos hidroformados', `
+            <p>El hidroformado utiliza presión de fluido dentro de un tubo colocado en un molde para modificar su sección.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Puede generar:</p>
+            ${bulletList([
+              'Secciones variables.',
+              'Formas ovaladas o asimétricas.',
+              'Geometrías complejas.',
+              'Espacios para integrar componentes.'
+            ])}
+            <p>El hidroformado es un proceso de conformado, no una aleación.</p>
+          `)}
+          ${subBlock('17.7 Espesor de pared', `
+            <p>El espesor influye en masa, rigidez local, resistencia, pandeo, soldabilidad y durabilidad. No debe elegirse únicamente por intuición ni copiando las medidas de otro cuadro.</p>
+          `)}
+        `, 'Geometría Tubular')
+      },
+      {
+        id: 'procesos-union',
+        tabTitle: 'Fabricación y unión',
+        fullTitle: '18. Procesos de fabricación y unión',
+        render: () => card('18. Procesos de fabricación y unión', `
+          ${subBlock('18.1 Soldadura TIG', `
+            <p>Proceso de soldadura por arco con electrodo de tungsteno no consumible y protección gaseosa.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Puede utilizarse para:</p>
+            ${bulletList([
+              'Aceros.',
+              'Cromoly.',
+              'Aluminio.',
+              'Titanio, con procedimientos y protección específicos.'
+            ])}
+            <p>La preparación, limpieza, aporte, parámetros, secuencia y control deben corresponder al material y a la unión.</p>
+          `)}
+          ${subBlock('18.2 Soldadura MIG/MAG', `
+            <p>Proceso de soldadura por arco con hilo consumible. Se utiliza ampliamente en producción de estructuras de acero y aluminio, según el proceso y el equipo.</p>
+          `)}
+          ${subBlock('18.3 Soldadura fuerte (brazing)', `
+            <p>Une piezas mediante un metal de aporte que funde a menor temperatura que el material base. Se utiliza en cuadros de acero y diseños con racores.</p>
+            <p>No es lo mismo que soldadura por fusión.</p>
+          `)}
+          ${subBlock('18.4 Racores o lugs', `
+            <p>Son piezas de conexión que reciben los extremos de los tubos. Pueden utilizarse con soldadura fuerte o adhesivos, según el diseño y el material.</p>
+          `)}
+          ${subBlock('18.5 Laminación y moldeo de carbono', `
+            <p>Las capas de fibra se disponen en un molde con orientaciones calculadas y se curan mediante un proceso controlado.</p>
+          `)}
+          ${subBlock('18.6 Fundición', `
+            <p>El metal fundido se vierte o inyecta en un molde. Puede utilizarse para fabricar nodos, soportes y piezas complejas de aluminio o magnesio. Una pieza fundida requiere control de porosidad, defectos y propiedades.</p>
+          `)}
+          ${subBlock('18.7 Mecanizado', `
+            <p>Se retira material mediante herramientas de corte para producir superficies, alojamientos, roscas y tolerancias.</p>
+          `)}
+          ${subBlock('18.8 Impresión 3D metálica', `
+            <p>Permite fabricar geometrías complejas con materiales como titanio o determinadas aleaciones de aluminio. Su uso requiere controlar defectos, orientación, tratamiento posterior y calidad.</p>
+            ${callout('Principio general', 'el proceso de unión puede cambiar las propiedades del material. No se puede evaluar un cuadro solamente por la ficha técnica del material original.')}
+          `)}
+        `, 'Manufactura')
+      },
+      {
+        id: 'corrosion-inspeccion',
+        tabTitle: 'Corrosión y reparación',
+        fullTitle: '19. Corrosión, fatiga, inspección y reparación',
+        render: () => card('19. Corrosión, fatiga, inspección y reparación', `
+          ${subBlock('19.1 Corrosión', bulletList([
+            'El acero puede oxidarse.',
+            'El aluminio forma una capa superficial protectora, pero puede sufrir corrosión localizada y galvánica.',
+            'El titanio tiene excelente resistencia a la corrosión en muchos ambientes.',
+            'El magnesio necesita protección y control cuidadosos.',
+            'Los compuestos de carbono no se oxidan como los metales, pero sus insertos y uniones metálicas sí pueden corroerse.',
+            'La madera y el bambú pueden deteriorarse por humedad y agentes biológicos.'
+          ]))}
+          ${subBlock('19.2 Corrosión galvánica', `
+            <p>Puede producirse cuando dos metales diferentes están en contacto eléctrico en presencia de un electrolito, como agua con sales.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">En una estructura híbrida hay que estudiar:</p>
+            ${bulletList([
+              'Compatibilidad de materiales.',
+              'Aislamiento entre metales cuando sea necesario.',
+              'Recubrimientos.',
+              'Drenaje y entrada de agua.',
+              'Mantenimiento.'
+            ])}
+          `)}
+          ${subBlock('19.3 Fatiga', `
+            <p>La fatiga es especialmente importante en cuadros porque reciben cargas repetidas durante miles o millones de ciclos.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">Las zonas críticas pueden incluir:</p>
+            ${bulletList([
+              'Uniones soldadas.',
+              'Caja de pedalier.',
+              'Tubo de dirección.',
+              'Punteras.',
+              'Anclajes de suspensión.',
+              'Soportes de motor y batería.'
+            ])}
+          `)}
+          ${subBlock('19.4 Inspección', `
+            <p>Una inspección visual puede detectar:</p>
+            ${bulletList([
+              'Grietas.',
+              'Abolladuras.',
+              'Deformaciones.',
+              'Corrosión.',
+              'Soldaduras deterioradas.',
+              'Tornillos o anclajes flojos.',
+              'Daños tras un impacto.'
+            ])}
+            <p>Pero una inspección visual no siempre detecta daños internos, especialmente en compuestos. Los métodos de inspección deben elegirse según el material y el tipo de daño.</p>
+          `)}
+          ${subBlock('19.5 Reparación', `
+            <p>No toda grieta o deformación es reparable. La decisión debe tomarla un especialista que conozca el material, el proceso y los requisitos de seguridad.</p>
+            <p class="font-semibold text-palette-espresso dark:text-palette-pastel">No se debe:</p>
+            ${bulletList([
+              'Enderezar un cuadro dañado sin evaluación.',
+              'Soldar sobre una grieta como reparación improvisada.',
+              'Perforar tubos para añadir accesorios sin comprobar su función estructural.',
+              'Ocultar daños con pintura.',
+              'Seguir circulando con un cuadro sospechoso.'
+            ])}
+          `)}
+        `, 'Integridad y Mantenimiento')
+      },
+      {
+        id: 'eleccion-proyecto',
+        tabTitle: 'Elegir material',
+        fullTitle: '20. Cómo elegir un material para un proyecto',
+        render: () => {
+          const projectRows = [
+            ['Bicicleta económica', 'Acero o aluminio', 'Coste y disponibilidad'],
+            ['Cuadro tubular artesanal', 'Cromoly 4130', 'Tubos y técnicas conocidas'],
+            ['E-bike urbana de producción', 'Aluminio', 'Integración y fabricación industrial'],
+            ['E-MTB de altas prestaciones', 'Aluminio o carbono', 'Amplia experiencia de diseño'],
+            ['Touring duradero', 'Cromoly o titanio', 'Reparabilidad o resistencia a corrosión'],
+            ['Cuadro de gama alta personalizado', 'Titanio', 'Prestaciones y acabado'],
+            ['Prototipo de geometría compleja', 'Polímero impreso o metal aditivo', 'Rapidez para validar conceptos, no para circular sin ensayos'],
+            ['Proyecto natural artesanal', 'Bambú o madera laminada', 'Diseño y materialidad específicos']
+          ];
+          const stages = [
+            ['Etapa 1 — Fundamentos', ['Aprender las partes del cuadro.', 'Identificar las cargas.', 'Entender densidad, rigidez, resistencia y fatiga.']],
+            ['Etapa 2 — Materiales', ['Comparar acero, cromoly, aluminio, titanio y carbono.', 'Leer fichas técnicas.', 'Diferenciar aleación, temple y proceso.']],
+            ['Etapa 3 — Geometría', ['Estudiar diámetros, espesores y secciones.', 'Comprender triangulación y concentraciones de tensión.', 'Analizar la geometría de diferentes bicicletas.']],
+            ['Etapa 4 — Fabricación', ['Estudiar corte, preparación, alineación y uniones.', 'Comprender la influencia del calor.', 'Aprender los controles de calidad.']],
+            ['Etapa 5 — E-bike', ['Estudiar la integración del motor y la batería.', 'Analizar cargas en pedalier, punteras y anclajes.', 'Revisar cableado, protección y mantenimiento.']],
+            ['Etapa 6 — Validación', ['Consultar normas aplicables.', 'Realizar cálculos estructurales.', 'Preparar ensayos estáticos y de fatiga con instalaciones adecuadas.', 'Documentar resultados y trazabilidad.']]
+          ];
+          return card('20. Cómo elegir un material para un proyecto', `
+            <p>Antes de elegir una aleación o comprar tubos, conviene definir el proyecto.</p>
+            ${subBlock('20.1 Preguntas de diseño', orderedList([
+              '¿Qué tipo de bicicleta se va a fabricar?',
+              '¿Será convencional o eléctrica?',
+              '¿Cuál será la masa máxima del conjunto: bicicleta, ciclista y carga?',
+              '¿Qué terreno y uso tendrá?',
+              '¿Habrá suspensión?',
+              '¿Qué motor y batería se integrarán?',
+              '¿Qué geometría se necesita?',
+              '¿Qué procesos de fabricación están disponibles?',
+              '¿Quién realizará las uniones?',
+              '¿Cómo se inspeccionará y validará el cuadro?',
+              '¿Qué mantenimiento y reparaciones serán posibles?',
+              '¿Qué normas y ensayos son aplicables?'
+            ]))}
+            ${subBlock('20.2 Comparación orientativa para proyectos', `
+              <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-palette-sienna text-white">
+                      <th class="p-2.5 sm:p-3 font-bold">Objetivo</th>
+                      <th class="p-2.5 sm:p-3 font-bold">Material que merece estudiar</th>
+                      <th class="p-2.5 sm:p-3 font-bold">Motivo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+                    ${projectRows.map((r, idx) => `
+                      <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-palette-barkCard' : 'bg-palette-blush/50 dark:bg-palette-bark/70'}">
+                        <td class="p-2.5 sm:p-3 font-bold text-palette-espresso dark:text-palette-pastel">${r[0]}</td>
+                        <td class="p-2.5 sm:p-3 font-semibold text-palette-sienna dark:text-palette-salmon">${r[1]}</td>
+                        <td class="p-2.5 sm:p-3">${r[2]}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-2">Esta tabla no es una recomendación automática. La elección definitiva exige cálculo y validación.</p>
+            `)}
+            ${subBlock('20.3 Una ruta de aprendizaje práctica', `
+              <p>Para estudiar la fabricación de cuadros de forma progresiva:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                ${stages.map(st => `
+                  <div class="p-3.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+                    <h4 class="font-bold text-sm text-palette-sienna dark:text-palette-salmon mb-2">${st[0]}</h4>
+                    ${bulletList(st[1])}
+                  </div>
+                `).join('')}
+              </div>
+            `)}
+          `, 'Toma de Decisiones');
+        }
+      },
+      {
+        id: 'glosario',
+        tabTitle: 'Glosario técnico',
+        fullTitle: '21. Glosario',
+        render: () => {
+          const terms = [
+            ['Aleación', 'Material formado por un metal y uno o más elementos adicionales.'],
+            ['Anisotropía', 'Variación de propiedades según la dirección.'],
+            ['Brazing', 'Unión mediante metal de aporte que funde por debajo del material base.'],
+            ['Butted', 'Tubo con espesor de pared variable.'],
+            ['Carbono UD', 'Fibra de carbono unidireccional.'],
+            ['Cizalladura', 'Esfuerzo que tiende a deslizar unas capas respecto de otras.'],
+            ['Cromoly', 'Denominación informal de aceros aleados con cromo y molibdeno.'],
+            ['Densidad', 'Masa por unidad de volumen.'],
+            ['Ductilidad', 'Capacidad de deformarse plásticamente antes de romperse.'],
+            ['Extrusión', 'Proceso de conformado haciendo pasar material por una matriz.'],
+            ['Fatiga', 'Daño por cargas repetidas.'],
+            ['HAZ / ZAC', 'Zona afectada por el calor de la soldadura.'],
+            ['Hidroformado', 'Conformado de un tubo mediante presión hidráulica en un molde.'],
+            ['Isotropía', 'Propiedades aproximadamente iguales en todas las direcciones.'],
+            ['Laminado', 'Conjunto de capas de material compuesto.'],
+            ['Límite elástico', 'Esfuerzo a partir del cual aparece deformación permanente.'],
+            ['Módulo de Young', 'Medida de la rigidez elástica de un material.'],
+            ['Pandeo', 'Inestabilidad de un elemento sometido a compresión.'],
+            ['Temple', 'Condición metalúrgica obtenida mediante tratamiento térmico o mecánico, según el sistema de designación.'],
+            ['Tenacidad', 'Capacidad de absorber energía antes de fracturarse.'],
+            ['TIG', 'Soldadura por arco con electrodo de tungsteno no consumible.'],
+            ['Tracción', 'Esfuerzo que tiende a estirar una pieza.'],
+            ['Torsión', 'Esfuerzo que tiende a retorcer una pieza.'],
+            ['Tratamiento T6', 'Condición de solubilizado y envejecido artificial en aleaciones que admiten esa designación.']
+          ];
+          return card('21. Glosario', `
+            <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-palette-sienna text-white">
+                    <th class="p-2.5 sm:p-3 font-bold">Término</th>
+                    <th class="p-2.5 sm:p-3 font-bold">Definición</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-palette-pastel dark:divide-palette-barkBorder">
+                  ${terms.map((t, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-palette-barkCard' : 'bg-palette-blush/50 dark:bg-palette-bark/70'}">
+                      <td class="p-2.5 sm:p-3 font-bold text-palette-sienna dark:text-palette-salmon whitespace-nowrap">${t[0]}</td>
+                      <td class="p-2.5 sm:p-3">${t[1]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `, 'Terminología');
+        }
+      },
+      {
+        id: 'autoevaluacion',
+        tabTitle: 'Preguntas y respuestas',
+        fullTitle: '22. Preguntas de autoevaluación',
+        render: () => {
+          const qaLevels = [
+            {
+              level: 'Nivel básico',
+              items: [
+                ['1. ¿Cuál es la función principal del cuadro?', 'Mantener unidos los componentes, definir la geometría y transmitir las cargas de la bicicleta.'],
+                ['2. ¿Qué diferencia hay entre material y aleación?', 'Una aleación combina un metal con otros elementos para obtener propiedades determinadas.'],
+                ['3. ¿Qué significa densidad?', 'La masa por unidad de volumen.'],
+                ['4. ¿Un material ligero garantiza un cuadro ligero?', 'No. También importan la geometría, los espesores, los refuerzos y las uniones.'],
+                ['5. ¿Qué es el acero cromoly?', 'Un acero aleado que contiene cromo y molibdeno; el 4130 es una referencia conocida.'],
+                ['6. ¿Qué es el aluminio 6061?', 'Una aleación de aluminio con magnesio y silicio.'],
+                ['7. ¿Qué significa 6061-T6?', '6061 identifica la aleación y T6 su condición de tratamiento térmico.'],
+                ['8. ¿Qué es la fibra de carbono?', 'Un material compuesto de fibras de carbono dentro de una matriz, normalmente de resina.']
+              ]
+            },
+            {
+              level: 'Nivel intermedio',
+              items: [
+                ['9. ¿Qué diferencia hay entre resistencia y rigidez?', 'La resistencia indica cuánto esfuerzo soporta antes de fallar; la rigidez indica cuánto se deforma bajo una carga.'],
+                ['10. ¿Qué es la fatiga?', 'El daño progresivo que producen las cargas repetidas.'],
+                ['11. ¿Por qué se utiliza aluminio en tantas bicicletas?', 'Por su baja densidad, disponibilidad, resistencia a la corrosión y versatilidad industrial.'],
+                ['12. ¿Por qué se utiliza cromoly en BMX y cuadros artesanales?', 'Por su tenacidad, resistencia y disponibilidad de tubos adecuados para estructuras tubulares.'],
+                ['13. ¿Qué ventaja ofrece el titanio?', 'Combina buena resistencia específica con excelente resistencia a la corrosión, aunque es costoso y difícil de trabajar.'],
+                ['14. ¿Por qué el carbono es anisotrópico?', 'Porque sus propiedades dependen de la orientación de las fibras.'],
+                ['15. ¿Qué es un tubo conificado?', 'Un tubo cuyo espesor de pared varía a lo largo de su longitud.'],
+                ['16. ¿Qué es el hidroformado?', 'Un proceso que modifica la forma de un tubo mediante presión de fluido dentro de un molde.'],
+                ['17. ¿Qué es la zona afectada por el calor?', 'La región del material base cuyas propiedades cambian debido al calor de la soldadura.'],
+                ['18. ¿Por qué una estructura híbrida puede sufrir corrosión galvánica?', 'Porque el contacto eléctrico entre metales distintos en presencia de un electrolito puede acelerar la corrosión de uno de ellos.']
+              ]
+            },
+            {
+              level: 'Nivel avanzado',
+              items: [
+                ['19. ¿Por qué soldar 6061-T6 puede reducir su resistencia?', 'Porque el ciclo térmico de soldadura altera la condición metalúrgica que proporciona el temple T6, especialmente cerca de la unión.'],
+                ['20. ¿El enfriamiento de una soldadura restaura automáticamente el T6?', 'No. Recuperar propiedades requiere un tratamiento térmico controlado y una validación apropiada.'],
+                ['21. ¿Por qué no basta con comparar la resistencia a tracción de dos aleaciones?', 'Porque también importan rigidez, fatiga, tenacidad, geometría, uniones, defectos y condiciones de uso.'],
+                ['22. ¿Qué es la concentración de tensiones?', 'Un aumento local del esfuerzo causado por cambios geométricos, agujeros, entallas, soldaduras o defectos.'],
+                ['23. ¿Por qué los tubos de gran diámetro pueden ser útiles en cuadros de aluminio?', 'Porque la geometría puede aumentar la rigidez a flexión, aunque debe evaluarse el diseño completo.'],
+                ['24. ¿Por qué el titanio exige protección gaseosa durante la soldadura?', 'Porque a temperaturas elevadas puede reaccionar con gases del ambiente y contaminarse, comprometiendo sus propiedades.'],
+                ['25. ¿Por qué no se debe considerar el carbono como un metal?', 'Porque es un compuesto de fibras y matriz polimérica, con mecanismos de fabricación y fallo diferentes.'],
+                ['26. ¿Qué problemas pueden presentar las piezas impresas en 3D?', 'Anisotropía, porosidad, adhesión insuficiente entre capas, variación dimensional, fatiga y sensibilidad ambiental.'],
+                ['27. ¿Por qué una batería integrada no debe considerarse automáticamente un refuerzo estructural?', 'Porque su carcasa y sus fijaciones pueden no estar diseñadas para transmitir las cargas del cuadro.'],
+                ['28. ¿Qué zonas requieren especial atención en una e-bike de motor central?', 'La caja de pedalier, los anclajes del motor, las uniones próximas y las zonas que transmiten sus esfuerzos al resto del cuadro.'],
+                ['29. ¿Qué diferencia hay entre extrusión e hidroformado?', 'La extrusión crea un perfil haciendo pasar material por una matriz; el hidroformado modifica un tubo mediante presión de fluido dentro de un molde.'],
+                ['30. ¿Por qué una inspección visual puede ser insuficiente en un cuadro de carbono?', 'Porque algunos daños internos o delaminaciones no son visibles desde la superficie.'],
+                ['31. ¿Qué factores determinan la vida a fatiga de un cuadro?', 'Las cargas y sus ciclos, la geometría, las uniones, el acabado, los defectos, la corrosión y la calidad de fabricación.'],
+                ['32. ¿Qué debe hacerse antes de fabricar un cuadro para uso real?', 'Definir requisitos, calcular cargas, diseñar geometría y uniones, elegir materiales y procesos, fabricar con procedimientos controlados y validar mediante ensayos.'],
+                ['33. ¿Cuál es el mejor material para todos los cuadros?', 'No existe uno universal. La elección depende del uso, las cargas, el coste, la fabricación, el mantenimiento y la validación del diseño.']
+              ]
+            }
+          ];
+
+          return card('22. Preguntas de autoevaluación', `
+            <p>Pon a prueba tus conocimientos. Por defecto las respuestas están plegadas; pulsa cada pregunta individualmente o utiliza los controles globales:</p>
+            <!-- Botones obligatorios: Desplegar y Plegar todas las respuestas -->
+            <div class="flex flex-wrap items-center gap-2.5 py-2">
+              <button onclick="toggleAllAnswers(true)" class="px-4 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                + Desplegar todas las respuestas
+              </button>
+              <button onclick="toggleAllAnswers(false)" class="px-4 py-2.5 rounded-xl bg-palette-blush dark:bg-palette-bark hover:bg-palette-pastel dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder font-bold text-xs sm:text-sm transition-colors">
+                - Plegar todas las respuestas
+              </button>
+            </div>
+
+            <div class="space-y-5 pt-2">
+              ${qaLevels.map(group => `
+                <div>
+                  <h3 class="text-base font-extrabold text-palette-sienna dark:text-palette-salmon mb-2.5 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-palette-terracotta"></span>
+                    ${group.level}
+                  </h3>
+                  <div class="space-y-2">
+                    ${group.items.map(qa => `
+                      <details class="qa-item group rounded-xl bg-palette-blush/50 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder overflow-hidden">
+                        <summary class="cursor-pointer list-none p-3.5 font-bold text-xs sm:text-sm text-palette-espresso dark:text-palette-pastel flex items-center justify-between gap-2 select-none hover:bg-palette-pastel/40 dark:hover:bg-palette-espresso/30 transition-colors">
+                          <span>${qa[0]}</span>
+                          <span class="text-palette-terracotta font-extrabold text-base transition-transform duration-200 group-open:rotate-45 shrink-0">+</span>
+                        </summary>
+                        <div class="px-3.5 pb-3.5 pt-2 border-t border-palette-pastel/60 dark:border-palette-barkBorder text-xs sm:text-sm text-palette-espresso/90 dark:text-palette-darkTextMuted bg-white/70 dark:bg-palette-barkCard/70">
+                          ${qa[1]}
+                        </div>
+                      </details>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `, '33 Preguntas · Autoevaluación');
+        }
+      },
+      {
+        id: 'fuentes-recursos',
+        tabTitle: 'Fuentes y recursos',
+        fullTitle: '23. Fuentes técnicas y recursos para seguir aprendiendo',
+        render: () => `
+          ${card('23. Fuentes técnicas y recursos para seguir aprendiendo', `
+            <p>Las siguientes fuentes son puntos de partida para profundizar. Para diseñar o fabricar un cuadro, hay que consultar siempre la ficha técnica exacta del material, la edición vigente de las normas y los procedimientos del fabricante.</p>
+
+            ${subBlock('Materiales y metalurgia', `
+              <div class="space-y-2.5">
+                ${resourceCard('1', 'MatWeb – Material Property Data', 'Base de datos de propiedades de materiales.', 'https://www.matweb.com/')}
+                ${resourceCard('2', 'ASM International', 'Referencia técnica sobre materiales, metalurgia, tratamientos térmicos y procesos.', 'https://www.asminternational.org/')}
+                ${resourceCard('3', 'Aluminum Association', 'Información sobre aleaciones, designaciones y productos de aluminio.', 'https://www.aluminum.org/')}
+                ${resourceCard('4', 'European Aluminium', 'Información técnica sobre aluminio, aplicaciones y sostenibilidad.', 'https://european-aluminium.eu/')}
+                ${resourceCard('5', 'AZoM – The A to Z of Materials', 'Artículos y fichas introductorias sobre materiales y sus propiedades.', 'https://www.azom.com/')}
+                ${resourceCard('6', 'International Titanium Association', 'Información general sobre titanio y sus aplicaciones.', 'https://titanium.org/')}
+                ${resourceCard('7', 'TWI – The Welding Institute', 'Recursos técnicos sobre soldadura, uniones y materiales.', 'https://www.twi-global.com/')}
+              </div>
+            `)}
+
+            ${subBlock('Diseño y seguridad de bicicletas', `
+              <div class="space-y-2.5">
+                ${resourceCard('8', 'ISO – International Organization for Standardization', 'Catálogo oficial para localizar normas de seguridad y ensayo de bicicletas.', 'https://www.iso.org/')}
+                ${resourceCard('9', 'CEN-CENELEC', 'Organismos europeos de normalización.', 'https://www.cencenelec.eu/')}
+                ${resourceCard('10', 'European Commission – Machinery and product safety', 'Información europea sobre seguridad de productos y legislación aplicable.', 'https://single-market-economy.ec.europa.eu/')}
+                ${resourceCard('11', 'Bicycle Association', 'Información sectorial sobre bicicletas y la industria.', 'https://www.bicycleassociation.org.uk/')}
+                ${resourceCard('12', 'EFBE Prüftechnik', 'Laboratorio especializado en ensayos de componentes y bicicletas.', 'https://www.efbe.de/')}
+                ${resourceCard('13', 'Zedler-Institut', 'Información sobre ensayos, seguridad y tecnología de bicicletas.', 'https://www.zedler.de/')}
+              </div>
+            `)}
+
+            ${subBlock('Fabricación y materiales compuestos', `
+              <div class="space-y-2.5">
+                ${resourceCard('14', 'CompositesWorld', 'Recursos sobre materiales compuestos, laminación y fabricación.', 'https://www.compositesworld.com/')}
+                ${resourceCard('15', 'Hexcel', 'Información técnica sobre fibras, tejidos y materiales compuestos.', 'https://www.hexcel.com/')}
+                ${resourceCard('16', 'Toray Composite Materials America', 'Información sobre fibras de carbono y materiales compuestos.', 'https://www.toraycma.com/')}
+                ${resourceCard('17', 'Markforged – Materials', 'Información sobre polímeros reforzados y fabricación aditiva.', 'https://markforged.com/')}
+              </div>
+            `)}
+
+            ${subBlock('Cómo utilizar las fuentes', bulletList([
+              'Para conocer la composición y propiedades de una aleación, consulta la ficha técnica del proveedor y una base de datos reconocida.',
+              'Para conocer el comportamiento de un material después de soldar, consulta documentación de metalurgia y soldadura específica de esa aleación.',
+              'Para conocer requisitos de seguridad, localiza la norma aplicable al tipo de bicicleta y mercado.',
+              'Para validar un cuadro, utiliza laboratorios y procedimientos de ensayo adecuados.',
+              'No tomes una tabla genérica de internet como sustituto de una especificación de material.'
+            ]))}
+          `, 'Bibliografía y Normativa')}
+
+          ${card('Conclusión general', `
+            <p>Los materiales de los cuadros de bicicletas no se pueden ordenar simplemente de mejor a peor. Cada uno resuelve problemas distintos.</p>
+            ${bulletList([
+              'El <strong>acero convencional</strong> ofrece economía y facilidad de fabricación.',
+              'El <strong>cromoly 4130</strong> es una opción muy interesante para cuadros tubulares y proyectos artesanales.',
+              'El <strong>aluminio 6061 y 7005</strong> permite fabricar cuadros ligeros y de producción industrial.',
+              'El <strong>titanio</strong> ofrece gran resistencia a la corrosión y prestaciones elevadas, con un coste importante.',
+              'La <strong>fibra de carbono</strong> permite optimizar formas y orientaciones, pero exige procesos y controles especializados.',
+              'El <strong>magnesio</strong> es muy ligero, aunque su uso en cuadros es limitado.',
+              'Los <strong>polímeros reforzados</strong> y la <strong>fabricación aditiva</strong> abren posibilidades, pero requieren validación estructural.',
+              'El <strong>bambú y la madera</strong> permiten construcciones artesanales y experimentales.'
+            ])}
+            <p>En una bicicleta eléctrica, el material debe seleccionarse junto con la arquitectura del motor, la batería, los anclajes, la geometría, las cargas y los procedimientos de fabricación.</p>
+            ${callout('La regla más importante es esta', 'un cuadro seguro no es simplemente un conjunto de tubos resistentes; es una estructura diseñada, fabricada, inspeccionada y ensayada como un sistema completo.', true)}
+          `, 'Síntesis Final')}
+        `
+      },
+      {
+        id: 'creditos',
+        tabTitle: 'CRÉDITOS',
+        fullTitle: 'CRÉDITOS',
+        render: () => `
+          <div class="bg-hero-gradient rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-palette-salmon/30">
+            <div class="flex items-center gap-4 mb-5">
+              ${HERO_LOGO_SVG}
+              <div>
+                <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-white/15 text-palette-pastel mb-1">
+                  Ficha de Autoría y Edición
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">CRÉDITOS</h1>
+              </div>
+            </div>
+
+            <div class="space-y-3 bg-black/25 rounded-2xl p-4 sm:p-5 border border-white/15 text-sm sm:text-base">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-white/10">
+                <span class="text-palette-salmon font-bold">Autor / Edición Digital:</span>
+                <span class="font-extrabold text-white text-lg">Rubén Sbarsky</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-white/10">
+                <span class="text-palette-salmon font-bold">Fecha 📆:</span>
+                <span class="font-mono font-semibold text-white">15/12/2026</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-palette-salmon font-bold">Hora 🕰:</span>
+                <span class="font-mono font-semibold text-white">19:38:21</span>
+              </div>
+            </div>
+
+            <p class="mt-5 text-xs sm:text-sm text-palette-pastel/90 leading-relaxed">
+              Guía completa de materiales para fabricar cuadros de bicicletas y bicicletas eléctricas. Diseño web interactivo responsive optimizado para dispositivos móviles y consulta técnica autónoma.
+            </p>
+          </div>
+        `
+      }
+    ];
+
+    let currentTabIndex = 0;
+
+    // Renderizar barra superior de pestañas
+    function renderTabsBar() {
+      const tabsBar = document.getElementById('tabs-bar');
+      tabsBar.innerHTML = TABS.map((tab, index) => {
+        const isActive = index === currentTabIndex;
+        return `
+          <button
+            id="tab-btn-${index}"
+            onclick="switchTab(${index})"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+              isActive
+                ? 'bg-palette-sienna text-white shadow-sm ring-1 ring-palette-salmon/50'
+                : 'bg-white dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel border border-palette-pastel/80 dark:border-palette-barkBorder hover:bg-palette-pastel/50 dark:hover:bg-palette-espresso/50'
+            }"
+          >
+            ${tab.tabTitle}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Auto-centrar pestaña activa en la barra horizontal táctil
+    function centerActiveTab(index) {
+      const tabsBar = document.getElementById('tabs-bar');
+      const activeBtn = document.getElementById(`tab-btn-${index}`);
+      if (!tabsBar || !activeBtn) return;
+
+      const barRect = tabsBar.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const scrollLeft = tabsBar.scrollLeft + (btnRect.left - barRect.left) - (barRect.width / 2) + (btnRect.width / 2);
+      tabsBar.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+    }
+
+    // Renderizar lista vertical en el menú sándwich (ÍNDICE)
+    function renderIndexDrawerList(filter = '') {
+      const listContainer = document.getElementById('index-drawer-list');
+      const normalized = filter.trim().toLowerCase();
+
+      const filtered = TABS.map((tab, idx) => ({ tab, idx }))
+        .filter(({ tab }) =>
+          tab.fullTitle.toLowerCase().includes(normalized) ||
+          tab.tabTitle.toLowerCase().includes(normalized)
+        );
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<p class="text-xs text-center py-6 text-palette-espresso/70 dark:text-palette-darkTextMuted">No se encontraron secciones con ese término.</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map(({ tab, idx }) => {
+        const isActive = idx === currentTabIndex;
+        return `
+          <button
+            onclick="switchTab(${idx}); toggleIndexDrawer(false);"
+            class="w-full flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-colors ${
+              isActive
+                ? 'bg-palette-sienna text-white font-bold shadow-xs'
+                : 'bg-white dark:bg-palette-bark hover:bg-palette-pastel/50 dark:hover:bg-palette-espresso/60 text-palette-espresso dark:text-palette-pastel border border-palette-pastel/60 dark:border-palette-barkBorder'
+            }"
+          >
+            <span class="w-6 h-6 rounded-lg text-[11px] font-extrabold flex items-center justify-center shrink-0 ${
+              isActive ? 'bg-white/20 text-white' : 'bg-palette-blush dark:bg-palette-barkCard text-palette-sienna dark:text-palette-salmon'
+            }">
+              ${idx === 0 ? '★' : idx === TABS.length - 1 ? '©' : idx}
+            </span>
+            <span class="text-xs leading-snug font-semibold">${tab.fullTitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterIndexList(value) {
+      renderIndexDrawerList(value);
+    }
+
+    // Cambiar de pestaña y actualizar vista
+    function switchTab(index) {
+      if (index < 0 || index >= TABS.length) return;
+      currentTabIndex = index;
+
+      const viewport = document.getElementById('tab-viewport');
+      viewport.classList.remove('tab-animate');
+      void viewport.offsetWidth; // Reiniciar animación CSS
+      viewport.innerHTML = TABS[index].render();
+      viewport.classList.add('tab-animate');
+
+      // Actualizar botones Anterior / Siguiente al pie de cada pestaña
+      const bottomNav = document.getElementById('bottom-tab-nav');
+      const prevTab = index > 0 ? TABS[index - 1] : null;
+      const nextTab = index < TABS.length - 1 ? TABS[index + 1] : null;
+
+      bottomNav.innerHTML = `
+        <div class="flex-1">
+          ${prevTab ? `
+            <button onclick="switchTab(${index - 1})" class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2 px-4 py-3 rounded-xl bg-white dark:bg-palette-barkCard hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder font-bold text-xs sm:text-sm transition-colors shadow-xs">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+              <div class="text-left truncate">
+                <span class="block text-[10px] uppercase tracking-wider opacity-70">Anterior</span>
+                <span class="block truncate">${prevTab.tabTitle}</span>
+              </div>
+            </button>
+          ` : ''}
+        </div>
+        <div class="flex-1 flex justify-end">
+          ${nextTab ? `
+            <button onclick="switchTab(${index + 1})" class="w-full sm:w-auto flex items-center justify-center sm:justify-end gap-2 px-4 py-3 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-xs sm:text-sm transition-colors shadow-sm">
+              <div class="text-right truncate">
+                <span class="block text-[10px] uppercase tracking-wider text-palette-pastel">Siguiente</span>
+                <span class="block truncate">${nextTab.tabTitle}</span>
+              </div>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      // Actualizar barra de progreso
+      const progressPct = Math.round(((index + 1) / TABS.length) * 100);
+      document.getElementById('tab-progress-bar').style.width = `${progressPct}%`;
+
+      renderTabsBar();
+      centerActiveTab(index);
+      renderIndexDrawerList(document.getElementById('index-search')?.value || '');
+      scrollToCurrentTabTop();
+    }
+
+    // Desplazar siempre al comienzo de la pestaña actual
+    function scrollToCurrentTabTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Abrir / Cerrar menú sándwich de Índice
+    function toggleIndexDrawer(open) {
+      const drawer = document.getElementById('index-drawer');
+      const backdrop = document.getElementById('index-drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    // Alternar modo oscuro / claro (Oscuro es default)
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Desplegar o plegar todas las respuestas en la sección 22
+    function toggleAllAnswers(expand) {
+      const items = document.querySelectorAll('.qa-item');
+      items.forEach(detail => {
+        if (expand) {
+          detail.setAttribute('open', '');
+        } else {
+          detail.removeAttribute('open');
+        }
+      });
+    }
+
+    // Hacer arrastrables (touch + mouse) los botones flotantes INICIO y ARRIBA sin perder el evento click
+    function makeDraggableFab(el, onClickAction) {
+      let isDragging = false;
+      let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      const onPointerDown = (e) => {
+        isDragging = true;
+        hasMoved = false;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const rect = el.getBoundingClientRect();
+
+        startX = clientX;
+        startY = clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+
+        // Convertir posicionamiento bottom/right a top/left explícito al arrastrar
+        el.style.bottom = 'auto';
+        el.style.right = 'auto';
+        el.style.left = `${origLeft}px`;
+        el.style.top = `${origTop}px`;
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+          hasMoved = true;
+          if (e.cancelable) e.preventDefault();
+        }
+
+        if (hasMoved) {
+          const maxLeft = window.innerWidth - el.offsetWidth - 8;
+          const maxTop = window.innerHeight - el.offsetHeight - 8;
+          const nextLeft = Math.min(Math.max(8, origLeft + dx), maxLeft);
+          const nextTop = Math.min(Math.max(64, origTop + dy), maxTop);
+          el.style.left = `${nextLeft}px`;
+          el.style.top = `${nextTop}px`;
+        }
+      };
+
+      const onPointerUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!hasMoved && typeof onClickAction === 'function') {
+          onClickAction();
+        }
+      };
+
+      el.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      el.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(0);
+      makeDraggableFab(document.getElementById('fab-home'), () => switchTab(0));
+      makeDraggableFab(document.getElementById('fab-top'), () => scrollToCurrentTabTop());
+    });
+  </script>
+</body>
+</html>
