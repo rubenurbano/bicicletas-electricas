@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1F1008">
+  <title>Geometría y Cuadros de Bicicleta — Tutorial Paso a Paso</title>
+
+  <!-- Tipografía Editorial Moderna (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración Oficial Tailwind: Paleta Terracota y Expreso (100% de tokens) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            palette: {
+              pastel: '#FFD7D9',
+              salmon: '#F99490',
+              terracotta: '#DD6450',
+              sienna: '#A74926',
+              espresso: '#603218',
+              white: '#FFFFFF',
+              cream: '#FFF8F7',
+              blush: '#FFECEE',
+              bark: '#1F1008',
+              barkCard: '#2D170C',
+              barkBorder: '#4D2815',
+              mahogany: '#7D361C',
+              clay: '#C4553B',
+              rust: '#843B1F',
+              cocoaMuted: '#7C462A',
+              darkText: '#FFF1F0',
+              darkAlert: '#FFE7E8',
+              darkTextMuted: '#F8DDDC',
+              trailGreen: '#10B981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Variables CSS Oficiales y Estilos de Agencia Premium -->
+  <style>
+    :root {
+      /* Core Brand */
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+
+      /* Auxiliares y Gradientes */
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+      --color-cocoa-muted: #7C462A;
+      --color-trail-green: #10B981;
+
+      /* Semánticos - Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+    }
+
+    .dark {
+      /* Semánticos - Modo Oscuro */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1F1008;
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-alert: #FFE7E8;
+      --text-accent: #F99490;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Selección de texto con Rosa Pastel y Café Expreso */
+    ::selection {
+      background-color: #FFD7D9;
+      color: #603218;
+    }
+
+    /* Gradientes Oficiales de la Guía Terracota y Expreso */
+    .bg-hero-editorial {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+    }
+
+    .bg-progress-brand {
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+    }
+
+    .bg-icon-brand {
+      background: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+    }
+
+    /* Ocultar barra de scroll nativa en la cinta de pestañas táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transición fluida al cambiar de pestaña */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estilos de sliders táctiles para el Laboratorio de Trail (Galaxy A02s) */
+    input[type="range"].geo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #4D2815;
+      outline: none;
+    }
+    html:not(.dark) input[type="range"].geo-slider {
+      background: #FFD7D9;
+    }
+    input[type="range"].geo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #DD6450;
+      border: 3px solid #FFF1F0;
+      box-shadow: 0 2px 8px rgba(31, 16, 8, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].geo-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #DD6450;
+      border: 3px solid #FFF1F0;
+      box-shadow: 0 2px 8px rgba(31, 16, 8, 0.45);
+      cursor: pointer;
+    }
+
+    /* Botones flotantes arrastrables */
+    .draggable-fab {
+      position: fixed;
+      z-index: 60;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .draggable-fab.is-dragging {
+      cursor: grabbing;
+      transform: scale(1.07);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Patrón topográfico sutil para cabeceras */
+    .topo-pattern {
+      background-image: radial-gradient(rgba(255, 215, 217, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-palette-pastel selection:text-palette-espresso">
+
+  <!-- ====================================================================== -->
+  <!-- CABECERA FIJA SUPERIOR + BARRA DE PESTAÑAS PERMANENTE                  -->
+  <!-- ====================================================================== -->
+  <header id="app-header" class="sticky top-0 z-40 w-full bg-palette-white/95 dark:bg-palette-bark/95 backdrop-blur-md border-b border-palette-pastel dark:border-palette-barkBorder shadow-sm transition-colors duration-200">
+    <!-- Fila Superior: Logo SVG + Título Corto + Modo Claro/Oscuro + ÍNDICE -->
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Logo Integrado en SVG (Recreación fiel de logo tutoriales IA.jpeg) + Identidad -->
+      <button type="button" onclick="switchTab('inicio')" class="flex items-center gap-2.5 text-left min-w-0 focus:outline-none group" aria-label="Ir a Inicio">
+        <!-- SVG Logo pequeño para barra superior fija -->
+        <svg class="w-9 h-9 shrink-0 drop-shadow-sm transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo IA Tutoriales">
+          <defs>
+            <linearGradient id="navShieldGrad" x1="12" y1="8" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#67E8F9"/>
+              <stop offset="50%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+            <linearGradient id="navPlayGrad" x1="48" y1="44" x2="74" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+            <linearGradient id="navTextGrad" x1="60" y1="84" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#67E8F9"/>
+              <stop offset="100%" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+          <!-- Fondo oscuro del escudo -->
+          <path d="M60 6C82 6 102 17 106 25C108 58 95 88 60 104C25 88 12 58 14 25C18 17 38 6 60 6Z" fill="#071329" stroke="url(#navShieldGrad)" stroke-width="4"/>
+          <path d="M60 12C79 12 96 21 100 28C101 56 90 83 60 97C30 83 19 56 20 28C24 21 41 12 60 12Z" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.5"/>
+          <!-- Hemisferio Izquierdo: Cerebro orgánico -->
+          <path d="M55 24C44 24 38 30 38 37C31 38 28 46 31 53C26 59 29 69 36 72C36 80 44 85 54 83" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M47 33C42 35 42 42 48 44M36 47C42 48 43 55 37 59M43 65C48 66 50 73 45 77" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Hemisferio Derecho: Circuitos e IA -->
+          <path d="M65 26H76L82 32M66 37H84L89 44M68 50H91M67 62H86L81 71M65 74H75L79 80" stroke="url(#navShieldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="82" cy="32" r="2.6" fill="#67E8F9"/>
+          <circle cx="89" cy="44" r="2.6" fill="#38BDF8"/>
+          <circle cx="91" cy="50" r="2.8" fill="#A78BFA"/>
+          <circle cx="81" cy="71" r="2.6" fill="#C084FC"/>
+          <circle cx="79" cy="80" r="2.4" fill="#A78BFA"/>
+          <!-- Núcleo Central con Botón Play -->
+          <circle cx="60" cy="55" r="14" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2.8"/>
+          <polygon points="56,48 68,55 56,62" fill="url(#navPlayGrad)"/>
+          <!-- Tipografía IA TUTORIALES -->
+          <rect x="33" y="83" width="54" height="25" rx="4" fill="#071329" fill-opacity="0.88"/>
+          <text x="60" y="104" text-anchor="middle" fill="url(#navTextGrad)" font-family="Inter, sans-serif" font-weight="900" font-size="25" letter-spacing="1">IA</text>
+          <text x="60" y="121" text-anchor="middle" fill="#A5F3FC" font-family="Inter, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.6">TUTORIALES</text>
+        </svg>
+        <div class="min-w-0 leading-tight">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon truncate">Guía Técnica</span>
+          <span class="block text-sm font-extrabold text-palette-espresso dark:text-palette-darkText truncate">Geometría &amp; Cuadros</span>
+        </div>
+      </button>
+
+      <!-- Controles Derechos: Cambio de Tema + Botón ÍNDICE (Menú Sándwich) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Botón Toggle Modo Oscuro / Claro -->
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="w-10 h-10 rounded-xl flex items-center justify-center bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso transition-colors" aria-label="Cambiar modo oscuro o claro" title="Alternar modo claro/oscuro">
+          <!-- Icono Sol (visible en modo oscuro para cambiar a claro) -->
+          <svg id="icon-sun" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Icono Luna (visible en modo claro para cambiar a oscuro) -->
+          <svg id="icon-moon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Botón ÍNDICE (Menú Sándwich) -->
+        <button id="menu-open-btn" type="button" onclick="openIndexDrawer()" class="h-10 px-3 rounded-xl flex items-center gap-1.5 bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs tracking-wide shadow-sm transition-colors" aria-label="Abrir índice completo" aria-expanded="false" aria-controls="index-drawer">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>ÍNDICE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Progreso de Pestaña Actual -->
+    <div class="w-full h-1 bg-palette-blush dark:bg-palette-barkCard">
+      <div id="tab-progress-bar" class="h-full bg-progress-brand transition-all duration-300" style="width: 10%;"></div>
+    </div>
+
+    <!-- Fila Permanente de Pestañas con Desplazamiento Táctil Horizontal y Auto-Centrado -->
+    <nav aria-label="Navegación por secciones del tutorial" class="w-full bg-palette-cream/95 dark:bg-palette-bark/95 border-t border-palette-pastel/60 dark:border-palette-barkBorder/80">
+      <div id="top-tab-bar" class="max-w-4xl mx-auto flex items-center gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar scroll-smooth" role="tablist">
+        <!-- Pestañas con nombres descriptivos de contenido -->
+        <button type="button" role="tab" data-tab-btn="inicio" onclick="switchTab('inicio')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Inicio</button>
+        <button type="button" role="tab" data-tab-btn="mtb-dh" onclick="switchTab('mtb-dh')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Cuadro MTB DH</button>
+        <button type="button" role="tab" data-tab-btn="carretera-gravel" onclick="switchTab('carretera-gravel')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Carretera vs Gravel</button>
+        <button type="button" role="tab" data-tab-btn="trail-geometrico" onclick="switchTab('trail-geometrico')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Trail Geométrico</button>
+        <button type="button" role="tab" data-tab-btn="offset-horquilla" onclick="switchTab('offset-horquilla')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Offset de Horquilla</button>
+        <button type="button" role="tab" data-tab-btn="paseo-urbana" onclick="switchTab('paseo-urbana')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Paseo vs Urbana</button>
+        <button type="button" role="tab" data-tab-btn="preguntas-33" onclick="switchTab('preguntas-33')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">33 Preguntas</button>
+        <button type="button" role="tab" data-tab-btn="glosario" onclick="switchTab('glosario')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Glosario</button>
+        <button type="button" role="tab" data-tab-btn="fuentes" onclick="switchTab('fuentes')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Fuentes</button>
+        <button type="button" role="tab" data-tab-btn="creditos" onclick="switchTab('creditos')" class="tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border">Créditos</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- MENÚ SÁNDWICH / DRAWER DE ÍNDICE VERTICAL COMPLETO                     -->
+  <!-- ====================================================================== -->
+  <div id="index-drawer-backdrop" onclick="closeIndexDrawer()" class="fixed inset-0 z-50 bg-black/65 opacity-0 pointer-events-none transition-opacity duration-250"></div>
+
+  <aside id="index-drawer" aria-label="Índice completo del tutorial" class="fixed top-0 right-0 z-50 h-full w-[86vw] max-w-xs bg-palette-white dark:bg-palette-barkCard border-l border-palette-pastel dark:border-palette-barkBorder shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="p-4 bg-hero-editorial text-palette-white flex items-center justify-between">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-palette-pastel">Mapa de Contenidos</p>
+        <h2 class="text-base font-extrabold">Índice del Tutorial</h2>
+      </div>
+      <button type="button" onclick="closeIndexDrawer()" class="w-9 h-9 rounded-xl bg-palette-espresso/70 hover:bg-palette-espresso text-palette-pastel flex items-center justify-center transition-colors" aria-label="Cerrar índice">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawer-nav-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <!-- Generado dinámicamente para sincronizar exactamente con las pestañas -->
+    </div>
+
+    <div class="p-3.5 border-t border-palette-pastel dark:border-palette-barkBorder bg-palette-blush/60 dark:bg-palette-bark/70 text-xs text-palette-espresso dark:text-palette-darkTextMuted">
+      <p class="font-semibold text-palette-sienna dark:text-palette-salmon">Consejo móvil:</p>
+      <p class="mt-0.5">También puedes deslizar horizontalmente la barra superior o arrastrar los botones flotantes.</p>
+    </div>
+  </aside>
+
+  <!-- ====================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE PESTAÑAS                                       -->
+  <!-- ====================================================================== -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-24">
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 1: INICIO (ÚNICA CON "by Rubén Sbarsky" EN EL TÍTULO)        -->
+    <!-- ==================================================================== -->
+    <section id="panel-inicio" data-tab-panel="inicio" class="tab-panel active space-y-5">
+      <!-- Hero Editorial con Logo SVG a la izquierda del Título Principal -->
+      <article class="relative overflow-hidden rounded-2xl bg-hero-editorial topo-pattern text-palette-white p-5 sm:p-7 shadow-xl border border-palette-sienna/50">
+        <div class="flex items-start gap-3.5 sm:gap-4">
+          <!-- Logo SVG pequeño a la izquierda del título principal -->
+          <div class="shrink-0 p-1.5 rounded-2xl bg-palette-bark/75 border border-palette-salmon/40 shadow-lg">
+            <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 120 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo IA Tutoriales">
+              <defs>
+                <linearGradient id="heroShieldGrad" x1="12" y1="8" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67E8F9"/>
+                  <stop offset="50%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#8B5CF6"/>
+                </linearGradient>
+                <linearGradient id="heroPlayGrad" x1="48" y1="44" x2="74" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E0F2FE"/>
+                  <stop offset="100%" stop-color="#38BDF8"/>
+                </linearGradient>
+                <linearGradient id="heroTextGrad" x1="60" y1="84" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67E8F9"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 6C82 6 102 17 106 25C108 58 95 88 60 104C25 88 12 58 14 25C18 17 38 6 60 6Z" fill="#071329" stroke="url(#heroShieldGrad)" stroke-width="4"/>
+              <path d="M60 12C79 12 96 21 100 28C101 56 90 83 60 97C30 83 19 56 20 28C24 21 41 12 60 12Z" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.5"/>
+              <path d="M55 24C44 24 38 30 38 37C31 38 28 46 31 53C26 59 29 69 36 72C36 80 44 85 54 83" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M47 33C42 35 42 42 48 44M36 47C42 48 43 55 37 59M43 65C48 66 50 73 45 77" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M65 26H76L82 32M66 37H84L89 44M68 50H91M67 62H86L81 71M65 74H75L79 80" stroke="url(#heroShieldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="82" cy="32" r="2.6" fill="#67E8F9"/>
+              <circle cx="89" cy="44" r="2.6" fill="#38BDF8"/>
+              <circle cx="91" cy="50" r="2.8" fill="#A78BFA"/>
+              <circle cx="81" cy="71" r="2.6" fill="#C084FC"/>
+              <circle cx="79" cy="80" r="2.4" fill="#A78BFA"/>
+              <circle cx="60" cy="55" r="14" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2.8"/>
+              <polygon points="56,48 68,55 56,62" fill="url(#heroPlayGrad)"/>
+              <rect x="33" y="83" width="54" height="25" rx="4" fill="#071329" fill-opacity="0.88"/>
+              <text x="60" y="104" text-anchor="middle" fill="url(#heroTextGrad)" font-family="Inter, sans-serif" font-weight="900" font-size="25" letter-spacing="1">IA</text>
+              <text x="60" y="121" text-anchor="middle" fill="#A5F3FC" font-family="Inter, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.6">TUTORIALES</text>
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-palette-pastel/20 border border-palette-pastel/40 text-palette-pastel text-[11px] font-bold tracking-wide mb-2">
+              <span class="w-2 h-2 rounded-full bg-palette-trailGreen"></span>
+              TUTORIAL INTERACTIVO PASO A PASO
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight text-palette-white">
+              Geometría y Cuadros de Bicicleta <span class="text-palette-pastel">by Rubén Sbarsky</span>
+            </h1>
+          </div>
+        </div>
+
+        <p class="mt-4 text-sm sm:text-base text-palette-darkAlert leading-relaxed">
+          Aprende de forma clara, técnica y práctica cómo se diseña el esqueleto de cada bicicleta: desde la ingeniería extrema de una <strong>MTB de Descenso (DH)</strong> hasta la física del <strong>trail geométrico</strong>, el <strong>offset</strong> de horquilla y las diferencias reales entre <strong>carretera, gravel, paseo y urbana</strong>.
+        </p>
+
+        <!-- Chips de resumen rápido -->
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-palette-bark/45 border border-palette-pastel/20 p-2.5">
+            <span class="block text-lg font-extrabold text-palette-pastel">5</span>
+            <span class="block text-[11px] text-palette-darkTextMuted">Bloques Técnicos</span>
+          </div>
+          <div class="rounded-xl bg-palette-bark/45 border border-palette-pastel/20 p-2.5">
+            <span class="block text-lg font-extrabold text-palette-salmon">1</span>
+            <span class="block text-[11px] text-palette-darkTextMuted">Simulador Trail</span>
+          </div>
+          <div class="rounded-xl bg-palette-bark/45 border border-palette-pastel/20 p-2.5">
+            <span class="block text-lg font-extrabold text-palette-trailGreen">33</span>
+            <span class="block text-[11px] text-palette-darkTextMuted">Preguntas Q&amp;A</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Anatomía Interactiva Base de un Cuadro (Preparación antes de los bloques) -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon">Paso 0 · Fundamento Visual</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-palette-espresso dark:text-palette-darkText">Anatomía Interactiva del Cuadro</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-palette-blush dark:bg-palette-bark text-palette-sienna dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder">Toca los botones</span>
+        </div>
+
+        <!-- Diagrama SVG Escalable del Cuadro -->
+        <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/80 dark:border-palette-barkBorder p-3">
+          <svg viewBox="0 0 360 190" class="w-full h-auto" role="img" aria-label="Diagrama anatómico de un cuadro de bicicleta">
+            <defs>
+              <linearGradient id="areaGradBase" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DD6450" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#FFD7D9" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- Suelo -->
+            <line x1="20" y1="168" x2="340" y2="168" stroke="#A74926" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- Ruedas guía -->
+            <circle cx="88" cy="126" r="40" fill="none" stroke="#843B1F" stroke-opacity="0.45" stroke-width="3"/>
+            <circle cx="272" cy="126" r="40" fill="none" stroke="#843B1F" stroke-opacity="0.45" stroke-width="3"/>
+            <!-- Triángulo principal relleno suave -->
+            <polygon points="145,56 242,50 176,132" fill="url(#areaGradBase)"/>
+            <!-- Tubos del cuadro con IDs para resaltar -->
+            <line id="part-ht" x1="240" y1="40" x2="250" y2="66" stroke="#DD6450" stroke-width="7" stroke-linecap="round"/>
+            <line id="part-tt" x1="145" y1="56" x2="242" y2="50" stroke="#F99490" stroke-width="5" stroke-linecap="round"/>
+            <line id="part-dt" x1="246" y1="62" x2="176" y2="132" stroke="#F99490" stroke-width="6" stroke-linecap="round"/>
+            <line id="part-st" x1="142" y1="46" x2="176" y2="132" stroke="#F99490" stroke-width="5" stroke-linecap="round"/>
+            <line id="part-cs" x1="88" y1="126" x2="176" y2="132" stroke="#C4553B" stroke-width="4.5" stroke-linecap="round"/>
+            <line id="part-ss" x1="88" y1="126" x2="147" y2="62" stroke="#C4553B" stroke-width="4" stroke-linecap="round"/>
+            <line id="part-fk" x1="248" y1="62" x2="272" y2="126" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Caja de pedalier -->
+            <circle id="part-bb" cx="176" cy="132" r="8" fill="#A74926" stroke="#FFD7D9" stroke-width="2"/>
+            <!-- Ejes de ruedas -->
+            <circle cx="88" cy="126" r="4" fill="#FFD7D9"/>
+            <circle cx="272" cy="126" r="4" fill="#FFD7D9"/>
+          </svg>
+
+          <!-- Botones selectores táctiles -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectAnatomy('ht')" data-anat="ht" class="anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors">Dirección</button>
+            <button type="button" onclick="selectAnatomy('bb')" data-anat="bb" class="anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors">Pedalier</button>
+            <button type="button" onclick="selectAnatomy('cs')" data-anat="cs" class="anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors">Vainas</button>
+            <button type="button" onclick="selectAnatomy('fk')" data-anat="fk" class="anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors">Horquilla</button>
+            <button type="button" onclick="selectAnatomy('tt')" data-anat="tt" class="anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors">Tubo Superior</button>
+          </div>
+
+          <div id="anatomy-info" class="mt-3 p-3 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-xs sm:text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+            <strong class="text-palette-sienna dark:text-palette-salmon">Tubo de Dirección (Head Tube):</strong> Define el ángulo de la dirección (HTA). Cuanto más tumbado (menor grado), mayor estabilidad en bajadas rápidas; cuanto más vertical, dirección más ágil y nerviosa.
+          </div>
+        </div>
+      </article>
+
+      <!-- Ruta de Aprendizaje Paso a Paso -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm">
+        <h2 class="text-base sm:text-lg font-extrabold text-palette-espresso dark:text-palette-darkText mb-3">Ruta Paso a Paso del Tutorial</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="switchTab('mtb-dh')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-sienna text-palette-white">PASO 1</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Cuadro MTB DH</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Ángulos lanzados, 200mm+, doble pletina y cinemática de gravedad.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('carretera-gravel')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-sienna text-palette-white">PASO 2</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Carretera vs Gravel</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Paso de rueda, distancia entre ejes, estabilidad y anclajes.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('trail-geometrico')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-sienna text-palette-white">PASO 3</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Trail Geométrico</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Efecto caster, fórmula matemática y simulador interactivo.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('offset-horquilla')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-sienna text-palette-white">PASO 4</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Offset de Horquilla</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Avance del eje, relación inversa con el trail y valores por disciplina.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('paseo-urbana')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-sienna text-palette-white">PASO 5</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Paseo vs Urbana</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Barra baja clásica frente a agilidad y postura commuter diaria.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('preguntas-33')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-terracotta text-palette-white">EVALUACIÓN</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">33 Preguntas y Respuestas</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Banco progresivo: Básico, Intermedio y Avanzado.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('glosario')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-espresso text-palette-pastel">CONSULTA</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Glosario Técnico</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Todos los términos y acrónimos en castellano simple.</p>
+          </button>
+
+          <button type="button" onclick="switchTab('fuentes')" class="text-left p-3.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-espresso text-palette-pastel">BIBLIOGRAFÍA</span>
+              <span class="text-palette-terracotta group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="mt-2 font-bold text-sm text-palette-espresso dark:text-palette-darkText">Fuentes Oficiales</h3>
+            <p class="mt-1 text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted">Todas las referencias técnicas y sus enlaces verificados.</p>
+          </button>
+        </div>
+      </article>
+
+      <!-- Recursos Externos con botón obligatorio "Abrir en otra Ventana" -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon mb-3">Fuentes Técnicas Recomendadas</h2>
+        <div class="space-y-2.5">
+          <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/80 dark:border-palette-barkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText">Bike Insights — Comparador de Geometrías</p>
+              <p class="text-xs text-palette-cocoaMuted dark:text-palette-darkTextMuted truncate">https://bikeinsights.com/</p>
+            </div>
+            <button type="button" onclick="openExternalWindow('https://bikeinsights.com/')" class="shrink-0 px-3.5 py-2 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold shadow-sm transition-colors inline-flex items-center justify-center gap-1.5">
+              <span>Abrir en otra Ventana</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Botón Fijo al Final de Pestaña (Solo Siguiente en Inicio) -->
+      <div class="pt-2 flex items-center justify-end gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('mtb-dh')" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
+          <span>Siguiente: Cuadro MTB DH</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 2: CUADRO MTB DH (DOWNHILL)                                  -->
+    <!-- ==================================================================== -->
+    <section id="panel-mtb-dh" data-tab-panel="mtb-dh" class="tab-panel space-y-5">
+      <!-- Encabezado de Sección -->
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BLOQUE 1 · GRAVEDAD EXTREMA</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Definición del Cuadro de una MTB DH (Downhill)</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Ingeniería diseñada exclusivamente para descender por terrenos técnicos, saltos masivos y rocas a máxima velocidad.</p>
+      </div>
+
+      <!-- Diagrama Técnico SVG de un Cuadro DH -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 shadow-sm">
+        <h2 class="text-sm font-extrabold text-palette-sienna dark:text-palette-salmon uppercase tracking-wider mb-2">Perfil Geométrico de una MTB Downhill</h2>
+        <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/70 dark:border-palette-barkBorder p-3">
+          <svg viewBox="0 0 380 185" class="w-full h-auto" role="img" aria-label="Geometría característica de un cuadro MTB DH">
+            <defs>
+              <linearGradient id="dhFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DD6450" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#FFD7D9" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- Suelo -->
+            <line x1="15" y1="162" x2="365" y2="162" stroke="#A74926" stroke-opacity="0.4" stroke-width="2"/>
+            <!-- Rueda trasera 27.5" (Mullet) y delantera 29" -->
+            <circle cx="82" cy="122" r="38" fill="none" stroke="#843B1F" stroke-width="4" stroke-dasharray="6 3"/>
+            <circle cx="300" cy="118" r="42" fill="none" stroke="#C4553B" stroke-width="4" stroke-dasharray="6 3"/>
+            <!-- Área del cuadro reforzado -->
+            <polygon points="148,74 236,52 178,128" fill="url(#dhFill)"/>
+            <!-- Doble pletina (Dual Crown Fork) -->
+            <line x1="238" y1="36" x2="300" y2="118" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <line x1="230" y1="42" x2="292" y2="124" stroke="#10B981" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+            <!-- Pletinas superior e inferior -->
+            <line x1="226" y1="42" x2="246" y2="34" stroke="#FFD7D9" stroke-width="4" stroke-linecap="round"/>
+            <line x1="241" y1="62" x2="260" y2="54" stroke="#FFD7D9" stroke-width="4" stroke-linecap="round"/>
+            <!-- Triángulo delantero DH con Sloping extremo -->
+            <line x1="145" y1="74" x2="240" y2="52" stroke="#F99490" stroke-width="7" stroke-linecap="round"/>
+            <line x1="244" y1="60" x2="178" y2="128" stroke="#DD6450" stroke-width="9" stroke-linecap="round"/>
+            <line x1="145" y1="64" x2="178" y2="128" stroke="#F99490" stroke-width="6" stroke-linecap="round"/>
+            <!-- Basculante trasero y amortiguador de muelle -->
+            <line x1="82" y1="122" x2="178" y2="128" stroke="#C4553B" stroke-width="6" stroke-linecap="round"/>
+            <line x1="82" y1="122" x2="160" y2="82" stroke="#C4553B" stroke-width="5" stroke-linecap="round"/>
+            <!-- Amortiguador central -->
+            <line x1="162" y1="86" x2="195" y2="114" stroke="#FFD7D9" stroke-width="7" stroke-linecap="round"/>
+            <line x1="168" y1="91" x2="189" y2="109" stroke="#A74926" stroke-width="4" stroke-dasharray="3 2"/>
+            <!-- Arco del ángulo lanzado 63° -->
+            <path d="M 272 162 A 35 35 0 0 1 285 134" fill="none" stroke="#10B981" stroke-width="2.5"/>
+            <text x="234" y="156" fill="#10B981" font-size="11" font-weight="800">HTA ~63°</text>
+            <!-- Cotas -->
+            <line x1="82" y1="173" x2="300" y2="173" stroke="#F99490" stroke-width="2"/>
+            <text x="191" y="182" text-anchor="middle" fill="#DD6450" font-size="10.5" font-weight="700">Batalla Larga (1250–1320 mm)</text>
+            <text x="275" y="42" fill="#10B981" font-size="10" font-weight="700">Doble Pletina</text>
+            <text x="58" y="76" fill="#F99490" font-size="10" font-weight="700">200–210mm</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Desarrollo Paso a Paso -->
+      <div class="space-y-3.5">
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">¿Qué define esencialmente a un cuadro MTB DH?</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Un cuadro de <strong>MTB DH (Downhill o Descenso)</strong> es una estructura de doble suspensión concebida para resistir impactos extremos y maximizar la estabilidad cuesta abajo. A diferencia de bicicletas de XC o Trail, sacrifica deliberadamente el peso ligero y la eficiencia de pedaleo en subida para ganar <strong>rigidez torsional, tracción en terreno roto y control a más de 60 km/h</strong>.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Geometría de Gravedad: Sus 4 Pilares</h2>
+          </div>
+          <ul class="space-y-2.5 text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+            <li class="p-2.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel/60 dark:border-palette-barkBorder">
+              <strong class="text-palette-sienna dark:text-palette-salmon">Ángulo de dirección muy lanzado (62° a 63.5°):</strong> Adelanta la rueda delantera respecto al manillar para evitar salir por encima (OTB) en escalones empinados y aumentar el <em>trail</em>.
+            </li>
+            <li class="p-2.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel/60 dark:border-palette-barkBorder">
+              <strong class="text-palette-sienna dark:text-palette-salmon">Distancia entre ejes larga (Wheelbase 1250–1320+ mm):</strong> Funciona como un tren sobre raíles, aportando aplomo a alta velocidad.
+            </li>
+            <li class="p-2.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel/60 dark:border-palette-barkBorder">
+              <strong class="text-palette-sienna dark:text-palette-salmon">Pedalier bajo y tubo superior con fuerte Sloping:</strong> Baja el centro de gravedad para paso por curva agresivo y deja mucho espacio libre para mover el cuerpo sobre la bici.
+            </li>
+            <li class="p-2.5 rounded-xl bg-palette-blush/60 dark:bg-palette-bark border border-palette-pastel/60 dark:border-palette-barkBorder">
+              <strong class="text-palette-sienna dark:text-palette-salmon">Reach amplio y Flip-Chips ajustables:</strong> Muchos cuadros DH permiten alterar la altura del pedalier o la longitud de vainas según el circuito.
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Recorrido, Doble Pletina y Cinemática</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted mb-3">
+            Un cuadro DH auténtico opera entre <strong>200 mm y 215 mm de recorrido trasero</strong> (usualmente con amortiguador de muelle o aire de gran volumen) y está homologado para montar <strong>horquillas de doble pletina</strong> que se anclan por arriba y por debajo de la pipa de dirección, multiplicando la rigidez frontal.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <p class="font-extrabold text-palette-sienna dark:text-palette-salmon">Sistemas High-Pivot (Pivote Alto)</p>
+              <p class="mt-1 text-palette-espresso dark:text-palette-darkTextMuted">La rueda trasera se desplaza ligeramente hacia atrás al comprimirse, absorbiendo impactos cuadrados sin frenar la bici. Requiere roldana guía (<em>idler</em>) para controlar el retroceso de cadena.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <p class="font-extrabold text-palette-sienna dark:text-palette-salmon">Configuración Mullet (MX) vs Full 29"</p>
+              <p class="mt-1 text-palette-espresso dark:text-palette-darkTextMuted">Muchos cuadros DH modernos usan rueda delantera de <strong>29"</strong> (capacidad rodadora) y trasera de <strong>27.5"</strong> (agilidad en curvas cerradas y mayor espacio en pendientes extremas).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Refuerzos Estructurales y Estándares</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Fabricados en <strong>aluminio 6061/6066 hidroformado</strong> con cartelas de refuerzo (<em>gussets</em>) o en <strong>fibra de carbono de alto módulo</strong> con laminados extra gruesos en el tubo diagonal y la pipa. Usan ejes traseros <strong>SuperBoost / DH 12×157 mm</strong> (más anchos para ruedas más rígidas), anclaje ISCG-05 para guiacadenas y topes de goma integrados para proteger el cuadro de las barras de la doble pletina.
+          </p>
+        </article>
+      </div>
+
+      <!-- Enlace externo con botón obligatorio -->
+      <div class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon">Referencia Técnica UCI / DH</p>
+          <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate">UCI Mountain Bike Downhill Regulations</p>
+        </div>
+        <button type="button" onclick="openExternalWindow('https://www.uci.org/discipline/mountain-bike/4LcaQp0gmsNhOK23383c7E')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('inicio')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Inicio</span>
+        </button>
+        <button type="button" onclick="switchTab('carretera-gravel')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Carretera vs Gravel</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 3: DIFERENCIA CARRETERA VS GRAVEL                            -->
+    <!-- ==================================================================== -->
+    <section id="panel-carretera-gravel" data-tab-panel="carretera-gravel" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BLOQUE 2 · COMPARATIVA DE MANILLAR CURVO</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Diferencias entre el Cuadro de Carretera y el de Gravel</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Aunque a simple vista comparten silueta y manillar drop, su geometría y arquitectura responden a físicas totalmente distintas.</p>
+      </div>
+
+      <!-- Comparador Visual Interactivo SVG -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon">Superposición Geométrica</h2>
+          <div class="inline-flex rounded-xl p-1 bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <button type="button" onclick="setRoadGravelView('both')" data-rg="both" class="rg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Ambas</button>
+            <button type="button" onclick="setRoadGravelView('road')" data-rg="road" class="rg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Carretera</button>
+            <button type="button" onclick="setRoadGravelView('gravel')" data-rg="gravel" class="rg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Gravel</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/70 dark:border-palette-barkBorder p-3">
+          <svg viewBox="0 0 380 185" class="w-full h-auto" role="img" aria-label="Comparación visual de cuadro de carretera y cuadro gravel">
+            <line x1="20" y1="162" x2="360" y2="162" stroke="#A74926" stroke-opacity="0.35" stroke-width="2"/>
+            <!-- Silueta CARRETERA (Naranja/Terracota - más corta y baja) -->
+            <g id="svg-road-layer" transition="opacity 0.25s">
+              <circle cx="96" cy="122" r="39" fill="none" stroke="#F99490" stroke-width="2.5"/>
+              <circle cx="282" cy="122" r="39" fill="none" stroke="#F99490" stroke-width="2.5"/>
+              <path d="M96 122 L176 128 L256 64 L152 64 Z M152 54 L176 128 M252 52 L282 122" fill="none" stroke="#F99490" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Silueta GRAVEL (Verde Esmeralda - más larga, pipa alta, pedalier bajo, paso ancho) -->
+            <g id="svg-gravel-layer" transition="opacity 0.25s">
+              <circle cx="80" cy="120" r="41" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="5 3"/>
+              <circle cx="298" cy="120" r="41" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="5 3"/>
+              <path d="M80 120 L176 134 L264 52 L150 62 Z M150 50 L176 134 M260 44 L298 120" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Leyenda integrada -->
+            <circle cx="32" cy="20" r="5" fill="#F99490"/>
+            <text x="42" y="24" fill="#F99490" font-size="11" font-weight="700">Carretera (Ágil / Compacta)</text>
+            <circle cx="206" cy="20" r="5" fill="#10B981"/>
+            <text x="216" y="24" fill="#10B981" font-size="11" font-weight="700">Gravel (Estable / Ancha)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Paso a Paso Comparativo -->
+      <div class="space-y-3.5">
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Paso de Rueda (Tire Clearance) y Vainas</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Es la diferencia estructural más evidente. Un cuadro de <strong>carretera</strong> moderno admite neumáticos de <strong>28 a 32 mm</strong> (hasta 34 mm en modelos gran fondo), con tirantes y horquilla muy ceñidos para mejorar la aerodinámica. Un cuadro <strong>gravel</strong> se ensancha para aceptar entre <strong>40 mm y 50+ mm</strong> (incluso cubiertas de MTB 29×2.1"), recurriendo a menudo a una <strong>vaina derecha caída</strong> (<em>dropped chainstay</em>) para dejar espacio simultáneo al neumático ancho, el barro y los platos.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Geometría: Reactividad vs Estabilidad</h2>
+          </div>
+          <!-- Tabla responsiva optimizada para móvil 360px -->
+          <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder mt-2">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-palette-blush dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel font-extrabold">
+                <tr>
+                  <th class="p-2.5">Parámetro</th>
+                  <th class="p-2.5">Carretera</th>
+                  <th class="p-2.5">Gravel</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-palette-pastel/60 dark:divide-palette-barkBorder text-palette-espresso dark:text-palette-darkTextMuted">
+                <tr>
+                  <td class="p-2.5 font-bold">Ángulo Dirección</td>
+                  <td class="p-2.5">72.5° – 73.5° (rápida)</td>
+                  <td class="p-2.5">69.5° – 71.5° (estable)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Largo Vainas</td>
+                  <td class="p-2.5">405 – 415 mm</td>
+                  <td class="p-2.5">425 – 440 mm</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Caída Pedalier (BB Drop)</td>
+                  <td class="p-2.5">68 – 72 mm</td>
+                  <td class="p-2.5">72 – 80 mm (centro bajo)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Stack / Postura</td>
+                  <td class="p-2.5">Bajo y aerodinámico</td>
+                  <td class="p-2.5">Más alto y erguido</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Batalla Total</td>
+                  <td class="p-2.5">970 – 1005 mm</td>
+                  <td class="p-2.5">1025 – 1080 mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Capacidad de Carga, Absorción y Refuerzos</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Mientras la bicicleta de carretera prioriza perfiles aerodinámicos (tubos Kammtail), máxima rigidez lateral al esprintar y solo lleva 2 portabidones, el cuadro gravel integra <strong>múltiples roscas para bikepacking</strong> (tubo superior para bolsa <em>bento box</em>, 3er portabidón bajo el tubo diagonal, horquilla con triple tornillo para jaulas de carga y guardabarros), además de un laminado reforzado contra impactos de piedras y mayor flexión vertical (<em>compliance</em>) en tirantes y tija.
+          </p>
+        </article>
+      </div>
+
+      <!-- Enlace externo con botón obligatorio -->
+      <div class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon">Lectura Complementaria</p>
+          <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate">Bikepacking.com — Guías de Geometría Gravel</p>
+        </div>
+        <button type="button" onclick="openExternalWindow('https://bikepacking.com/')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('mtb-dh')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: MTB DH</span>
+        </button>
+        <button type="button" onclick="switchTab('trail-geometrico')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Trail Geométrico</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 4: TRAIL GEOMÉTRICO + LABORATORIO INTERACTIVO                -->
+    <!-- ==================================================================== -->
+    <section id="panel-trail-geometrico" data-tab-panel="trail-geometrico" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BLOQUE 3 · FÍSICA DE LA DIRECCIÓN</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">¿Qué es el Trail Geométrico?</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">El parámetro invisible que gobierna por qué una bicicleta se mantiene estable sin manos o gira con un leve toque de cadera.</p>
+      </div>
+
+      <!-- Explicación Paso a Paso -->
+      <div class="space-y-3.5">
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Definición Exacta y Efecto "Carrito de Supermercado"</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            El <strong>trail geométrico</strong> (también llamado <em>avance</em> o <em>rastro</em>) es la <strong>distancia horizontal sobre el suelo</strong> entre dos puntos clave:
+          </p>
+          <ol class="mt-2.5 space-y-1.5 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-decimal list-inside">
+            <li>El punto donde la línea imaginaria del <strong>eje de dirección</strong> toca el suelo.</li>
+            <li>El punto vertical exacto de <strong>contacto del neumático delantero</strong> con el suelo.</li>
+          </ol>
+          <p class="mt-2.5 text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Funciona idéntico a las ruedas giratorias de un carrito de supermercado (<em>efecto caster</em>): como el punto de apoyo "arrastra" por detrás del eje de giro, la rueda tiende de forma natural a auto-alinearse en la dirección de la marcha.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">La Fórmula Matemática del Trail</h2>
+          </div>
+          <div class="p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-center font-mono text-xs sm:text-sm font-bold text-palette-sienna dark:text-palette-pastel">
+            Trail = ( R · cos(α) − Offset ) / sin(α)
+          </div>
+          <p class="mt-2.5 text-xs sm:text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+            Donde <strong>R</strong> es el radio exterior de la rueda con neumático (mm), <strong>α</strong> es el ángulo de dirección (grados) y <strong>Offset</strong> es el avance de la horquilla (mm). ¡Cambiar solo el grosor del neumático altera R y modifica el trail!
+          </p>
+        </article>
+      </div>
+
+      <!-- LABORATORIO INTERACTIVO DE TRAIL EN TIEMPO REAL -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border-2 border-palette-terracotta/70 dark:border-palette-terracotta p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-palette-terracotta">Simulador En Vivo</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Calculadora Visual de Trail Geométrico</h2>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-palette-sienna text-palette-white text-right">
+            <span class="block text-[10px] uppercase tracking-wider opacity-85">Trail Calculado</span>
+            <span id="trail-output-mm" class="text-lg font-extrabold leading-none">59.0 mm</span>
+          </div>
+        </div>
+
+        <!-- Presets rápidos por disciplina -->
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" onclick="applyTrailPreset(73, 340, 45)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:border-palette-terracotta">Carretera</button>
+          <button type="button" onclick="applyTrailPreset(71, 355, 48)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:border-palette-terracotta">Gravel</button>
+          <button type="button" onclick="applyTrailPreset(67, 368, 44)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:border-palette-terracotta">MTB Trail 29"</button>
+          <button type="button" onclick="applyTrailPreset(63, 372, 50)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:border-palette-terracotta">MTB DH 29"</button>
+        </div>
+
+        <!-- Canvas SVG dinámico de Trail -->
+        <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder p-2.5 mb-4">
+          <svg id="trail-svg" viewBox="0 0 360 195" class="w-full h-auto" role="img" aria-label="Visualización interactiva del trail geométrico">
+            <!-- Suelo -->
+            <line x1="15" y1="165" x2="345" y2="165" stroke="#A74926" stroke-width="2.5"/>
+            <!-- Rueda delantera -->
+            <circle id="svg-trail-wheel" cx="170" cy="105" r="60" fill="none" stroke="#F99490" stroke-width="4"/>
+            <!-- Línea vertical desde el eje al contacto del suelo -->
+            <line id="svg-trail-vertical" x1="170" y1="105" x2="170" y2="165" stroke="#FFD7D9" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- Eje de dirección proyectado al suelo -->
+            <line id="svg-trail-axis" x1="120" y1="18" x2="220" y2="165" stroke="#DD6450" stroke-width="3" stroke-dasharray="6 4"/>
+            <!-- Pata de horquilla con offset -->
+            <line id="svg-trail-fork" x1="138" y1="45" x2="170" y2="105" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+            <!-- Segmento perpendicular del Offset -->
+            <line id="svg-trail-offset-line" x1="158" y1="105" x2="170" y2="105" stroke="#FFD7D9" stroke-width="2.5"/>
+            <!-- Barra resaltada del TRAIL sobre el suelo -->
+            <line id="svg-trail-bar" x1="170" y1="165" x2="220" y2="165" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+            <!-- Puntos clave -->
+            <circle id="svg-trail-axle" cx="170" cy="105" r="5" fill="#10B981" stroke="#FFF1F0" stroke-width="2"/>
+            <circle id="svg-trail-contact" cx="170" cy="165" r="4.5" fill="#FFD7D9"/>
+            <circle id="svg-trail-intersect" cx="220" cy="165" r="4.5" fill="#DD6450"/>
+            <!-- Etiquetas -->
+            <text id="svg-trail-label" x="195" y="185" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="800">TRAIL = 59.0 mm</text>
+            <text x="22" y="24" fill="#DD6450" font-size="10.5" font-weight="700">--- Eje Dirección</text>
+            <text x="22" y="39" fill="#10B981" font-size="10.5" font-weight="700">━━ Horquilla / Trail</text>
+          </svg>
+        </div>
+
+        <!-- Controles Sliders -->
+        <div class="space-y-3.5">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-palette-espresso dark:text-palette-darkText">Ángulo de Dirección (α)</span>
+              <span id="val-hta" class="text-palette-sienna dark:text-palette-salmon">73.0°</span>
+            </div>
+            <input id="slider-hta" type="range" min="62" max="75" step="0.5" value="73" class="geo-slider" oninput="updateTrailCalc()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-palette-espresso dark:text-palette-darkText">Radio de Rueda con Cubierta (R)</span>
+              <span id="val-rad" class="text-palette-sienna dark:text-palette-salmon">340 mm</span>
+            </div>
+            <input id="slider-rad" type="range" min="315" max="380" step="1" value="340" class="geo-slider" oninput="updateTrailCalc()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-palette-espresso dark:text-palette-darkText">Offset de Horquilla</span>
+              <span id="val-off" class="text-palette-sienna dark:text-palette-salmon">45 mm</span>
+            </div>
+            <input id="slider-off" type="range" min="35" max="58" step="1" value="45" class="geo-slider" oninput="updateTrailCalc()">
+          </div>
+        </div>
+
+        <!-- Diagnóstico dinámico del comportamiento -->
+        <div id="trail-behavior-box" class="mt-4 p-3 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-xs sm:text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+          <strong class="text-palette-sienna dark:text-palette-salmon">Comportamiento:</strong> Trail medio-corto (55–65 mm). Dirección equilibrada, reactiva en curvas cerradas y precisa en asfalto.
+        </div>
+      </article>
+
+      <!-- Paso 3: Trail Corto vs Largo y Wheel Flop -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+          <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Trail Corto vs Trail Largo y el Efecto "Wheel Flop"</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm mt-2">
+          <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <p class="font-extrabold text-palette-sienna dark:text-palette-salmon">Trail Corto (&lt; 58 mm)</p>
+            <p class="mt-1 text-palette-espresso dark:text-palette-darkTextMuted">Dirección muy ágil y viva a baja velocidad. Ideal para critériums, carretera racing y bicicletas <em>randonneur</em> con carga frontal en bolsa delantera.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+            <p class="font-extrabold text-palette-sienna dark:text-palette-salmon">Trail Largo (90 – 145+ mm)</p>
+            <p class="mt-1 text-palette-espresso dark:text-palette-darkTextMuted">Enorme estabilidad en línea recta y a alta velocidad (MTB Enduro y DH). A muy baja velocidad produce <strong>Wheel Flop</strong>: la tendencia del manillar a "caer" hacia el lado al que giras en subidas lentas.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Enlace externo con botón obligatorio -->
+      <div class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon">Artículo Clásico de Física</p>
+          <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate">Sheldon Brown — Bicycle Steering Geometry</p>
+        </div>
+        <button type="button" onclick="openExternalWindow('https://www.sheldonbrown.com/rinard/forklengths.htm')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('carretera-gravel')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Carretera/Gravel</span>
+        </button>
+        <button type="button" onclick="switchTab('offset-horquilla')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Offset</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 5: OFFSET DE HORQUILLA (RAKE)                                -->
+    <!-- ==================================================================== -->
+    <section id="panel-offset-horquilla" data-tab-panel="offset-horquilla" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BLOQUE 4 · AJUSTE FINO DE HORQUILLA</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">¿Qué es el Offset (o Rake) de la Horquilla?</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Descubre cómo unos pocos milímetros de desplazamiento del eje delantero transforman el carácter de cualquier bicicleta.</p>
+      </div>
+
+      <!-- Diagrama SVG explicativo del Offset -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 shadow-sm">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon mb-2">Geometría Perpendicular del Offset</h2>
+        <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/70 dark:border-palette-barkBorder p-3">
+          <svg viewBox="0 0 360 175" class="w-full h-auto" role="img" aria-label="Diagrama de medición perpendicular del offset de horquilla">
+            <!-- Eje de dirección prolongado -->
+            <line x1="115" y1="15" x2="195" y2="160" stroke="#DD6450" stroke-width="3" stroke-dasharray="6 4"/>
+            <!-- Tubo de dirección -->
+            <line x1="118" y1="20" x2="140" y2="60" stroke="#F99490" stroke-width="10" stroke-linecap="round"/>
+            <!-- Horquilla de Offset Corto (42 mm) -->
+            <line x1="140" y1="60" x2="198" y2="122" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="198" cy="122" r="5" fill="#10B981"/>
+            <!-- Horquilla de Offset Largo (51 mm) -->
+            <path d="M140 60 Q175 90 225 112" fill="none" stroke="#FFD7D9" stroke-width="4" stroke-dasharray="5 3" stroke-linecap="round"/>
+            <circle cx="225" cy="112" r="5" fill="#FFD7D9"/>
+            <!-- Línea perpendicular midiendo el Offset -->
+            <line x1="176" y1="126" x2="225" y2="112" stroke="#F99490" stroke-width="2.5"/>
+            <!-- Símbolo 90° -->
+            <rect x="172" y="117" width="8" height="8" transform="rotate(61 172 117)" fill="none" stroke="#F99490" stroke-width="1.5"/>
+            <!-- Etiquetas -->
+            <text x="195" y="148" fill="#10B981" font-size="11" font-weight="800">Offset Corto (42mm → +Trail)</text>
+            <text x="234" y="114" fill="#FFD7D9" font-size="10.5" font-weight="700">Offset Largo</text>
+            <text x="234" y="126" fill="#FFD7D9" font-size="10">(51mm → -Trail)</text>
+            <text x="20" y="34" fill="#DD6450" font-size="10.5" font-weight="700">Eje de Dirección</text>
+            <text x="20" y="50" fill="#F99490" font-size="10" font-weight="700">Medición siempre a 90°</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Paso a Paso sobre Offset -->
+      <div class="space-y-3.5">
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Definición Exacta</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            El <strong>offset</strong> (o <em>fork rake</em>) es la <strong>distancia perpendicular (a 90°)</strong> que existe entre la línea central prolongada del eje de dirección y el centro del eje de la rueda delantera. Se consigue de tres formas según el diseño: curvando las patas de la horquilla hacia adelante (clásicas y acero), inclinando las barras desde la corona (horquillas de carbono y suspensión) o adelantando las punteras del eje (común en suspensión MTB/DH).
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">La Regla de Oro (Relación Inversa con el Trail)</h2>
+          </div>
+          <div class="p-3.5 rounded-xl bg-palette-blush dark:bg-palette-bark border-l-4 border-palette-terracotta text-sm text-palette-espresso dark:text-palette-darkAlert">
+            <strong>¡Cuidado con la intuición!</strong><br>
+            • <strong>A MAYOR Offset</strong> → la rueda se adelanta hacia la intersección del eje → <strong>MENOR Trail</strong> → dirección más ágil y rápida.<br>
+            • <strong>A MENOR Offset (Reduced Offset)</strong> → la rueda queda más retrasada → <strong>MAYOR Trail</strong> → dirección más estable y con mejor agarre a alta velocidad.
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Valores Estándar de Offset por Disciplina</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs mt-2">
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <span class="font-extrabold text-palette-sienna dark:text-palette-salmon block">Carretera</span>
+              <span class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">43 – 45 mm</span>
+              <p class="mt-1 text-palette-cocoaMuted dark:text-palette-darkTextMuted">Tallas pequeñas usan hasta 50 mm para evitar roce del pie.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <span class="font-extrabold text-palette-sienna dark:text-palette-salmon block">Gravel</span>
+              <span class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">45 – 50 mm</span>
+              <p class="mt-1 text-palette-cocoaMuted dark:text-palette-darkTextMuted">Compensa ángulos más relajados y neumáticos gruesos.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <span class="font-extrabold text-palette-sienna dark:text-palette-salmon block">MTB 29" Moderna</span>
+              <span class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">42 – 44 mm</span>
+              <p class="mt-1 text-palette-cocoaMuted dark:text-palette-darkTextMuted"><em>Reduced offset</em>: más aplomo y control sin alargar tanto la batalla.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder">
+              <span class="font-extrabold text-palette-sienna dark:text-palette-salmon block">MTB DH (Doble Pletina)</span>
+              <span class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">46 – 56 mm</span>
+              <p class="mt-1 text-palette-cocoaMuted dark:text-palette-darkTextMuted">Equilibra ángulos de 62°–63° para que no sea torpe en curvas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Efectos Secundarios: Toe Overlap y Reparto de Pesos</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Al elegir un offset más corto, el eje delantero se acerca unos milímetros al pedalier: esto desplaza ligeramente más peso sobre la rueda delantera (mejorando el agarre en curvas de tierra suelta), pero en bicicletas de carretera de talla pequeña puede aumentar el <strong>toe overlap</strong> (roce de la puntera de la zapatilla con la rueda al girar cerrado a baja velocidad).
+          </p>
+        </article>
+      </div>
+
+      <!-- Enlace externo con botón obligatorio -->
+      <div class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon">Guía de Mecánica y Horquillas</p>
+          <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate">Park Tool — Fork &amp; Steering Tech Help</p>
+        </div>
+        <button type="button" onclick="openExternalWindow('https://www.parktool.com/en-int/blog/repair-help')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('trail-geometrico')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Trail</span>
+        </button>
+        <button type="button" onclick="switchTab('paseo-urbana')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Paseo vs Urbana</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 6: BICICLETA DE PASEO VS BICICLETA URBANA                    -->
+    <!-- ==================================================================== -->
+    <section id="panel-paseo-urbana" data-tab-panel="paseo-urbana" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BLOQUE 5 · MOVILIDAD EN CIUDAD</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Diferencia entre el Cuadro de una Bicicleta de Paseo y una Urbana</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Ambas ruedan por asfalto y carril bici, pero sus cuadros nacen de objetivos ergonómicos y dinámicos opuestos.</p>
+      </div>
+
+      <!-- Comparativa Visual SVG de Siluetas y Posturas -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 shadow-sm">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon mb-2">Silueta de Cuadro y Ángulo de Espalda</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Paseo / Holandesa -->
+          <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/80 dark:border-palette-barkBorder p-3">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-palette-pastel text-palette-espresso text-[10px] font-extrabold mb-1.5">PASEO (STEP-THROUGH)</span>
+            <svg viewBox="0 0 200 120" class="w-full h-auto" role="img" aria-label="Cuadro de bicicleta de paseo barra baja">
+              <line x1="10" y1="105" x2="190" y2="105" stroke="#A74926" stroke-opacity="0.35" stroke-width="2"/>
+              <circle cx="48" cy="78" r="25" fill="none" stroke="#F99490" stroke-width="3"/>
+              <circle cx="152" cy="78" r="25" fill="none" stroke="#F99490" stroke-width="3"/>
+              <!-- Barra baja curva -->
+              <path d="M48 78 L95 82 L82 42 M82 46 L48 78 M132 42 Q115 84 95 82 M132 54 Q112 90 95 82 M130 34 L152 78" fill="none" stroke="#DD6450" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Manillar retrasado hacia ciclista -->
+              <path d="M130 34 L126 24 L112 28" fill="none" stroke="#FFD7D9" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Postura 85° -->
+              <line x1="82" y1="36" x2="86" y2="10" stroke="#10B981" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <text x="92" y="20" fill="#10B981" font-size="10" font-weight="800">80°–90°</text>
+            </svg>
+          </div>
+          <!-- Urbana / Commuter -->
+          <div class="rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/80 dark:border-palette-barkBorder p-3">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-palette-sienna text-palette-white text-[10px] font-extrabold mb-1.5">URBANA (COMMUTER)</span>
+            <svg viewBox="0 0 200 120" class="w-full h-auto" role="img" aria-label="Cuadro de bicicleta urbana diamante compacto">
+              <line x1="10" y1="105" x2="190" y2="105" stroke="#A74926" stroke-opacity="0.35" stroke-width="2"/>
+              <circle cx="52" cy="78" r="25" fill="none" stroke="#10B981" stroke-width="3"/>
+              <circle cx="148" cy="78" r="25" fill="none" stroke="#10B981" stroke-width="3"/>
+              <!-- Triángulo diamante compacto -->
+              <path d="M52 78 L96 82 L136 42 L82 44 Z M80 34 L96 82 M134 34 L148 78" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Manillar plano adelantado -->
+              <path d="M134 34 L142 28" fill="none" stroke="#FFD7D9" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Postura 55° -->
+              <line x1="80" y1="34" x2="108" y2="14" stroke="#F99490" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <text x="110" y="20" fill="#F99490" font-size="10" font-weight="800">45°–60°</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Desarrollo Paso a Paso -->
+      <div class="space-y-3.5">
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Arquitectura del Cuadro y Rigidez</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            El cuadro de una <strong>bicicleta de paseo</strong> (estilo holandesa, <em>cruiser</em> o barra baja) elimina o desciende drásticamente el tubo superior (diseño <em>step-through</em> o <em>mixte</em>) para permitir subir y bajar cómodamente con ropa de calle, falda o abrigo. Al perder el triángulo superior cerrado, requiere tubos más gruesos de acero o aluminio reforzado, elevando el peso (15–19 kg). En cambio, la <strong>bicicleta urbana</strong> (<em>commuter / fitness</em>) conserva un <strong>triángulo diamante clásico o sloping ligero</strong> que aporta mayor rigidez al pedalear de pie y reduce el peso notablemente (10–13 kg).
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Postura, Ángulos y Comportamiento en Tráfico</h2>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder mt-2">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-palette-blush dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel font-extrabold">
+                <tr>
+                  <th class="p-2.5">Característica</th>
+                  <th class="p-2.5">Bicicleta de Paseo</th>
+                  <th class="p-2.5">Bicicleta Urbana</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-palette-pastel/60 dark:divide-palette-barkBorder text-palette-espresso dark:text-palette-darkTextMuted">
+                <tr>
+                  <td class="p-2.5 font-bold">Postura Torso</td>
+                  <td class="p-2.5">Erguida (80°–90°), peso en sillín</td>
+                  <td class="p-2.5">Activa (45°–65°), peso repartido</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Geometría</td>
+                  <td class="p-2.5">Relajada (67°–70°), lenta y dócil</td>
+                  <td class="p-2.5">Ágil (71°–73°), rápida entre tráfico</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Eficiencia en Cuestas</td>
+                  <td class="p-2.5">Baja (ideal llano y trayectos cortos)</td>
+                  <td class="p-2.5">Alta (ideal desplazamientos diarios)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">Integración Cuadro</td>
+                  <td class="p-2.5">Cubrecadenas integral, cesta, pata</td>
+                  <td class="p-2.5">Frenos disco, correa/buje interno, luz</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">¿Cómo Elegir Paso a Paso?</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+            Elige un cuadro de <strong>paseo</strong> si tus recorridos son llanos (menos de 5 km), priorizas visibilidad panorámica sin cargar muñecas ni cuello y buscas comodidad estética relajada. Elige un cuadro <strong>urbano</strong> si vas al trabajo cada día (5–15 km), debes subir rampas, arrancar rápido en semáforos, cargar la bici por escaleras o circular entre tráfico exigente con frenada potente en lluvia.
+          </p>
+        </article>
+      </div>
+
+      <!-- Enlace externo con botón obligatorio -->
+      <div class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase text-palette-sienna dark:text-palette-salmon">Movilidad Ciclista Europea</p>
+          <p class="text-sm font-bold text-palette-espresso dark:text-palette-darkText truncate">European Cyclists' Federation (ECF)</p>
+        </div>
+        <button type="button" onclick="openExternalWindow('https://ecf.com/')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span>Abrir en otra Ventana</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('offset-horquilla')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Offset</span>
+        </button>
+        <button type="button" onclick="switchTab('preguntas-33')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: 33 Preguntas</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 7: 33 PREGUNTAS Y RESPUESTAS ORDENADAS POR DIFICULTAD        -->
+    <!-- ==================================================================== -->
+    <section id="panel-preguntas-33" data-tab-panel="preguntas-33" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">REPASO INTEGRAL · 3 NIVELES</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">33 Preguntas y Respuestas por Nivel de Dificultad</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Domina el 100% del tutorial progresando desde conceptos esenciales (1–11), nivel intermedio (12–22) hasta ingeniería avanzada (23–33).</p>
+      </div>
+
+      <!-- Panel de Control Obligatorio: Desplegar / Plegar Todas (Default: Plegadas) -->
+      <div class="sticky top-[104px] z-30 rounded-2xl bg-palette-white/95 dark:bg-palette-barkCard/95 backdrop-blur-md border border-palette-pastel dark:border-palette-barkBorder p-3 shadow-md space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="btn-expand-all" type="button" onclick="setAllQA(true)" class="px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-extrabold shadow-sm transition-colors">
+            + Desplegar todas las respuestas
+          </button>
+          <button id="btn-collapse-all" type="button" onclick="setAllQA(false)" class="px-3.5 py-2.5 rounded-xl bg-palette-blush dark:bg-palette-bark border-2 border-palette-terracotta text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso text-xs font-extrabold transition-colors">
+            - Plegar todas las respuestas
+          </button>
+        </div>
+
+        <!-- Filtros por Nivel y Contador -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterQA('all')" data-qa-filter="all" class="qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Todas (33)</button>
+            <button type="button" onclick="filterQA('basico')" data-qa-filter="basico" class="qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Básico (1–11)</button>
+            <button type="button" onclick="filterQA('intermedio')" data-qa-filter="intermedio" class="qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Intermedio (12–22)</button>
+            <button type="button" onclick="filterQA('avanzado')" data-qa-filter="avanzado" class="qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Avanzado (23–33)</button>
+          </div>
+          <span id="qa-open-counter" class="text-[11px] font-bold text-palette-sienna dark:text-palette-salmon">0 / 33 desplegadas</span>
+        </div>
+      </div>
+
+      <!-- Contenedor donde JS inyecta las 33 preguntas y respuestas -->
+      <div id="qa-list-container" class="space-y-3"></div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('paseo-urbana')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Paseo/Urbana</span>
+        </button>
+        <button type="button" onclick="switchTab('glosario')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Glosario</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 8: GLOSARIO DE PALABRAS TÉCNICAS Y ACRÓNIMOS                 -->
+    <!-- ==================================================================== -->
+    <section id="panel-glosario" data-tab-panel="glosario" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">DICCIONARIO CICLISTA · CASTELLANO SIMPLE</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Glosario de Términos Técnicos y Acrónimos</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Todas las siglas, anglicismos y conceptos de ingeniería empleados a lo largo del tutorial, explicados sin rodeos y en lenguaje claro.</p>
+      </div>
+
+      <!-- Buscador y Filtros Rápidos para Móvil -->
+      <div class="sticky top-[104px] z-30 rounded-2xl bg-palette-white/95 dark:bg-palette-barkCard/95 backdrop-blur-md border border-palette-pastel dark:border-palette-barkBorder p-3 shadow-md space-y-2.5">
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-palette-sienna dark:text-palette-salmon pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="glossary-search" type="search" oninput="renderGlossary()" placeholder="Buscar término o acrónimo (ej. HTA, Trail, Mullet...)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-xs sm:text-sm text-palette-espresso dark:text-palette-darkText placeholder:text-palette-cocoaMuted dark:placeholder:text-palette-darkTextMuted/70 focus:outline-none focus:border-palette-terracotta">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setGlossaryFilter('all')" data-glos-filter="all" class="glos-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Todos</button>
+            <button type="button" onclick="setGlossaryFilter('acronimo')" data-glos-filter="acronimo" class="glos-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Acrónimos</button>
+            <button type="button" onclick="setGlossaryFilter('termino')" data-glos-filter="termino" class="glos-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors">Términos Técnicos</button>
+          </div>
+          <span id="glossary-count" class="text-[11px] font-bold text-palette-sienna dark:text-palette-salmon">0 términos</span>
+        </div>
+      </div>
+
+      <!-- Listado Dinámico del Glosario -->
+      <div id="glossary-list-container" class="space-y-2.5"></div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('preguntas-33')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: 33 Preguntas</span>
+        </button>
+        <button type="button" onclick="switchTab('fuentes')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Fuentes</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 9: FUENTES Y REFERENCIAS TÉCNICAS                            -->
+    <!-- ==================================================================== -->
+    <section id="panel-fuentes" data-tab-panel="fuentes" class="tab-panel space-y-5">
+      <div class="rounded-2xl bg-hero-editorial topo-pattern p-5 text-palette-white shadow-lg">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-palette-terracotta/90 text-palette-white text-[11px] font-extrabold tracking-wide mb-2">BIBLIOGRAFÍA VERIFICADA</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Fuentes y Documentación Empleada</h1>
+        <p class="mt-2 text-sm text-palette-darkAlert">Todas las referencias técnicas, reglamentos y herramientas de ingeniería consultadas para elaborar este tutorial, cada una con acceso directo en ventana nueva.</p>
+      </div>
+
+      <!-- Contenedor Dinámico de Fuentes con Botón Obligatorio "Abrir en otra Ventana" -->
+      <div id="sources-list-container" class="space-y-3"></div>
+
+      <!-- Botones Fijos Anterior / Siguiente -->
+      <div class="pt-2 grid grid-cols-2 gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('glosario')" class="px-4 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span class="truncate">Anterior: Glosario</span>
+        </button>
+        <button type="button" onclick="switchTab('creditos')" class="px-4 py-3.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <span class="truncate">Siguiente: Créditos</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PESTAÑA 10 (SIEMPRE LA ÚLTIMA): CRÉDITOS                             -->
+    <!-- ==================================================================== -->
+    <section id="panel-creditos" data-tab-panel="creditos" class="tab-panel space-y-5">
+      <article class="rounded-2xl bg-hero-editorial topo-pattern p-6 sm:p-8 text-palette-white shadow-xl border border-palette-sienna/60 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-palette-pastel/20 border border-palette-pastel/40 text-palette-pastel text-xs font-extrabold tracking-widest uppercase mb-3">CRÉDITOS OFICIALES</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Rubén Sbarsky</h1>
+
+        <div class="mt-5 max-w-sm mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <div class="p-3.5 rounded-xl bg-palette-bark/60 border border-palette-pastel/25">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-palette-salmon">Fecha 📆</span>
+            <span class="mt-0.5 block text-base font-extrabold text-palette-white">17/12/2026</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-palette-bark/60 border border-palette-pastel/25">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-palette-salmon">Hora 🕰</span>
+            <span class="mt-0.5 block text-base font-extrabold text-palette-white">16:38:21</span>
+          </div>
+        </div>
+
+        <p class="mt-5 text-xs sm:text-sm text-palette-darkAlert max-w-md mx-auto leading-relaxed">
+          Tutorial interactivo paso a paso sobre cuadros MTB DH, Carretera vs Gravel, Trail Geométrico, Offset de Horquilla y Paseo vs Urbana. Diseñado con estándar de agencia digital premium y optimizado para Samsung Galaxy A02s.
+        </p>
+      </article>
+
+      <!-- Muestra Interactiva de la Paleta Oficial Aplicada (100% del archivo adjunto) -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon">Sistema de Diseño Aplicado</span>
+            <h2 class="text-base font-extrabold text-palette-espresso dark:text-palette-darkText">Paleta Oficial: Terracota y Expreso</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-palette-cocoaMuted dark:text-palette-darkTextMuted">Toca para copiar HEX</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="palette-swatches-grid">
+          <!-- Inyectado dinámicamente con el 100% de tokens principales y superficies -->
+        </div>
+      </article>
+
+      <!-- Especificaciones de Optimización -->
+      <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-palette-sienna dark:text-palette-salmon mb-2.5">Ficha Técnica de Ingeniería Web</h2>
+        <ul class="space-y-2 text-xs sm:text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-palette-trailGreen shrink-0"></span><strong>Modo Oscuro por defecto</strong> (#1F1008 / #2D170C) con conmutador a Modo Claro (#FFF8F7).</li>
+          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-palette-trailGreen shrink-0"></span><strong>Optimización Samsung Galaxy A02s:</strong> Pantalla 20:9, cero scroll horizontal, áreas táctiles ≥ 44px y SVG ligeros.</li>
+          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-palette-trailGreen shrink-0"></span><strong>Accesibilidad WCAG:</strong> Contraste validado según la guía Terracota y Expreso.</li>
+          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-palette-trailGreen shrink-0"></span><strong>Controles flotantes arrastrables:</strong> Acceso universal a INICIO y ARRIBA con soporte táctil y ratón.</li>
+        </ul>
+      </article>
+
+      <!-- Botón Fijo al Final de Pestaña (Solo Anterior en Créditos) -->
+      <div class="pt-2 flex items-center justify-start gap-3 border-t border-palette-pastel dark:border-palette-barkBorder">
+        <button type="button" onclick="switchTab('fuentes')" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-palette-blush dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Anterior: Fuentes</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- BOTONES FLOTANTES ARRASTRABLES: ARRIBA e INICIO                        -->
+  <!-- ====================================================================== -->
+  <!-- Botón Flotante ARRIBA (lleva al inicio de la pestaña actual) -->
+  <button id="fab-arriba" type="button" class="draggable-fab right-3 bottom-20 h-12 px-3.5 rounded-2xl bg-palette-terracotta hover:bg-palette-sienna text-palette-white border border-palette-pastel/50 shadow-xl flex items-center gap-1.5 text-xs font-extrabold tracking-wide" aria-label="Subir al comienzo de la pestaña actual (arrastrable)" title="Toca para subir arriba · Arrastra para mover">
+    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+    <span>ARRIBA</span>
+  </button>
+
+  <!-- Botón Flotante INICIO (lleva desde cualquier lugar a la pestaña INICIO) -->
+  <button id="fab-inicio" type="button" class="draggable-fab right-3 bottom-5 h-12 px-3.5 rounded-2xl bg-palette-espresso hover:bg-palette-sienna text-palette-pastel border border-palette-salmon/50 shadow-xl flex items-center gap-1.5 text-xs font-extrabold tracking-wide" aria-label="Ir a la pestaña Inicio (arrastrable)" title="Toca para ir a Inicio · Arrastra para mover">
+    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+    </svg>
+    <span>INICIO</span>
+  </button>
+
+  <!-- Notificación Toast no intrusiva (sin usar alert) -->
+  <div id="app-toast" role="status" aria-live="polite" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-palette-espresso text-palette-pastel border border-palette-salmon/40 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
+    Mensaje
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA Y AUTOCONTENIDA                             -->
+  <!-- ====================================================================== -->
+  <script>
+    /**
+     * Registro central de pestañas con nombres descriptivos del contenido
+     */
+    const TABS_CONFIG = [
+      { id: 'inicio', label: 'Inicio', desc: 'Bienvenida, anatomía y mapa del tutorial' },
+      { id: 'mtb-dh', label: 'Cuadro MTB DH', desc: 'Geometría extrema, 200mm+ y doble pletina' },
+      { id: 'carretera-gravel', label: 'Carretera vs Gravel', desc: 'Paso de rueda, batalla y versatilidad' },
+      { id: 'trail-geometrico', label: 'Trail Geométrico', desc: 'Física caster, fórmula y simulador en vivo' },
+      { id: 'offset-horquilla', label: 'Offset de Horquilla', desc: 'Avance del eje y su relación inversa con el trail' },
+      { id: 'paseo-urbana', label: 'Paseo vs Urbana', desc: 'Barra baja clásica frente a movilidad commuter' },
+      { id: 'preguntas-33', label: '33 Preguntas', desc: 'Repaso progresivo por 3 niveles de dificultad' },
+      { id: 'glosario', label: 'Glosario', desc: 'Términos técnicos y acrónimos en castellano simple' },
+      { id: 'fuentes', label: 'Fuentes', desc: 'Referencias empleadas y URLs oficiales' },
+      { id: 'creditos', label: 'Créditos', desc: 'Autoría, fecha oficial y paleta de color' }
+    ];
+
+    let currentTabId = 'inicio';
+    let currentQAFilter = 'all';
+    let currentGlossaryFilter = 'all';
+
+    /**
+     * Glosario completo de palabras técnicas y acrónimos explicados en castellano simple
+     */
+    const GLOSSARY_TERMS = [
+      // === ACRÓNIMOS ===
+      { term: 'MTB', type: 'acronimo', full: 'Mountain Bike', def: 'Bicicleta de montaña. Está diseñada para rodar por caminos de tierra, piedras, barro y senderos fuera del asfalto.' },
+      { term: 'DH', type: 'acronimo', full: 'Downhill (Descenso)', def: 'Modalidad más extrema del ciclismo de montaña enfocada únicamente en bajar cuestas muy empinadas con saltos y rocas a toda velocidad.' },
+      { term: 'XC', type: 'acronimo', full: 'Cross-Country', def: 'Modalidad de bicicleta de montaña rápida y ligera pensada para subir y rodar largas distancias con máxima eficiencia al pedalear.' },
+      { term: 'HTA', type: 'acronimo', full: 'Head Tube Angle (Ángulo de Dirección)', def: 'Inclinación del tubo delantero donde encaja la horquilla respecto al suelo. Menos grados significa más tumbada (estable en bajadas); más grados significa más recta (ágil en giros).' },
+      { term: 'BB / BB Drop', type: 'acronimo', full: 'Bottom Bracket Drop (Caída de Pedalier)', def: 'Distancia vertical que el eje de los pedales queda por debajo de la línea que une los ejes de ambas ruedas. Más caída baja el peso y da estabilidad en curva.' },
+      { term: 'OTB', type: 'acronimo', full: 'Over The Bars (Salir por encima del manillar)', def: 'Caída típica en bajadas muy empinadas cuando la rueda delantera se frena de golpe y el ciclista sale despedido hacia adelante por encima del manillar.' },
+      { term: 'MX (Mullet)', type: 'acronimo', full: 'Motocross / Ruedas Mixtas', def: 'Configuración que mezcla una rueda grande delante (29 pulgadas) para pasar mejor los baches y una más pequeña detrás (27,5 pulgadas) para girar con más agilidad.' },
+      { term: 'ISCG-05', type: 'acronimo', full: 'International Standard Chain Guide 2005', def: 'Tres pequeños orificios roscados alrededor del pedalier en cuadros de descenso que sirven para atornillar guiacadenas y protectores de plato.' },
+      { term: 'UCI', type: 'acronimo', full: 'Unión Ciclista Internacional', def: 'Organismo mundial que regula las normas, competencias oficiales y requisitos técnicos de las bicicletas de carreras.' },
+      { term: 'ECF', type: 'acronimo', full: 'European Cyclists’ Federation', def: 'Federación Europea de Ciclistas, entidad de referencia sobre movilidad urbana y bicicletas de ciudad en Europa.' },
+      { term: 'XS / 48', type: 'acronimo', full: 'Extra Small / Talla 48 cm', def: 'Denominación de tallas pequeñas de cuadros de bicicleta, donde los fabricantes ajustan ángulos y offset para evitar que el pie roce la rueda.' },
+
+      // === TÉRMINOS TÉCNICOS EN CASTELLANO SIMPLE ===
+      { term: 'Batalla (Wheelbase)', type: 'termino', full: 'Distancia entre ejes', def: 'Medida total desde el centro de la rueda trasera hasta el centro de la rueda delantera. Cuanto más larga es la bicicleta, más estable va en línea recta.' },
+      { term: 'Belt Drive (Correa Dentada)', type: 'termino', full: 'Transmisión por correa de carbono', def: 'Sustituye la cadena metálica tradicional por una correa limpia sin grasa. Como no se puede abrir como una cadena, el cuadro necesita una pieza desmontable (splitter).' },
+      { term: 'Bento Box', type: 'termino', full: 'Bolsa de tubo superior', def: 'Pequeña bolsa que se atornilla justo detrás del manillar sobre el tubo superior en bicis gravel para llevar comida, móvil o herramientas a mano.' },
+      { term: 'Bikepacking', type: 'termino', full: 'Ciclismo de aventura con bolsas', def: 'Viajar en bicicleta durante varios días llevando equipaje ligero sujeto directamente al cuadro, sillín y horquilla sin usar alforjas pesadas clásicas.' },
+      { term: 'Bumpers (Topes de goma)', type: 'termino', full: 'Protectores de horquilla', def: 'Almohadillas de goma en la horquilla o el cuadro de descenso que impiden que las barras golpeen y abollen el cuadro si el manillar gira demasiado.' },
+      { term: 'Chain Growth', type: 'termino', full: 'Estiramiento de cadena', def: 'Alargamiento de la distancia entre el plato y la rueda trasera cuando la suspensión trasera se comprime, lo que tensa la cadena.' },
+      { term: 'Commuter', type: 'termino', full: 'Bicicleta de desplazamiento diario', def: 'Bicicleta urbana práctica, ágil y ligera pensada para ir todos los días al trabajo o a estudiar entre el tráfico de la ciudad.' },
+      { term: 'Compliance (Flexión vertical)', type: 'termino', full: 'Capacidad de absorción del cuadro', def: 'Capacidad controlada de ciertos tubos del cuadro para doblarse milímetros hacia arriba y abajo y así filtrar vibraciones del camino sin perder fuerza al pedalear.' },
+      { term: 'Doble Pletina (Dual Crown)', type: 'termino', full: 'Horquilla de doble corona', def: 'Horquilla de suspensión de descenso cuyos tubos suben hasta arriba y se abrazan al cuadro por debajo y por encima de la dirección, como en una moto.' },
+      { term: 'Dropped Chainstay', type: 'termino', full: 'Vaina derecha caída', def: 'Tubo inferior trasero del lado de la cadena que hace una curva hacia abajo para dejar espacio libre a neumáticos muy anchos sin que choquen con los platos.' },
+      { term: 'Efecto Caster', type: 'termino', full: 'Auto-alineación de rueda', def: 'Principio físico por el cual una rueda que apoya por detrás de su eje de giro (como la de un carrito de compras) se endereza sola al avanzar.' },
+      { term: 'Flip-Chip', type: 'termino', full: 'Pieza reversible de geometría', def: 'Pequeña pieza metálica con el agujero descentrado en el cuadro que, al darle la vuelta con una llave, sube o baja ligeramente el pedalier y cambia los ángulos.' },
+      { term: 'Gravel Adventure vs Gravel Race', type: 'termino', full: 'Gravel de aventura vs competición', def: 'El Gravel Race es más bajo y estirado para correr rápido; el Gravel Adventure es más alto y cómodo para pasar muchas horas por pistas rotas y llevar equipaje.' },
+      { term: 'Gussets (Cartelas)', type: 'termino', full: 'Refuerzos de soldadura', def: 'Placas o piezas extra soldadas en las uniones críticas del cuadro (sobre todo cerca de la dirección) para evitar fisuras tras saltos fuertes.' },
+      { term: 'High-Pivot (Pivote Alto)', type: 'termino', full: 'Suspensión de eje elevado', def: 'Diseño de cuadros DH donde la bisagra principal trasera está más alta que el plato, logrando que la rueda esquive las piedras retrocediendo ligeramente al comprimirse.' },
+      { term: 'Idler (Roldana guía)', type: 'termino', full: 'Polea superior de cadena', def: 'Pequeña rueda dentada extra colocada cerca del pivote alto en bicis de descenso para guiar la cadena y evitar tirones en los pedales al bajar baches.' },
+      { term: 'Kammtail', type: 'termino', full: 'Perfil aerodinámico truncado', def: 'Forma de los tubos en bicicletas de carretera modernos: redondeados delante y cortados planos detrás para cortar mejor el viento pesando menos.' },
+      { term: 'Manillar Drop', type: 'termino', full: 'Manillar curvo de carretera/gravel', def: 'Manillar con forma curvada hacia abajo que ofrece varias posiciones para las manos: arriba para descansar y abajo para ir agachado contra el viento.' },
+      { term: 'Offset / Rake', type: 'termino', full: 'Avance perpendicular de horquilla', def: 'Distancia medida en ángulo recto (90°) entre la línea recta del tubo de dirección y el eje de la rueda delantera. A más offset, menos trail y giro más rápido.' },
+      { term: 'Paso de Rueda (Tire Clearance)', type: 'termino', full: 'Holgura para el neumático', def: 'Ancho libre disponible entre los tubos traseros y en la horquilla. Determina qué tan gruesa puede ser la cubierta que montes sin que roce con barro.' },
+      { term: 'Pedal Kickback', type: 'termino', full: 'Retroceso de los pedales', def: 'Tirón brusco hacia atrás que sientes en los pies cuando la suspensión trasera se hunde en un bache fuerte y la cadena tira de las bielas.' },
+      { term: 'Pneumatic Trail', type: 'termino', full: 'Trail neumático', def: 'Pequeña distancia adicional creada por la deformación elástica de la goma del neumático al apoyarse en una curva, sumándose al trail geométrico.' },
+      { term: 'Randonneur', type: 'termino', full: 'Bicicleta cicloturista rápida', def: 'Bicicleta clásica de larga distancia pensada para rodar cientos de kilómetros llevando una bolsa delantera apoyada sobre la horquilla.' },
+      { term: 'Reach (Alcance)', type: 'termino', full: 'Largo efectivo delantero', def: 'Distancia horizontal desde el centro del pedalier hasta la parte alta de la pipa de dirección. Indica qué tan largo sientes el cuadro cuando pedaleas de pie.' },
+      { term: 'Reduced Offset', type: 'termino', full: 'Offset reducido', def: 'Horquillas modernas con menos avance del habitual (42–44 mm en MTB 29") para aumentar el trail y ganar aplomo y agarre delantero a gran velocidad.' },
+      { term: 'Sloping', type: 'termino', full: 'Inclinación del tubo superior', def: 'Caída pronunciada del tubo horizontal desde el manillar hacia el sillín. Da más espacio para mover las piernas y hace el cuadro más compacto y resistente.' },
+      { term: 'Splitter', type: 'termino', full: 'Apertura desmontable de vaina', def: 'Unión atornillada en el triángulo trasero que permite abrir el cuadro un instante para meter o sacar una correa dentada cerrada.' },
+      { term: 'Stack (Altura)', type: 'termino', full: 'Altura efectiva delantera', def: 'Distancia vertical desde el eje del pedalier hasta la parte superior del tubo de dirección. A mayor Stack, postura más erguida y cómoda.' },
+      { term: 'Step-Through / Mixte', type: 'termino', full: 'Cuadro de barra baja / paseo', def: 'Diseño clásico de bicicleta de paseo sin barra alta horizontal para pasar la pierna cómodamente al subir o bajar con cualquier ropa.' },
+      { term: 'SuperBoost (12×157 mm)', type: 'termino', full: 'Eje trasero extra ancho de DH', def: 'Medida de eje pasante trasero de 12 mm de grosor y 157 mm de ancho usada en descenso para que los radios queden más abiertos y la rueda sea mucho más rígida.' },
+      { term: 'Toe Overlap', type: 'termino', full: 'Roce de la puntera con la rueda', def: 'Situación en la que la punta de tu zapatilla toca el neumático delantero si giras mucho el manillar a velocidad muy lenta con los pedales horizontales.' },
+      { term: 'Trail Geométrico', type: 'termino', full: 'Avance o rastro sobre el suelo', def: 'Distancia en el suelo entre el punto donde apunta el eje de dirección y el punto donde apoya el neumático. Más trail da estabilidad; menos trail da agilidad.' },
+      { term: 'Vainas (Chainstays)', type: 'termino', full: 'Tubos inferiores traseros', def: 'Par de tubos bajos que unen los pedales con el eje de la rueda trasera. Cortas vuelven la bici juguetona; largas la hacen más estable.' },
+      { term: 'Wheel Flop', type: 'termino', full: 'Caída del manillar al girar lento', def: 'Sensación en bicicletas con ángulos muy tumbados de que el manillar tiende a cerrarse bruscamente hacia un lado cuando subes muy despacio.' }
+    ];
+
+    /**
+     * Listado completo de fuentes empleadas con sus URLs oficiales
+     */
+    const SOURCES_LIST = [
+      {
+        title: 'Bike Insights — Base de Datos y Comparador de Geometrías',
+        category: 'Geometría Comparada',
+        url: 'https://bikeinsights.com/',
+        desc: 'Herramienta de referencia utilizada para contrastar rangos reales de Stack, Reach, ángulos de dirección, caída de pedalier y superposiciones entre cuadros de carretera, gravel, MTB y urbanos.'
+      },
+      {
+        title: 'UCI — Mountain Bike Downhill Regulations & Standards',
+        category: 'MTB Downhill (DH)',
+        url: 'https://www.uci.org/discipline/mountain-bike/4LcaQp0gmsNhOK23383c7E',
+        desc: 'Reglamentación oficial de la Unión Ciclista Internacional para la disciplina de descenso (DH), especificaciones de competición y criterios técnicos de bicicletas de gravedad.'
+      },
+      {
+        title: 'Sheldon Brown & Damon Rinard — Bicycle Steering Geometry & Fork Lengths',
+        category: 'Física de Trail y Offset',
+        url: 'https://www.sheldonbrown.com/rinard/forklengths.htm',
+        desc: 'Documento técnico clásico sobre el comportamiento de la dirección, relación trigonométrica del trail geométrico, offset (rake) y efecto del diámetro de rueda.'
+      },
+      {
+        title: 'Wikipedia — Bicycle and Motorcycle Geometry',
+        category: 'Formulación Matemática',
+        url: 'https://en.wikipedia.org/wiki/Bicycle_and_motorcycle_geometry',
+        desc: 'Compendio técnico de la fórmula matemática del trail, efecto caster, wheel flop, pneumatic trail y dinámica de dirección en vehículos de dos ruedas.'
+      },
+      {
+        title: 'BikeCAD — Technical Documentation on Trail, Rake & Frame Design',
+        category: 'Ingeniería de Cuadros',
+        url: 'https://www.bikecad.ca/trail',
+        desc: 'Documentación especializada para constructores de cuadros sobre medición exacta de trail, fork offset, toe overlap y diseño paramétrico de bicicletas.'
+      },
+      {
+        title: 'Bikepacking.com — Guías Técnicas de Geometría Gravel y Aventura',
+        category: 'Carretera vs Gravel',
+        url: 'https://bikepacking.com/',
+        desc: 'Referencia especializada en paso de rueda (tire clearance), anclajes de carga, dropped chainstays y diferencias entre geometría gravel de competición y aventura.'
+      },
+      {
+        title: 'Park Tool — Fork, Headset & Steering Repair Help',
+        category: 'Mecánica y Estándares',
+        url: 'https://www.parktool.com/en-int/blog/repair-help',
+        desc: 'Manual técnico de referencia sobre estándares de dirección, ejes pasantes, cajas de pedalier, horquillas y mantenimiento estructural de bicicletas.'
+      },
+      {
+        title: 'Pinkbike — Tech & Mountain Bike Geometry Analysis',
+        category: 'Cinemática MTB / DH',
+        url: 'https://www.pinkbike.com/',
+        desc: 'Análisis técnicos de cinemática High-Pivot, roldanas guía (idlers), horquillas de offset reducido (reduced offset) y configuraciones Mullet (MX) en MTB modernas.'
+      },
+      {
+        title: 'European Cyclists’ Federation (ECF) — Movilidad Urbana en Bicicleta',
+        category: 'Paseo vs Urbana',
+        url: 'https://ecf.com/',
+        desc: 'Estudios y guías europeas sobre ergonomía en movilidad diaria, diseño de bicicletas urbanas commuter frente a bicicletas de paseo tradicionales.'
+      }
+    ];
+
+    /**
+     * Estado de preguntas desplegadas (vacío por defecto: todas plegadas)
+     */
+    const openQASet = new Set();
+
+    /**
+     * Banco completo de 33 Preguntas y Respuestas ordenadas por nivel de dificultad
+     * (1–11 Básico | 12–22 Intermedio | 23–33 Avanzado)
+     */
+    const QA_BANK = [
+      // === NIVEL BÁSICO (1 a 11) ===
+      { num: 1, level: 'basico', q: '¿Cuál es el propósito principal de un cuadro de bicicleta MTB DH?', a: 'Está diseñado exclusivamente para descender por terrenos técnicos y empinados a máxima velocidad, priorizando la resistencia estructural, la estabilidad y la absorción de grandes impactos por encima del peso o la eficiencia en subida.' },
+      { num: 2, level: 'basico', q: '¿Qué recorrido de suspensión suele admitir un cuadro MTB DH auténtico?', a: 'Normalmente entre 200 mm y 215 mm tanto en la suspensión trasera como en la horquilla delantera de doble pletina.' },
+      { num: 3, level: 'basico', q: '¿Cuál es la diferencia más visible a simple vista entre un cuadro de carretera y uno de gravel?', a: 'El paso de rueda (tire clearance): el cuadro de carretera es estrecho para cubiertas de 28–32 mm, mientras que el de gravel es mucho más ancho para albergar neumáticos de 40 a 50+ mm y evacuar barro.' },
+      { num: 4, level: 'basico', q: '¿Qué significa que un ángulo de dirección sea "lanzado" (slack)?', a: 'Significa que el tubo de dirección tiene un ángulo menor respecto a la horizontal (más tumbado, como 62°–63° en DH), proyectando la rueda delantera más hacia adelante para dar mayor estabilidad en bajadas.' },
+      { num: 5, level: 'basico', q: 'En palabras sencillas, ¿qué es el trail geométrico?', a: 'Es la distancia sobre el suelo entre el punto donde la prolongación del eje de dirección toca el piso y el punto donde el neumático delantero apoya en el suelo.' },
+      { num: 6, level: 'basico', q: '¿Con qué objeto cotidiano se compara el funcionamiento del trail geométrico?', a: 'Con las ruedas giratorias de un carrito de supermercado (efecto caster), donde la rueda siempre "arrastra" detrás del eje de giro y tiende a auto-alinearse sola.' },
+      { num: 7, level: 'basico', q: '¿Qué es el offset (o rake) de una horquilla?', a: 'Es la distancia perpendicular (medida a 90°) desde la línea central del eje de dirección hasta el centro del eje de la rueda delantera.' },
+      { num: 8, level: 'basico', q: '¿Qué caracteriza la silueta del cuadro de una bicicleta de paseo tradicional?', a: 'Su diseño de barra baja (step-through o holandesa), que elimina o desciende el tubo superior para subir y bajar fácilmente incluso con ropa de calle o falda.' },
+      { num: 9, level: 'basico', q: '¿Qué postura adopta el ciclista en una bicicleta de paseo frente a una urbana?', a: 'En una de paseo la espalda va casi vertical (80°–90°) con el peso en el sillín; en una urbana va semi-inclinada hacia adelante (45°–65°) para pedalear con más potencia y reaccionar rápido en el tráfico.' },
+      { num: 10, level: 'basico', q: '¿Por qué un cuadro gravel incluye más tornillos y roscas que uno de carretera?', a: 'Para montar equipamiento de aventura y bikepacking: bolsas en el tubo superior (bento box), tercer portabidón, guardabarros, portabultos y jaulas de carga en la horquilla.' },
+      { num: 11, level: 'basico', q: '¿Qué tipo de horquilla utiliza típicamente una bicicleta MTB DH?', a: 'Una horquilla de doble pletina (dual crown), que se sujeta al cuadro tanto por debajo como por encima de la pipa de dirección para ofrecer rigidez extrema.' },
+
+      // === NIVEL INTERMEDIO (12 a 22) ===
+      { num: 12, level: 'intermedio', q: '¿Cómo afecta aumentar el offset de la horquilla al trail geométrico?', a: 'Tienen una relación inversa: al AUMENTAR el offset, el eje de la rueda se adelanta acercándose al eje de dirección, lo que REDUCE el trail y vuelve la dirección más rápida y nerviosa.' },
+      { num: 13, level: 'intermedio', q: '¿Por qué las bicicletas gravel tienen vainas más largas que las de carretera?', a: 'Por dos motivos clave: crear espacio físico suficiente para cubiertas anchas y alargar la distancia entre ejes (wheelbase), ganando estabilidad y tracción en superficies sueltas.' },
+      { num: 14, level: 'intermedio', q: '¿Qué es una vaina derecha caída (dropped chainstay) en cuadros gravel?', a: 'Es una curva descendente en la vaina del lado de la transmisión que permite ganar milímetros vitales de espacio entre el neumático ancho, el barro y los platos sin tener que alargar excesivamente las vainas.' },
+      { num: 15, level: 'intermedio', q: '¿Por qué un cuadro gravel suele tener un Bottom Bracket Drop (caída de pedalier) mayor que uno de carretera?', a: 'Porque al usar neumáticos mucho más altos y voluminosos, el cuadro necesita situar la caja de pedalier más baja respecto a los ejes de las ruedas para mantener un centro de gravedad bajo y estable.' },
+      { num: 16, level: 'intermedio', q: '¿Qué es una configuración "Mullet" (o MX) en un cuadro MTB DH?', a: 'Es un cuadro diseñado para combinar una rueda delantera de 29 pulgadas (que supera mejor raíces y rocas) con una rueda trasera de 27.5 pulgadas (más ágil en curvas cerradas y con mayor espacio libre en pendientes extremas).' },
+      { num: 17, level: 'intermedio', q: '¿Por qué los cuadros de paseo de barra baja suelen ser más pesados que los cuadros urbanos de diamante?', a: 'Al carecer de un tubo superior alto que cierre el triángulo delantero, el tubo diagonal soporta mayores esfuerzos de flexión y torsión, obligando a usar paredes de tubo más gruesas y refuerzos adicionales.' },
+      { num: 18, level: 'intermedio', q: '¿Qué es el fenómeno "Wheel Flop" asociado a un trail muy largo?', a: 'Es la tendencia de la rueda delantera a "caer" o girar bruscamente hacia un lado al circular a baja velocidad (por ejemplo en subidas lentas), debido a que el centro de gravedad frontal desciende al girar el manillar.' },
+      { num: 19, level: 'intermedio', q: '¿Qué es el "Toe Overlap" y cómo se relaciona con el offset?', a: 'Es el roce de la puntera del pie con la rueda delantera en giros cerrados a baja velocidad. Reducir el offset acerca la rueda al pedalier y puede acentuar el toe overlap en tallas pequeñas.' },
+      { num: 20, level: 'intermedio', q: '¿Qué tres variables intervienen en el cálculo exacto del trail geométrico?', a: 'El radio exterior total de la rueda (incluido el neumático), el ángulo del tubo de dirección (HTA) y el offset de la horquilla.' },
+      { num: 21, level: 'intermedio', q: '¿Por qué un ciclista que recorre 12 km diarios con cuestas prefiere una bicicleta urbana antes que una de paseo?', a: 'Porque el cuadro urbano es más ligero, rígido al pedalear de pie y su postura ligeramente inclinada permite involucrar mejor glúteos y cuádriceps, además de acelerar y frenar con mayor agilidad en el tráfico.' },
+      { num: 22, level: 'intermedio', q: '¿Para qué sirven los topes de goma (bumpers) y cartelas (gussets) en un cuadro MTB DH?', a: 'Las cartelas refuerzan las soldaduras sometidas a fatiga extrema (como la pipa de dirección) y los topes de goma evitan que las barras de la horquilla de doble pletina golpeen y dañen el cuadro en giros cerrados o caídas.' },
+
+      // === NIVEL AVANZADO (23 a 33) ===
+      { num: 23, level: 'avanzado', q: 'Escribe e interpreta la fórmula matemática del Trail Geométrico.', a: 'Trail = (R · cos(α) − Offset) / sin(α). Si disminuye α (dirección más lanzada), cos(α) aumenta y sin(α) disminuye, disparando el trail. Si aumenta el Offset, se resta más al numerador y el trail disminuye.' },
+      { num: 24, level: 'avanzado', q: 'Si montas un neumático de 45 mm en lugar de uno de 28 mm en la misma horquilla y cuadro, ¿cómo cambia el trail?', a: 'Al aumentar el radio exterior (R) en unos 15–17 mm manteniendo constantes el ángulo α y el offset, el trail geométrico aumenta varios milímetros, haciendo la dirección ligeramente más estable y pausada.' },
+      { num: 25, level: 'avanzado', q: '¿Cómo funciona la cinemática High-Pivot (pivote alto) en cuadros MTB DH modernos y por qué requiere una roldana guía (idler)?', a: 'Al ubicar el pivote principal por encima del plato, la trayectoria del eje trasero retrocede al impactar un obstáculo en lugar de chocar de frente. Esto alarga la distancia entre ejes y provoca estiramiento de cadena (chain growth), por lo que la roldana guía redirige la cadena cerca del pivote para eliminar el retroceso en los pedales (pedal kickback).' },
+      { num: 26, level: 'avanzado', q: '¿Qué ocurre con el trail dinámico cuando la horquilla de suspensión de una MTB se comprime al frenar fuerte?', a: 'Al hundirse la horquilla delantera, el ángulo de dirección se verticaliza (aumenta α) y la distancia vertical disminuye, lo que REDUCE momentáneamente el trail dinámico y vuelve la dirección más viva durante la frenada.' },
+      { num: 27, level: 'avanzado', q: '¿Por qué la industria del MTB 29" adoptó horquillas de "Reduced Offset" (42–44 mm) frente a los 51 mm clásicos?', a: 'Reducir el offset en 7–9 mm aumenta el trail y mejora la estabilidad y tracción delantera a alta velocidad sin necesidad de relajar aún más el ángulo de dirección ni alargar excesivamente la distancia entre ejes total.' },
+      { num: 28, level: 'avanzado', q: '¿Cómo equilibran los fabricantes de cuadros de carretera de tallas muy pequeñas (XS/48) el compromiso entre trail y toe overlap?', a: 'Suelen relajar ligeramente el ángulo de dirección (de 73° a 71°–71.5°) y combinarlo con un offset de horquilla más largo (48–50 mm): el ángulo relajado aleja la rueda del pie mientras el mayor offset compensa el trail para conservar un manejo ágil.' },
+      { num: 29, level: 'avanzado', q: '¿Por qué un cuadro MTB DH emplea el estándar de eje trasero 12×157 mm (SuperBoost / DH) en lugar de 148 mm?', a: 'Un buje más ancho permite aumentar el ángulo de los radios (paraguas simétrico y más abierto), multiplicando la rigidez lateral de la rueda trasera frente a apoyos violentos en peraltes y aterrizajes cruzados.' },
+      { num: 30, level: 'avanzado', q: '¿Cómo influye el reparto de pesos entre ejes al cambiar de un offset largo a uno corto en un mismo cuadro?', a: 'Un offset más corto acerca el eje de la rueda delantera al centro de masas del ciclista, incrementando ligeramente el porcentaje de carga sobre el neumático delantero y mejorando el agarre en curvas planas sin peralte.' },
+      { num: 31, level: 'avanzado', q: '¿Qué es el "Trail Neumático" (Pneumatic Trail) y cómo se suma al geométrico?', a: 'Es el desplazamiento hacia atrás del centro de fuerzas laterales dentro de la huella de deformación del neumático al curvar. Se suma al trail mecánico/geométrico aumentando el par auto-alineante que percibes en el manillar.' },
+      { num: 32, level: 'avanzado', q: 'En cuadros urbanos modernos con correa dentada (belt drive), ¿qué modificación estructural obligatoria debe tener el triángulo trasero?', a: 'Debe incorporar una apertura desmontable (splitter) en la vaina o el tirante derecho —o una vaina elevada (elevated chainstay)— porque la correa de carbono es continua y no puede abrirse con tronchacadenas como una cadena metálica.' },
+      { num: 33, level: 'avanzado', q: '¿Cómo interactúan el Stack y el Reach para diferenciar un cuadro Gravel de competición (Gravel Race) de uno de aventura (Gravel Adventure)?', a: 'El Gravel Race tiene un Stack más bajo y un Reach relativamente largo (ratio Stack/Reach ~1.40–1.45) para una postura aerodinámica y rápida; el Gravel Adventure eleva el Stack y acorta el Reach efectivo (ratio >1.50), priorizando control técnico en bajadas largas y confort durante jornadas de muchas horas.' }
+    ];
+
+    /**
+     * Tokens oficiales de la paleta Terracota y Expreso para la muestra en Créditos
+     */
+    const PALETTE_SWATCHES = [
+      { name: 'Rosa Pastel', hex: '#FFD7D9', text: '#603218' },
+      { name: 'Rosa Salmón', hex: '#F99490', text: '#603218' },
+      { name: 'Terracota', hex: '#DD6450', text: '#FFFFFF' },
+      { name: 'Siena', hex: '#A74926', text: '#FFFFFF' },
+      { name: 'Café Expreso', hex: '#603218', text: '#FFD7D9' },
+      { name: 'Corteza Dark', hex: '#1F1008', text: '#FFF1F0' },
+      { name: 'Tarjeta Dark', hex: '#2D170C', text: '#F8DDDC' },
+      { name: 'Borde Dark', hex: '#4D2815', text: '#FFD7D9' },
+      { name: 'Crema Claro', hex: '#FFF8F7', text: '#603218' },
+      { name: 'Verde Señal', hex: '#10B981', text: '#FFFFFF' }
+    ];
+
+    /**
+     * Datos de anatomía interactiva en la pestaña de Inicio
+     */
+    const ANATOMY_DATA = {
+      ht: {
+        title: 'Tubo de Dirección (Head Tube)',
+        text: 'Define el ángulo de la dirección (HTA). Cuanto más tumbado (menor grado), mayor estabilidad en bajadas rápidas; cuanto más vertical, dirección más ágil y nerviosa.'
+      },
+      bb: {
+        title: 'Caja de Pedalier (Bottom Bracket)',
+        text: 'Aloja el eje de bielas. Su altura respecto a los ejes de las ruedas (BB Drop) regula el centro de gravedad: más bajo aporta estabilidad en curva; más alto evita golpear piedras con los pedales.'
+      },
+      cs: {
+        title: 'Vainas Traseras (Chainstays)',
+        text: 'Conectan el pedalier con el eje trasero. Vainas cortas (405–420 mm) hacen la bici juguetona y reactiva; vainas largas (430–450 mm) mejoran la tracción subiendo y el paso de rueda.'
+      },
+      fk: {
+        title: 'Horquilla y Offset',
+        text: 'Sostiene la rueda delantera e introduce el offset (avance del eje). Junto con el ángulo de dirección y el diámetro de rueda, determina el trail geométrico.'
+      },
+      tt: {
+        title: 'Tubo Superior (Top Tube / Reach)',
+        text: 'Su longitud e inclinación (sloping) definen el espacio libre sobre el cuadro y el alcance (Reach) del ciclista hacia el manillar.'
+      }
+    };
+
+    /* ====================================================================== */
+    /* NAVEGACIÓN DE PESTAÑAS, BARRA SUPERIOR AUTO-CENTRADA Y MENÚ ÍNDICE     */
+    /* ====================================================================== */
+
+    function renderDrawerNav() {
+      const list = document.getElementById('drawer-nav-list');
+      if (!list) return;
+
+      list.innerHTML = TABS_CONFIG.map((tab, index) => {
+        const isActive = tab.id === currentTabId;
+        const cardClass = isActive
+          ? 'bg-palette-sienna text-palette-white border-palette-terracotta shadow-sm'
+          : 'bg-palette-cream dark:bg-palette-bark text-palette-espresso dark:text-palette-darkText border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta';
+        const descClass = isActive
+          ? 'text-palette-pastel'
+          : 'text-palette-cocoaMuted dark:text-palette-darkTextMuted';
+        const badgeClass = isActive
+          ? 'bg-palette-espresso text-palette-pastel'
+          : 'bg-palette-blush dark:bg-palette-barkCard text-palette-sienna dark:text-palette-salmon';
+
+        return `
+          <button type="button" onclick="switchTab('${tab.id}')" class="w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 ${cardClass}">
+            <span class="w-6 h-6 rounded-lg text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">${index + 1}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs sm:text-sm font-extrabold leading-tight">${tab.label}</span>
+              <span class="block text-[11px] mt-0.5 leading-snug ${descClass}">${tab.desc}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openIndexDrawer() {
+      const backdrop = document.getElementById('index-drawer-backdrop');
+      const drawer = document.getElementById('index-drawer');
+      const openBtn = document.getElementById('menu-open-btn');
+      if (!backdrop || !drawer) return;
+
+      renderDrawerNav();
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      drawer.classList.remove('translate-x-full');
+      drawer.classList.add('translate-x-0');
+      if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeIndexDrawer() {
+      const backdrop = document.getElementById('index-drawer-backdrop');
+      const drawer = document.getElementById('index-drawer');
+      const openBtn = document.getElementById('menu-open-btn');
+      if (!backdrop || !drawer) return;
+
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      drawer.classList.add('translate-x-full');
+      drawer.classList.remove('translate-x-0');
+      if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function centerActiveTabChip(activeBtn) {
+      const bar = document.getElementById('top-tab-bar');
+      if (!bar || !activeBtn) return;
+      const targetLeft = activeBtn.offsetLeft - (bar.clientWidth / 2) + (activeBtn.clientWidth / 2);
+      bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+
+    function switchTab(tabId, skipScroll = false) {
+      const tabIndex = TABS_CONFIG.findIndex(t => t.id === tabId);
+      if (tabIndex === -1) return;
+
+      currentTabId = tabId;
+
+      // Mostrar solo el panel activo
+      document.querySelectorAll('[data-tab-panel]').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.tabPanel === tabId);
+      });
+
+      // Estilizar pestañas de la barra superior fija y centrar la activa
+      let activeChip = null;
+      document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+        const isActive = btn.dataset.tabBtn === tabId;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          activeChip = btn;
+          btn.className = 'tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all duration-200 border bg-palette-sienna text-palette-white border-palette-terracotta shadow-sm';
+        } else {
+          btn.className = 'tab-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border bg-palette-blush/60 dark:bg-palette-barkCard text-palette-espresso dark:text-palette-pastel border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta';
+        }
+      });
+
+      centerActiveTabChip(activeChip);
+
+      // Actualizar barra de progreso superior
+      const progressBar = document.getElementById('tab-progress-bar');
+      if (progressBar) {
+        const pct = ((tabIndex + 1) / TABS_CONFIG.length) * 100;
+        progressBar.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      renderDrawerNav();
+      closeIndexDrawer();
+
+      if (!skipScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ====================================================================== */
+    /* TEMA OSCURO / CLARO Y ENLACES EXTERNOS                                 */
+    /* ====================================================================== */
+
+    function updateThemeIcons(isDark) {
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      if (sun) sun.classList.toggle('hidden', !isDark);
+      if (moon) moon.classList.toggle('hidden', isDark);
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1F1008' : '#FFF8F7');
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      updateThemeIcons(isDark);
+      showToast(isDark ? 'Modo oscuro activado' : 'Modo claro activado');
+    }
+
+    function openExternalWindow(url) {
+      try {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          const link = document.createElement('a');
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      } catch (err) {
+        showToast('No se pudo abrir la ventana externa');
+      }
+    }
+
+    /* ====================================================================== */
+    /* INTERACTIVOS: ANATOMÍA, CARRETERA VS GRAVEL Y SIMULADOR DE TRAIL       */
+    /* ====================================================================== */
+
+    function selectAnatomy(partKey) {
+      const info = ANATOMY_DATA[partKey];
+      if (!info) return;
+
+      const defaultStrokes = {
+        ht: { stroke: '#DD6450', width: '7' },
+        tt: { stroke: '#F99490', width: '5' },
+        dt: { stroke: '#F99490', width: '6' },
+        st: { stroke: '#F99490', width: '5' },
+        cs: { stroke: '#C4553B', width: '4.5' },
+        ss: { stroke: '#C4553B', width: '4' },
+        fk: { stroke: '#10B981', width: '4.5' },
+        bb: { stroke: '#FFD7D9', width: '2' }
+      };
+
+      Object.entries(defaultStrokes).forEach(([key, cfg]) => {
+        const el = document.getElementById(`part-${key}`);
+        if (!el) return;
+        const isSelected = key === partKey;
+        if (key === 'bb') {
+          el.setAttribute('fill', isSelected ? '#10B981' : '#A74926');
+          el.setAttribute('r', isSelected ? '10' : '8');
+        } else {
+          el.setAttribute('stroke', isSelected ? '#10B981' : cfg.stroke);
+          el.setAttribute('stroke-width', isSelected ? String(Number(cfg.width) + 2.5) : cfg.width);
+        }
+      });
+
+      document.querySelectorAll('.anat-btn').forEach(btn => {
+        const active = btn.dataset.anat === partKey;
+        btn.className = active
+          ? 'anat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-palette-sienna text-palette-white border-palette-terracotta transition-colors'
+          : 'anat-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border bg-palette-white dark:bg-palette-barkCard text-palette-espresso dark:text-palette-pastel border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition-colors';
+      });
+
+      const infoBox = document.getElementById('anatomy-info');
+      if (infoBox) {
+        infoBox.innerHTML = `<strong class="text-palette-sienna dark:text-palette-salmon">${info.title}:</strong> ${info.text}`;
+      }
+    }
+
+    function setRoadGravelView(mode) {
+      const roadLayer = document.getElementById('svg-road-layer');
+      const gravelLayer = document.getElementById('svg-gravel-layer');
+
+      if (roadLayer) {
+        roadLayer.style.opacity = mode === 'gravel' ? '0.15' : '1';
+      }
+      if (gravelLayer) {
+        gravelLayer.style.opacity = mode === 'road' ? '0.15' : '1';
+      }
+
+      document.querySelectorAll('.rg-btn').forEach(btn => {
+        const active = btn.dataset.rg === mode;
+        btn.className = active
+          ? 'rg-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-palette-sienna text-palette-white transition-colors'
+          : 'rg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-palette-espresso dark:text-palette-pastel hover:text-palette-terracotta transition-colors';
+      });
+    }
+
+    function applyTrailPreset(hta, rad, off) {
+      const sHta = document.getElementById('slider-hta');
+      const sRad = document.getElementById('slider-rad');
+      const sOff = document.getElementById('slider-off');
+      if (sHta) sHta.value = String(hta);
+      if (sRad) sRad.value = String(rad);
+      if (sOff) sOff.value = String(off);
+      updateTrailCalc();
+    }
+
+    function updateTrailCalc() {
+      const sHta = document.getElementById('slider-hta');
+      const sRad = document.getElementById('slider-rad');
+      const sOff = document.getElementById('slider-off');
+      if (!sHta || !sRad || !sOff) return;
+
+      const hta = parseFloat(sHta.value);
+      const rad = parseFloat(sRad.value);
+      const off = parseFloat(sOff.value);
+
+      const valHta = document.getElementById('val-hta');
+      const valRad = document.getElementById('val-rad');
+      const valOff = document.getElementById('val-off');
+      if (valHta) valHta.textContent = `${hta.toFixed(1)}°`;
+      if (valRad) valRad.textContent = `${Math.round(rad)} mm`;
+      if (valOff) valOff.textContent = `${Math.round(off)} mm`;
+
+      // Cálculo trigonométrico exacto del Trail Geométrico
+      const alphaRad = (hta * Math.PI) / 180;
+      const trailMm = (rad * Math.cos(alphaRad) - off) / Math.sin(alphaRad);
+
+      const outputEl = document.getElementById('trail-output-mm');
+      if (outputEl) outputEl.textContent = `${trailMm.toFixed(1)} mm`;
+
+      // Actualización geométrica del diagrama SVG
+      const scale = 0.19;
+      const groundY = 165;
+      const cx = 170;
+      const rPx = rad * scale;
+      const cy = groundY - rPx;
+      const intersectX = cx + trailMm * scale;
+      const cotAlpha = Math.cos(alphaRad) / Math.sin(alphaRad);
+
+      const topY = 18;
+      const topX = intersectX - (groundY - topY) * cotAlpha;
+      const crownY = Math.max(24, cy - rPx * 0.68);
+      const crownX = intersectX - (groundY - crownY) * cotAlpha;
+
+      // Pie de la perpendicular desde el eje de la rueda hacia el eje de dirección (Offset a 90°)
+      const footX = cx - (off * scale) * Math.sin(alphaRad);
+      const footY = cy + (off * scale) * Math.cos(alphaRad);
+
+      const setAttrs = (id, attrs) => {
+        const node = document.getElementById(id);
+        if (!node) return;
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      };
+
+      setAttrs('svg-trail-wheel', { cx, cy: cy.toFixed(1), r: rPx.toFixed(1) });
+      setAttrs('svg-trail-vertical', { x1: cx, y1: cy.toFixed(1), x2: cx, y2: groundY });
+      setAttrs('svg-trail-axis', { x1: topX.toFixed(1), y1: topY, x2: intersectX.toFixed(1), y2: groundY });
+      setAttrs('svg-trail-fork', { x1: crownX.toFixed(1), y1: crownY.toFixed(1), x2: cx, y2: cy.toFixed(1) });
+      setAttrs('svg-trail-offset-line', { x1: footX.toFixed(1), y1: footY.toFixed(1), x2: cx, y2: cy.toFixed(1) });
+      setAttrs('svg-trail-bar', { x1: cx, y1: groundY, x2: intersectX.toFixed(1), y2: groundY });
+      setAttrs('svg-trail-axle', { cx, cy: cy.toFixed(1) });
+      setAttrs('svg-trail-contact', { cx, cy: groundY });
+      setAttrs('svg-trail-intersect', { cx: intersectX.toFixed(1), cy: groundY });
+
+      const labelEl = document.getElementById('svg-trail-label');
+      if (labelEl) {
+        labelEl.setAttribute('x', ((cx + intersectX) / 2).toFixed(1));
+        labelEl.textContent = `TRAIL = ${trailMm.toFixed(1)} mm`;
+      }
+
+      // Diagnóstico dinámico de comportamiento
+      const behaviorBox = document.getElementById('trail-behavior-box');
+      if (behaviorBox) {
+        let diag = '';
+        if (trailMm < 52) {
+          diag = 'Trail muy corto (< 52 mm). Dirección ultra ágil y viva a baja velocidad; ideal para carga frontal (randonneur) o giros muy cerrados, pero menos aplomo a alta velocidad.';
+        } else if (trailMm < 65) {
+          diag = 'Trail medio-corto (52–65 mm). Dirección equilibrada, reactiva en curvas y precisa en asfalto (rango típico de bicicletas de carretera).';
+        } else if (trailMm < 85) {
+          diag = 'Trail intermedio (65–85 mm). Gran compromiso entre agilidad y estabilidad en tierra suelta (rango ideal de Gravel y urbanas rápidas).';
+        } else if (trailMm < 115) {
+          diag = 'Trail largo (85–115 mm). Alta estabilidad en bajadas rápidas y terreno irregular (rango de MTB Trail y Enduro).';
+        } else {
+          diag = 'Trail extremo (≥ 115 mm). Máximo aplomo en descensos muy empinados y rotos a alta velocidad (MTB DH), con notable efecto wheel flop en giros muy lentos.';
+        }
+        behaviorBox.innerHTML = `<strong class="text-palette-sienna dark:text-palette-salmon">Comportamiento:</strong> ${diag}`;
+      }
+    }
+
+    /* ====================================================================== */
+    /* 33 PREGUNTAS Y RESPUESTAS (DEFAULT: TODAS PLEGADAS)                    */
+    /* ====================================================================== */
+
+    function updateQACounter() {
+      const counterEl = document.getElementById('qa-open-counter');
+      if (counterEl) {
+        counterEl.textContent = `${openQASet.size} / ${QA_BANK.length} desplegadas`;
+      }
+
+      const btnExpand = document.getElementById('btn-expand-all');
+      const btnCollapse = document.getElementById('btn-collapse-all');
+      const allOpen = openQASet.size === QA_BANK.length;
+      const allClosed = openQASet.size === 0;
+
+      if (btnExpand) {
+        btnExpand.className = allOpen
+          ? 'px-3.5 py-2.5 rounded-xl bg-palette-sienna text-palette-white border-2 border-palette-pastel text-xs font-extrabold shadow-sm transition-colors'
+          : 'px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-extrabold shadow-sm transition-colors';
+      }
+      if (btnCollapse) {
+        btnCollapse.className = allClosed
+          ? 'px-3.5 py-2.5 rounded-xl bg-palette-blush dark:bg-palette-bark border-2 border-palette-terracotta text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso text-xs font-extrabold transition-colors'
+          : 'px-3.5 py-2.5 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel dark:hover:bg-palette-espresso text-xs font-extrabold transition-colors';
+      }
+    }
+
+    function toggleQA(num) {
+      if (openQASet.has(num)) {
+        openQASet.delete(num);
+      } else {
+        openQASet.add(num);
+      }
+      renderQAList();
+    }
+
+    function setAllQA(expand) {
+      openQASet.clear();
+      if (expand) {
+        QA_BANK.forEach(item => openQASet.add(item.num));
+      }
+      renderQAList();
+    }
+
+    function filterQA(level) {
+      currentQAFilter = level;
+      document.querySelectorAll('.qa-filter-btn').forEach(btn => {
+        const active = btn.dataset.qaFilter === level;
+        btn.className = active
+          ? 'qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border bg-palette-sienna text-palette-white border-palette-terracotta transition-colors'
+          : 'qa-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-palette-cream dark:bg-palette-bark text-palette-espresso dark:text-palette-darkTextMuted border-palette-pastel dark:border-palette-barkBorder transition-colors';
+      });
+      renderQAList();
+    }
+
+    function renderQAList() {
+      const container = document.getElementById('qa-list-container');
+      if (!container) return;
+
+      const levelMeta = {
+        basico: { label: 'Básico', badge: 'bg-palette-trailGreen/15 text-palette-trailGreen border-palette-trailGreen/40' },
+        intermedio: { label: 'Intermedio', badge: 'bg-palette-salmon/20 text-palette-sienna dark:text-palette-salmon border-palette-salmon/50' },
+        avanzado: { label: 'Avanzado', badge: 'bg-palette-terracotta/20 text-palette-terracotta border-palette-terracotta/50' }
+      };
+
+      const filtered = QA_BANK.filter(item => currentQAFilter === 'all' || item.level === currentQAFilter);
+
+      container.innerHTML = filtered.map(item => {
+        const isOpen = openQASet.has(item.num);
+        const meta = levelMeta[item.level];
+
+        return `
+          <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder overflow-hidden shadow-sm">
+            <button type="button" onclick="toggleQA(${item.num})" aria-expanded="${isOpen ? 'true' : 'false'}" class="w-full text-left p-4 flex items-start justify-between gap-3 hover:bg-palette-blush/40 dark:hover:bg-palette-bark/60 transition-colors">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${item.num}</span>
+                <div class="min-w-0">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold border mb-1 ${meta.badge}">${meta.label}</span>
+                  <h2 class="text-xs sm:text-sm font-extrabold text-palette-espresso dark:text-palette-darkText leading-snug">${item.q}</h2>
+                </div>
+              </div>
+              <span class="w-7 h-7 rounded-lg bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-sienna dark:text-palette-salmon flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-sm">
+                ${isOpen ? '−' : '+'}
+              </span>
+            </button>
+            ${isOpen ? `
+              <div class="px-4 pb-4 pt-1 border-t border-palette-pastel/60 dark:border-palette-barkBorder/80 bg-palette-cream/70 dark:bg-palette-bark/50">
+                <p class="text-xs sm:text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">${item.a}</p>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      updateQACounter();
+    }
+
+    /* ====================================================================== */
+    /* GLOSARIO TÉCNICO Y FUENTES                                             */
+    /* ====================================================================== */
+
+    function setGlossaryFilter(filterType) {
+      currentGlossaryFilter = filterType;
+      document.querySelectorAll('.glos-filter-btn').forEach(btn => {
+        const active = btn.dataset.glosFilter === filterType;
+        btn.className = active
+          ? 'glos-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border bg-palette-sienna text-palette-white border-palette-terracotta'
+          : 'glos-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-palette-cream dark:bg-palette-bark text-palette-espresso dark:text-palette-darkTextMuted border-palette-pastel dark:border-palette-barkBorder';
+      });
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const container = document.getElementById('glossary-list-container');
+      const countEl = document.getElementById('glossary-count');
+      const searchInput = document.getElementById('glossary-search');
+      if (!container) return;
+
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      const filtered = GLOSSARY_TERMS.filter(item => {
+        const matchesType = currentGlossaryFilter === 'all' || item.type === currentGlossaryFilter;
+        const matchesQuery = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.full.toLowerCase().includes(query) ||
+          item.def.toLowerCase().includes(query);
+        return matchesType && matchesQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} de ${GLOSSARY_TERMS.length} términos`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-5 rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder text-center text-xs sm:text-sm text-palette-cocoaMuted dark:text-palette-darkTextMuted">
+            No se encontraron términos que coincidan con "<strong>${query.replace(/</g, '&lt;')}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isAcronym = item.type === 'acronimo';
+        const badgeClass = isAcronym
+          ? 'bg-palette-terracotta/20 text-palette-terracotta border-palette-terracotta/50'
+          : 'bg-palette-trailGreen/15 text-palette-trailGreen border-palette-trailGreen/40';
+        const badgeLabel = isAcronym ? 'Acrónimo' : 'Término técnico';
+
+        return `
+          <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h2 class="text-sm sm:text-base font-extrabold text-palette-espresso dark:text-palette-darkText">${item.term}</h2>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${badgeClass}">${badgeLabel}</span>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-palette-sienna dark:text-palette-salmon mb-1.5">${item.full}</p>
+            <p class="text-xs sm:text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">${item.def}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSources() {
+      const container = document.getElementById('sources-list-container');
+      if (!container) return;
+
+      container.innerHTML = SOURCES_LIST.map((src, idx) => `
+        <article class="rounded-2xl bg-palette-white dark:bg-palette-barkCard border border-palette-pastel dark:border-palette-barkBorder p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-icon-brand text-palette-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-palette-blush dark:bg-palette-bark text-palette-sienna dark:text-palette-salmon border border-palette-pastel dark:border-palette-barkBorder mb-1">${src.category}</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-palette-espresso dark:text-palette-darkText leading-snug">${src.title}</h2>
+              <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">${src.desc}</p>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-palette-cream dark:bg-palette-bark border border-palette-pastel/80 dark:border-palette-barkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p class="text-[11px] sm:text-xs font-mono text-palette-cocoaMuted dark:text-palette-pastel break-all">${src.url}</p>
+            <button type="button" onclick="openExternalWindow('${src.url}')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-palette-white text-xs font-bold shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors">
+              <span>Abrir en otra Ventana</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ====================================================================== */
+    /* MUESTRA DE PALETA EN CRÉDITOS + COPIA SEGURA AL PORTAPAPELES           */
+    /* ====================================================================== */
+
+    function renderPaletteSwatches() {
+      const grid = document.getElementById('palette-swatches-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PALETTE_SWATCHES.map(sw => `
+        <button type="button" onclick="copyHex('${sw.hex}', '${sw.name}')"
+          class="p-2.5 rounded-xl border border-palette-barkBorder/40 text-left transition-transform active:scale-95 shadow-sm"
+          style="background-color: ${sw.hex}; color: ${sw.text};">
+          <span class="block text-[10px] font-extrabold opacity-90 truncate">${sw.name}</span>
+          <span class="block text-xs font-mono font-bold mt-1">${sw.hex}</span>
+        </button>
+      `).join('');
+    }
+
+    function copyHex(hex, name) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = hex;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copiado ${name}: ${hex}`);
+      } catch (err) {
+        showToast(`Color ${name}: ${hex}`);
+      }
+    }
+
+    /* ====================================================================== */
+    /* BOTONES FLOTANTES ARRASTRABLES (TÁCTIL + RATÓN)                        */
+    /* ====================================================================== */
+
+    function initDraggableFab(elementId, onTapAction) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      let isPointerDown = false;
+      let hasDragged = false;
+      let startX = 0;
+      let startY = 0;
+      let initialLeft = 0;
+      let initialTop = 0;
+
+      const clampPosition = (left, top) => {
+        const pad = 8;
+        const maxLeft = window.innerWidth - el.offsetWidth - pad;
+        const maxTop = window.innerHeight - el.offsetHeight - pad;
+        return {
+          x: Math.min(Math.max(pad, left), Math.max(pad, maxLeft)),
+          y: Math.min(Math.max(pad, top), Math.max(pad, maxTop))
+        };
+      };
+
+      el.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = el.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        // Convertir posicionamiento bottom/right a top/left fijo al iniciar arrastre
+        el.style.left = `${rect.left}px`;
+        el.style.top = `${rect.top}px`;
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        // Umbral de 7px para distinguir toque limpio de arrastre intencional
+        if (!hasDragged && Math.hypot(dx, dy) > 7) {
+          hasDragged = true;
+          el.classList.add('is-dragging');
+        }
+
+        if (hasDragged) {
+          const clamped = clampPosition(initialLeft + dx, initialTop + dy);
+          el.style.left = `${clamped.x}px`;
+          el.style.top = `${clamped.y}px`;
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        el.classList.remove('is-dragging');
+        try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (!hasDragged) {
+          onTapAction();
+        }
+      };
+
+      el.addEventListener('pointerup', finishPointer);
+      el.addEventListener('pointercancel', () => {
+        isPointerDown = false;
+        el.classList.remove('is-dragging');
+      });
+
+      // Mantener siempre dentro de la pantalla al girar el móvil
+      window.addEventListener('resize', () => {
+        if (el.style.left && el.style.top) {
+          const clamped = clampPosition(parseFloat(el.style.left), parseFloat(el.style.top));
+          el.style.left = `${clamped.x}px`;
+          el.style.top = `${clamped.y}px`;
+        }
+      });
+    }
+
+    /* ====================================================================== */
+    /* TOAST DE NOTIFICACIONES                                                */
+    /* ====================================================================== */
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('app-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* ====================================================================== */
+    /* INICIALIZACIÓN GLOBAL AL CARGAR LA APLICACIÓN                          */
+    /* ====================================================================== */
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Modo oscuro garantizado por defecto
+        document.documentElement.classList.add('dark');
+        updateThemeIcons(true);
+
+        // Renderizar componentes interactivos
+        filterQA('all');
+        setGlossaryFilter('all');
+        renderSources();
+        renderPaletteSwatches();
+        selectAnatomy('ht');
+        setRoadGravelView('both');
+        updateTrailCalc();
+
+        // Iniciar en pestaña Inicio
+        switchTab('inicio', true);
+
+        // Inicializar botones flotantes movibles (ARRIBA e INICIO)
+        initDraggableFab('fab-arriba', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        initDraggableFab('fab-inicio', () => {
+          switchTab('inicio');
+        });
+
+        // Cerrar menú índice con tecla Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeIndexDrawer();
+        });
+      } catch (err) {
+        console.error('Error durante la inicialización:', err);
+      }
+    });
+  </script>
+</body>
+</html>
