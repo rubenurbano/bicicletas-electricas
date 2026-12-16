@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO lo que quiso saber sobre el TORQUE by Rubén Sbarsky</title>
+  <style>
+    /* =====================================================================
+       PALETA OFICIAL: TERRACOTA Y EXPRESO (Variables CSS Semánticas)
+       ===================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+      --color-cocoa-muted: #7C462A;
+      --color-trail-green: #10B981;
+
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --shadow-card: 0 4px 16px rgba(96, 50, 24, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    html.dark {
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1F1008;
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(45, 23, 12, 0.95);
+    }
+
+    /* =====================================================================
+       BASE Y OPTIMIZACIÓN MÓVIL (SAMSUNG GALAXY A02S - 360px+)
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-top: 112px;
+      padding-bottom: 48px;
+    }
+
+    ::selection {
+      background: var(--color-pastel);
+      color: var(--color-espresso);
+    }
+
+    /* =====================================================================
+       BARRA DE PROGRESO Y NAVEGACIÓN SUPERIOR FIJA
+       ===================================================================== */
+    #reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--border-default);
+      z-index: 60;
+    }
+
+    #reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      transition: width 0.2s ease;
+    }
+
+    #top-header {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-default);
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(96, 50, 24, 0.06);
+    }
+
+    .top-utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      max-width: 1140px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .util-btn:hover, .util-btn:focus-visible {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border-color: var(--color-sienna);
+      outline: none;
+    }
+
+    /* Barra de Pestañas */
+    #main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      max-width: 1140px;
+      margin: 0 auto;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--color-pastel);
+      color: var(--color-espresso);
+    }
+
+    html.dark .chip:hover {
+      background: var(--color-mahogany);
+      color: #FFF1F0;
+    }
+
+    .chip.active {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border-color: var(--color-sienna);
+      box-shadow: 0 2px 8px rgba(167, 73, 38, 0.35);
+    }
+
+    .chip:focus-visible {
+      outline: 2px solid var(--color-terracotta);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       PANEL LATERAL ÍNDICE (MENÚ SÁNDWICH)
+       ===================================================================== */
+    #dr {
+      position: fixed;
+      top: 108px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: var(--bg-card);
+      border-right: 2px solid var(--border-default);
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22);
+    }
+
+    #dr.o {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--text-accent);
+      padding: 4px 10px 10px;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: 8px;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #dr a:hover {
+      background: var(--bg-subtle);
+    }
+
+    #dr a.on {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       BUSCADOR INTERNO
+       ===================================================================== */
+    #search-drawer {
+      display: none;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-default);
+      padding: 10px;
+    }
+
+    #search-drawer.open {
+      display: block;
+    }
+
+    .search-box-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    #search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-terracotta);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    #search-results {
+      max-width: 1140px;
+      margin: 8px auto 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .search-hit {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       CONTENEDOR PRINCIPAL Y SECCIONES (PESTAÑAS SPA)
+       ===================================================================== */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeInTab 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       HERO DE INICIO Y CABECERAS EDITORIALES
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFF1F0;
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(96, 50, 24, 0.28);
+      border: 1px solid rgba(255, 215, 217, 0.25);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title-row h1 {
+      font-size: clamp(1.35rem, 5vw, 2.15rem);
+      line-height: 1.2;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: #FFD7D9;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 215, 217, 0.18);
+      border: 1px solid #F99490;
+      color: #FFD7D9;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-espresso);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-pastel);
+      color: var(--color-espresso);
+    }
+
+    html.dark .btn-secondary:hover {
+      background: var(--color-mahogany);
+      color: #FFF1F0;
+    }
+
+    /* =====================================================================
+       CONTENEDOR SVG ANIMADO (HERO Y CRÉDITOS)
+       ===================================================================== */
+    .svg-stage-wrapper {
+      background: #1F1008;
+      border: 2px solid #F99490;
+      border-radius: 16px;
+      padding: 12px;
+      margin: 14px 0;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svg-mount-target {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .svg-mount-target svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #FFD7D9;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .svg-controls-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-mount-target svg * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =====================================================================
+       TARJETAS EDITORIALES, FÓRMULAS, TABLAS Y BLOQUES COPIABLES
+       ===================================================================== */
+    .section-header-card {
+      background: var(--bg-card);
+      border-left: 5px solid var(--color-terracotta);
+      border-top: 1px solid var(--border-default);
+      border-right: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header-card h2 {
+      font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+      color: var(--text-accent);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--text-accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      color: var(--text-primary);
+      font-weight: 800;
+      margin: 12px 0 6px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--color-sienna);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-warn {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--color-terracotta);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--color-salmon);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      text-align: center;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    /* Tablas responsivas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 280px;
+    }
+
+    th {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 800;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-default);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    /* Bloques copiables (Prompts y Fórmulas) */
+    .copy-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .copy-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-block-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-accent);
+      text-transform: uppercase;
+    }
+
+    .copy-content {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+    }
+
+    .btn-copy {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .btn-copy:hover {
+      background: var(--color-espresso);
+    }
+
+    /* =====================================================================
+       ACORDEONES Y PESTAÑA 33 PREGUNTAS (Q&A)
+       ===================================================================== */
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--color-terracotta);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin: 14px 0 10px;
+    }
+
+    details.qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(96, 50, 24, 0.05);
+    }
+
+    details.qa-item summary {
+      padding: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      color: var(--text-primary);
+    }
+
+    details.qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--color-terracotta);
+      flex-shrink: 0;
+    }
+
+    details.qa-item[open] summary {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    details.qa-item[open] summary::after {
+      content: "−";
+    }
+
+    .qa-answer {
+      padding: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* =====================================================================
+       CHECKLIST INTERACTIVO Y CALCULADORA PRÁCTICA
+       ===================================================================== */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--color-sienna);
+      flex-shrink: 0;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 600px) {
+      .calc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-accent);
+    }
+
+    .calc-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       ENLACES DE FUENTES CON BOTÓN EXTERNO OBLIGATORIO
+       ===================================================================== */
+    .source-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .source-url {
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--text-accent);
+      display: block;
+      margin: 6px 0 8px;
+    }
+
+    .source-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN INFERIOR ENTRE PESTAÑAS Y PIE DE PÁGINA OBLIGATORIO
+       ===================================================================== */
+    .tab-pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid var(--border-default);
+      flex-wrap: wrap;
+    }
+
+    .tab-pagination .btn-nav-step {
+      flex: 1;
+      min-width: 140px;
+      min-height: 46px;
+    }
+
+    .author-signature-footer {
+      margin-top: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFD7D9;
+      border-radius: 14px;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      box-shadow: var(--shadow-card);
+    }
+
+    .author-signature-footer .sig-name {
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      display: block;
+    }
+
+    .author-signature-footer .sig-motto {
+      font-size: 0.85rem;
+      color: #F99490;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+       ===================================================================== */
+    .floating-drag-btn {
+      position: fixed;
+      z-index: 48;
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: 2px solid #FFD7D9;
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-height: 44px;
+      min-width: 44px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(31, 16, 8, 0.45);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .floating-drag-btn:active {
+      cursor: grabbing;
+      background: var(--color-espresso);
+    }
+
+    #float-home-btn {
+      bottom: 72px;
+      right: 12px;
+    }
+
+    #float-top-btn {
+      bottom: 18px;
+      right: 12px;
+      background: var(--color-terracotta);
+    }
+
+    /* Toast de notificación */
+    #toast-msg {
+      position: fixed;
+      bottom: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-espresso);
+      color: #FFFFFF;
+      border: 1px solid #F99490;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast-msg.show {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       HOJA DE ESTILOS DE IMPRESIÓN / PDF (A4 VERTICAL)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      #top-header,
+      #reading-progress-track,
+      #dr,
+      .floating-drag-btn,
+      .tab-pagination,
+      .qa-toolbar,
+      .svg-controls-row,
+      .btn-copy,
+      #toast-msg {
+        display: none !important;
+      }
+
+      .tab-section {
+        display: block !important;
+        margin-bottom: 20px;
+      }
+
+      .hero-card,
+      .author-signature-footer,
+      .card,
+      .section-header-card,
+      .callout,
+      .formula-box {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #888888 !important;
+        box-shadow: none !important;
+      }
+
+      .hero-card h1,
+      .hero-subtitle,
+      .section-header-card h2,
+      .card h3 {
+        color: #000000 !important;
+      }
+
+      .svg-stage-wrapper {
+        background: #1F1008 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div id="reading-progress-track" aria-hidden="true">
+    <div id="reading-progress-bar"></div>
+  </div>
+
+  <!-- =====================================================================
+       PLANTILLA MAESTRA ÚNICA DEL SVG ANIMADO (Se clonará e inyectará en INICIO y CRÉDITOS)
+       ===================================================================== -->
+  <template id="master-torque-svg-template">
+    <svg viewBox="0 0 400 500" width="400" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulación física animada del torque: llave de palanca aplicando fuerza perpendicular sobre un engranaje central con vectores de fuerza, ángulo de 90 grados y flujo de potencia mecánica en N·m">
+      <defs>
+        <radialGradient id="__PREFIX__bgGlow" cx="50%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#A74926" stop-opacity="0.45"/>
+          <stop offset="55%" stop-color="#603218" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1F1008" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="__PREFIX__wrenchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFD7D9"/>
+          <stop offset="45%" stop-color="#F99490"/>
+          <stop offset="100%" stop-color="#DD6450"/>
+        </linearGradient>
+        <linearGradient id="__PREFIX__gearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DD6450"/>
+          <stop offset="50%" stop-color="#A74926"/>
+          <stop offset="100%" stop-color="#603218"/>
+        </linearGradient>
+        <filter id="__PREFIX__neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo técnico con rejilla polar y resplandor -->
+      <rect width="400" height="500" rx="14" fill="#1F1008"/>
+      <circle cx="170" cy="240" r="185" fill="url(#__PREFIX__bgGlow)"/>
+      <circle cx="170" cy="240" r="150" fill="none" stroke="#4D2815" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="170" cy="240" r="105" fill="none" stroke="#4D2815" stroke-width="1" stroke-dasharray="2 5"/>
+
+      <!-- Ejes de referencia cartesiana -->
+      <line x1="25" y1="240" x2="365" y2="240" stroke="#7C462A" stroke-width="1" stroke-dasharray="6 4" opacity="0.6"/>
+      <line x1="170" y1="60" x2="170" y2="420" stroke="#7C462A" stroke-width="1" stroke-dasharray="6 4" opacity="0.6"/>
+
+      <!-- Anillo exterior de energía rotacional (pulsación y giro continuo) -->
+      <g transform="translate(170, 240)">
+        <circle r="132" fill="none" stroke="#F99490" stroke-width="2" stroke-dasharray="30 14 8 14" opacity="0.75">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="118" fill="none" stroke="#DD6450" stroke-width="1.5" stroke-dasharray="16 10" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <!-- Engranaje secundario acoplado (transmisión mecánica) -->
+      <g transform="translate(292, 138)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="7s" repeatCount="indefinite"/>
+          <circle r="34" fill="#2D170C" stroke="#F99490" stroke-width="3"/>
+          <circle r="14" fill="#1F1008" stroke="#DD6450" stroke-width="2.5"/>
+          <path d="M-4,-42 L4,-42 L6,-33 L-6,-33 Z M-4,42 L4,42 L6,33 L-6,33 Z M-42,-4 L-42,4 L-33,6 L-33,-6 Z M42,-4 L42,4 L33,6 L33,-6 Z M-31,-26 L-26,-31 L-19,-24 L-24,-19 Z M31,26 L26,31 L19,24 L24,19 Z M26,-31 L31,-26 L24,-19 L19,-24 Z M-26,31 L-31,26 L-24,19 L-19,24 Z" fill="#F99490"/>
+        </g>
+        <text x="0" y="54" text-anchor="middle" fill="#FFD7D9" font-size="10" font-family="system-ui, sans-serif" font-weight="700">SALIDA (i · η)</text>
+      </g>
+
+      <!-- Engranaje principal central en el eje de giro (r = 0) -->
+      <g transform="translate(170, 240)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+          <circle r="66" fill="url(#__PREFIX__gearGrad)" stroke="#FFD7D9" stroke-width="3"/>
+          <circle r="44" fill="#2D170C" stroke="#F99490" stroke-width="2"/>
+          <!-- Dientes del engranaje principal -->
+          <g fill="#FFD7D9">
+            <rect x="-7" y="-79" width="14" height="15" rx="2"/>
+            <rect x="-7" y="64" width="14" height="15" rx="2"/>
+            <rect x="-79" y="-7" width="15" height="14" rx="2"/>
+            <rect x="64" y="-7" width="15" height="14" rx="2"/>
+            <rect x="-7" y="-79" width="14" height="15" rx="2" transform="rotate(45)"/>
+            <rect x="-7" y="64" width="14" height="15" rx="2" transform="rotate(45)"/>
+            <rect x="-79" y="-7" width="15" height="14" rx="2" transform="rotate(45)"/>
+            <rect x="64" y="-7" width="15" height="14" rx="2" transform="rotate(45)"/>
+          </g>
+          <!-- Radios internos -->
+          <line x1="-44" y1="0" x2="44" y2="0" stroke="#F99490" stroke-width="4"/>
+          <line x1="0" y1="-44" x2="0" y2="44" stroke="#F99490" stroke-width="4"/>
+        </g>
+        <!-- Tuerca hexagonal central -->
+        <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="#1F1008" stroke="#FFD7D9" stroke-width="3"/>
+        <circle r="8" fill="#DD6450">
+          <animate attributeName="r" values="7;10;7" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <!-- Brazo de palanca / Llave inglesa oscilante aplicando torque -->
+      <g transform="translate(170, 240)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-14;14;-14" dur="4.5s" repeatCount="indefinite"/>
+          <!-- Cuerpo de la llave -->
+          <rect x="18" y="-11" width="168" height="22" rx="11" fill="url(#__PREFIX__wrenchGrad)" stroke="#603218" stroke-width="2.5"/>
+          <circle cx="172" cy="0" r="6" fill="#603218"/>
+
+          <!-- Cota del brazo r -->
+          <line x1="0" y1="26" x2="172" y2="26" stroke="#FFD7D9" stroke-width="1.5"/>
+          <line x1="0" y1="20" x2="0" y2="32" stroke="#FFD7D9" stroke-width="1.5"/>
+          <line x1="172" y1="20" x2="172" y2="32" stroke="#FFD7D9" stroke-width="1.5"/>
+          <text x="86" y="42" text-anchor="middle" fill="#FFD7D9" font-size="12" font-family="system-ui, sans-serif" font-weight="800">Brazo r (m)</text>
+
+          <!-- Indicador de ángulo recto 90° -->
+          <polyline points="154,0 154,-18 172,-18" fill="none" stroke="#10B981" stroke-width="2"/>
+          <text x="135" y="-22" fill="#10B981" font-size="11" font-family="system-ui, sans-serif" font-weight="800">θ = 90°</text>
+
+          <!-- Vector de Fuerza F perpendicular -->
+          <g filter="url(#__PREFIX__neonGlow)">
+            <line x1="172" y1="-92" x2="172" y2="-16" stroke="#FFD7D9" stroke-width="4" stroke-linecap="round">
+              <animate attributeName="y1" values="-102;-84;-102" dur="2.25s" repeatCount="indefinite"/>
+            </line>
+            <polygon points="172,-10 163,-26 181,-26" fill="#FFD7D9"/>
+            <rect x="128" y="-124" width="88" height="24" rx="12" fill="#A74926" stroke="#FFD7D9" stroke-width="1.5"/>
+            <text x="172" y="-108" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="system-ui, sans-serif" font-weight="900">Fuerza F (N)</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Arco de giro horario/antihorario indicador de Tau -->
+      <path d="M 92 175 A 102 102 0 0 1 225 152" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 6">
+        <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.5s" repeatCount="indefinite"/>
+      </path>
+      <polygon points="88,183 86,166 101,174" fill="#10B981"/>
+
+      <!-- Panel HUD superior e inferior con la ecuación física -->
+      <rect x="20" y="18" width="360" height="44" rx="12" fill="#2D170C" stroke="#F99490" stroke-width="1.5"/>
+      <text x="200" y="36" text-anchor="middle" fill="#FFD7D9" font-size="11" font-family="system-ui, sans-serif" font-weight="700" letter-spacing="1">MOMENTO DE FUERZA · PAR MOTOR</text>
+      <text x="200" y="54" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Georgia, serif" font-weight="900">τ = r · F · sen(θ)  [N·m]</text>
+
+      <rect x="20" y="436" width="360" height="46" rx="12" fill="#2D170C" stroke="#DD6450" stroke-width="1.5"/>
+      <text x="200" y="455" text-anchor="middle" fill="#F99490" font-size="11" font-family="system-ui, sans-serif" font-weight="800">POTENCIA MECÁNICA DE ROTACIÓN</text>
+      <text x="200" y="473" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Georgia, serif" font-weight="700">P = τ · ω   |   P(kW) = [τ(N·m) · RPM] / 9550</text>
+    </svg>
+  </template>
+
+  <!-- =====================================================================
+       CABECERA SUPERIOR FIJA CON LOGO VECTORIAL INTEGRADO Y MENÚ SÁNDWICH
+       ===================================================================== -->
+  <header id="top-header">
+    <div class="top-utility-bar">
+      <div class="brand-mini">
+        <!-- Logo Tutoriales IA integrado en SVG pequeño -->
+        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="navLogoShield" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="20" fill="#091326"/>
+          <path d="M50 10 L84 24 L84 54 C84 74 68 88 50 94 C32 88 16 74 16 54 L16 24 Z" fill="none" stroke="url(#navLogoShield)" stroke-width="5"/>
+          <path d="M47 26 C34 26 27 36 27 48 C27 60 35 68 47 68" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M53 26 C66 26 73 36 73 48 C73 60 65 68 53 68" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="48" r="13" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+          <polygon points="46,41 58,48 46,55" fill="#38bdf8"/>
+        </svg>
+        <span>TORQUE · Guía Completa</span>
+      </div>
+
+      <div class="utility-controls">
+        <button type="button" class="util-btn" id="btn-search-toggle" aria-label="Buscar en el tutorial" title="Buscar">🔍</button>
+        <button type="button" class="util-btn" id="btn-font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">A-</button>
+        <button type="button" class="util-btn" id="btn-font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+        <button type="button" class="util-btn" id="btn-theme-toggle" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro/oscuro">🌓</button>
+        <button type="button" class="util-btn" id="btn-print-pdf" aria-label="Imprimir o guardar como PDF" title="Imprimir / PDF">🖨️</button>
+      </div>
+    </div>
+
+    <!-- Buscador desplegable -->
+    <div id="search-drawer" role="search">
+      <div class="search-box-inner">
+        <input type="search" id="search-input" placeholder="Buscar fórmula, N·m, RPM, engranajes, errores..." aria-label="Término de búsqueda">
+        <button type="button" class="btn-secondary" id="btn-search-close" style="min-height:42px;padding:0 12px;">Cerrar</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+
+    <!-- Barra de navegación principal con botón Índice primero y nombres temáticos -->
+    <nav id="main-nav" aria-label="Secciones del tutorial">
+      <button type="button" class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+      <button type="button" class="chip active" data-tab="0">Inicio</button>
+      <button type="button" class="chip" data-tab="1">Fundamentos del Torque</button>
+      <button type="button" class="chip" data-tab="2">Movimiento, RPM y Potencia</button>
+      <button type="button" class="chip" data-tab="3">Engranajes y Bicicletas</button>
+      <button type="button" class="chip" data-tab="4">Motores y Fichas Técnicas</button>
+      <button type="button" class="chip" data-tab="5">33 Preguntas (Q&amp;A)</button>
+      <button type="button" class="chip" data-tab="6">ERRORES</button>
+      <button type="button" class="chip" data-tab="7">PROMPTS</button>
+      <button type="button" class="chip" data-tab="8">10 Casos Prácticos</button>
+      <button type="button" class="chip" data-tab="9">10 Proyectos</button>
+      <button type="button" class="chip" data-tab="10">Glosario</button>
+      <button type="button" class="chip" data-tab="11">FUENTES</button>
+      <button type="button" class="chip" data-tab="12">CRÉDITOS</button>
+    </nav>
+  </header>
+
+  <!-- Panel lateral izquierdo del Índice (Menú Sándwich) -->
+  <aside id="dr" aria-label="Índice general del tutorial"></aside>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL DEL TUTORIAL (13 PESTAÑAS COMPLETAS)
+       ===================================================================== -->
+  <main id="tutorial-main">
+
+    <!-- ===================================================================
+         PESTAÑA 0: INICIO
+         =================================================================== -->
+    <section class="tab-section active" data-t="Inicio">
+      <div class="hero-card">
+        <span class="hero-badge">Edición didáctica · Diciembre de 2026</span>
+        <div class="hero-title-row">
+          <!-- Logo Tutoriales IA integrado en SVG a la izquierda del título principal -->
+          <svg width="58" height="58" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;" role="img" aria-label="Logo Tutoriales IA">
+            <defs>
+              <linearGradient id="heroLogoShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="#091326" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M50 8 L84 22 L84 52 C84 72 68 85 50 91 C32 85 16 72 16 52 L16 22 Z" fill="none" stroke="url(#heroLogoShield)" stroke-width="4.5"/>
+            <path d="M47 24 C34 24 27 34 27 46 C27 58 35 66 47 66" fill="none" stroke="#38bdf8" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M53 24 C66 24 73 34 73 46 C73 58 65 66 53 66" fill="none" stroke="#c084fc" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="50" cy="46" r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <polygon points="46,40 57,46 46,52" fill="#38bdf8"/>
+            <text x="50" y="84" text-anchor="middle" fill="#38bdf8" font-size="13" font-family="system-ui, sans-serif" font-weight="900">IA</text>
+          </svg>
+          <h1>TODO lo que quiso saber sobre el TORQUE by Rubén Sbarsky</h1>
+        </div>
+        <p class="hero-subtitle">Una guía completa para entender el par motor sin ser técnico</p>
+
+        <!-- Instancia 1 del SVG Animado HERO -->
+        <div class="svg-stage-wrapper">
+          <div id="svg-mount-inicio" class="svg-mount-target"></div>
+          <p class="svg-caption">Diagrama interactivo animado: relación entre brazo de palanca (r), fuerza aplicada (F), ángulo (θ) y par resultante (τ).</p>
+          <div class="svg-controls-row">
+            <button type="button" class="btn-secondary btn-toggle-svg-anim" style="min-height:36px;font-size:0.8rem;">⏸ Pausar / Reanudar animación</button>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" onclick="goTab(1)">Comenzar tutorial →</button>
+          <button type="button" class="btn-secondary" id="ix">☰ Ver índice</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <h3>Cómo utilizar este tutorial</h3>
+        <p>Este material está pensado para personas sin formación técnica previa. No hace falta saber física ni matemáticas avanzadas. Conviene leerlo en orden, hacer los ejemplos con papel y lápiz y volver a las fórmulas cuando aparezcan en una ficha técnica.</p>
+        <p><strong>Al terminar deberías poder:</strong></p>
+        <ul>
+          <li>explicar qué es el torque o par motor;</li>
+          <li>interpretar correctamente la unidad <strong>N·m</strong>;</li>
+          <li>calcular el torque producido por una fuerza;</li>
+          <li>distinguir torque, fuerza, potencia y velocidad de giro;</li>
+          <li>comprender qué hacen los engranajes y las relaciones de transmisión;</li>
+          <li>interpretar con criterio las cifras de motores eléctricos y bicicletas;</li>
+          <li>detectar cuándo una cifra publicitaria está incompleta o puede inducir a error.</li>
+        </ul>
+        <div class="callout">
+          <strong>Idea central:</strong> el torque describe la capacidad de una fuerza para hacer girar algo alrededor de un eje. No es lo mismo que potencia, velocidad ni energía.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Formulario rápido de consulta</h3>
+        <p>Tienes todas las ecuaciones fundamentales reunidas aquí para consultarlas en cualquier momento:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Magnitud / Concepto</th>
+                <th>Fórmula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Torque general</td><td><strong>τ = r · F · sen(θ)</strong></td></tr>
+              <tr><td>2</td><td>Torque con brazo perpendicular</td><td><strong>τ = F · d<sub>⊥</sub></strong></td></tr>
+              <tr><td>3</td><td>Torque resultante</td><td><strong>τ<sub>resultante</sub> = ∑ τ<sub>i</sub></strong></td></tr>
+              <tr><td>4</td><td>Equilibrio rotacional</td><td><strong>∑ τ = 0</strong></td></tr>
+              <tr><td>5</td><td>Segunda ley de Newton para la rotación</td><td><strong>∑ τ = I · α</strong></td></tr>
+              <tr><td>6</td><td>Velocidad angular</td><td><strong>ω = Δθ / Δt</strong></td></tr>
+              <tr><td>7</td><td>Conversión de RPM a rad/s</td><td><strong>ω = (2π · n) / 60</strong></td></tr>
+              <tr><td>8</td><td>Potencia mecánica de rotación</td><td><strong>P = τ · ω</strong></td></tr>
+              <tr><td>9</td><td>Potencia en kW, torque en N·m y RPM</td><td><strong>P(kW) = [τ(N·m) · n(RPM)] / 9550</strong></td></tr>
+              <tr><td>10</td><td>Torque a partir de potencia y RPM</td><td><strong>τ(N·m) = [9550 · P(kW)] / n(RPM)</strong></td></tr>
+              <tr><td>11</td><td>Relación de transmisión de bicicleta</td><td><strong>i = Z<sub>plato</sub> / Z<sub>piñón</sub></strong></td></tr>
+              <tr><td>12</td><td>Torque de salida ideal con reducción (i)</td><td><strong>τ<sub>salida</sub> = τ<sub>entrada</sub> · i</strong></td></tr>
+              <tr><td>13</td><td>Torque de salida con rendimiento (η)</td><td><strong>τ<sub>salida</sub> = τ<sub>entrada</sub> · i · η</strong></td></tr>
+              <tr><td>14</td><td>Potencia eléctrica en corriente continua</td><td><strong>P<sub>eléctrica</sub> = V · I</strong></td></tr>
+              <tr><td>15</td><td>Rendimiento</td><td><strong>η = P<sub>salida</sub> / P<sub>entrada</sub></strong></td></tr>
+              <tr><td>16</td><td>Fuerza debida a la pendiente</td><td><strong>F<sub>pendiente</sub> = m · g · sen(β)</strong></td></tr>
+              <tr><td>17</td><td>Torque requerido en la rueda</td><td><strong>τ<sub>rueda</sub> = F<sub>rueda</sub> · R</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(1)">Siguiente: Fundamentos del Torque →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 1: FUNDAMENTOS DEL TORQUE (PARTE I)
+         =================================================================== -->
+    <section class="tab-section" data-t="Fundamentos del Torque">
+      <div class="section-header-card">
+        <h2>PARTE I — Entender el torque desde cero</h2>
+        <p>Qué es el momento de una fuerza, cómo se mide en N·m, por qué importa la distancia y el ángulo, y cómo se equilibran los giros.</p>
+      </div>
+
+      <article class="card">
+        <h3>1. ¿Qué es el torque?</h3>
+        <p>El <strong>torque</strong>, también llamado <strong>par de fuerzas</strong>, <strong>par motor</strong> o <strong>momento de una fuerza</strong>, mide la eficacia con la que una fuerza tiende a hacer girar un objeto alrededor de un punto o eje.</p>
+        <p>Piensa en una puerta:</p>
+        <ul>
+          <li>Si empujas junto a las bisagras, cuesta abrirla.</li>
+          <li>Si empujas en el extremo opuesto, la abres con mucha más facilidad.</li>
+          <li>Si empujas en una dirección que acompaña el giro de la puerta, tu esfuerzo resulta eficaz.</li>
+          <li>Si empujas directamente hacia las bisagras, casi no produces giro.</li>
+        </ul>
+        <p>La fuerza puede ser la misma. Lo que cambia es dónde y cómo la aplicas.</p>
+        <p>Otro ejemplo: una llave inglesa. Una llave larga permite aflojar una tuerca con menos fuerza que una llave corta, porque aumenta la distancia entre el eje de giro y el punto donde aplicas la fuerza.</p>
+        <div class="callout-warn">
+          <strong>No confundas:</strong> torque no significa simplemente «fuerza». Es el efecto de giro que produce una fuerza teniendo en cuenta su distancia al eje y su dirección.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. ¿Qué significa N·m?</h3>
+        <p>La unidad del torque en el Sistema Internacional es el <strong>newton metro</strong>, escrito <strong>N·m</strong>.</p>
+        <ul>
+          <li><strong>N (newton):</strong> unidad de fuerza.</li>
+          <li><strong>m (metro):</strong> distancia.</li>
+          <li><strong>N·m:</strong> newton multiplicado por metro.</li>
+        </ul>
+        <p>Ejemplo sencillo: si aplicas una fuerza perpendicular de 10 N a una palanca cuyo brazo mide 1 m, produces 10 N·m de torque. Si mantienes la fuerza y duplicas el brazo a 2 m, produces 20 N·m.</p>
+        <h4>¿Por qué se escribe N·m y no Nm?</h4>
+        <p>Ambas grafías aparecen en textos técnicos. La forma tipográfica recomendada es <strong>N·m</strong>, con un punto centrado que indica multiplicación. También puede encontrarse N m.</p>
+        <h4>¿N·m es lo mismo que joule?</h4>
+        <p>No, aunque dimensionalmente ambas unidades equivalen a newton por metro.</p>
+        <ul>
+          <li>El <strong>joule (J)</strong> mide energía o trabajo.</li>
+          <li>El <strong>newton metro (N·m)</strong> se utiliza para expresar torque.</li>
+        </ul>
+        <p>La diferencia está en qué magnitud física se está describiendo. Por eso no conviene escribir el torque de un motor en joules.</p>
+      </article>
+
+      <article class="card">
+        <h3>3. La fórmula fundamental del torque</h3>
+        <p>La fórmula general para calcular el módulo del torque producido por una fuerza es:</p>
+        <div class="formula-box">τ = r · F · sen(θ)</div>
+        <p>Se lee: «tau es igual a erre por efe por seno de theta».</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Nombre</th>
+                <th>Significado</th>
+                <th>Unidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>τ</strong></td><td>Tau</td><td>Torque o momento de fuerza</td><td>N·m</td></tr>
+              <tr><td><strong>r</strong></td><td>Radio o brazo de posición</td><td>Distancia desde el eje hasta el punto donde se aplica la fuerza</td><td>m</td></tr>
+              <tr><td><strong>F</strong></td><td>Fuerza</td><td>Fuerza aplicada</td><td>N</td></tr>
+              <tr><td><strong>θ</strong></td><td>Theta</td><td>Ángulo entre el brazo (r) y la dirección de la fuerza</td><td>grados o radianes</td></tr>
+              <tr><td><strong>sen θ</strong></td><td>Seno de theta</td><td>Factor que tiene en cuenta la dirección de la fuerza</td><td>Sin unidad</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Importante:</strong> el ángulo de esta fórmula es el que forman el brazo que va desde el eje hasta el punto de aplicación y la fuerza. No es necesariamente el ángulo que ves respecto al suelo.
+        </div>
+        <h4>La versión más sencilla</h4>
+        <p>Cuando la fuerza se aplica exactamente a 90° respecto del brazo, el seno de 90° vale 1. Entonces:</p>
+        <div class="formula-box">τ = r · F</div>
+        <p>Esta es la situación de máxima eficacia para una fuerza aplicada a una distancia determinada.</p>
+      </article>
+
+      <article class="card">
+        <h3>4. El brazo de palanca</h3>
+        <p>El <strong>brazo de palanca</strong> es la distancia perpendicular entre el eje de giro y la línea imaginaria en la que actúa la fuerza. También se llama brazo de momento.</p>
+        <div class="formula-box">τ = F · d<sub>⊥</sub></div>
+        <ul>
+          <li><strong>τ:</strong> torque, en N·m.</li>
+          <li><strong>F:</strong> fuerza, en N.</li>
+          <li><strong>d<sub>⊥</sub>:</strong> distancia perpendicular desde el eje hasta la línea de acción de la fuerza, en metros.</li>
+        </ul>
+        <p>Esta forma es muy práctica: no necesitas calcular el seno si ya conoces la distancia perpendicular.</p>
+        <h4>Ejemplo 1: llave inglesa</h4>
+        <p>Una persona aplica 30 N en el extremo de una llave. La distancia perpendicular desde el centro de la tuerca hasta la línea de acción de la fuerza es 0,25 m.</p>
+        <div class="formula-box">τ = 30 · 0,25 = 7,5 N·m</div>
+        <h4>Ejemplo 2: una llave más larga</h4>
+        <p>La misma persona aplica los mismos 30 N, pero ahora el brazo perpendicular mide 0,40 m.</p>
+        <div class="formula-box">τ = 30 · 0,40 = 12 N·m</div>
+        <p>La fuerza no cambió. El torque aumentó porque la palanca es más larga.</p>
+      </article>
+
+      <article class="card">
+        <h3>5. El ángulo importa</h3>
+        <p>No toda fuerza aplicada a una palanca produce el mismo torque. La fórmula completa es <strong>τ = r · F · sen(θ)</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ángulo</th>
+                <th>Seno</th>
+                <th>Efecto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0°</strong></td><td>0</td><td>Torque nulo</td></tr>
+              <tr><td><strong>30°</strong></td><td>0,5</td><td>La mitad del máximo para ese r y F</td></tr>
+              <tr><td><strong>45°</strong></td><td>0,707 aprox.</td><td>Aproximadamente el 70,7 % del máximo</td></tr>
+              <tr><td><strong>90°</strong></td><td>1</td><td>Torque máximo</td></tr>
+              <tr><td><strong>180°</strong></td><td>0</td><td>Torque nulo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>¿Por qué a 0° no hay torque?</h4>
+        <p>Porque la fuerza apunta a lo largo del brazo, hacia el eje o alejándose de él. No tiene componente perpendicular que haga girar el objeto alrededor de ese eje.</p>
+        <h4>¿Y a 90°?</h4>
+        <p>La fuerza es completamente perpendicular al brazo. Toda su magnitud contribuye al giro y el torque es máximo.</p>
+      </article>
+
+      <article class="card">
+        <h3>6. Dirección del torque: horario y antihorario</h3>
+        <p>En problemas sencillos de una sola vista se suele adoptar esta convención:</p>
+        <ul>
+          <li><strong>Giro antihorario:</strong> torque positivo (+).</li>
+          <li><strong>Giro horario:</strong> torque negativo (−).</li>
+        </ul>
+        <p>La elección del signo es una convención. Lo importante es mantenerla durante todo el cálculo. En tres dimensiones, el torque es una magnitud vectorial: tiene módulo, dirección y sentido. Su dirección se determina con la <strong>regla de la mano derecha</strong>. Para empezar, basta con recordar que dos fuerzas pueden producir giros opuestos y sus torques pueden compensarse.</p>
+      </article>
+
+      <article class="card">
+        <h3>7. Torque resultante: cuando actúan varias fuerzas</h3>
+        <p>Si varias fuerzas producen torque sobre el mismo eje, se suman teniendo en cuenta sus signos.</p>
+        <div class="formula-box">τ<sub>resultante</sub> = ∑ τ<sub>i</sub></div>
+        <p>La letra griega sigma (∑) significa «sumar todos los términos».</p>
+        <h4>Ejemplo</h4>
+        <p>Una fuerza produce 12 N·m en sentido antihorario y otra produce 5 N·m en sentido horario. Tomando antihorario como positivo:</p>
+        <div class="formula-box">τ<sub>resultante</sub> = +12 − 5 = +7 N·m</div>
+        <p>El resultado es 7 N·m en sentido antihorario.</p>
+      </article>
+
+      <article class="card">
+        <h3>8. Equilibrio de torque</h3>
+        <p>Un objeto está en equilibrio rotacional cuando el torque resultante alrededor del eje considerado es cero:</p>
+        <div class="formula-box">∑ τ = 0</div>
+        <p>Eso significa que no hay aceleración angular. El objeto puede estar quieto o girando a velocidad angular constante.</p>
+        <p>Ejemplo clásico: un balancín equilibrado. Una persona más pesada puede compensarse con otra más ligera sentada a mayor distancia del punto de apoyo.</p>
+        <div class="callout-warn">
+          <strong>Atención:</strong> que la suma de torques sea cero no garantiza por sí sola el equilibrio completo. Para que un cuerpo esté en equilibrio estático también debe cumplirse que la suma de fuerzas sea cero.
+        </div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(0)">← Anterior: Inicio</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(2)">Siguiente: Movimiento, RPM y Potencia →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 2: MOVIMIENTO, RPM Y POTENCIA (PARTE II)
+         =================================================================== -->
+    <section class="tab-section" data-t="Movimiento, RPM y Potencia">
+      <div class="section-header-card">
+        <h2>PARTE II — Del torque al movimiento</h2>
+        <p>Inercia rotacional, aceleración angular, conversión de RPM a radianes por segundo y la diferencia esencial entre torque y potencia.</p>
+      </div>
+
+      <article class="card">
+        <h3>9. Torque y aceleración angular</h3>
+        <p>El torque neto puede cambiar la velocidad de giro de un objeto. La relación equivalente a la segunda ley de Newton para la rotación es:</p>
+        <div class="formula-box">∑ τ = I · α</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado</th>
+                <th>Unidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>∑ τ</strong></td><td>Torque neto o resultante</td><td>N·m</td></tr>
+              <tr><td><strong>I</strong></td><td>Momento de inercia</td><td>kg·m²</td></tr>
+              <tr><td><strong>α</strong></td><td>Aceleración angular</td><td>rad/s²</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>El <strong>momento de inercia</strong> indica cuánto se resiste un objeto a cambiar su movimiento de rotación. Depende de la masa y de cómo está distribuida respecto al eje.</p>
+        <p>La <strong>aceleración angular</strong> indica cuánto cambia la velocidad de giro por segundo.</p>
+        <h4>Una comparación útil</h4>
+        <ul>
+          <li>En movimiento rectilíneo: fuerza, masa y aceleración.</li>
+          <li>En movimiento de rotación: torque, momento de inercia y aceleración angular.</li>
+        </ul>
+        <p>No son magnitudes idénticas, pero cumplen papeles equivalentes en las ecuaciones de movimiento.</p>
+      </article>
+
+      <article class="card">
+        <h3>10. ¿Qué es la velocidad angular?</h3>
+        <p>La velocidad angular indica cuánto gira un objeto por unidad de tiempo. Se representa con la letra griega <strong>ω</strong> (omega) y se mide en radianes por segundo:</p>
+        <div class="formula-box">ω = Δθ / Δt</div>
+        <ul>
+          <li><strong>ω:</strong> velocidad angular, en rad/s.</li>
+          <li><strong>Δθ:</strong> ángulo girado, en radianes.</li>
+          <li><strong>Δt:</strong> tiempo transcurrido, en segundos.</li>
+        </ul>
+        <p>Un radián es una unidad de ángulo. Una vuelta completa equivale a <strong>2π</strong> radianes, aproximadamente <strong>6,283 rad</strong>.</p>
+      </article>
+
+      <article class="card">
+        <h3>11. ¿Qué son las RPM?</h3>
+        <p>RPM significa <strong>revoluciones por minuto</strong>. Indica cuántas vueltas completas da un eje en un minuto. No es una unidad de torque. Es una medida de velocidad de rotación.</p>
+        <p>Para convertir RPM a radianes por segundo:</p>
+        <div class="formula-box">ω = (2π · n) / 60</div>
+        <ul>
+          <li><strong>ω:</strong> velocidad angular en rad/s.</li>
+          <li><strong>n:</strong> velocidad en RPM.</li>
+          <li><strong>2π:</strong> radianes de una vuelta completa.</li>
+          <li><strong>60:</strong> segundos que tiene un minuto.</li>
+        </ul>
+        <h4>Ejemplo</h4>
+        <p>Un eje gira a 60 RPM:</p>
+        <div class="formula-box">ω = (2π · 60) / 60 = 2π ≈ 6,283 rad/s</div>
+      </article>
+
+      <article class="card">
+        <h3>12. Torque y potencia: la diferencia esencial</h3>
+        <p>Esta es una de las distinciones más importantes para entender motores:</p>
+        <ul>
+          <li><strong>Torque:</strong> cuánto momento de giro produce el motor.</li>
+          <li><strong>Velocidad angular:</strong> a qué velocidad está girando el eje.</li>
+          <li><strong>Potencia:</strong> a qué ritmo se entrega energía mecánica.</li>
+        </ul>
+        <div class="formula-box">P = τ · ω</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado</th>
+                <th>Unidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>P</strong></td><td>Potencia mecánica</td><td>W (vatios)</td></tr>
+              <tr><td><strong>τ</strong></td><td>Torque</td><td>N·m</td></tr>
+              <tr><td><strong>ω</strong></td><td>Velocidad angular</td><td>rad/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>La potencia depende tanto del torque como de la velocidad de giro. Un motor puede producir mucho torque a pocas revoluciones y entregar una potencia moderada. Otro puede producir menos torque, pero girar mucho más rápido y entregar una potencia elevada.</p>
+
+        <h4>Fórmula práctica con RPM y kW</h4>
+        <p>En fichas de motores se utiliza con frecuencia:</p>
+        <div class="formula-box">P(kW) = [τ(N·m) · n(RPM)] / 9550</div>
+        <p>Y despejando el torque:</p>
+        <div class="formula-box">τ(N·m) = [9550 · P(kW)] / n(RPM)</div>
+        <p>El número <strong>9550</strong> es un factor de conversión aproximado que reúne la conversión de RPM a rad/s y de vatios a kilovatios.</p>
+        <div class="callout-warn">
+          <strong>No olvides las unidades:</strong> esta fórmula práctica requiere potencia en kW, torque en N·m y velocidad en RPM.
+        </div>
+
+        <h4>Ejemplo 1</h4>
+        <p>Un motor entrega 100 N·m a 100 RPM:</p>
+        <div class="formula-box">P = (100 · 100) / 9550 = 1,047 kW (aprox. 1.047 W)</div>
+
+        <h4>Ejemplo 2</h4>
+        <p>Un motor entrega 100 N·m a 1.000 RPM:</p>
+        <div class="formula-box">P = (100 · 1000) / 9550 = 10,47 kW</div>
+        <p>Con el mismo torque, al girar diez veces más rápido entrega diez veces más potencia.</p>
+        <div class="callout">
+          <strong>Conclusión:</strong> torque y potencia están relacionados, pero no son sinónimos.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>13. ¿Se puede tener mucho torque y poca potencia?</h3>
+        <p>Sí. Si un motor produce un torque alto, pero gira muy despacio, la potencia puede ser relativamente baja.</p>
+        <p>También puede ocurrir lo contrario: un motor que gira muy rápido puede entregar mucha potencia sin tener un torque extraordinariamente alto.</p>
+        <p>Por eso no alcanza con mirar un único número de la ficha técnica. Para entender un motor hay que conocer, como mínimo, torque, velocidad de giro y potencia, además de las condiciones de medición.</p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(1)">← Anterior: Fundamentos del Torque</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(3)">Siguiente: Engranajes y Bicicletas →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 3: ENGRANAJES Y BICICLETAS (PARTE III)
+         =================================================================== -->
+    <section class="tab-section" data-t="Engranajes y Bicicletas">
+      <div class="section-header-card">
+        <h2>PARTE III — Engranajes, transmisiones y bicicletas</h2>
+        <p>Relación de transmisión, por qué las marchas cortas ayudan a subir cuestas, torque en las bielas y cálculo de pendientes.</p>
+      </div>
+
+      <article class="card">
+        <h3>14. ¿Qué hace una transmisión?</h3>
+        <p>Una transmisión comunica el movimiento entre componentes y puede modificar la relación entre velocidad de giro y torque.</p>
+        <p>En una bicicleta convencional, la cadena transmite el movimiento desde el plato delantero al piñón trasero.</p>
+        <p>En una bicicleta con motor central, el motor entrega movimiento a la transmisión y las marchas permiten adaptar el esfuerzo y la velocidad a la situación.</p>
+      </article>
+
+      <article class="card">
+        <h3>15. Relación de transmisión en una bicicleta</h3>
+        <p>En una transmisión por cadena sencilla, una forma práctica de expresar la relación es:</p>
+        <div class="formula-box">i = Z<sub>plato</sub> / Z<sub>piñón</sub></div>
+        <ul>
+          <li><strong>i:</strong> relación de transmisión.</li>
+          <li><strong>Z<sub>plato</sub>:</strong> número de dientes del plato delantero.</li>
+          <li><strong>Z<sub>piñón</sub>:</strong> número de dientes del piñón trasero.</li>
+        </ul>
+        <h4>Ejemplo</h4>
+        <p>Plato de 40 dientes y piñón de 20 dientes:</p>
+        <div class="formula-box">i = 40 / 20 = 2</div>
+        <p>En una transmisión ideal, una vuelta del plato produce dos vueltas del piñón trasero. Si el piñón trasero es más grande que el plato, la rueda gira menos por cada vuelta de las bielas, pero se obtiene más fuerza de tracción en la rueda para un mismo torque de entrada.</p>
+        <div class="callout-warn">
+          <strong>Ojo con la terminología:</strong> distintos fabricantes y disciplinas pueden definir la relación de transmisión con convenciones inversas. Siempre hay que comprobar qué se está dividiendo por qué.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>16. ¿Por qué una marcha corta ayuda a subir una cuesta?</h3>
+        <p>Una marcha corta hace que la rueda dé menos vueltas por cada vuelta de pedal. A cambio, la fuerza que llega a la rueda puede ser mayor. Es el mismo principio de una palanca: intercambiamos velocidad por fuerza.</p>
+        <p>En una transmisión ideal, sin pérdidas:</p>
+        <div class="formula-box">τ<sub>salida</sub> = τ<sub>entrada</sub> · i</div>
+        <p>Esta expresión es válida cuando <strong>i</strong> se define como la relación de reducción de velocidad: velocidad de entrada dividida por velocidad de salida.</p>
+        <p>En una transmisión real hay pérdidas por rozamiento, flexión, lubricación y otros factores. Podemos representarlas mediante un rendimiento (<strong>η</strong>):</p>
+        <div class="formula-box">τ<sub>salida</sub> = τ<sub>entrada</sub> · i · η</div>
+        <ul>
+          <li><strong>η:</strong> rendimiento de la transmisión, expresado como número entre 0 y 1.</li>
+          <li>Si <strong>η = 0,95</strong>, se conserva aproximadamente el 95 % de la potencia ideal en ese modelo simplificado.</li>
+        </ul>
+        <p>No se crea energía: se obtiene más torque a cambio de menos velocidad, descontando pérdidas.</p>
+      </article>
+
+      <article class="card">
+        <h3>17. El torque en los pedales</h3>
+        <p>Al pedalear, el pie aplica una fuerza sobre el pedal. La biela actúa como una palanca. Para una fuerza perpendicular a la biela:</p>
+        <div class="formula-box">τ<sub>biela</sub> = F<sub>pedal</sub> · L</div>
+        <ul>
+          <li><strong>F<sub>pedal</sub>:</strong> fuerza aplicada al pedal, en N.</li>
+          <li><strong>L:</strong> longitud de la biela, en m.</li>
+          <li><strong>τ<sub>biela</sub>:</strong> torque en el eje del pedalier, en N·m.</li>
+        </ul>
+        <h4>Ejemplo</h4>
+        <p>Si aplicas 150 N perpendicularmente a una biela de 0,17 m:</p>
+        <div class="formula-box">τ = 150 · 0,17 = 25,5 N·m</div>
+        <p>Si la fuerza no es perpendicular, hay que incorporar el seno del ángulo.</p>
+      </article>
+
+      <article class="card">
+        <h3>18. Del torque del motor al torque en la rueda</h3>
+        <p>En un motor central, el torque pasa por una transmisión. La relación de marchas puede multiplicarlo o reducirlo antes de llegar a la rueda.</p>
+        <p>En un motor de buje, el motor actúa directamente sobre el buje de la rueda, aunque puede tener engranajes internos según su diseño.</p>
+        <div class="callout-warn">
+          Por eso <strong>no se deben comparar sin más los Nm anunciados de un motor central y los de uno de buje</strong>. Puede que las cifras se refieran a puntos distintos del sistema o a métodos de medición diferentes.
+        </div>
+        <p>Para comparar correctamente hace falta conocer:</p>
+        <ol>
+          <li>dónde se mide el torque;</li>
+          <li>si es torque del eje del motor, del pedalier o de la rueda;</li>
+          <li>a qué velocidad de giro;</li>
+          <li>si es continuo o máximo;</li>
+          <li>cuánto dura el valor máximo;</li>
+          <li>qué transmisión y qué pérdidas intervienen.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3>19. ¿Qué torque hace falta para subir una pendiente?</h3>
+        <p>No existe una cifra universal. Depende de muchos factores: masa total de bicicleta, ciclista y carga; inclinación de la pendiente; radio de la rueda; presión y tipo de neumático; resistencia a la rodadura; viento; velocidad; eficiencia de la transmisión y capacidad de tracción de la rueda.</p>
+        <p>Una aproximación sencilla de la fuerza necesaria para vencer la gravedad en una pendiente es:</p>
+        <div class="formula-box">F<sub>pendiente</sub> = m · g · sen(β)</div>
+        <ul>
+          <li><strong>m:</strong> masa total en kg.</li>
+          <li><strong>g:</strong> aceleración de la gravedad, aproximadamente 9,81 m/s².</li>
+          <li><strong>β:</strong> ángulo de la pendiente.</li>
+        </ul>
+        <p>El torque necesario en la rueda para producir esa fuerza, en un modelo simplificado, es:</p>
+        <div class="formula-box">τ<sub>rueda</sub> = F<sub>pendiente</sub> · R</div>
+        <p>Donde <strong>R</strong> es el radio efectivo de la rueda, en metros. Estas ecuaciones no incluyen todas las resistencias ni las pérdidas. Son una primera aproximación para entender la física.</p>
+        <h4>Pendiente del 10 % no significa 10 grados</h4>
+        <div class="formula-box">Pendiente (%) = 100 · (desnivel vertical / distancia horizontal)</div>
+        <p>Una pendiente del 10 % significa que se suben 10 metros por cada 100 metros horizontales. No significa 10°. La relación con el ángulo es:</p>
+        <div class="formula-box">β = arctan(pendiente (%) / 100)</div>
+        <p>Por ejemplo, una pendiente del 100 % corresponde a 45°, no a 90°.</p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(2)">← Anterior: Movimiento, RPM y Potencia</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(4)">Siguiente: Motores y Fichas Técnicas →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 4: MOTORES Y FICHAS TÉCNICAS (PARTE IV)
+         =================================================================== -->
+    <section class="tab-section" data-t="Motores y Fichas Técnicas">
+      <div class="section-header-card">
+        <h2>PARTE IV — Motores eléctricos y lectura de fichas técnicas</h2>
+        <p>Diferencia entre torque nominal, máximo y de pico; relación con voltios, amperios y vatios; y límites térmicos.</p>
+      </div>
+
+      <article class="card">
+        <h3>20. ¿Qué significa que un motor tenga 40, 80 o 120 N·m?</h3>
+        <p>Significa que el fabricante declara un determinado valor de torque para el motor o sistema, bajo unas condiciones que deberían estar especificadas. En términos generales, un valor mayor indica mayor capacidad de producir momento de giro en el punto donde se mide.</p>
+        <p>Pero no basta con comparar números. Hay que preguntar:</p>
+        <ul>
+          <li>¿Es torque nominal, continuo, máximo o de pico?</li>
+          <li>¿En qué eje se mide?</li>
+          <li>¿A qué velocidad?</li>
+          <li>¿Durante cuánto tiempo puede mantenerse?</li>
+          <li>¿Con qué corriente, tensión y temperatura?</li>
+          <li>¿Se trata de una cifra medida o calculada?</li>
+          <li>¿La cifra está certificada o es una declaración comercial?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>21. Torque nominal, máximo y de pico</h3>
+        <p>Estos términos no siempre se usan de manera uniforme entre fabricantes. Hay que leer la definición concreta de cada ficha.</p>
+        <ul>
+          <li><strong>Nominal o continuo:</strong> valor que el motor puede entregar bajo condiciones especificadas de funcionamiento continuo.</li>
+          <li><strong>Máximo:</strong> valor máximo declarado dentro de determinadas condiciones.</li>
+          <li><strong>Pico:</strong> valor elevado que puede alcanzarse durante un intervalo limitado.</li>
+        </ul>
+        <p>Un motor no puede mantener indefinidamente cualquier valor de pico. El calentamiento de los bobinados, los límites del controlador, la batería y otros componentes condicionan cuánto tiempo puede entregar una potencia o un torque elevados.</p>
+        <div class="callout">
+          <strong>Regla de lectura:</strong> si una publicidad anuncia un valor de pico, busca cuánto dura y qué valor continuo declara.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>22. ¿Qué relación hay entre voltios, amperios, vatios y torque?</h3>
+        <p>Son magnitudes distintas:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Magnitud</th>
+                <th>Unidad</th>
+                <th>Qué describe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tensión</td><td>Voltio (V)</td><td>Diferencia de potencial eléctrico</td></tr>
+              <tr><td>Corriente</td><td>Amperio (A)</td><td>Flujo de carga eléctrica</td></tr>
+              <tr><td>Potencia eléctrica</td><td>Vatio (W)</td><td>Ritmo de transferencia de energía eléctrica</td></tr>
+              <tr><td>Torque</td><td>N·m</td><td>Momento de giro</td></tr>
+              <tr><td>Velocidad de giro</td><td>RPM</td><td>Vueltas por minuto</td></tr>
+              <tr><td>Potencia mecánica</td><td>W</td><td>Ritmo de entrega de trabajo mecánico</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>En corriente continua, la potencia eléctrica ideal de entrada se calcula como:</p>
+        <div class="formula-box">P<sub>eléctrica</sub> = V · I</div>
+        <p>Ejemplo: 48 V y 10 A representan 480 W eléctricos de entrada en ese instante, bajo el supuesto de corriente continua y valores simultáneos. Pero <strong>480 W eléctricos no significan 480 W mecánicos en el eje</strong>. El motor y el controlador tienen pérdidas.</p>
+        <div class="formula-box">η = P<sub>salida</sub> / P<sub>entrada</sub> &nbsp;&nbsp;|&nbsp;&nbsp; η(%) = 100 · (P<sub>salida</sub> / P<sub>entrada</sub>)</div>
+        <p>La potencia mecánica de salida será menor que la potencia eléctrica de entrada cuando existen pérdidas.</p>
+      </article>
+
+      <article class="card">
+        <h3>23. ¿Más voltios significan más torque?</h3>
+        <p>No necesariamente. La tensión influye en el funcionamiento del motor y en la velocidad que puede alcanzar bajo determinadas condiciones, pero el torque depende también del diseño electromagnético, la corriente, el controlador y el régimen de funcionamiento.</p>
+        <p>En muchos motores eléctricos, la corriente está estrechamente relacionada con el torque dentro de un rango de operación, pero la relación exacta depende del motor y su control. No es correcto afirmar que duplicar el voltaje duplica automáticamente el torque.</p>
+      </article>
+
+      <article class="card">
+        <h3>24. ¿Más amperios significan más torque?</h3>
+        <p>Tampoco se puede afirmar sin matices. La corriente que circula por los bobinados puede influir directamente en el torque electromagnético. Pero hay distintos tipos de corriente y mediciones posibles:</p>
+        <ul>
+          <li>corriente tomada de la batería;</li>
+          <li>corriente de fase que alimenta los bobinados;</li>
+          <li>corriente máxima del controlador;</li>
+          <li>corriente nominal o continua.</li>
+        </ul>
+        <p>No son intercambiables. Una ficha técnica seria debería indicar qué corriente está especificando.</p>
+      </article>
+
+      <article class="card">
+        <h3>25. ¿Por qué un motor central aprovecha las marchas?</h3>
+        <p>Porque su fuerza llega a la transmisión de la bicicleta. Al cambiar de marcha, se cambia la relación entre las revoluciones del motor y las de la rueda.</p>
+        <p>En una subida, una relación más corta permite que el motor gire a una velocidad más favorable mientras la rueda avanza más despacio y recibe mayor torque. Eso no significa que el motor central sea siempre mejor: depende del diseño, del uso, de la gestión térmica, del mantenimiento y de la calidad del conjunto.</p>
+      </article>
+
+      <article class="card">
+        <h3>26. ¿Qué es el calentamiento y por qué importa?</h3>
+        <p>Cuando un motor trabaja, parte de la energía se transforma en calor. Cuanto mayores sean las pérdidas y más exigente sea el funcionamiento, más importante puede resultar la temperatura.</p>
+        <p>Una demanda elevada de torque a muy baja velocidad puede ser exigente para algunos motores, porque la refrigeración puede ser menos favorable y la corriente puede ser alta. Por eso importan:</p>
+        <ul>
+          <li>temperatura ambiente;</li>
+          <li>duración de la subida;</li>
+          <li>velocidad del motor;</li>
+          <li>corriente;</li>
+          <li>refrigeración;</li>
+          <li>masa transportada;</li>
+          <li>límites del fabricante.</li>
+        </ul>
+        <div class="callout-warn">
+          No se debe interpretar un valor de torque máximo como autorización para exigirlo continuamente.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Lista interactiva: Cómo analizar una ficha técnica de motor</h3>
+        <p>Cuando veas un motor anunciado con «120 Nm», marca cada casilla que puedas verificar en la ficha técnica (tu progreso se guarda automáticamente):</p>
+        <div id="datasheet-checklist">
+          <label class="checklist-item"><input type="checkbox" data-chk="c1"><span>1. ¿El valor es nominal, continuo, máximo o pico?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c2"><span>2. ¿El fabricante explica cómo se midió?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c3"><span>3. ¿Indica el punto de medición (eje motor, pedalier o rueda)?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c4"><span>4. ¿Publica la curva de torque frente a RPM?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c5"><span>5. ¿Indica potencia nominal y potencia máxima?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c6"><span>6. ¿Indica la corriente de batería y/o de fase?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c7"><span>7. ¿Indica cuánto tiempo puede sostener el pico?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c8"><span>8. ¿Explica los límites térmicos?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c9"><span>9. ¿La transmisión multiplica el torque antes de llegar a la rueda?</span></label>
+          <label class="checklist-item"><input type="checkbox" data-chk="c10"><span>10. ¿Hay datos independientes o ensayos verificables?</span></label>
+        </div>
+        <p id="checklist-status" style="font-weight:800;color:var(--text-accent);margin-top:8px;">0 de 10 criterios verificados.</p>
+        <p><em>Si no aparecen esos datos, no significa automáticamente que el motor sea malo. Significa que la cifra no permite una comparación técnica completa.</em></p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(3)">← Anterior: Engranajes y Bicicletas</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(5)">Siguiente: 33 Preguntas (Q&amp;A) →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 5: 33 PREGUNTAS (Q&A) - ANTES QUE ERRORES
+         =================================================================== -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)">
+      <div class="section-header-card">
+        <h2>PARTE VI — 33 preguntas y respuestas</h2>
+        <p>Ordenadas por nivel de dificultad desde principiante hasta avanzado. Cada respuesta repasa y amplía una parte del tutorial.</p>
+      </div>
+
+      <div class="qa-toolbar">
+        <button type="button" class="btn-primary" id="btn-expand-all-qa">+ Desplegar todas respuestas</button>
+        <button type="button" class="btn-secondary" id="btn-collapse-all-qa">- Plegar todas las respuestas</button>
+      </div>
+
+      <!-- NIVEL 1 -->
+      <span class="level-badge">Nivel 1 — Principiante (Preguntas 1 a 8)</span>
+
+      <details class="qa-item">
+        <summary>1. ¿Qué es exactamente el torque?</summary>
+        <div class="qa-answer">Es la medida del efecto de giro que produce una fuerza alrededor de un punto o eje. Depende de la fuerza, de la distancia al eje y de la dirección en que se aplica.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>2. ¿Torque y fuerza son lo mismo?</summary>
+        <div class="qa-answer">No. La fuerza puede empujar o tirar de un objeto. El torque mide cuánto efecto de giro produce esa fuerza respecto de un eje determinado.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>3. ¿Qué significa N·m?</summary>
+        <div class="qa-answer">Significa newton metro. Es la unidad del torque: fuerza en newtons multiplicada por una distancia en metros, teniendo en cuenta la geometría de la aplicación.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>4. ¿Qué es un newton?</summary>
+        <div class="qa-answer">Es la unidad de fuerza del Sistema Internacional. Un newton es la fuerza necesaria para acelerar una masa de un kilogramo a un metro por segundo al cuadrado: <strong>1 N = 1 kg·m/s²</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>5. ¿Por qué una llave larga permite aflojar mejor una tuerca?</summary>
+        <div class="qa-answer">Porque aumenta el brazo de palanca. Con la misma fuerza, una distancia mayor respecto al eje produce más torque.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>6. ¿Qué representa la letra griega tau (τ)?</summary>
+        <div class="qa-answer">Es el símbolo que suele utilizarse para representar el torque o momento de fuerza.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>7. ¿Qué significa el brazo de palanca?</summary>
+        <div class="qa-answer">Es la distancia perpendicular entre el eje de giro y la línea de acción de la fuerza. Cuanto mayor sea, mayor será el torque para la misma fuerza.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>8. ¿Por qué importa el ángulo de aplicación?</summary>
+        <div class="qa-answer">Porque solo la componente perpendicular de la fuerza produce torque respecto del eje. Una fuerza perpendicular genera el máximo torque para una misma fuerza y distancia.</div>
+      </details>
+
+      <!-- NIVEL 2 (Agrupa Básico e Intermedio) -->
+      <span class="level-badge">Nivel 2 — Básico e Intermedio (Preguntas 9 a 22)</span>
+
+      <details class="qa-item">
+        <summary>9. ¿Cuál es la fórmula general del torque?</summary>
+        <div class="qa-answer"><strong>τ = r · F · sen(θ)</strong>. Donde <strong>τ</strong> es el torque, <strong>r</strong> la distancia desde el eje al punto de aplicación, <strong>F</strong> la fuerza y <strong>θ</strong> el ángulo entre el brazo y la fuerza.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>10. ¿Cuándo puedo utilizar la fórmula simplificada (τ = r · F)?</summary>
+        <div class="qa-answer">Cuando la fuerza es perpendicular al brazo de palanca, es decir, cuando el ángulo es 90° y el seno vale 1.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>11. ¿Qué sucede si la fuerza se aplica en dirección paralela al brazo?</summary>
+        <div class="qa-answer">El torque respecto de ese eje es cero, porque la fuerza no tiene componente perpendicular que produzca giro.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>12. ¿Qué diferencia hay entre giro horario y antihorario?</summary>
+        <div class="qa-answer">Son sentidos opuestos de rotación. En muchos ejercicios se adopta antihorario como positivo y horario como negativo, aunque la convención puede elegirse de otra manera.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>13. ¿Qué es el torque resultante?</summary>
+        <div class="qa-answer">Es la suma algebraica de todos los torques que actúan respecto del mismo eje. Los sentidos opuestos se restan al asignar signos: <strong>τ<sub>resultante</sub> = ∑ τ<sub>i</sub></strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>14. ¿Qué significa que un objeto esté en equilibrio rotacional?</summary>
+        <div class="qa-answer">Que el torque neto sobre él es cero. No tiene aceleración angular; puede estar quieto o girar a velocidad angular constante.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>15. ¿Un torque de 20 N·m es el doble que uno de 10 N·m?</summary>
+        <div class="qa-answer">Sí, en magnitud. Pero eso no significa necesariamente el doble de aceleración angular: también importa el momento de inercia del objeto y el resto de los torques.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>16. ¿Qué es el momento de inercia?</summary>
+        <div class="qa-answer">Es una medida de la resistencia de un cuerpo a cambiar su estado de rotación. Depende de la masa y de cómo está distribuida respecto del eje. Su unidad es <strong>kg·m²</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>17. ¿Cuál es la segunda ley de Newton para la rotación?</summary>
+        <div class="qa-answer"><strong>∑ τ = I · α</strong>. El torque neto es igual al momento de inercia multiplicado por la aceleración angular, para un cuerpo rígido que gira alrededor de un eje fijo.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>18. ¿Qué son las RPM?</summary>
+        <div class="qa-answer">Revoluciones por minuto. Indican cuántas vueltas completas da un eje en un minuto. Son una medida de velocidad de giro, no de torque.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>19. ¿Qué es la velocidad angular?</summary>
+        <div class="qa-answer">Es la rapidez con que cambia el ángulo de giro. Se representa con <strong>ω</strong> y se mide en radianes por segundo: <strong>ω = (2π · n) / 60</strong>, donde <strong>n</strong> está expresado en RPM.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>20. ¿Qué diferencia hay entre torque y potencia?</summary>
+        <div class="qa-answer">El torque describe el momento de giro. La potencia describe la rapidez con que se entrega energía mecánica. En rotación, la potencia es el producto del torque por la velocidad angular: <strong>P = τ · ω</strong>.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>21. ¿Por qué un motor con mucho torque no tiene necesariamente mucha potencia?</summary>
+        <div class="qa-answer">Porque puede estar girando despacio. La potencia depende de dos factores: torque y velocidad angular. Un torque elevado a pocas RPM puede producir menos potencia que un torque menor a muchas RPM.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>22. ¿Qué significa la constante 9550?</summary>
+        <div class="qa-answer">Es un factor de conversión aproximado para utilizar torque en N·m, velocidad en RPM y potencia en kW: <strong>P(kW) = [τ(N·m) · n(RPM)] / 9550</strong>. No es una propiedad del motor: surge de las conversiones de unidades.</div>
+      </details>
+
+      <!-- NIVEL 3 (Avanzado) -->
+      <span class="level-badge">Nivel 3 — Avanzado (Preguntas 23 a 33)</span>
+
+      <details class="qa-item">
+        <summary>23. ¿Cómo puede una transmisión multiplicar el torque?</summary>
+        <div class="qa-answer">Mediante una relación de reducción. Al disminuir la velocidad de giro de salida respecto de la entrada, aumenta el torque disponible en la salida. En la realidad hay pérdidas.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>24. ¿Una marcha corta crea energía?</summary>
+        <div class="qa-answer">No. Intercambia velocidad por fuerza. La potencia de salida no puede superar la de entrada en una transmisión pasiva; normalmente es menor por las pérdidas.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>25. ¿Cómo se calcula la relación de transmisión de una bicicleta?</summary>
+        <div class="qa-answer">En una transmisión simple por cadena, puede calcularse como dientes del plato delantero divididos por dientes del piñón trasero: <strong>i = Z<sub>plato</sub> / Z<sub>piñón</sub></strong>. Hay que comprobar la convención utilizada y distinguir relación de velocidad de relación de reducción.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>26. ¿Por qué una marcha corta ayuda a subir una cuesta?</summary>
+        <div class="qa-answer">Porque reduce la velocidad de avance por cada vuelta de pedal y aumenta la fuerza de tracción disponible en la rueda para un mismo torque de entrada, dentro de los límites de la transmisión y la adherencia.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>27. ¿Cómo se relaciona el torque con la fuerza que mueve la bicicleta?</summary>
+        <div class="qa-answer">En la rueda, el torque se transforma en fuerza tangencial: <strong>F = τ<sub>rueda</sub> / R</strong>. Donde <strong>R</strong> es el radio efectivo de la rueda. La fórmula supone que el torque considerado actúa en el eje de esa rueda y que se analiza la fuerza tangencial ideal.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>28. ¿Cómo se estima el torque necesario para subir una pendiente?</summary>
+        <div class="qa-answer">Primero se estima la fuerza necesaria para vencer la componente del peso: <strong>F<sub>pendiente</sub> = m · g · sen(β)</strong>. Luego se multiplica por el radio de la rueda: <strong>τ<sub>rueda</sub> = F<sub>pendiente</sub> · R</strong>. Es una aproximación: deben añadirse rodadura, aire, pérdidas y aceleraciones para un cálculo completo.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>29. ¿Qué significa que un motor tenga 120 N·m de torque máximo?</summary>
+        <div class="qa-answer">Que declara poder alcanzar ese momento de giro en determinadas condiciones. Para saber qué representa realmente hay que comprobar dónde se mide, a qué velocidad, durante cuánto tiempo y con qué límites térmicos y eléctricos.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>30. ¿Qué diferencia hay entre torque nominal, máximo y de pico?</summary>
+        <div class="qa-answer">El nominal o continuo se refiere al funcionamiento sostenido bajo condiciones especificadas. Máximo y pico suelen indicar valores superiores que pueden estar limitados por tiempo, temperatura, corriente o control. Las definiciones exactas dependen del fabricante.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>31. ¿Por qué no se deben comparar directamente los Nm de un motor central y uno de buje?</summary>
+        <div class="qa-answer">Porque pueden medirse en puntos distintos y sus transmisiones son diferentes. Un motor central entrega fuerza a través de las marchas de la bicicleta; un motor de buje actúa sobre la rueda, con o sin reducción interna. Hay que comparar el sistema completo y las condiciones de medición.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>32. ¿Qué relación existe entre voltaje, corriente y torque en un motor eléctrico?</summary>
+        <div class="qa-answer">El voltaje y la corriente determinan aspectos de la alimentación eléctrica. En muchos motores, la corriente de fase influye en el torque electromagnético, pero el resultado depende del diseño del motor y del controlador. La tensión por sí sola no determina el torque.</div>
+      </details>
+
+      <details class="qa-item">
+        <summary>33. Si una bicicleta anuncia 240 N·m y 2.000 W, ¿significa que será el doble de potente que otra de 120 N·m y 2.000 W?</summary>
+        <div class="qa-answer">No necesariamente. La potencia depende también de la velocidad de giro y los valores de torque pueden medirse en puntos distintos o bajo condiciones diferentes. Hay que examinar curvas de torque y potencia, RPM, transmisión, duración del pico, límites térmicos y método de ensayo. Dos cifras aisladas no bastan para declarar que una bicicleta es el doble de capaz.</div>
+      </details>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(4)">← Anterior: Motores y Fichas Técnicas</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(6)">Siguiente: ERRORES →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 6: ERRORES (PARTE V - ERRORES Y MÉTODO DE RESOLUCIÓN)
+         =================================================================== -->
+    <section class="tab-section" data-t="ERRORES">
+      <div class="section-header-card">
+        <h2>PARTE V — Errores habituales y lectura inteligente</h2>
+        <p>Los 10 errores más frecuentes sobre el par motor y el método paso a paso para no equivocarse en ningún cálculo ni comparación.</p>
+      </div>
+
+      <article class="card">
+        <h3>27. Diez errores frecuentes sobre el torque</h3>
+        <ol>
+          <li><strong>Confundir torque con potencia.</strong> El torque es momento de giro; la potencia depende también de la velocidad angular.</li>
+          <li><strong>Creer que más Nm siempre significa más velocidad.</strong> No es así.</li>
+          <li><strong>Creer que más Nm siempre significa más aceleración.</strong> También intervienen la masa, la inercia, la transmisión y la adherencia.</li>
+          <li><strong>Comparar motores sin saber dónde se mide el torque.</strong> Las cifras pueden referirse a puntos distintos.</li>
+          <li><strong>Confundir torque máximo con continuo.</strong> Un pico puede durar poco.</li>
+          <li><strong>Olvidar la relación de transmisión.</strong> El torque en la rueda puede ser muy diferente al del eje del motor.</li>
+          <li><strong>Creer que una marcha corta crea energía.</strong> Multiplica fuerza a cambio de velocidad y con pérdidas.</li>
+          <li><strong>Confundir RPM con torque.</strong> RPM mide velocidad de giro.</li>
+          <li><strong>Pensar que voltaje y amperaje son torque.</strong> Son magnitudes eléctricas relacionadas con el funcionamiento del motor, no unidades de par.</li>
+          <li><strong>Tomar una cifra publicitaria como dato completo.</strong> Siempre hay que conocer las condiciones de medición.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3>29. Método para resolver cualquier ejercicio básico de torque</h3>
+        <p>Sigue siempre este orden:</p>
+        <ol>
+          <li><strong>Identifica el eje o punto de giro.</strong> Sin eso no sabes respecto de qué punto calculas el torque.</li>
+          <li><strong>Anota la fuerza.</strong> Exprésala en newtons.</li>
+          <li><strong>Mide la distancia.</strong> Pasa centímetros a metros.</li>
+          <li><strong>Identifica el ángulo.</strong> Comprueba si la fuerza es perpendicular.</li>
+          <li><strong>Elige la fórmula.</strong> Usa <strong>τ = r · F · sen(θ)</strong> o <strong>τ = F · d<sub>⊥</sub></strong>.</li>
+          <li><strong>Sustituye los datos.</strong> No mezcles unidades.</li>
+          <li><strong>Calcula y escribe la unidad.</strong> El resultado debe quedar en N·m.</li>
+          <li><strong>Comprueba si tiene sentido.</strong> Una fuerza más grande o una palanca más larga, manteniendo lo demás igual, debe producir más torque.</li>
+        </ol>
+
+        <h4>Conversiones útiles</h4>
+        <ul>
+          <li>1 m = 100 cm</li>
+          <li>1 cm = 0,01 m</li>
+          <li>1 kW = 1.000 W</li>
+          <li>1 minuto = 60 segundos</li>
+          <li>1 vuelta = 2π radianes</li>
+          <li>1 RPM = (2π / 60) rad/s</li>
+        </ul>
+
+        <h4>Ejercicio resuelto completo</h4>
+        <p>Una persona aplica 80 N sobre una llave de 0,30 m. La fuerza forma un ángulo de 60° con la llave.</p>
+        <ul>
+          <li><strong>Datos:</strong> F = 80 N | r = 0,30 m | θ = 60° | sen(60°) ≈ 0,866</li>
+          <li><strong>Fórmula:</strong> τ = r · F · sen(θ)</li>
+          <li><strong>Sustitución:</strong> τ = 0,30 · 80 · 0,866</li>
+          <li><strong>Resultado:</strong> <strong>τ ≈ 20,78 N·m</strong></li>
+        </ul>
+        <p>Si la fuerza se hubiera aplicado perpendicularmente, el resultado habría sido: <strong>τ = 0,30 · 80 = 24 N·m</strong>. La diferencia se debe al ángulo.</p>
+      </article>
+
+      <article class="card">
+        <h3>Calculadora interactiva de Torque (τ = r · F · sen θ)</h3>
+        <p>Comprueba tus propios cálculos en tiempo real:</p>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calc-r">Brazo r (metros)</label>
+            <input type="number" id="calc-r" step="0.01" value="0.30">
+          </div>
+          <div class="calc-field">
+            <label for="calc-f">Fuerza F (Newtons)</label>
+            <input type="number" id="calc-f" step="1" value="80">
+          </div>
+          <div class="calc-field">
+            <label for="calc-angle">Ángulo θ (grados)</label>
+            <input type="number" id="calc-angle" step="1" value="60">
+          </div>
+        </div>
+        <div class="formula-box" id="calc-torque-result">Resultado: τ = 20,78 N·m</div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(5)">← Anterior: 33 Preguntas (Q&amp;A)</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(7)">Siguiente: PROMPTS →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 7: PROMPTS
+         =================================================================== -->
+    <section class="tab-section" data-t="PROMPTS">
+      <div class="section-header-card">
+        <h2>PROMPTS — Biblioteca lista para copiar y usar con IA</h2>
+        <p>Todos los prompts aplicados en este tutorial y en el análisis técnico de motores, transmisiones y problemas físicos, con una breve descripción de dónde se emplean.</p>
+      </div>
+
+      <article class="card">
+        <h3>1. Prompt para auditar una ficha técnica comercial de motor o bicicleta eléctrica</h3>
+        <p><strong>Dónde se emplea:</strong> En la sección de <em>Motores y Fichas Técnicas</em> (Cap. 20, 21 y 28) para detectar si un fabricante oculta si el torque anunciado es continuo o de pico, dónde se mide y cuál es su límite térmico.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span class="copy-block-title">Prompt #01 · Auditoría de Ficha Técnica</span>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('prompt-01')">COPIAR</button>
+          </div>
+          <pre class="copy-content" id="prompt-01">Actúa como un ingeniero mecánico especializado en accionamientos eléctricos y transmisiones. Analiza la siguiente ficha técnica comercial y evalúa con rigor:
+1. Si el torque declarado (en N·m) es nominal/continuo, máximo o de pico, y cuánto tiempo puede sostenerse.
+2. En qué punto exacto se mide (eje del rotor, eje del pedalier o eje de la rueda).
+3. Qué relación existe entre la potencia nominal/máxima (W o kW), las RPM y la constante 9550.
+4. Qué datos críticos faltan (curva torque-RPM, corriente de fase vs batería, límites térmicos).
+Ficha a analizar: [PEGA AQUÍ LOS DATOS DEL MOTOR O BICICLETA]</pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. Prompt para resolver ejercicios de torque paso a paso sin errores de unidades</h3>
+        <p><strong>Dónde se emplea:</strong> En <em>Fundamentos del Torque</em> y <em>ERRORES</em> (Cap. 3, 4, 5 y 29) para guiar al estudiante siguiendo los 8 pasos metodológicos del tutorial.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span class="copy-block-title">Prompt #02 · Resolución Guiada de Ejercicios</span>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('prompt-02')">COPIAR</button>
+          </div>
+          <pre class="copy-content" id="prompt-02">Resuelve el siguiente problema de torque para un principiante siguiendo estrictamente estos 8 pasos:
+1. Identifica el eje o punto de giro.
+2. Anota la fuerza en newtons (N).
+3. Convierte la distancia de centímetros a metros (m).
+4. Identifica el ángulo θ entre el brazo y la fuerza.
+5. Elige entre τ = r · F · sen(θ) o τ = F · d⊥.
+6. Sustituye los valores sin mezclar unidades.
+7. Calcula el resultado en N·m e indica el sentido (horario o antihorario).
+8. Comprueba si el resultado tiene sentido físico.
+Enunciado del problema: [ESCRIBE AQUÍ TU EJERCICIO]</pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>3. Prompt para calcular la relación de transmisión y torque en rueda en pendientes</h3>
+        <p><strong>Dónde se emplea:</strong> En <em>Engranajes y Bicicletas</em> (Cap. 15, 16 y 19) para estimar el esfuerzo necesario al subir una cuesta según los dientes del plato, el piñón, la masa total y el porcentaje de pendiente.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span class="copy-block-title">Prompt #03 · Cálculo de Transmisión y Pendiente</span>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('prompt-03')">COPIAR</button>
+          </div>
+          <pre class="copy-content" id="prompt-03">Calcula el torque necesario en la rueda y en el pedalier para subir una pendiente con los siguientes parámetros:
+- Masa total (ciclista + bicicleta + carga): [X] kg
+- Pendiente porcentual: [Y] % (recuerda convertir primero a ángulo β = arctan(pendiente/100))
+- Radio efectivo de la rueda: [R] m
+- Dientes del plato: [Zp] y dientes del piñón: [Zpi]
+- Rendimiento estimado de la transmisión (η): [0.95]
+Muestra primero la fuerza gravitacional F_pendiente = m · g · sen(β), luego τ_rueda = F_pendiente · R y finalmente el torque requerido en la entrada descontando pérdidas.</pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>4. Prompt para comparar dos motores (central vs buje) sin caer en trampas de marketing</h3>
+        <p><strong>Dónde se emplea:</strong> En <em>Engranajes y Bicicletas</em> y <em>33 Preguntas (Q&amp;A)</em> (Cap. 18 y Preguntas 31 y 33) para desmontar comparaciones engañosas entre motores de distinta arquitectura.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span class="copy-block-title">Prompt #04 · Comparador Técnico de Motores</span>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('prompt-04')">COPIAR</button>
+          </div>
+          <pre class="copy-content" id="prompt-04">Compara técnicamente estos dos sistemas de propulsión eléctrica evitando cualquier sesgo publicitario:
+Sistema A: [DATOS DEL MOTOR CENTRAL]
+Sistema B: [DATOS DEL MOTOR DE BUJE]
+Explica:
+1. Por qué no se pueden comparar sus N·m directamente si se miden en ejes distintos.
+2. Cómo influye la caja de cambios / transmisión de la bicicleta en cada caso.
+3. Qué ocurre con la temperatura y la eficiencia al subir una cuesta larga a baja velocidad.
+4. Qué pruebas o curvas reales harían falta para declarar cuál es más capaz en cada escenario.</pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>5. Prompt para convertir especificaciones eléctricas (V, A, W) en prestaciones mecánicas</h3>
+        <p><strong>Dónde se emplea:</strong> En <em>Motores y Fichas Técnicas</em> (Cap. 22, 23 y 24) para diferenciar potencia eléctrica de entrada frente a potencia mecánica útil en el eje.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span class="copy-block-title">Prompt #05 · Conversión Eléctrica a Mecánica</span>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('prompt-05')">COPIAR</button>
+          </div>
+          <pre class="copy-content" id="prompt-05">Dado un sistema eléctrico alimentado a [V] voltios con una corriente de batería de [A] amperios, un rendimiento global del sistema (controlador + motor) de η = [0.82] y una velocidad de giro en el eje de [RPM] revoluciones por minuto:
+1. Calcula la potencia eléctrica de entrada P_eléctrica = V · I.
+2. Calcula la potencia mecánica real de salida P_salida = P_eléctrica · η.
+3. Despeja el torque mecánico disponible en el eje mediante τ(N·m) = [9550 · P_salida(kW)] / RPM.
+4. Explica por qué aumentar los voltios sin modificar la corriente ni el diseño no duplica el torque.</pre>
+        </div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(6)">← Anterior: ERRORES</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(8)">Siguiente: 10 Casos Prácticos →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 8: 10 CASOS PRÁCTICOS
+         =================================================================== -->
+    <section class="tab-section" data-t="10 Casos Prácticos">
+      <div class="section-header-card">
+        <h2>10 Casos Prácticos resueltos paso a paso</h2>
+        <p>Aplicaciones reales basadas exactamente en las ecuaciones y principios físicos desarrollados en el tutorial.</p>
+      </div>
+
+      <article class="card">
+        <h3>Caso Práctico 1: Abrir una puerta pesada empujando en distintos puntos</h3>
+        <p><strong>Situación:</strong> Aplicas una fuerza perpendicular de 20 N sobre una puerta de 0,90 m de ancho.</p>
+        <p><strong>Cálculo:</strong> En el picaporte (r = 0,85 m), el torque es τ = 0,85 · 20 = <strong>17 N·m</strong>. Si empujas cerca de las bisagras (r = 0,10 m), el torque cae a τ = 0,10 · 20 = <strong>2 N·m</strong>. Con la misma fuerza obtienes 8,5 veces menos capacidad de giro.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 2: Aflojar una tuerca gripada con llave corta vs llave larga</h3>
+        <p><strong>Situación:</strong> Una tuerca requiere 12 N·m para empezar a girar y tú puedes ejercer como máximo 30 N.</p>
+        <p><strong>Cálculo:</strong> Con una llave de 0,25 m logras τ = 30 · 0,25 = <strong>7,5 N·m</strong> (insuficiente). Cambiando a una llave de 0,40 m alcanzas τ = 30 · 0,40 = <strong>12 N·m</strong> y logras aflojarla sin aumentar tu fuerza muscular.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 3: Empujar una llave con ángulo inclinado (60°)</h3>
+        <p><strong>Situación:</strong> Aplicas 80 N sobre una llave de 0,30 m, pero por falta de espacio empujas formando 60° respecto al mango.</p>
+        <p><strong>Cálculo:</strong> τ = 0,30 · 80 · sen(60°) = 24 · 0,866 = <strong>20,78 N·m</strong>. Pierdes 3,22 N·m respecto a empujar a 90° (24 N·m) porque parte de tu fuerza comprime la llave hacia el eje.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 4: Equilibrio en un balancín infantil</h3>
+        <p><strong>Situación:</strong> Un adulto produce un torque horario de 300 N·m (300 N a 1,0 m del apoyo). Un niño ejerce 150 N en el lado opuesto (giro antihorario).</p>
+        <p><strong>Cálculo:</strong> Para lograr equilibrio rotacional (∑ τ = 0), el niño debe sentarse a r = 300 / 150 = <strong>2,0 metros</strong> del punto de apoyo.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 5: Dos operarios girando una válvula en sentidos opuestos</h3>
+        <p><strong>Situación:</strong> Un operario aplica +12 N·m en sentido antihorario y otro aplica −5 N·m en sentido horario sobre el mismo volante.</p>
+        <p><strong>Cálculo:</strong> τ<sub>resultante</sub> = +12 − 5 = <strong>+7 N·m</strong> en sentido antihorario.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 6: Torque generado en el pedalier de una bicicleta</h3>
+        <p><strong>Situación:</strong> Un ciclista aplica 150 N perpendicularmente sobre una biela estándar de 0,17 m (170 mm).</p>
+        <p><strong>Cálculo:</strong> τ<sub>biela</sub> = 150 · 0,17 = <strong>25,5 N·m</strong> en el eje del pedalier.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 7: Relación de transmisión en desarrollo largo vs desarrollo corto</h3>
+        <p><strong>Situación:</strong> Una bicicleta tiene un plato de 40 dientes y un piñón de 20 dientes.</p>
+        <p><strong>Cálculo:</strong> i = 40 / 20 = <strong>2</strong>. Por cada vuelta completa de bielas, la rueda trasera gira 2 veces (velocidad multiplicada, menor fuerza en rueda). Si cambias a un piñón grande de 40 dientes, i = 40 / 40 = <strong>1</strong>, duplicando el torque disponible en la rueda respecto al desarrollo anterior.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 8: Motor industrial con mismo torque a dos velocidades distintas</h3>
+        <p><strong>Situación:</strong> Un motor entrega 100 N·m constantes a 100 RPM y luego sube a 1.000 RPM manteniendo los 100 N·m.</p>
+        <p><strong>Cálculo:</strong> A 100 RPM: P = (100 · 100) / 9550 = <strong>1,047 kW</strong>. A 1.000 RPM: P = (100 · 1.000) / 9550 = <strong>10,47 kW</strong>. Al multiplicar por 10 las RPM con el mismo par, la potencia mecánica se multiplica por 10.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 9: Batería de 48 V y 10 A frente a potencia mecánica real</h3>
+        <p><strong>Situación:</strong> Un controlador consume 10 A de una batería de 48 V en corriente continua, con un rendimiento conjunto del sistema de η = 0,85.</p>
+        <p><strong>Cálculo:</strong> Potencia eléctrica de entrada = 48 · 10 = <strong>480 W</strong>. Potencia mecánica útil en el eje = 480 · 0,85 = <strong>408 W</strong>. Los 72 W restantes se disipan en forma de calor y rozamiento.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caso Práctico 10: Estimación de torque en rueda para subir una pendiente del 10 %</h3>
+        <p><strong>Situación:</strong> Conjunto ciclista + bicicleta de m = 90 kg subiendo una rampa del 10 % con rueda de radio R = 0,34 m.</p>
+        <p><strong>Cálculo:</strong> Ángulo β = arctan(10 / 100) = arctan(0,10) ≈ <strong>5,71°</strong> (no 10°). Fuerza gravitacional F<sub>pendiente</sub> = 90 · 9,81 · sen(5,71°) ≈ <strong>87,85 N</strong>. Torque mínimo en rueda: τ<sub>rueda</sub> = 87,85 · 0,34 ≈ <strong>29,87 N·m</strong> (antes de sumar rodadura y pérdidas).</p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(7)">← Anterior: PROMPTS</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(9)">Siguiente: 10 Proyectos →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 9: 10 PROYECTOS
+         =================================================================== -->
+    <section class="tab-section" data-t="10 Proyectos">
+      <div class="section-header-card">
+        <h2>10 Proyectos aplicados para dominar el Torque</h2>
+        <p>Propuestas prácticas y experimentos caseros o de taller para medir, calcular y verificar el par motor sin equipo complejo.</p>
+      </div>
+
+      <article class="card">
+        <h3>Proyecto 1: Construcción de un torquímetro casero con dinamómetro de equipaje</h3>
+        <p><strong>Objetivo:</strong> Medir el par real aplicado a una tuerca utilizando una llave fija de longitud conocida (por ejemplo, r = 0,30 m) y una báscula colgante de gancho tirando exactamente a 90°.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 2: Experimento de ángulos de ataque sobre una puerta</h3>
+        <p><strong>Objetivo:</strong> Comprobar empíricamente la tabla de senos (0°, 30°, 45°, 90°) midiendo la fuerza necesaria para mover una puerta empujando en distintas direcciones desde el mismo punto.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 3: Balanza de momentos con regla graduada y monedas</h3>
+        <p><strong>Objetivo:</strong> Verificar la ecuación de equilibrio rotacional (∑ τ = 0) equilibrando distintas cantidades de monedas a diferentes distancias del punto de apoyo central.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 4: Auditoría completa de 3 bicicletas eléctricas del mercado</h3>
+        <p><strong>Objetivo:</strong> Aplicar la lista de verificación de 10 puntos del capítulo 28 a tres fichas técnicas comerciales reales (dos de motor central y una de buje) para detectar datos omitidos.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 5: Mapa de desarrollos y multiplicación de par de tu propia bicicleta</h3>
+        <p><strong>Objetivo:</strong> Contar los dientes de cada plato y piñón de tu bicicleta, calcular todas las relaciones <em>i = Z<sub>plato</sub> / Z<sub>piñón</sub></em> y determinar el torque en la rueda para una fuerza de pedalada de 150 N.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 6: Levantamiento topográfico de una cuesta local con nivel y cinta métrica</h3>
+        <p><strong>Objetivo:</strong> Medir el desnivel vertical cada 10 metros horizontales de una pendiente real de tu barrio, calcular el porcentaje y el ángulo β con arctan, y estimar el torque en rueda necesario para subirla.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 7: Curva de potencia constante a distintas RPM</h3>
+        <p><strong>Objetivo:</strong> Elaborar una tabla comparativa para un motor de 1 kW continuo calculando el torque resultante mediante <em>τ = 9550 · P / n</em> desde 50 RPM hasta 3.000 RPM.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 8: Ensayo de momento de inercia con dos ruedas de igual masa</h3>
+        <p><strong>Objetivo:</strong> Comparar la aceleración angular (α = τ / I) de una rueda con el peso concentrado en el borde frente a otra con el peso cerca del eje aplicando el mismo torque.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 9: Medición de rendimiento eléctrico-mecánico en un motor DC</h3>
+        <p><strong>Objetivo:</strong> Medir tensión (V) y corriente (I) de entrada mientras el motor eleva una masa conocida mediante una polea, comparando P<sub>eléctrica</sub> = V·I con la potencia mecánica de salida.</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 10: Guía de compra crítica para usuarios sin formación técnica</h3>
+        <p><strong>Objetivo:</strong> Redactar una hoja de preguntas clave para hacer en tienda antes de comprar un taladro, atornillador o bicicleta eléctrica basándose en torque continuo vs pico y gestión térmica.</p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(8)">← Anterior: 10 Casos Prácticos</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(10)">Siguiente: Glosario →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 10: GLOSARIO (PARTE VII)
+         =================================================================== -->
+    <section class="tab-section" data-t="Glosario">
+      <div class="section-header-card">
+        <h2>PARTE VII — Glosario rápido</h2>
+        <p>Definiciones claras y directas de los 20 términos esenciales utilizados a lo largo del tutorial.</p>
+      </div>
+
+      <article class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Término</th>
+                <th>Explicación sencilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Torque / par</strong></td><td>Efecto de giro producido por una fuerza</td></tr>
+              <tr><td><strong>N·m</strong></td><td>Newton metro, unidad de torque</td></tr>
+              <tr><td><strong>Fuerza</strong></td><td>Empuje o tirón, medido en newtons</td></tr>
+              <tr><td><strong>Brazo de palanca</strong></td><td>Distancia perpendicular entre eje y línea de fuerza</td></tr>
+              <tr><td><strong>Eje</strong></td><td>Línea alrededor de la cual gira un objeto</td></tr>
+              <tr><td><strong>RPM</strong></td><td>Revoluciones por minuto</td></tr>
+              <tr><td><strong>ω</strong></td><td>Velocidad angular en rad/s</td></tr>
+              <tr><td><strong>α</strong></td><td>Aceleración angular en rad/s²</td></tr>
+              <tr><td><strong>Momento de inercia</strong></td><td>Resistencia de un cuerpo a cambiar su rotación</td></tr>
+              <tr><td><strong>Potencia</strong></td><td>Energía entregada por unidad de tiempo</td></tr>
+              <tr><td><strong>W</strong></td><td>Vatio, unidad de potencia</td></tr>
+              <tr><td><strong>kW</strong></td><td>Kilovatio; 1 kW = 1.000 W</td></tr>
+              <tr><td><strong>Transmisión</strong></td><td>Sistema que comunica y modifica el movimiento</td></tr>
+              <tr><td><strong>Relación de transmisión</strong></td><td>Relación entre velocidades de entrada y salida</td></tr>
+              <tr><td><strong>Reducción</strong></td><td>Disminución de velocidad de giro para aumentar torque</td></tr>
+              <tr><td><strong>Rendimiento (η)</strong></td><td>Parte de la potencia de entrada que llega a la salida</td></tr>
+              <tr><td><strong>Torque nominal</strong></td><td>Torque declarado para condiciones nominales</td></tr>
+              <tr><td><strong>Torque máximo</strong></td><td>Mayor valor declarado bajo condiciones concretas</td></tr>
+              <tr><td><strong>Torque de pico</strong></td><td>Valor elevado disponible durante un intervalo limitado</td></tr>
+              <tr><td><strong>Torque en rueda</strong></td><td>Momento de giro disponible en el eje de la rueda</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(9)">← Anterior: 10 Proyectos</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(11)">Siguiente: FUENTES →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 11: FUENTES (PARTE IX)
+         =================================================================== -->
+    <section class="tab-section" data-t="FUENTES">
+      <div class="section-header-card">
+        <h2>PARTE IX — Fuentes y lecturas recomendadas</h2>
+        <p>Materiales educativos universitarios, organismos de metrología y documentación técnica de ingeniería utilizados para construir y contrastar las explicaciones, fórmulas y ejemplos.</p>
+      </div>
+
+      <article class="card">
+        <h3>Física: torque, equilibrio y rotación</h3>
+
+        <div class="source-item">
+          <strong>1. OpenStax — College Physics, 6.3 Rotational Motion</strong>
+          <p>Introducción a torque, brazo de palanca y relación entre fuerza y rotación.</p>
+          <span class="source-url" id="url-01">https://openstax.org/books/physics/pages/6-3-rotational-motion</span>
+          <div class="source-actions">
+            <a href="https://openstax.org/books/physics/pages/6-3-rotational-motion" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-01')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>2. OpenStax — University Physics, 10.6 Torque</strong>
+          <p>Definición vectorial del torque, fórmula con seno, regla de la mano derecha y suma de torques.</p>
+          <span class="source-url" id="url-02">https://openstax.org/books/university-physics-volume-1/pages/10-6-torque</span>
+          <div class="source-actions">
+            <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-02')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>3. OpenStax — University Physics, 10.7 Newton's Second Law for Rotation</strong>
+          <p>Momento de inercia y segunda ley de Newton para la rotación.</p>
+          <span class="source-url" id="url-03">https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation</span>
+          <div class="source-actions">
+            <a href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-03')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>4. OpenStax — University Physics, 10.8 Work and Power for Rotational Motion</strong>
+          <p>Trabajo y potencia en movimiento rotacional.</p>
+          <span class="source-url" id="url-04">https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion</span>
+          <div class="source-actions">
+            <a href="https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-04')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>5. Khan Academy — Torque and equilibrium review</strong>
+          <p>Explicación didáctica del torque, el brazo y el equilibrio.</p>
+          <span class="source-url" id="url-05">https://www.khanacademy.org/science/physics/forces-newtons-laws/torque-equilibrium-tutorial/a/torque-and-equilibrium</span>
+          <div class="source-actions">
+            <a href="https://www.khanacademy.org/science/physics/forces-newtons-laws/torque-equilibrium-tutorial/a/torque-and-equilibrium" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-05')">COPIAR URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Unidades y metrología</h3>
+        <div class="source-item">
+          <strong>6. NIST — Guide to the SI, Appendix B.9</strong>
+          <p>Factores de conversión para torque y otras magnitudes.</p>
+          <span class="source-url" id="url-06">https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9</span>
+          <div class="source-actions">
+            <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-06')">COPIAR URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Motores, potencia y velocidad de giro</h3>
+
+        <div class="source-item">
+          <strong>7. ABB — Technical Guide No. 7: Dimensioning of a Drive System</strong>
+          <p>Relación entre potencia mecánica, torque y velocidad de giro; fórmula práctica con RPM y kW.</p>
+          <span class="source-url" id="url-07">https://library.e.abb.com/public/4e45eb67588a48e8ac7a55db9d18ac4a/ABB_Technical_guide_No_7_REVC.pdf</span>
+          <div class="source-actions">
+            <a href="https://library.e.abb.com/public/4e45eb67588a48e8ac7a55db9d18ac4a/ABB_Technical_guide_No_7_REVC.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-07')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>8. ABB — Technical Guide No. 7, edición posterior</strong>
+          <p>Fórmulas de potencia de salida, velocidad angular y eficiencia.</p>
+          <span class="source-url" id="url-08">https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf</span>
+          <div class="source-actions">
+            <a href="https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-08')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>9. TEA Academy — Torque, Power, and Speed</strong>
+          <p>Relación entre torque, potencia, RPM y el factor 9550.</p>
+          <span class="source-url" id="url-09">https://technische-antriebselemente.de/en/academy/modul-1-lastprofil/drehmoment-leistung-drehzahl/</span>
+          <div class="source-actions">
+            <a href="https://technische-antriebselemente.de/en/academy/modul-1-lastprofil/drehmoment-leistung-drehzahl/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-09')">COPIAR URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Bicicletas y transmisiones</h3>
+
+        <div class="source-item">
+          <strong>10. West Virginia University — Drivetrain: Science Behind the Sport</strong>
+          <p>Funcionamiento de la transmisión de bicicleta, relaciones de engranajes y ventaja mecánica.</p>
+          <span class="source-url" id="url-10">https://sciencebehindthesport.wvu.edu/cycling/drivetrain</span>
+          <div class="source-actions">
+            <a href="https://sciencebehindthesport.wvu.edu/cycling/drivetrain" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-10')">COPIAR URL</button>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <strong>11. Stanford University — Engineering 14, Lab 4: Bicycle Gear Ratio</strong>
+          <p>Material docente sobre relación de transmisión y ventaja mecánica en bicicletas.</p>
+          <span class="source-url" id="url-11">https://web.stanford.edu/class/engr14/Documents/Lab4Bike.pdf</span>
+          <div class="source-actions">
+            <a href="https://web.stanford.edu/class/engr14/Documents/Lab4Bike.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Abrir enlace en nueva ventana ↗</a>
+            <button type="button" class="btn-copy" onclick="copyTextFromId('url-11')">COPIAR URL</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(10)">← Anterior: Glosario</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(12)">Siguiente: CRÉDITOS →</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 12: CRÉDITOS (ORDEN OBLIGATORIO)
+         =================================================================== -->
+    <section class="tab-section" data-t="CRÉDITOS">
+      <div class="section-header-card">
+        <h2>CRÉDITOS Y NOTA DEL AUTOR</h2>
+      </div>
+
+      <!-- Instancia 2 del SVG Animado compartido con INICIO -->
+      <div class="svg-stage-wrapper">
+        <div id="svg-mount-creditos" class="svg-mount-target"></div>
+        <p class="svg-caption">Ilustración vectorial dinámica del momento de fuerza (τ = r·F·sen θ), transmisión mecánica y potencia rotacional.</p>
+      </div>
+
+      <article class="card" style="text-align:center;">
+        <p style="font-size:clamp(1.8rem, 6vw, 2.6rem);font-weight:900;color:var(--text-accent);margin-bottom:4px;line-height:1.15;">Rubén Sbarsky</p>
+        <p style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:14px;">Autor del tutorial.</p>
+
+        <div class="callout" style="text-align:left;">
+          <h4>Nota final del autor</h4>
+          <p>El torque parece un concepto complicado hasta que uno descubre que está presente en cosas tan cotidianas como abrir una puerta, usar una llave inglesa, pedalear o subir una cuesta.</p>
+          <p>La clave no es memorizar números: es comprender qué representan, dónde se miden y qué relación guardan con las demás magnitudes.</p>
+          <p>Si después de estudiar este tutorial puedes mirar una ficha técnica y preguntar «¿es torque continuo o de pico?, ¿dónde se mide?, ¿a cuántas RPM?» habrás dado un paso importante: ya no estarás leyendo publicidad a ciegas, estarás pensando técnicamente.</p>
+          <p><strong>No hace falta ser ingeniero para razonar como alguien que quiere entender cómo funcionan las cosas.</strong></p>
+        </div>
+
+        <p style="margin-top:14px;font-weight:700;">TODO lo que quiso saber sobre el TORQUE · Edición didáctica</p>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">Versión del archivo: <strong>V001</strong> (<code>tutorial_torque_V001.html</code>)</p>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">Fecha y hora de creación: <strong>11/12/2026 — 14:49:05</strong></p>
+      </article>
+
+      <div class="tab-pagination">
+        <button type="button" class="btn-secondary btn-nav-step" onclick="goTab(11)">← Anterior: FUENTES</button>
+        <button type="button" class="btn-primary btn-nav-step" onclick="goTab(0)">Volver al Inicio ↺</button>
+      </div>
+      <footer class="author-signature-footer">
+        <span class="sig-name">RUBÉN SBARSKY</span>
+        <span class="sig-motto">VENI, VIDI, COGITAVI.</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Botones flotantes arrastrables: INICIO y ARRIBA -->
+  <button type="button" class="floating-drag-btn" id="float-home-btn" aria-label="Ir a la pestaña Inicio (arrastrable)" title="Ir a Inicio (puedes mover este botón)">🏠 Inicio</button>
+  <button type="button" class="floating-drag-btn" id="float-top-btn" aria-label="Subir al comienzo de la pestaña actual (arrastrable)" title="Subir arriba (puedes mover este botón)">⬆ Arriba</button>
+
+  <!-- Notificación flotante accesible -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       ARQUITECTURA JAVASCRIPT (CLEAN CODE - MODULAR Y SIN DEPENDENCIAS)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. GESTIÓN DE ALMACENAMIENTO SEGURO (Sin fallos en entornos restringidos)
+         ------------------------------------------------------------------- */
+      const SafeStorage = {
+        get(key, fallback) {
+          try {
+            const val = window.localStorage.getItem(key);
+            return val !== null ? JSON.parse(val) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (e) {
+            /* Silencioso si el navegador bloquea storage local */
+          }
+        }
+      };
+
+      function showToast(message) {
+        const toast = document.getElementById('toast-msg');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      /* -------------------------------------------------------------------
+         2. MONTAJE ÚNICO DE SVG ANIMADO (INICIO Y CRÉDITOS) CON IDs ÚNICOS
+         ------------------------------------------------------------------- */
+      let masterSvgMarkup = '';
+      let isSvgPaused = false;
+
+      function extractMasterSvgTemplate() {
+        const tpl = document.getElementById('master-torque-svg-template');
+        if (!tpl) return;
+        masterSvgMarkup = tpl.innerHTML.trim();
+        tpl.remove();
+      }
+
+      function buildUniqueSvgInstance(prefix) {
+        if (!masterSvgMarkup) return '';
+        return masterSvgMarkup.replace(/__PREFIX__/g, prefix);
+      }
+
+      function mountSvgIntoTarget(targetId, prefix) {
+        const container = document.getElementById(targetId);
+        if (!container) return;
+        if (!container.querySelector('svg')) {
+          container.innerHTML = buildUniqueSvgInstance(prefix);
+          applySvgAnimationState(container);
+        }
+      }
+
+      function applySvgAnimationState(container) {
+        const svg = container.querySelector('svg');
+        if (!svg) return;
+        try {
+          if (isSvgPaused && typeof svg.pauseAnimations === 'function') {
+            svg.pauseAnimations();
+          } else if (!isSvgPaused && typeof svg.unpauseAnimations === 'function') {
+            svg.unpauseAnimations();
+          }
+        } catch (e) {
+          /* Fallback seguro en motores sin SMIL completo */
+        }
+      }
+
+      function ensureVisibleSvgsMounted() {
+        const activeTab = document.querySelector('.tab-section.active');
+        if (!activeTab) return;
+        if (activeTab.querySelector('#svg-mount-inicio')) {
+          mountSvgIntoTarget('svg-mount-inicio', 'hero_svg_');
+        }
+        if (activeTab.querySelector('#svg-mount-creditos')) {
+          mountSvgIntoTarget('svg-mount-creditos', 'cred_svg_');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         3. NAVEGACIÓN SPA POR PESTAÑAS E ÍNDICE DESLIZABLE
+         ------------------------------------------------------------------- */
+      const secs = Array.from(document.querySelectorAll('.tab-section'));
+      const chips = Array.from(document.querySelectorAll('#main-nav .chip[data-tab]'));
+      const dr = document.getElementById('dr');
+      const mb = document.getElementById('mb');
+      let currentTabIndex = 0;
+
+      function toggleDrawer(forceState) {
+        const isOpen = typeof forceState === 'boolean' ? forceState : !dr.classList.contains('o');
+        dr.classList.toggle('o', isOpen);
+        mb.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      function buildDrawerIndex() {
+        dr.innerHTML = '<div class="drawer-header">Índice del Tutorial</div>';
+        secs.forEach((sec, idx) => {
+          const link = document.createElement('a');
+          const title = sec.dataset.t || (sec.querySelector('h2') ? sec.querySelector('h2').textContent : 'Sección');
+          link.textContent = (idx ? idx + '. ' : '') + title;
+          link.setAttribute('role', 'button');
+          link.tabIndex = 0;
+          link.addEventListener('click', () => {
+            goTab(idx);
+            toggleDrawer(false);
+          });
+          dr.appendChild(link);
+        });
+      }
+
+      function updateDrawerHighlight(activeIndex) {
+        const links = Array.from(dr.querySelectorAll('a'));
+        links.forEach((a, idx) => a.classList.toggle('on', idx === activeIndex));
+      }
+
+      window.goTab = function (index) {
+        if (index < 0 || index >= secs.length) return;
+        currentTabIndex = index;
+
+        secs.forEach((sec, idx) => sec.classList.toggle('active', idx === index));
+        chips.forEach((chip, idx) => chip.classList.toggle('active', idx === index));
+        updateDrawerHighlight(index);
+
+        const activeChip = chips[index];
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        ensureVisibleSvgsMounted();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateReadingProgress();
+        SafeStorage.set('torque_active_tab', index);
+      };
+
+      /* -------------------------------------------------------------------
+         4. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ------------------------------------------------------------------- */
+      function makeButtonDraggable(btnElement, onClickAction) {
+        let isDragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let initialLeft = 0;
+        let initialTop = 0;
+
+        btnElement.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          hasMoved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const rect = btnElement.getBoundingClientRect();
+          initialLeft = rect.left;
+          initialTop = rect.top;
+          btnElement.setPointerCapture(e.pointerId);
+        });
+
+        btnElement.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+            hasMoved = true;
+          }
+          if (hasMoved) {
+            const maxLeft = window.innerWidth - btnElement.offsetWidth - 6;
+            const maxTop = window.innerHeight - btnElement.offsetHeight - 6;
+            const nextLeft = Math.max(6, Math.min(maxLeft, initialLeft + dx));
+            const nextTop = Math.max(60, Math.min(maxTop, initialTop + dy));
+            btnElement.style.left = nextLeft + 'px';
+            btnElement.style.top = nextTop + 'px';
+            btnElement.style.right = 'auto';
+            btnElement.style.bottom = 'auto';
+          }
+        });
+
+        btnElement.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          btnElement.releasePointerCapture(e.pointerId);
+          if (!hasMoved) {
+            onClickAction();
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         5. COPIA AL PORTAPAPELES CON RESPALDO SEGURO
+         ------------------------------------------------------------------- */
+      window.copyTextFromId = function (elementId) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.textContent.trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Contenido copiado al portapapeles'))
+            .catch(() => fallbackCopyText(text));
+        } else {
+          fallbackCopyText(text);
+        }
+      };
+
+      function fallbackCopyText(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          showToast('Contenido copiado al portapapeles');
+        } catch (err) {
+          showToast('Selecciona el texto manualmente y pulsa Ctrl+C / Copiar');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         6. CONTROLES DE 33 PREGUNTAS (Q&A) - PLEGADO POR DEFECTO
+         ------------------------------------------------------------------- */
+      function setupQaControls() {
+        const qaItems = Array.from(document.querySelectorAll('details.qa-item'));
+        const btnExpand = document.getElementById('btn-expand-all-qa');
+        const btnCollapse = document.getElementById('btn-collapse-all-qa');
+
+        qaItems.forEach((item) => item.removeAttribute('open'));
+
+        if (btnExpand) {
+          btnExpand.addEventListener('click', () => {
+            qaItems.forEach((item) => item.setAttribute('open', ''));
+            showToast('Todas las respuestas desplegadas');
+          });
+        }
+
+        if (btnCollapse) {
+          btnCollapse.addEventListener('click', () => {
+            qaItems.forEach((item) => item.removeAttribute('open'));
+            showToast('Todas las respuestas plegadas');
+          });
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         7. CALCULADORA INTERACTIVA DE TORQUE Y CHECKLIST DE FICHA TÉCNICA
+         ------------------------------------------------------------------- */
+      function setupInteractiveTools() {
+        const rInput = document.getElementById('calc-r');
+        const fInput = document.getElementById('calc-f');
+        const aInput = document.getElementById('calc-angle');
+        const outBox = document.getElementById('calc-torque-result');
+
+        function recalculateTorque() {
+          if (!rInput || !fInput || !aInput || !outBox) return;
+          const r = parseFloat(rInput.value) || 0;
+          const f = parseFloat(fInput.value) || 0;
+          const deg = parseFloat(aInput.value) || 0;
+          const rad = (deg * Math.PI) / 180;
+          const tau = r * f * Math.sin(rad);
+          outBox.textContent = 'Resultado: τ = ' + tau.toFixed(2).replace('.', ',') + ' N·m';
+        }
+
+        [rInput, fInput, aInput].forEach((inp) => {
+          if (inp) inp.addEventListener('input', recalculateTorque);
+        });
+
+        const savedChecks = SafeStorage.get('torque_datasheet_checks', {});
+        const checkInputs = Array.from(document.querySelectorAll('#datasheet-checklist input[type="checkbox"]'));
+        const statusLabel = document.getElementById('checklist-status');
+
+        function updateChecklistCounter() {
+          const checkedCount = checkInputs.filter((c) => c.checked).length;
+          if (statusLabel) {
+            statusLabel.textContent = checkedCount + ' de ' + checkInputs.length + ' criterios verificados.';
+          }
+        }
+
+        checkInputs.forEach((chk) => {
+          const id = chk.dataset.chk;
+          if (savedChecks[id]) chk.checked = true;
+          chk.addEventListener('change', () => {
+            savedChecks[id] = chk.checked;
+            SafeStorage.set('torque_datasheet_checks', savedChecks);
+            updateChecklistCounter();
+          });
+        });
+        updateChecklistCounter();
+      }
+
+      /* -------------------------------------------------------------------
+         8. BUSCADOR INTERNO, TEMA, TAMAÑO DE FUENTE E IMPRESIÓN SEGURA
+         ------------------------------------------------------------------- */
+      function setupHeaderControls() {
+        let fontScale = SafeStorage.get('torque_font_scale', 100);
+        document.documentElement.style.fontSize = fontScale + '%';
+
+        document.getElementById('btn-font-inc').addEventListener('click', () => {
+          fontScale = Math.min(130, fontScale + 8);
+          document.documentElement.style.fontSize = fontScale + '%';
+          SafeStorage.set('torque_font_scale', fontScale);
+          showToast('Tamaño de letra: ' + fontScale + '%');
+        });
+
+        document.getElementById('btn-font-dec').addEventListener('click', () => {
+          fontScale = Math.max(85, fontScale - 8);
+          document.documentElement.style.fontSize = fontScale + '%';
+          SafeStorage.set('torque_font_scale', fontScale);
+          showToast('Tamaño de letra: ' + fontScale + '%');
+        });
+
+        const isDarkSaved = SafeStorage.get('torque_dark_mode', false);
+        if (isDarkSaved) document.documentElement.classList.add('dark');
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          const darkNow = document.documentElement.classList.toggle('dark');
+          SafeStorage.set('torque_dark_mode', darkNow);
+          showToast(darkNow ? 'Tema oscuro activado' : 'Tema claro activado');
+        });
+
+        const searchDrawer = document.getElementById('search-drawer');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        document.getElementById('btn-search-toggle').addEventListener('click', () => {
+          searchDrawer.classList.toggle('open');
+          if (searchDrawer.classList.contains('open')) searchInput.focus();
+        });
+
+        document.getElementById('btn-search-close').addEventListener('click', () => {
+          searchDrawer.classList.remove('open');
+        });
+
+        searchInput.addEventListener('input', () => {
+          const query = searchInput.value.trim().toLowerCase();
+          searchResults.innerHTML = '';
+          if (query.length < 2) return;
+
+          secs.forEach((sec, idx) => {
+            const text = sec.textContent;
+            const pos = text.toLowerCase().indexOf(query);
+            if (pos !== -1) {
+              const title = sec.dataset.t || 'Sección';
+              const snippet = text.substring(Math.max(0, pos - 35), Math.min(text.length, pos + 75)).replace(/\s+/g, ' ');
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'search-hit';
+              btn.innerHTML = '<strong>' + title + ':</strong> …' + snippet + '…';
+              btn.addEventListener('click', () => {
+                goTab(idx);
+                searchDrawer.classList.remove('open');
+              });
+              searchResults.appendChild(btn);
+            }
+          });
+        });
+
+        document.getElementById('btn-print-pdf').addEventListener('click', () => {
+          mountSvgIntoTarget('svg-mount-inicio', 'hero_svg_');
+          mountSvgIntoTarget('svg-mount-creditos', 'cred_svg_');
+          const closedDetails = Array.from(document.querySelectorAll('details.qa-item:not([open])'));
+          closedDetails.forEach((d) => d.setAttribute('open', ''));
+
+          try {
+            window.print();
+          } catch (err) {
+            showToast('Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P');
+          } finally {
+            setTimeout(() => {
+              closedDetails.forEach((d) => d.removeAttribute('open'));
+            }, 600);
+          }
+        });
+      }
+
+      function updateReadingProgress() {
+        const bar = document.getElementById('reading-progress-bar');
+        if (!bar) return;
+        const pct = Math.round(((currentTabIndex + 1) / secs.length) * 100);
+        bar.style.width = pct + '%';
+      }
+
+      /* -------------------------------------------------------------------
+         9. INICIALIZACIÓN GLOBAL
+         ------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        extractMasterSvgTemplate();
+        buildDrawerIndex();
+
+        chips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const targetIdx = parseInt(chip.dataset.tab, 10);
+            goTab(targetIdx);
+            toggleDrawer(false);
+          });
+        });
+
+        mb.addEventListener('click', () => toggleDrawer());
+        const homeIndexBtn = document.getElementById('ix');
+        if (homeIndexBtn) homeIndexBtn.addEventListener('click', () => toggleDrawer(true));
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') toggleDrawer(false);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('#dr, #mb, #ix')) toggleDrawer(false);
+        });
+
+        document.querySelectorAll('.btn-toggle-svg-anim').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            isSvgPaused = !isSvgPaused;
+            document.querySelectorAll('.svg-mount-target').forEach(applySvgAnimationState);
+            showToast(isSvgPaused ? 'Animación pausada' : 'Animación reanudada');
+          });
+        });
+
+        makeButtonDraggable(document.getElementById('float-home-btn'), () => goTab(0));
+        makeButtonDraggable(document.getElementById('float-top-btn'), () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        setupQaControls();
+        setupInteractiveTools();
+        setupHeaderControls();
+
+        const lastTab = SafeStorage.get('torque_active_tab', 0);
+        goTab(typeof lastTab === 'number' && lastTab >= 0 && lastTab < secs.length ? lastTab : 0);
+
+        setInterval(ensureVisibleSvgsMounted, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
