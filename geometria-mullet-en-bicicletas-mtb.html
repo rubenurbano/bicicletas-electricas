@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<title>Geometría Mullet en MTB | Guía técnica</title>
+<style>
+:root{
+ --bg:#0b1118;--panel:#111c27;--panel2:#172533;--ink:#edf4f8;--muted:#a8bac7;
+ --line:#2a3b49;--accent:#8be0c1;--accent2:#f2bd72;--blue:#8fc7f5;
+ --shadow:0 18px 55px rgba(0,0,0,.32);--radius:20px;--max:1080px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#193040 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px max(18px,calc((100vw - var(--max))/2));background:rgba(9,15,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.82rem;color:var(--accent);white-space:nowrap}
+.topbar .sub{color:var(--muted);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.menu-btn svg{width:22px;height:22px}
+.progress{height:3px;background:var(--line);position:absolute;bottom:-1px;left:0;right:0}
+.progress span{display:block;height:100%;width:0;background:var(--accent)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:29;opacity:0;visibility:hidden;transition:.25s}
+.drawer{position:fixed;z-index:30;inset:0 auto 0 0;width:min(340px,88vw);padding:24px 20px;background:#0e1923;border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .28s ease;overflow:auto}
+.drawer.open{transform:translateX(0)}.drawer-backdrop.open{opacity:1;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer h2{font-size:1rem;margin:0;color:var(--accent)}
+.drawer nav{display:grid;gap:5px}
+.drawer nav a{padding:10px 12px;border-radius:11px;color:var(--muted);font-size:.93rem}
+.drawer nav a:hover,.drawer nav a.active{background:var(--panel2);color:var(--ink);text-decoration:none}
+main{width:min(var(--max),calc(100% - 36px));margin:0 auto}
+.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.17em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0 20px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.12rem;color:#c1d0d9;max-width:680px}
+.hero-art{background:linear-gradient(145deg,#172b38,#0d1822);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
+.hero-art svg{width:100%;height:auto;display:block}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:6px 11px;border-radius:999px;color:var(--muted);font-size:.8rem}
+section{padding:30px 0}
+.section-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.num{width:38px;height:38px;border-radius:12px;background:rgba(139,224,193,.12);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}
+h2{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.03em;margin:2px 0 8px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.section-intro{color:var(--muted);margin:0;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(150deg,var(--panel),#101923);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:#c2d0d9}.card .tag{font-size:.72rem;color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.wheel-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.wheel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.wheel svg{width:100%;max-width:220px;height:130px}
+.wheel strong{display:block;font-size:1.4rem}.wheel span{color:var(--muted);font-size:.88rem}
+.callout{border-left:3px solid var(--accent);background:rgba(139,224,193,.07);padding:15px 18px;border-radius:0 14px 14px 0;color:#d4e4e9;margin:18px 0}
+.warn{border-left-color:var(--accent2);background:rgba(242,189,114,.07)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:560px;background:var(--panel)}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--accent);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;background:#172431}
+td{color:#c6d3db}tr:last-child td{border-bottom:0}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.step:before{content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850;font-size:1.05rem}
+.step p{margin:4px 0 0;color:var(--muted)}
+.faq details{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 17px;margin:9px 0}
+.faq summary{cursor:pointer;font-weight:700}.faq details p{color:var(--muted);margin:10px 0 0}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.term{padding:13px 15px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}
+.term b{color:var(--accent)}.term span{display:block;color:var(--muted);font-size:.9rem}
+footer{margin-top:35px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.credits{color:var(--ink);font-weight:750;line-height:1.8}
+.small{font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{max-width:520px}.grid{grid-template-columns:1fr}.glossary{grid-template-columns:1fr}.topbar{padding:9px 14px}.topbar .sub{display:none}}
+@media(max-width:440px){main{width:calc(100% - 28px)}.wheel-compare{gap:9px}.wheel{padding:12px 8px}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <button class="menu-btn" id="openMenu" aria-label="Abrir índice" aria-expanded="false" aria-controls="drawer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+ </button>
+ <div class="brand">MTB / LAB</div><div class="sub">Geometría y comportamiento · Configuración Mullet</div>
+ <div class="progress"><span id="progressBar"></span></div>
+</header>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Índice de contenidos">
+ <div class="drawer-head"><h2>ÍNDICE DEL TUTORIAL</h2><button class="menu-btn" id="closeMenu" aria-label="Cerrar índice">✕</button></div>
+ <nav id="toc">
+  <a href="#inicio">Introducción</a><a href="#concepto">1. Qué es Mullet</a><a href="#ruedas">2. Función de cada rueda</a>
+  <a href="#beneficios">3. Beneficios</a><a href="#limites">4. Límites e inconvenientes</a><a href="#geometria">5. Geometría y diseño</a>
+  <a href="#usos">6. Dónde funciona mejor</a><a href="#eleccion">7. Cómo decidir</a><a href="#faq">8. Preguntas frecuentes</a>
+  <a href="#glosario">9. Glosario</a><a href="#creditos">Créditos</a>
+ </nav>
+</aside>
+<main>
+<section class="hero" id="inicio">
+ <div>
+  <div class="eyebrow">Guía técnica · MTB · DH · Enduro</div>
+  <h1>Geometría <em>Mullet</em><br>en bicicletas MTB</h1>
+  <p class="lead">Por qué algunas bicicletas combinan una rueda delantera de 29 pulgadas con una trasera de 27,5 pulgadas, qué aporta cada una y qué compromisos introduce esta configuración.</p>
+  <div class="pills"><span class="pill">29″ delante</span><span class="pill">27,5″ detrás</span><span class="pill">Estabilidad + agilidad</span></div>
+ </div>
+ <div class="hero-art">
+  <svg viewBox="0 0 560 300" role="img" aria-label="Ilustración esquemática de una bicicleta de montaña Mullet con rueda delantera de 29 pulgadas y trasera de 27,5">
+   <defs><linearGradient id="frame" x1="0" x2="1"><stop stop-color="#8be0c1"/><stop offset="1" stop-color="#8fc7f5"/></linearGradient></defs>
+   <circle cx="130" cy="205" r="80" fill="none" stroke="#8be0c1" stroke-width="7"/><circle cx="430" cy="205" r="68" fill="none" stroke="#8fc7f5" stroke-width="7"/>
+   <circle cx="130" cy="205" r="5" fill="#edf4f8"/><circle cx="430" cy="205" r="5" fill="#edf4f8"/>
+   <path d="M130 205 L250 105 L315 205 L130 205 M250 105 L430 205 L315 205 M250 105 L300 85" fill="none" stroke="url(#frame)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M430 205 L465 80 L480 78 M245 105 L225 80 L285 80" fill="none" stroke="#a8bac7" stroke-width="8" stroke-linecap="round"/>
+   <path d="M130 205 L130 125 M430 205 L430 137" stroke="#405666" stroke-width="2" stroke-dasharray="4 7"/>
+   <text x="130" y="286" text-anchor="middle" fill="#8be0c1" font-size="16" font-weight="700">29″ DELANTE</text>
+   <text x="430" y="286" text-anchor="middle" fill="#8fc7f5" font-size="16" font-weight="700">27,5″ DETRÁS</text>
+   <text x="280" y="30" text-anchor="middle" fill="#edf4f8" font-size="15" letter-spacing="3">MIXED WHEEL</text>
+  </svg>
+ </div>
+</section>
+<section id="concepto">
+ <div class="section-head"><div class="num">01</div><div><h2>¿Qué es una bicicleta Mullet?</h2><p class="section-intro">Es una bicicleta que utiliza dos diámetros de rueda distintos: normalmente 29″ en el tren delantero y 27,5″ en el trasero.</p></div></div>
+ <div class="card"><p>La idea no consiste simplemente en montar una rueda pequeña detrás. El cuadro, la suspensión y la geometría deben estar concebidos o ajustados para trabajar con esa diferencia. El objetivo es combinar la capacidad de rodadura de la rueda grande delante con el volumen compacto y la respuesta ágil de una rueda menor detrás.</p></div>
+ <div class="callout"><b>Idea clave:</b> Mullet no significa automáticamente “mejor”. Es una elección de diseño para priorizar determinadas sensaciones y prestaciones, especialmente en terrenos técnicos.</div>
+</section>
+<section id="ruedas">
+ <div class="section-head"><div class="num">02</div><div><h2>¿Qué aporta cada rueda?</h2><p class="section-intro">Las ruedas trabajan juntas, pero sus diámetros influyen de manera distinta en la conducción.</p></div></div>
+ <div class="wheel-compare">
+  <div class="wheel">
+   <svg viewBox="0 0 220 130" aria-label="Rueda grande"><circle cx="110" cy="65" r="54" fill="none" stroke="#8be0c1" stroke-width="8"/><circle cx="110" cy="65" r="4" fill="#edf4f8"/><path d="M110 11V119M56 65H164M72 27L148 103M148 27L72 103" stroke="#496171" stroke-width="2"/></svg>
+   <strong>29 pulgadas</strong><span>Rueda delantera · mayor diámetro</span>
+  </div>
+  <div class="wheel">
+   <svg viewBox="0 0 220 130" aria-label="Rueda menor"><circle cx="110" cy="65" r="46" fill="none" stroke="#8fc7f5" stroke-width="8"/><circle cx="110" cy="65" r="4" fill="#edf4f8"/><path d="M110 19V111M64 65H156M77 32L143 98M143 32L77 98" stroke="#496171" stroke-width="2"/></svg>
+   <strong>27,5 pulgadas</strong><span>Rueda trasera · diámetro menor</span>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:15px">
+  <article class="card"><div class="tag">Delantera · 29″</div><h3>Capacidad de rodadura</h3><p>Su mayor diámetro presenta un ángulo de ataque más favorable ante raíces, piedras y escalones. Puede conservar mejor el impulso y aportar confianza en terreno roto.</p></article>
+  <article class="card"><div class="tag">Trasera · 27,5″</div><h3>Compactación y espacio</h3><p>Puede facilitar una parte trasera más compacta, dar más espacio libre en determinadas geometrías y ayudar a mover la bicicleta en curvas o maniobras. El resultado depende del diseño del cuadro.</p></article>
+ </div>
+ <p class="small">Nota: el comportamiento real también depende del neumático, presión, anchura de llanta, suspensión, reparto de pesos y técnica del ciclista.</p>
+</section>
+<section id="beneficios">
+ <div class="section-head"><div class="num">03</div><div><h2>Beneficios principales</h2><p class="section-intro">La configuración busca equilibrar estabilidad delantera y una trasera más manejable.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="tag">01 · Obstáculos</div><h3>Mejor paso de la rueda delantera</h3><p>La rueda de 29″ tiende a superar raíces, rocas y escalones con menos desviación que una rueda menor, a igualdad de condiciones.</p></article>
+  <article class="card"><div class="tag">02 · Control</div><h3>Confianza en descensos</h3><p>La rueda delantera grande puede ayudar a mantener la trayectoria sobre terreno irregular y a reducir la sensación de frenazo al impactar con obstáculos.</p></article>
+  <article class="card"><div class="tag">03 · Maniobrabilidad</div><h3>Trasera más compacta</h3><p>La rueda de 27,5″ puede permitir vainas más cortas o más espacio para el neumático y el movimiento del cuadro, según el diseño.</p></article>
+  <article class="card"><div class="tag">04 · Curvas</div><h3>Facilidad para colocar la bicicleta</h3><p>Algunos ciclistas perciben una trasera más fácil de mover en curvas cerradas, cambios de dirección y maniobras técnicas.</p></article>
+  <article class="card"><div class="tag">05 · Espacio libre</div><h3>Más margen para el ciclista</h3><p>En ciertos cuadros, la rueda trasera menor aumenta el espacio libre alrededor de la zona posterior, útil para mover el cuerpo o evitar contactos con el neumático.</p></article>
+  <article class="card"><div class="tag">06 · Equilibrio</div><h3>Compromiso entre dos comportamientos</h3><p>Combina una rueda delantera que favorece el paso por obstáculos con una trasera que puede facilitar una geometría compacta y reactiva.</p></article>
+ </div>
+</section>
+<section id="limites">
+ <div class="section-head"><div class="num">04</div><div><h2>Límites e inconvenientes</h2><p class="section-intro">Toda decisión geométrica implica compensaciones. Mullet no es una mejora universal.</p></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Aspecto</th><th>Qué puede ocurrir</th></tr></thead><tbody>
+ <tr><td>Geometría</td><td>El cambio de diámetro modifica la altura trasera, el ángulo de dirección y la posición del pedalier si el cuadro no está diseñado para ello.</td></tr>
+ <tr><td>Equilibrio de conducción</td><td>La respuesta de ambas ruedas puede sentirse diferente; requiere adaptación y puesta a punto.</td></tr>
+ <tr><td>Rodadura trasera</td><td>La rueda menor puede rodar con algo menos de facilidad sobre ciertos obstáculos que una 29″.</td></tr>
+ <tr><td>Componentes</td><td>Puede exigir una cubierta, cámara o rueda de medida distinta y limitar las opciones de recambio disponibles.</td></tr>
+ <tr><td>Conversión</td><td>Montar una rueda menor en un cuadro 29″ sin comprobar compatibilidad puede alterar la geometría y perjudicar el comportamiento.</td></tr>
+ </tbody></table></div>
+ <div class="callout warn"><b>Importante:</b> una rueda trasera de 27,5″ no garantiza más agarre, más tracción ni una bicicleta más rápida. La adherencia depende de muchos factores, no solo del diámetro.</div>
+</section>
+<section id="geometria">
+ <div class="section-head"><div class="num">05</div><div><h2>Cómo afecta a la geometría</h2><p class="section-intro">La diferencia de diámetros modifica la posición relativa de los ejes. Por eso el fabricante debe compensarla mediante el diseño del cuadro.</p></div></div>
+ <div class="grid">
+  <article class="card"><h3>Altura del pedalier</h3><p>Si se reduce la rueda trasera sin rediseñar el cuadro, el pedalier puede quedar más bajo respecto al suelo. Esto aumenta el riesgo de golpear pedales o bielas contra obstáculos.</p></article>
+  <article class="card"><h3>Ángulo de dirección</h3><p>La altura y la posición de la parte delantera y trasera influyen en el ángulo de dirección. Un cambio no previsto puede alterar estabilidad y respuesta.</p></article>
+  <article class="card"><h3>Vainas y centro trasero</h3><p>La rueda menor puede permitir diseñar vainas más cortas, aunque no es obligatorio ni siempre deseable. El fabricante decide el compromiso.</p></article>
+  <article class="card"><h3>Suspensión trasera</h3><p>La cinemática, el recorrido, la progresividad y la posición del amortiguador deben funcionar con el diámetro elegido y el uso previsto.</p></article>
+ </div>
+ <div class="callout"><b>Regla práctica:</b> no evalúes una Mullet mirando solo los tamaños de rueda. Comprueba la geometría completa: reach, stack, batalla, vainas, altura de pedalier, ángulo de dirección y recorrido.</div>
+</section>
+<section id="usos">
+ <div class="section-head"><div class="num">06</div><div><h2>¿En qué disciplinas se utiliza?</h2><p class="section-intro">Es habitual encontrar esta combinación en bicicletas orientadas al terreno exigente.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="tag">DH · Descenso</div><h3>Muy apropiada para bajadas técnicas</h3><p>Interesa por la capacidad de la rueda delantera para afrontar obstáculos y por la posibilidad de diseñar una trasera compacta y manejable.</p></article>
+  <article class="card"><div class="tag">Enduro</div><h3>Compromiso para subir y bajar</h3><p>Puede ofrecer estabilidad en descensos y agilidad en senderos revirados. La elección depende del recorrido, las subidas y las preferencias del ciclista.</p></article>
+  <article class="card"><div class="tag">E-MTB</div><h3>Una opción en eléctricas de montaña</h3><p>Se utiliza en algunas eléctricas de enduro y descenso. El peso, la ubicación de la batería y el motor también condicionan el equilibrio del conjunto.</p></article>
+  <article class="card"><div class="tag">No es exclusiva</div><h3>Depende del diseño</h3><p>No todas las bicicletas de DH o Enduro son Mullet. Existen modelos con dos ruedas de 29″ o dos de 27,5″ que pueden funcionar extraordinariamente bien.</p></article>
+ </div>
+</section>
+<section id="eleccion">
+ <div class="section-head"><div class="num">07</div><div><h2>¿Cómo decidir si te conviene?</h2><p class="section-intro">La mejor configuración depende del terreno, la bicicleta y la sensación de conducción que buscas.</p></div></div>
+ <div class="steps">
+  <div class="step"><div><h3>Define el terreno habitual</h3><p>¿Hay raíces, rocas, escalones, curvas cerradas, saltos o senderos rápidos? Cuanto más técnico sea el terreno, más sentido puede tener estudiar una Mullet.</p></div></div>
+  <div class="step"><div><h3>Compara bicicletas completas</h3><p>Compara geometría, recorrido, suspensión, frenos, neumáticos y peso. No decidas únicamente por la medida de las ruedas.</p></div></div>
+  <div class="step"><div><h3>Comprueba la talla y el ajuste</h3><p>Reach, stack, altura de sillín y posición de conducción deben adaptarse a tu cuerpo y estilo.</p></div></div>
+  <div class="step"><div><h3>Prueba ambas configuraciones</h3><p>Si es posible, prueba una Mullet y una bicicleta con ruedas iguales en un terreno conocido. Observa control, comodidad, giro y confianza.</p></div></div>
+  <div class="step"><div><h3>No conviertas sin verificar</h3><p>Consulta al fabricante o a un mecánico especializado antes de cambiar el diámetro de una rueda. Verifica compatibilidad de cuadro, horquilla, frenos y geometría.</p></div></div>
+ </div>
+ <div class="callout"><b>Orientación rápida:</b> si priorizas rodar sobre obstáculos y mantener una trasera compacta para curvas técnicas, Mullet merece una prueba. Si buscas comportamiento uniforme, sencillez de recambios o eficiencia de rodadura en ambos ejes, una configuración de ruedas iguales puede ser preferible.</div>
+</section>
+<section id="faq" class="faq">
+ <div class="section-head"><div class="num">08</div><div><h2>Preguntas frecuentes</h2><p class="section-intro">Respuestas directas para consolidar los conceptos.</p></div></div>
+ <details><summary>¿Mullet significa siempre 29″ delante y 27,5″ detrás?</summary><p>Es la combinación más habitual en MTB moderna, pero el término describe el uso de dos diámetros distintos. Existen otras combinaciones en diferentes disciplinas.</p></details>
+ <details><summary>¿Una Mullet es más rápida?</summary><p>No necesariamente. Puede ser más eficaz en determinados descensos y curvas, pero la velocidad depende del terreno, la geometría, el ciclista, los neumáticos y la puesta a punto.</p></details>
+ <details><summary>¿La rueda de 29″ delante tiene más agarre?</summary><p>No por el diámetro en sí. Puede mantener mejor la trayectoria al superar obstáculos, pero el agarre depende principalmente del neumático, la presión, el compuesto, la carcasa, la carga y el terreno.</p></details>
+ <details><summary>¿La rueda de 27,5″ permite girar más rápido?</summary><p>Puede contribuir a una trasera más compacta y fácil de mover, pero la agilidad depende también de la batalla, las vainas, el reparto de pesos y la geometría.</p></details>
+ <details><summary>¿Puedo convertir mi MTB 29″ en Mullet?</summary><p>Solo si el fabricante contempla esa posibilidad o un especialista confirma que el cambio es compatible. Puede modificar el pedalier, los ángulos y el funcionamiento de la suspensión.</p></details>
+ <details><summary>¿Es mejor para DH que una bicicleta de 29″/29″?</summary><p>No existe una respuesta universal. Hay bicicletas de DH muy competitivas en ambas configuraciones. La elección depende del circuito, la geometría y las preferencias del piloto.</p></details>
+ <details><summary>¿Mullet sirve para cualquier ciclista?</summary><p>Sí puede adaptarse a distintos niveles, pero su ventaja depende del uso. Para un recorrido urbano o pistas sencillas, la diferencia puede no justificar la complejidad adicional.</p></details>
+</section>
+<section id="glosario">
+ <div class="section-head"><div class="num">09</div><div><h2>Glosario técnico</h2><p class="section-intro">Términos que aparecen al estudiar la geometría de una MTB.</p></div></div>
+ <div class="glossary">
+  <div class="term"><b>Mullet</b><span>Configuración con ruedas de distinto diámetro.</span></div>
+  <div class="term"><b>DH (Downhill)</b><span>Disciplina de descenso por recorridos técnicos y pronunciados.</span></div>
+  <div class="term"><b>Enduro</b><span>Modalidad de MTB con tramos cronometrados principalmente de bajada y enlaces.</span></div>
+  <div class="term"><b>Ángulo de dirección</b><span>Inclinación del eje de dirección respecto al suelo.</span></div>
+  <div class="term"><b>Batalla</b><span>Distancia entre los ejes de las ruedas.</span></div>
+  <div class="term"><b>Vainas</b><span>Tubos que conectan la zona del pedalier con el eje trasero.</span></div>
+  <div class="term"><b>Pedalier / BB</b><span>Zona del cuadro donde giran las bielas; también se usa para describir la altura de ese eje.</span></div>
+  <div class="term"><b>Reach</b><span>Distancia horizontal desde el eje del pedalier hasta la parte superior del tubo de dirección.</span></div>
+  <div class="term"><b>Stack</b><span>Distancia vertical entre esos mismos puntos de referencia.</span></div>
+  <div class="term"><b>Ángulo de ataque</b><span>Ángulo con el que la rueda encuentra un obstáculo; un diámetro mayor suele reducirlo.</span></div>
+  <div class="term"><b>Cinemática</b><span>Cómo se mueve y responde la suspensión a lo largo de su recorrido.</span></div>
+  <div class="term"><b>Tracción</b><span>Capacidad de la rueda de transmitir fuerzas al suelo sin perder adherencia.</span></div>
+ </div>
+</section>
+<footer id="creditos">
+ <div class="eyebrow">Ficha de autoría</div>
+ <div class="credits">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 17/12/2026. HORA 🕰: 04:55:32. VALENCIA</div>
+ <p class="small">Material didáctico introductorio. Las cifras y sensaciones de conducción dependen del modelo concreto y de su configuración. Consulta siempre las especificaciones del fabricante antes de modificar una bicicleta.</p>
+</footer>
+</main>
+<script>
+const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop'),openBtn=document.getElementById('openMenu'),closeBtn=document.getElementById('closeMenu');
+function openMenu(){drawer.classList.add('open');backdrop.classList.add('open');openBtn.setAttribute('aria-expanded','true');closeBtn.focus()}
+function closeMenu(){drawer.classList.remove('open');backdrop.classList.remove('open');openBtn.setAttribute('aria-expanded','false');openBtn.focus()}
+openBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeMenu()});
+document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{drawer.classList.remove('open');backdrop.classList.remove('open');openBtn.setAttribute('aria-expanded','false')}));
+const bar=document.getElementById('progressBar');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const sections=[...document.querySelectorAll('main section[id],footer[id]')],links=[...document.querySelectorAll('#toc a')];
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>observer.observe(s))}
+</script>
+</body>
+</html>
