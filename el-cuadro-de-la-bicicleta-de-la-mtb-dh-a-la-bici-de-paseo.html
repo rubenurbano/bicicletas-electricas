@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F1008">
+<title>El cuadro de la bicicleta: de la MTB DH a la bici de paseo</title>
+<style>
+:root{--pastel:#FFD7D9;--salmon:#F99490;--terracotta:#DD6450;--sienna:#A74926;--espresso:#603218;--mahogany:#7D361C;--clay:#C4553B;--rust:#843B1F;--cocoa:#7C462A;--trail:#10B981;--hdr:106px}
+[data-theme=dark]{--bg:#1F1008;--card:#2D170C;--sub:#1F1008;--bd:#4D2815;--tx:#FFF1F0;--tx2:#F8DDDC;--ac:#F99490;--hb:rgba(31,16,8,.96);--tab:#2D170C}
+[data-theme=light]{--bg:#FFF8F7;--card:#FFFFFF;--sub:#FFECEE;--bd:#FFD7D9;--tx:#603218;--tx2:#7C462A;--ac:#A74926;--hb:rgba(255,255,255,.94);--tab:#FFECEE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--hdr);background:var(--bg);color:var(--tx);font:16px/1.65 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+::selection{background:var(--pastel);color:var(--espresso)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--hb);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0)}
+#bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#A74926,#DD6450,#F99490);transform-origin:0 0;transform:scaleX(0)}
+.r1{display:flex;align-items:center;gap:8px;padding:8px 10px 4px}
+.logo{width:38px;height:38px;flex:none;display:block}
+.brand{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-weight:500;color:var(--tx2);font-size:11px}
+.hb{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--bd);background:var(--tab);font-weight:700;font-size:13px}
+.hb.ix{background:var(--sienna);border-color:var(--sienna);color:#fff}
+#tabs{position:relative;display:flex;gap:6px;overflow-x:auto;padding:4px 10px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:var(--tab);color:var(--tx2);font-weight:600;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--sienna);border-color:var(--sienna);color:#fff}
+main{max-width:860px;margin:0 auto;padding:14px 14px 20px}
+.panel[hidden]{display:none}
+.panel{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:24px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.3px}
+h2{font-size:22px;line-height:1.25;margin:26px 0 10px;color:var(--ac)}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--pastel);color:var(--espresso);font-size:12px;font-weight:800;letter-spacing:.4px}
+.ttl{display:flex;gap:12px;align-items:center;margin:12px 0}
+.ttl .logo{width:68px;height:68px}
+.sub{font-size:17px;color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.svgh{border-radius:16px;overflow:hidden;border:1px solid var(--bd);margin:14px 0 8px;background:var(--espresso);aspect-ratio:16/9}
+.svgh svg,.svgh img{display:block;width:100%;height:100%}
+.ghost{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:var(--tab);font-size:14px;font-weight:600}
+blockquote{margin:16px 0;padding:14px 16px;border-left:4px solid var(--terracotta);background:var(--sub);border-radius:0 12px 12px 0;font-size:18px;font-style:italic}
+.met{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.met div{background:linear-gradient(135deg,#603218,#7D361C 50%,#A74926);color:#fff;border-radius:14px;padding:12px;text-align:center}
+.met b{display:block;font-size:28px;line-height:1.1;color:var(--pastel)}
+.met span{font-size:13px}
+.dt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dt span{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.route{display:grid;gap:10px}
+.route button{display:flex;gap:12px;align-items:center;text-align:left;min-height:64px;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card)}
+.route i{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#DD6450,#603218);display:grid;place-items:center;font-style:normal;font-size:20px;color:#fff}
+.route b{display:block;font-size:15px}.route small{color:var(--tx2);font-size:13px}
+.call{border-left:5px solid var(--salmon);background:var(--sub);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0}
+.call b.l{display:inline-block;font-size:11px;letter-spacing:.6px;padding:2px 8px;border-radius:6px;margin-bottom:4px;background:var(--salmon);color:#1F1008}
+.call.ex{border-color:var(--trail)}.call.ex b.l{background:var(--trail)}
+.call.wa{border-color:var(--terracotta)}.call.wa b.l{background:var(--terracotta);color:#fff}
+.call p:last-child{margin:0}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:12px 0}
+ol.st li{counter-increment:s;position:relative;padding:12px 12px 12px 58px;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+ol.st li:before{content:counter(s);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#DD6450,#603218);color:#fff;display:grid;place-items:center;font-weight:800}
+.f{font-family:Consolas,'Courier New',monospace;background:linear-gradient(135deg,#603218,#7D361C);color:#FFD7D9;border-radius:12px;padding:14px;font-size:16px;overflow-x:auto;margin:12px 0}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--bd)}
+thead th{background:var(--espresso);color:var(--pastel)}
+tbody th{background:var(--sub);color:var(--ac);position:sticky;left:0;min-width:104px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.dg{display:block;width:100%;max-width:440px;margin:10px auto}
+.dg .w{fill:none;stroke:var(--tx2);stroke-width:5}.dg .t{stroke:var(--tx2);stroke-width:2}
+.dg .ax{stroke:var(--ac);stroke-width:2.5;stroke-dasharray:8 5;fill:none}
+.dg .tr{stroke:var(--terracotta);stroke-width:7;stroke-linecap:round}.dg .of{stroke:var(--salmon);stroke-width:6;stroke-linecap:round}
+.dg .fk{stroke:var(--tx);stroke-width:7;stroke-linecap:round}
+.dg text{fill:var(--tx);font:700 13px 'Segoe UI',system-ui,sans-serif}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.pg{min-height:68px;padding:10px 14px;border-radius:14px;border:0;background:var(--sienna);color:#fff;font-weight:700;text-align:left;line-height:1.3}
+.pg:active{background:var(--espresso)}
+.pg small{display:block;font-weight:500;opacity:.85;font-size:12px}
+.pg.next{text-align:right}.pager.solo{grid-template-columns:1fr}
+footer{max-width:860px;margin:0 auto;padding:20px 14px 40px;text-align:center;font-size:13px;color:var(--tx2);border-top:1px solid var(--bd)}
+.fab{position:fixed;z-index:60;width:58px;height:58px;border-radius:50%;border:2px solid var(--pastel);background:linear-gradient(135deg,#DD6450,#603218);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;align-content:center;touch-action:none;user-select:none;box-shadow:0 6px 18px rgba(0,0,0,.45);padding:0}
+.fab small{font-size:9px;font-weight:800;letter-spacing:.3px;margin-top:2px}
+.fab.drag{transform:scale(1.1);opacity:.85}
+#fh{right:12px;bottom:84px}#fu{right:12px;bottom:16px}
+#dr{position:fixed;inset:0;z-index:80;visibility:hidden}
+#dr.open{visibility:visible}
+#dr .sc{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+#dr.open .sc{opacity:1}
+#dr .sh{position:absolute;top:0;bottom:0;left:0;width:min(88vw,360px);background:var(--bg);border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .28s;display:flex;flex-direction:column}
+#dr.open .sh{transform:none}
+.sh header2{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--bd);font-weight:800}
+#il{overflow-y:auto;padding:10px;display:grid;gap:8px}
+#il button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+#il button.on{background:var(--sienna);border-color:var(--sienna);color:#fff}
+#il b{display:block;font-size:15px}#il small{font-size:12px;opacity:.8}
+#gf{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:16px 'Segoe UI',system-ui,sans-serif}
+#gn{font-size:13px;color:var(--tx2);margin:6px 2px}
+.gi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}
+.gi[hidden]{display:none}
+.gi b{color:var(--ac);font-size:16px}.gi p{margin:2px 0 0;font-size:15px}
+.src{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.src b{display:block;margin-bottom:4px}.src p{margin:0 0 8px;font-size:15px}
+.src code{display:block;font:12px/1.4 Consolas,'Courier New',monospace;color:var(--tx2);background:var(--sub);border-radius:8px;padding:8px;margin-bottom:10px;word-break:break-all;user-select:all}
+.ob{min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--sienna);color:#fff;font-weight:700;font-size:14px}
+.ob:active{background:var(--espresso)}
+@media(min-width:700px){h1{font-size:34px}.route{grid-template-columns:1fr 1fr}.met{grid-template-columns:repeat(4,1fr)}}
+@media print{header,.fab,#dr{display:none}.panel[hidden]{display:block}body{padding-top:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="lgc"><rect width="100" height="100" rx="22"/></clipPath><symbol id="lg" viewBox="0 0 100 100"><image href="data:image/jpeg;base64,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" width="100" height="100" clip-path="url(#lgc)"/><rect x="1" y="1" width="98" height="98" rx="21" fill="none" stroke="#F99490" stroke-width="2"/></symbol></defs></svg>
+
+<header>
+<div id="bar"></div>
+<div class="r1">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo IA Tutoriales"><use href="#lg" width="100" height="100"/></svg>
+<div class="brand">Cuadros de bicicleta<small>IA Tutoriales</small></div>
+<button class="hb" id="th" aria-label="Cambiar entre modo oscuro y claro">☀️</button>
+<button class="hb ix" id="oi" aria-label="Abrir el índice">☰ ÍNDICE</button>
+</div>
+<nav id="tabs" role="tablist" aria-label="Pestañas del tutorial"></nav>
+</header>
+
+<div id="dr" aria-hidden="true"><div class="sc" id="sc"></div>
+<aside class="sh" role="dialog" aria-label="Índice del tutorial"><div class="sh header2" style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--bd);font-weight:800"><svg class="logo" viewBox="0 0 100 100"><use href="#lg" width="100" height="100"/></svg><span style="flex:1">ÍNDICE</span><button class="hb" id="ci" aria-label="Cerrar el índice">✕</button></div><div id="il"></div></aside></div>
+
+<main>
+
+<section class="panel" id="p0">
+<span class="badge">TUTORIAL · GEOMETRÍA DE LA BICICLETA</span>
+<div class="ttl"><svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo IA Tutoriales"><use href="#lg" width="100" height="100"/></svg><h1>El cuadro de la bicicleta: de la MTB DH a la bici de paseo by Rubén Sbarsky</h1></div>
+<p class="sub">Qué es un cuadro, en qué se diferencian los de carretera, gravel, paseo y urbana, y cómo el trail y el offset cambian el manejo.</p>
+<div class="svgh" id="hh"></div>
+<button class="ghost" id="pz">⏸ Pausar animación</button>
+<p style="margin-top:14px">Este tutorial responde cinco preguntas concretas: qué es el cuadro de una MTB de descenso, en qué se diferencia el de una carretera del de una gravel, qué es el trail geométrico, qué es el offset y en qué se distingue una bici de paseo de una urbana. En el dibujo de arriba ves lo esencial: la rueda delantera, el eje de dirección, el trail y el offset.</p>
+<blockquote>«Si no puedes explicarlo de forma sencilla, es que no lo entiendes lo suficientemente bien.»</blockquote>
+<div class="met"><div><b>5</b><span>tipos de cuadro</span></div><div><b>2</b><span>medidas clave: trail y offset</span></div><div><b>63°</b><span>ángulo típico de una DH</span></div><div><b>58 mm</b><span>trail de una carretera</span></div></div>
+<div class="dt"><span>📆 17/12/2026</span><span>🕰 16:38:21</span></div>
+<h2>Ruta de estudio</h2>
+<div class="route">
+<button data-go="1"><i>⛰️</i><span><b>Cuadro MTB DH</b><small>Define el cuadro de una bici de descenso</small></span></button>
+<button data-go="2"><i>🛣️</i><span><b>Carretera vs Gravel</b><small>Qué cambia entre los dos cuadros</small></span></button>
+<button data-go="3"><i>📐</i><span><b>Trail geométrico</b><small>Qué es y cómo se calcula</small></span></button>
+<button data-go="4"><i>📏</i><span><b>Offset</b><small>La distancia de la horquilla</small></span></button>
+<button data-go="5"><i>🚲</i><span><b>Paseo vs Urbana</b><small>Dos cuadros para dos usos</small></span></button>
+<button data-go="6"><i>📖</i><span><b>Glosario</b><small>Cada palabra técnica, en castellano simple</small></span></button>
+<button data-go="7"><i>🔗</i><span><b>Fuentes</b><small>De dónde salen las cifras</small></span></button>
+</div>
+<div class="call"><b class="l">INFO</b><p>Arriba tienes la barra de pestañas (se desliza con el dedo) y el botón ÍNDICE con la lista completa. Los dos botones redondos flotantes, INICIO y ARRIBA, se pueden arrastrar a donde no te estorben.</p></div>
+<div class="call wa"><b class="l">OJO</b><p>Las cifras son rangos habituales y ejemplos de cálculo, no los datos de un modelo concreto. Cada fabricante publica su tabla de geometría, y esa es la que vale.</p></div>
+</section>
+
+<section class="panel" id="p1" hidden>
+<h2 style="margin-top:6px">⛰️ El cuadro de una MTB DH</h2>
+<p>El <b>cuadro</b> es la estructura de la bici: ahí se montan la horquilla y el manillar, el sillín, las bielas y la rueda trasera. Se compone de un triángulo delantero (tubo de dirección, tubo superior, tubo diagonal y tubo del sillín) y de una parte trasera (vainas y tirantes). La horquilla no es parte del cuadro, pero trabaja con él para definir la geometría.</p>
+<p>Una <b>MTB DH</b> (downhill, descenso) es una bici de montaña hecha solo para bajar, rápido y por terreno roto. Su cuadro tiene que aguantar saltos, golpes y frenadas fuertes, y a la vez dar estabilidad a mucha velocidad. Por eso es distinto de cualquier otro cuadro:</p>
+<ol class="st">
+<li><b>Suspensión trasera de mucho recorrido.</b> Entre 190 y 210 mm detrás, con una horquilla de 200 a 203 mm delante.</li>
+<li><b>Ángulo de dirección muy abierto.</b> Entre 62° y 64°, frente a los 73° de una carretera. La rueda delantera queda más adelantada y la bici es más estable al bajar.</li>
+<li><b>Batalla larga y vainas medias.</b> En talla L, unos 1.250 a 1.310 mm entre ejes y vainas de 435 a 455 mm.</li>
+<li><b>Pedalier bajo.</b> Baja el centro de gravedad y da más agarre en curva.</li>
+<li><b>Tubos gruesos y refuerzos.</b> Caja de pedalier de 83 mm y eje trasero de 12 × 157 mm (o 150 mm). Se fabrican en aluminio o carbono.</li>
+<li><b>Transmisión simple.</b> Un solo plato con guía de cadena (anclajes ISCG) y cassette de 7 velocidades, porque nunca se sube pedaleando.</li>
+</ol>
+<div class="call wa"><b class="l">ATENCIÓN</b><p>Una DH no sirve para subir: solo el cuadro de aluminio ronda los 4 a 4,6 kg y su geometría penaliza el pedaleo cuesta arriba. Se sube en remonte o en furgoneta (shuttle).</p></div>
+<div class="call ex"><b class="l">CÓMO RECONOCERLA</b><p>Amortiguador trasero grande, horquilla muy gruesa y con mucho recorrido, neumáticos de 2,4 a 2,5 pulgadas y un solo plato con guía.</p></div>
+</section>
+
+<section class="panel" id="p2" hidden>
+<h2 style="margin-top:6px">🛣️ Cuadro de carretera vs cuadro gravel</h2>
+<p>A simple vista parecen primos, pero el cuadro gravel está diseñado para otra cosa. La carretera busca velocidad sobre asfalto: es ligera, aerodinámica y reacciona rápido. La gravel busca estabilidad y comodidad en pista de tierra, y además lleva más cosas encima.</p>
+<p>La diferencia más visible es el <b>hueco para el neumático</b>. Un cuadro de carretera admite cubiertas de 25 a 35 mm; uno gravel, de 35 a 50 mm. Por eso no basta con ponerle ruedas anchas a una carretera: si no cabe, no cabe.</p>
+<div class="tw"><table><thead><tr><th></th><th>Carretera</th><th>Gravel</th></tr></thead><tbody>
+<tr><th>Neumáticos</th><td>25–35 mm</td><td>35–50 mm</td></tr>
+<tr><th>Ángulo de dirección</th><td>72,5°–74°</td><td>70°–72°</td></tr>
+<tr><th>Offset de horquilla</th><td>40–50 mm</td><td>45–50 mm</td></tr>
+<tr><th>Vainas</th><td>410–420 mm</td><td>420–435 mm</td></tr>
+<tr><th>Batalla (talla ~56)</th><td>980–1.010 mm</td><td>1.020–1.060 mm</td></tr>
+<tr><th>Pedalier</th><td>Más alto</td><td>Más bajo</td></tr>
+<tr><th>Anclajes</th><td>Pocos</td><td>Portabultos, guardabarros, bolsas y varios portabidones</td></tr>
+<tr><th>Peso de la bici</th><td>7–9 kg</td><td>8,5–11 kg</td></tr>
+</tbody></table></div>
+<p>El ángulo de dirección más abierto, las vainas más largas y el pedalier más bajo hacen a la gravel más estable sobre tierra suelta. La carretera, con ángulos más cerrados y vainas cortas, responde más viva. El offset mayor de la gravel compensa la rueda más grande y el ángulo más abierto para que el trail no se dispare (lo ves en la pestaña Trail).</p>
+<div class="call"><b class="l">INFO</b><p>Los dos suelen tener frenos de disco y ejes pasantes. Lo que cambia es el espacio libre y la actitud del cuadro, no la forma general.</p></div>
+</section>
+
+<section class="panel" id="p3" hidden>
+<h2 style="margin-top:6px">📐 Qué es el trail geométrico</h2>
+<p>El <b>trail</b> es la distancia, medida sobre el suelo, entre dos puntos: donde el <b>eje de dirección</b> prolongado corta el suelo y donde la rueda delantera lo toca. Casi todas las bicis tienen el contacto detrás del corte del eje (trail positivo). Es el mismo efecto que hace que las ruedecillas de un carrito de la compra se coloquen solas detrás de su pivote: la bici tiende a ir recta.</p>
+<div class="dg-h" data-dia></div>
+<ol class="st">
+<li>Traza la línea del eje de dirección (la del tubo de dirección y la horquilla) hasta el suelo.</li>
+<li>Marca el punto de contacto de la rueda delantera con el suelo.</li>
+<li>Mide la distancia horizontal entre los dos puntos. Eso es el trail.</li>
+</ol>
+<div class="f">trail = (R × cos α − offset) ÷ sen α</div>
+<p><b>R</b> es el radio de la rueda con el neumático puesto, <b>α</b> el ángulo de dirección medido respecto al suelo y <b>offset</b> la distancia de la horquilla (siguiente pestaña), todo en milímetros.</p>
+<div class="call ex"><b class="l">EJEMPLO</b><p>Carretera: R = 337 mm, α = 73°, offset = 43 mm. R × cos 73° = 98,5; menos 43 da 55,5; dividido entre sen 73° (0,956) sale <b>58 mm</b>.</p></div>
+<h2>Qué cambia el trail</h2>
+<p><b>Más trail:</b> la bici es más estable en recta y a velocidad, pero el giro es más lento y pesado. <b>Menos trail:</b> la dirección es más viva y rápida, aunque más nerviosa. Ninguno es mejor, es un compromiso.</p>
+<p><b>El ángulo:</b> en una carretera, cada grado que se abre (que se afloja) suma unos 6 mm de trail. <b>El offset:</b> cada milímetro de más resta algo más de un milímetro de trail. <b>El neumático:</b> 10 mm más de diámetro suman cerca de 1,5 mm.</p>
+<p>Al girar, con trail positivo el manillar tiende a caer hacia el lado del giro y la rueda se alinea de nuevo al soltar la fuerza. A eso se le llama «wheel flop», y crece con el trail.</p>
+<h2>Ejemplos calculados</h2>
+<div class="tw"><table><thead><tr><th>Tipo</th><th>Ángulo</th><th>Offset</th><th>Radio</th><th>Trail</th></tr></thead><tbody>
+<tr><th>MTB DH</th><td>63°</td><td>52 mm</td><td>370 mm</td><td><b>130 mm</b></td></tr>
+<tr><th>Carretera</th><td>73°</td><td>43 mm</td><td>337 mm</td><td><b>58 mm</b></td></tr>
+<tr><th>Gravel</th><td>71,5°</td><td>50 mm</td><td>352 mm</td><td><b>65 mm</b></td></tr>
+<tr><th>Urbana</th><td>71,5°</td><td>45 mm</td><td>346 mm</td><td><b>68 mm</b></td></tr>
+<tr><th>Paseo</th><td>70°</td><td>50 mm</td><td>350 mm</td><td><b>74 mm</b></td></tr>
+</tbody></table></div>
+<p>La DH tiene más del doble de trail que una carretera, y por eso es tan estable en bajada.</p>
+</section>
+
+<section class="panel" id="p4" hidden>
+<h2 style="margin-top:6px">📏 Qué es el offset</h2>
+<p>El <b>offset</b> (en inglés también <i>rake</i>) es la distancia, en perpendicular, entre el eje de dirección y el eje de la rueda delantera. Dicho fácil: cuánto está la rueda «adelantada» respecto a la línea de la dirección. Se consigue con las botellas de la horquilla curvadas hacia delante o colocando las botellas por delante del eje de dirección en la corona.</p>
+<div class="dg-h" data-dia></div>
+<p>Se mide en milímetros. Valores habituales: carretera de 40 a 50 mm y gravel de 45 a 50 mm. En descenso hay horquillas con 52 y hasta 56 mm.</p>
+<h2>Para qué sirve</h2>
+<p>El offset es la forma más sencilla de ajustar el trail sin tocar el cuadro. Más offset significa menos trail y una dirección más ágil; menos offset, más trail y más estabilidad.</p>
+<div class="call ex"><b class="l">EJEMPLO</b><p>Con el mismo ángulo (73°) y la misma rueda de carretera, pasar de 43 a 47 mm de offset baja el trail de unos 58 a unos 54 mm.</p></div>
+<ol class="st">
+<li><b>Cuadro y horquilla van juntos.</b> Si cambias la horquilla por otra con distinto offset o distinta longitud, cambias el trail y el ángulo de dirección.</li>
+<li><b>Sigue las especificaciones.</b> Consulta al fabricante antes de montar una horquilla distinta: afecta a la seguridad y puede anular la garantía.</li>
+</ol>
+<div class="call wa"><b class="l">CONFUSIÓN FRECUENTE</b><p>En bici, <i>rake</i> es el offset. En moto, <i>rake</i> es el ángulo de dirección. Y la palabra «offset» se usa también para la tija con retroceso, para llantas asimétricas y para el desplazamiento de los platos de las bielas. Aquí hablamos solo del offset de la horquilla.</p></div>
+</section>
+
+<section class="panel" id="p5" hidden>
+<h2 style="margin-top:6px">🚲 Cuadro de paseo vs cuadro urbano</h2>
+<p>En las tiendas los dos nombres se mezclan, así que conviene fijarse en la geometría y no en la etiqueta. Aquí usamos <b>paseo</b> para la bici de ir despacio y cómodo, y <b>urbana</b> para la de moverse por la ciudad a diario con algo más de ritmo.</p>
+<div class="tw"><table><thead><tr><th></th><th>Paseo</th><th>Urbana</th></tr></thead><tbody>
+<tr><th>Forma del cuadro</th><td>Abierto (paso bajo), tubo superior bajo o curvo</td><td>Diamante o mixto; el paso bajo es opcional</td></tr>
+<tr><th>Postura</th><td>Muy erguida, manillar alto y retrasado</td><td>Erguida, con algo más de inclinación</td></tr>
+<tr><th>Ángulo de dirección</th><td>66°–70°</td><td>69°–72°</td></tr>
+<tr><th>Trail del ejemplo</th><td>74 mm (offset 50)</td><td>68 mm (offset 45)</td></tr>
+<tr><th>Batalla</th><td>1.080–1.150 mm</td><td>1.000–1.080 mm</td></tr>
+<tr><th>Neumáticos</th><td>38–50 mm</td><td>28–42 mm</td></tr>
+<tr><th>Equipamiento</th><td>Guardabarros, cubrecadena, portabultos, caballete, a menudo cambio interno</td><td>Guardabarros, portabultos, luces; a veces correa en vez de cadena</td></tr>
+<tr><th>Material</th><td>Acero o aluminio</td><td>Aluminio o acero</td></tr>
+<tr><th>Peso</th><td>14–20 kg</td><td>11–16 kg</td></tr>
+</tbody></table></div>
+<p>El cuadro de <b>paseo</b> prioriza subir y bajar de la bici sin esfuerzo, también con falda o abrigo largo. El precio es algo más de peso y menos rigidez, porque el tubo bajo obliga a reforzar. Su ángulo de dirección relajado y su batalla larga dan una marcha tranquila y estable a poca velocidad.</p>
+<p>El cuadro <b>urbano</b> busca eficiencia: es más corto, más ligero y más rígido, así que pedalea mejor y gira con más agilidad entre el tráfico. Ambos llevan anclajes para guardabarros y portabultos, pero la urbana se parece más a una bici híbrida y la de paseo, a una clásica holandesa.</p>
+<div class="call wa"><b class="l">ESTIMACIÓN</b><p>Las cifras de esta tabla son rangos aproximados míos: las fuentes confirman el carácter de cada bici, pero no publican estos números. Más detalle en FUENTES.</p></div>
+<div class="call"><b class="l">INFO</b><p>Si dudas, mira tres cosas: la forma del tubo superior, el ángulo de dirección y la anchura máxima del neumático. Dicen más que el nombre del catálogo.</p></div>
+</section>
+
+<section class="panel" id="p6" hidden>
+<h2 style="margin-top:6px">📖 Glosario</h2>
+<p>Todas las palabras técnicas, siglas y unidades de este tutorial, explicadas en castellano sencillo. Escribe en el buscador para encontrar una.</p>
+<input id="gf" type="search" placeholder="Buscar un término…" aria-label="Buscar en el glosario" autocomplete="off">
+<p id="gn" aria-live="polite"></p>
+<div id="gl"></div>
+</section>
+
+<section class="panel" id="p7" hidden>
+<h2 style="margin-top:6px">🔗 Fuentes</h2>
+<p>El tutorial se escribió primero con conocimiento general de geometría de bicicletas. El 16/12/2026 contrasté las cifras con las páginas de esta lista, casi todas en inglés. Cada una indica qué dato respalda. Con el botón se abre en otra ventana.</p>
+<div id="sl"></div>
+<h2>Lo que son estimaciones mías</h2>
+<div class="call wa"><b class="l">OJO</b><p>Estos datos no salen de ninguna de las fuentes de arriba:</p>
+<p>• Los rangos de la bici de paseo y de la urbana (ángulo, batalla, neumáticos, peso y trail del ejemplo). Las fuentes confirman la forma del cuadro y la postura, no las cifras.<br>• Los pesos de la bici completa de carretera y gravel, salvo los 8,5 kg del Ridley Grifn.<br>• Los radios de rueda y los offsets de los ejemplos calculados.<br>• «Unos 6 mm de trail por grado» y «1,5 mm por 10 mm de neumático»: salen de aplicar la fórmula, no de una tabla publicada.<br>• El esquema animado no va a escala: el offset está exagerado para que se vea.</p></div>
+</section>
+
+<section class="panel" id="p8" hidden>
+<div class="svgh" id="ch" style="margin-top:6px"></div>
+<h2>🏷️ CRÉDITOS</h2>
+<div class="card">
+<h3>El cuadro de la bicicleta: de la MTB DH a la bici de paseo</h3>
+<p style="font-size:20px;font-weight:800;color:var(--ac);margin:8px 0">Rubén Sbarsky</p>
+<p>Fecha 📆: 17/12/2026<br>Hora 🕰: 16:38:21</p>
+<p>Tutorial pensado para aprender, con fines educativos y de divulgación.</p>
+<p><i>Fiat iustitia, ruat caelum.</i></p>
+</div>
+</section>
+
+</main>
+<footer>📚 Tutorial solo con fines Educativos y Divulgación<br>👨‍💻 Créditos: Rubén Sbarsky<br>📅 FECHA: 17/12/2026 · Hora: 16:38:21<br><i>Fiat iustitia, ruat caelum.</i></footer>
+
+<button class="fab" id="fh" aria-label="Ir a INICIO (arrastra para mover)">🏠<small>INICIO</small></button>
+<button class="fab" id="fu" aria-label="Ir al comienzo de la pestaña (arrastra para mover)">↑<small>ARRIBA</small></button>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TABS=[['🏠','INICIO','Portada y ruta de estudio'],['⛰️','Cuadro MTB DH','Qué es el cuadro de una bici de descenso'],['🛣️','Carretera vs Gravel','Qué cambia entre los dos cuadros'],['📐','Trail geométrico','Qué es y cómo se calcula'],['📏','Offset','La distancia de la horquilla'],['🚲','Paseo vs Urbana','Dos cuadros para dos usos'],['📖','Glosario','Palabras técnicas explicadas'],['🔗','Fuentes','De dónde salen las cifras'],['🏷️','CRÉDITOS','Autor, fecha y hora']];
+const panels=$$('.panel'),N=TABS.length;let cur=0,uc=0,paused=false;
+
+/* ---------- SVG animado (mismo para INICIO y CRÉDITOS) ---------- */
+function wheel(cx,cy){let sp='';for(let a=0;a<16;a++){const r=a*Math.PI/8;sp+=`<line x1="${(cx+14*Math.cos(r)).toFixed(1)}" y1="${(cy+14*Math.sin(r)).toFixed(1)}" x2="${(cx+146*Math.cos(r)).toFixed(1)}" y2="${(cy+146*Math.sin(r)).toFixed(1)}"/>`}
+return `<circle cx="${cx}" cy="${cy}" r="159" fill="none" stroke="#1F1008" stroke-width="22"/><circle cx="${cx}" cy="${cy}" r="170" fill="none" stroke="#FFD7D9" stroke-opacity=".35" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="146" fill="none" stroke="#FFD7D9" stroke-width="3"/><g stroke="#F8DDDC" stroke-opacity=".7" stroke-width="1.5">${sp}<circle cx="${cx+146}" cy="${cy}" r="8" fill="#F99490" stroke="none"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="2s" repeatCount="indefinite"/></g><circle cx="${cx}" cy="${cy}" r="12" fill="#FFD7D9"/>`}
+function hero(u){let tk='';for(let x=-80;x<=1360;x+=80)tk+=`<rect x="${x}" y="628" width="40" height="5" rx="2"/>`;
+const F='font-family="Segoe UI,system-ui,sans-serif" font-weight="800"';
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Esquema animado de una MTB DH con el ángulo de dirección, el trail y el offset"><defs><linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#603218"/><stop offset=".5" stop-color="#7D361C"/><stop offset="1" stop-color="#A74926"/></linearGradient><clipPath id="c${u}"><rect width="1280" height="720"/></clipPath></defs>
+<g clip-path="url(#c${u})"><rect width="1280" height="720" fill="url(#g${u})"/>
+<g fill="none" stroke="#F99490" stroke-opacity=".16" stroke-width="2"><path d="M0 330C200 290 330 380 540 340S900 250 1280 300"/><path d="M0 400C220 360 360 450 580 410S920 320 1280 370"/><path d="M0 470C240 430 380 520 620 480S940 390 1280 440"/></g>
+<text x="60" y="96" font-size="60" fill="#fff" ${F}>ANATOMÍA DEL CUADRO</text><text x="60" y="146" font-size="36" fill="#FFD7D9" ${F}>Geometría · Trail · Offset</text><text x="60" y="190" font-size="30" fill="#F99490" ${F}>DH · Carretera · Gravel · Paseo · Urbana</text>
+<g fill="#FFD7D9" fill-opacity=".5">${tk}<animateTransform attributeName="transform" type="translate" from="0 0" to="-80 0" dur=".8s" repeatCount="indefinite"/></g>
+<line x1="0" y1="610" x2="1280" y2="610" stroke="#FFD7D9" stroke-opacity=".65" stroke-width="3"/>
+${wheel(290,440)}${wheel(960,440)}
+<g stroke="#FFD7D9" stroke-linecap="round" fill="none"><line x1="290" y1="440" x2="560" y2="456" stroke-width="12"/><line x1="290" y1="440" x2="528" y2="300" stroke-width="10"/><line x1="560" y1="456" x2="518" y2="286" stroke-width="16"/><line x1="522" y1="288" x2="826" y2="262" stroke-width="18"/><line x1="842" y1="296" x2="560" y2="456" stroke-width="22"/><line x1="820" y1="253" x2="845" y2="302" stroke-width="24"/><line x1="887" y1="297" x2="960" y2="440" stroke-width="12"/><line x1="852" y1="316" x2="887" y2="297" stroke-width="10"/><line x1="640" y1="277" x2="560" y2="395" stroke="#DD6450" stroke-width="10" stroke-dasharray="6 4"/><line x1="518" y1="286" x2="506" y2="236" stroke-width="7"/><line x1="478" y1="232" x2="542" y2="232" stroke-width="12"/><line x1="806" y1="226" x2="820" y2="253" stroke-width="8"/><line x1="808" y1="230" x2="850" y2="214" stroke-width="9"/><line x1="852" y1="212" x2="888" y2="232" stroke-width="7"/><circle cx="852" cy="212" r="9" fill="#FFD7D9" stroke="none"/></g>
+<g stroke="#FFD7D9" stroke-width="8" stroke-linecap="round"><line x1="560" y1="456" x2="545" y2="504"/><animateTransform attributeName="transform" type="rotate" from="0 560 456" to="360 560 456" dur="2s" repeatCount="indefinite"/></g><circle cx="560" cy="456" r="14" fill="#DD6450" stroke="#FFD7D9" stroke-width="4"/>
+<line x1="806" y1="226" x2="1001.8" y2="610" stroke="#F99490" stroke-width="4" stroke-dasharray="16 10"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></line>
+<line x1="960" y1="440" x2="960" y2="610" stroke="#FFD7D9" stroke-opacity=".7" stroke-width="3" stroke-dasharray="4 7"/>
+<path d="M931.8 610A70 70 0 0 1 970 547.6" fill="none" stroke="#FFD7D9" stroke-width="5"><animate attributeName="stroke-opacity" values=".4;1;.4" dur="3s" repeatCount="indefinite"/></path>
+<text x="896" y="588" font-size="46" fill="#fff" stroke="#603218" stroke-width="7" paint-order="stroke" ${F}>63°</text>
+<line x1="960" y1="610" x2="1001.8" y2="610" stroke="#DD6450" stroke-width="12" stroke-linecap="round"><animate attributeName="stroke-width" values="8;16;8" dur="1.5s" repeatCount="indefinite"/></line>
+<circle cx="1001.8" cy="610" r="8" fill="none" stroke="#FFD7D9" stroke-width="3"><animate attributeName="r" from="6" to="30" dur="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from="1" to="0" dur="1.5s" repeatCount="indefinite"/></circle>
+<line x1="924.4" y1="458.2" x2="960" y2="440" stroke="#F99490" stroke-width="8" stroke-linecap="round"><animate attributeName="stroke-opacity" values="1;.35;1" dur="1.5s" repeatCount="indefinite"/></line>
+<line x1="1010" y1="362" x2="944" y2="446" stroke="#F99490" stroke-width="3"/>
+<rect x="1000" y="322" width="156" height="46" rx="10" fill="#1F1008" fill-opacity=".88" stroke="#F99490" stroke-width="2"/><text x="1078" y="355" text-anchor="middle" font-size="32" fill="#FFD7D9" ${F}>OFFSET</text>
+<line x1="981" y1="614" x2="981" y2="640" stroke="#DD6450" stroke-width="3"/>
+<rect x="906" y="640" width="150" height="46" rx="10" fill="#1F1008" fill-opacity=".88" stroke="#DD6450" stroke-width="2"/><text x="981" y="673" text-anchor="middle" font-size="32" fill="#FFD7D9" ${F}>TRAIL</text>
+</g></svg>`}
+function mount(h){if(!h)return;const u='u'+(++uc);h.innerHTML=hero(u);h.dataset.m=performance.now();h.dataset.last='';h.dataset.fb='';const s=$('svg',h);try{s.unpauseAnimations();s.setCurrentTime(0)}catch(e){}paused=false;$('#pz').textContent='⏸ Pausar animación'}
+$('#pz').onclick=()=>{const s=$('#hh svg');if(!s)return;paused=!paused;try{paused?s.pauseAnimations():s.unpauseAnimations()}catch(e){}$('#pz').textContent=paused?'▶ Reanudar animación':'⏸ Pausar animación'};
+setInterval(()=>{[['#hh',0],['#ch',N-1]].forEach(([q,i])=>{const h=$(q);if(cur!==i||document.hidden)return;if(!$('svg,img',h)){mount(h);return}
+const s=$('svg',h);if(!s||paused||h.dataset.fb)return;let t=0;try{t=s.getCurrentTime()}catch(e){return}
+if(performance.now()-h.dataset.m>2000&&h.dataset.last!==''&&Math.abs(t-h.dataset.last)<.01){h.dataset.fb='1';h.innerHTML=`<img alt="Esquema animado del cuadro" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(hero('f'+(++uc)))}">`}
+h.dataset.last=t})},1200);
+addEventListener('beforeprint',()=>{mount($('#hh'));mount($('#ch'))});
+
+/* ---------- Diagrama trail / offset ---------- */
+const DIA=`<svg class="dg" viewBox="0 0 360 300" role="img" aria-label="Eje de dirección, offset y trail"><line class="t" x1="20" y1="250" x2="340" y2="250"/><circle class="w" cx="200" cy="150" r="100"/><line class="fk" x1="133.6" y1="59.6" x2="153.5" y2="50.3"/><line class="fk" x1="153.5" y1="50.3" x2="200" y2="150"/><line class="fk" x1="112.5" y1="14.3" x2="133.6" y2="59.6" style="stroke-width:11"/><line class="ax" x1="108" y1="5" x2="222.4" y2="250"/><line class="t" x1="200" y1="150" x2="200" y2="250" stroke-dasharray="3 5"/><line class="of" x1="180.1" y1="159.3" x2="200" y2="150"/><line class="tr" x1="200" y1="250" x2="222.4" y2="250"/><path d="M172.4 250A50 50 0 0 1 201.3 204.7" fill="none" class="t"/><text x="168" y="238" style="font-size:12px">65°</text><text x="150" y="24">EJE DE DIRECCIÓN</text><text x="22" y="196">OFFSET</text><line class="t" x1="72" y1="191" x2="180" y2="161"/><text x="211" y="280" text-anchor="middle">TRAIL</text></svg>`;
+$$('[data-dia]').forEach(e=>e.innerHTML=DIA);
+
+/* ---------- Navegación ---------- */
+const tb=$('#tabs'),il=$('#il');
+TABS.forEach((t,k)=>{tb.insertAdjacentHTML('beforeend',`<button class="tab" role="tab" data-go="${k}">${t[0]} ${t[1]}</button>`);il.insertAdjacentHTML('beforeend',`<button data-go="${k}"><span style="font-size:22px">${t[0]}</span><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`)});
+panels.forEach((p,k)=>{const a=k?`<button class="pg" data-go="${k-1}"><small>← Anterior</small>${TABS[k-1][1]}</button>`:'',b=k<N-1?`<button class="pg next" data-go="${k+1}"><small>Siguiente →</small>${TABS[k+1][1]}</button>`:'';p.insertAdjacentHTML('beforeend',`<nav class="pager${a&&b?'':' solo'}">${a}${b}</nav>`)});
+function show(i){cur=i;panels.forEach((p,k)=>p.hidden=k!==i);
+$$('.tab').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);if(k===i)tb.scrollTo({left:b.offsetLeft-(tb.clientWidth-b.offsetWidth)/2,behavior:'smooth'})});
+$$('#il button').forEach((b,k)=>b.classList.toggle('on',k===i));
+if(i===0)mount($('#hh'));if(i===N-1)mount($('#ch'));
+closeIx();scrollTo(0,0);prog()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(+b.dataset.go)});
+function openIx(){$('#dr').classList.add('open');$('#dr').setAttribute('aria-hidden','false');$('#ci').focus()}
+function closeIx(){$('#dr').classList.remove('open');$('#dr').setAttribute('aria-hidden','true')}
+$('#oi').onclick=openIx;$('#ci').onclick=closeIx;$('#sc').onclick=closeIx;addEventListener('keydown',e=>{if(e.key==='Escape')closeIx()});
+$('#th').onclick=()=>{const h=document.documentElement,d=h.dataset.theme==='dark';h.dataset.theme=d?'light':'dark';$('#th').textContent=d?'🌙':'☀️';$('meta[name=theme-color]').content=d?'#FFF8F7':'#1F1008'};
+function prog(){const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`}
+addEventListener('scroll',prog,{passive:true});
+
+/* ---------- Botones flotantes movibles ---------- */
+function drag(el,go){let id=null,sx,sy,ox,oy,mv=false;
+el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);const r=el.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;mv=false});
+el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<8)return;mv=true;el.classList.add('drag');const x=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,ox+dx)),y=Math.max(4,Math.min(innerHeight-el.offsetHeight-4,oy+dy));el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto'});
+const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('drag');if(!mv&&e.type==='pointerup')go()};
+el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+el.addEventListener('click',e=>{if(e.detail===0)go()})}
+drag($('#fh'),()=>show(0));drag($('#fu'),()=>scrollTo({top:0,behavior:'smooth'}));
+addEventListener('resize',()=>$$('.fab').forEach(f=>{if(f.style.left){f.style.left=Math.min(parseFloat(f.style.left),innerWidth-f.offsetWidth-4)+'px';f.style.top=Math.min(parseFloat(f.style.top),innerHeight-f.offsetHeight-4)+'px'}}));
+/* ---------- Glosario ---------- */
+const G=[
+['Aleación','Mezcla de metales. El «aluminio» y el «acero» de los cuadros son aleaciones, más resistentes que el metal puro.'],
+['Aluminio','Metal ligero y barato. Hace cuadros rígidos; es el material de muchos cuadros de DH, urbanos y de paseo.'],
+['Acero','Metal fuerte, cómodo y fácil de reparar. Pesa más; es típico de las bicis de paseo.'],
+['Carbono (fibra de carbono)','Material hecho de fibras y resina. Muy ligero y se puede moldear a cualquier forma, pero es caro.'],
+['Amortiguador (shock)','Pieza con muelle y aceite o aire que absorbe los golpes de la rueda trasera en una bici con suspensión.'],
+['Anclajes (mounts)','Agujeros con rosca en el cuadro para atornillar portabultos, guardabarros, portabidones o bolsas.'],
+['Ángulo de dirección (head angle)','Inclinación del eje de dirección respecto al suelo. Un número bajo (63°) es una dirección muy tumbada y estable; uno alto (73°) es más vertical y ágil.'],
+['Ángulo abierto, flojo o cerrado','Abrir o aflojar el ángulo es bajar sus grados (la rueda queda más adelantada). Cerrarlo es subirlos.'],
+['Batalla (wheelbase)','Distancia entre el centro de la rueda delantera y el de la trasera. Larga: más estable. Corta: más ágil.'],
+['Bielas (cranks)','Los dos brazos donde se atornillan los pedales.'],
+['Buje (hub)','El centro de la rueda, donde están los rodamientos y se sujetan los radios.'],
+['BSA','Tipo de caja de pedalier con rosca («inglesa»). «83 mm BSA» es una caja roscada de 83 mm de ancho.'],
+['Caballete (kickstand)','Soporte que deja la bici de pie sin apoyarla en nada.'],
+['Caja de pedalier (bottom bracket shell)','Tubo corto y ancho, abajo en el cuadro, donde gira el eje de las bielas.'],
+['Caída del pedalier (BB drop)','Cuánto queda el pedalier por debajo de la línea que une los ejes de las ruedas. Más caída: bici más baja y estable.'],
+['Cambio interno','Marchas escondidas dentro del buje trasero. Se ensucian menos y piden poco mantenimiento.'],
+['Cassette','Conjunto de piñones de la rueda trasera. «7 velocidades» son siete piñones.'],
+['Corona de la horquilla (crown)','Pieza que une las dos botellas de la horquilla justo debajo del tubo de dirección.'],
+['Correa','Banda de goma dentada que hace de cadena. No se engrasa ni mancha.'],
+['Cuadro','Estructura central de la bici. Todo lo demás se monta en él.'],
+['Cuadro abierto o de paso bajo (step-through)','Cuadro sin tubo superior alto, para subir y bajar sin levantar la pierna.'],
+['Cuadro de diamante','El cuadro clásico, con el tubo superior alto y dos triángulos. Es más rígido y ligero.'],
+['Cuadro mixto','Intermedio entre el de diamante y el de paso bajo: el tubo superior va más bajo de lo normal.'],
+['Cubierta (neumático, tyre)','La goma que va montada en la llanta y toca el suelo.'],
+['Cubrecadena (chainguard)','Tapa que protege la ropa de la cadena.'],
+['DH (downhill)','Descenso. Modalidad de montaña que consiste solo en bajar lo más rápido posible.'],
+['Disco de freno','Freno hecho con un disco metálico en el buje y unas pinzas que lo aprietan. «200 mm» es el diámetro del disco.'],
+['Eje de dirección (steering axis)','Línea imaginaria alrededor de la cual gira el manillar con la horquilla. Pasa por el centro del tubo de dirección.'],
+['Eje pasante (thru axle)','Eje macizo que atraviesa el buje y se enrosca al cuadro. «12 × 157 mm» son 12 mm de grosor y 157 mm de ancho del buje trasero.'],
+['Geometría','Las medidas y ángulos que definen cómo es un cuadro y cómo se maneja.'],
+['Gravel','Bici para caminos de tierra y asfalto: manillar de carretera, neumáticos anchos y cuadro estable.'],
+['Guardabarros (fender)','Chapa o plástico sobre la rueda que frena el agua y el barro.'],
+['Guía de cadena','Pieza que evita que la cadena se salga en bajadas muy bruscas.'],
+['Horquilla (fork)','Pieza delantera que sujeta la rueda y gira con el manillar. No es parte del cuadro, pero trabaja con él.'],
+['Híbrida','Bici que mezcla rasgos de montaña, carretera o paseo. El nombre se usa con poco rigor.'],
+['ISCG / ISCG05','Tres agujeros alrededor de la caja de pedalier para atornillar la guía de cadena. El «05» es la versión.'],
+['kg, mm, ° y pulgada (")','Kilogramo (peso). Milímetro, la milésima parte de un metro. Grado (ángulo). Una pulgada son 25,4 mm.'],
+['Llanta (rim)','El aro metálico de la rueda donde se monta la cubierta.'],
+['Llanta asimétrica','Llanta con los agujeros de los radios desplazados a un lado. Es otro uso de la palabra «offset».'],
+['Mullet','Rueda delantera de 29 pulgadas y trasera de 27,5.'],
+['MTB (mountain bike)','Bicicleta de montaña.'],
+['Neumático','Ver cubierta.'],
+['Offset (rake)','Distancia en perpendicular entre el eje de dirección y el centro de la rueda delantera. Más offset, menos trail.'],
+['Pedalier (bottom bracket)','Conjunto de rodamientos y eje donde giran las bielas, dentro de la caja de pedalier.'],
+['Plato','Rueda dentada grande, delante, unida a las bielas. «Plato único» es que solo hay uno.'],
+['Portabultos (rack)','Parrilla sobre la rueda trasera para llevar peso.'],
+['Radio de la rueda (R)','Distancia del centro de la rueda al suelo, con el neumático puesto. Es la mitad del diámetro.'],
+['Rake','En bici es el offset. En moto es el ángulo de dirección.'],
+['Recorrido (travel)','Cuántos milímetros se puede hundir una suspensión.'],
+['Remonte y shuttle','Remonte: telesilla o telecabina que sube a la bici. Shuttle: furgoneta que sube a los ciclistas a la cima.'],
+['Roadster','Bici de ciudad clásica, erguida y robusta; en holandés, «bici de abuelo». Cuenta como bici de paseo.'],
+['sen y cos (seno y coseno)','Funciones de trigonometría. Las tiene cualquier calculadora científica y sirven para calcular el trail.'],
+['Setback (tija con retroceso)','Tija, el tubo que sujeta el sillín, que lo coloca más atrás. Otro uso de la palabra «offset».'],
+['Talla','Tamaño del cuadro (S, M, L, XL o en centímetros), según la estatura del ciclista.'],
+['Tirantes (seat stays)','Los dos tubos finos que van de la rueda trasera a lo alto del tubo del sillín.'],
+['Trail','Distancia sobre el suelo entre donde el eje de dirección lo corta y donde la rueda delantera lo toca.'],
+['Tubo de dirección (head tube)','Cilindro delantero del cuadro, donde gira la horquilla. En España también se dice «pipa».'],
+['Tubo diagonal (down tube)','Tubo que une el tubo de dirección con la caja de pedalier.'],
+['Tubo del sillín (seat tube)','Tubo que sube desde la caja de pedalier hasta el sillín.'],
+['Tubo superior (top tube)','Tubo que une el tubo de dirección con el del sillín.'],
+['Vainas (chain stays)','Los dos tubos que van de la caja de pedalier al eje de la rueda trasera. Su longitud cambia lo ágil o estable que es la bici.'],
+['Wheel flop','Cuando giras el manillar, la rueda delantera baja un poco hacia ese lado. Crece con el trail y con un ángulo más abierto.'],
+['α (alfa) y R','En la fórmula del trail, α es el ángulo de dirección y R el radio de la rueda.'],
+['29 y 27,5 pulgadas','Tamaños de rueda de montaña, medidos por fuera con el neumático puesto.']
+].sort((a,b)=>a[0].localeCompare(b[0],'es'));
+$('#gl').innerHTML=G.map(g=>`<div class="gi"><b>${g[0]}</b><p>${g[1]}</p></div>`).join('');
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('#gf').oninput=e=>{const q=nrm(e.target.value.trim());let n=0;$$('.gi').forEach(el=>{const ok=nrm(el.textContent).includes(q);el.hidden=!ok;if(ok)n++});$('#gn').textContent=q?(n?n+' resultado'+(n>1?'s':''):'Sin resultados'):''};
+
+/* ---------- Fuentes ---------- */
+const S=[
+['Bicycle and motorcycle geometry (Wikipedia)','Definición de trail y de offset (rake), la fórmula del trail, «rake» en moto como ángulo de dirección y el wheel flop. Offset de carretera de 40 a 50 mm.','https://en.wikipedia.org/wiki/Bicycle_and_motorcycle_geometry'],
+['Trail and fork offset explained (Competitive Cyclist)','La misma fórmula del trail con radio, ángulo y offset, y cómo se combinan.','https://www.competitivecyclist.com/bulletin/trail-and-fork-offset-explained'],
+['Bike geometry 101 (road.cc)','Trails reales: una carretera con 73,5° y 40 mm de offset da 58 mm; una gravel con 71° y 50 mm da 71,6 mm.','https://road.cc/content/feature/bike-geometry-101-learn-why-frame-angles-trail-matter-267512'],
+['Nukeproof Dissent (BikeRadar)','Cuadro DH: 63°, vainas de 435 a 445 mm, batalla de 1.221 a 1.304 mm, eje 12 × 157, caja BSA de 83 mm, ISCG05 y 3,95 kg.','https://www.bikeradar.com/news/nukeproof-dissent'],
+['Saracen Myst Pro Black (ficha)','DH de 63° con 211 mm de recorrido, ruedas mullet, 7 velocidades, eje 12 × 157 y batalla de 1.306 mm.','https://www.saracen.co.uk/products/myst-pro-black'],
+['Saracen Myst X 29/27 (ficha)','Horquilla DH con rake de 56 mm, 200 mm de recorrido, caja BSA de 83 mm y ISCG-05.','https://saracen.co.uk/products/myst-x-29-27-frameset'],
+['Santa Cruz V10 (Competitive Cyclist)','DH con ángulo de 63,3° a 63,7°, caja de 83 mm, cassette de 7 velocidades, discos de 200 mm y neumáticos de 2,5 pulgadas.','https://www.competitivecyclist.com/santa-cruz-bicycles-v10-carbon-27.5-x01-mountain-bike'],
+['Norco Team DH (BikeRadar)','Ángulo de 62,5° a 63°, 200 mm de recorrido y ruedas de distinto tamaño.','https://www.bikeradar.com/news/2027-norco-team-dh'],
+['Supreme DH V4 (Commencal)','Cuadro de aluminio de 4,6 kg, 200 mm de recorrido y ángulo de 62,2° a 63,8° según la talla.','https://www.commencal.com/en/tech-supreme-dh-v4.html'],
+['Frameworks DH Frame (Vital MTB)','Cuadro DH medido con horquilla de 200 mm y 52 mm de offset; caja de 83 mm.','https://www.vitalmtb.com/product/guide/frames/frameworks/dh-72751?page=1'],
+['Road bike vs gravel bike (Cyclingnews)','Roubaix de carretera con 72,75° y 988 mm frente a Diverge gravel con 71,75° y 1.032 mm, en talla 54. Vaina rebajada para dar espacio al neumático.','https://www.cyclingnews.com/features/road-bike-vs-gravel-bike'],
+['Gravel bike geometry (Adventure Cycling)','Ángulos de gravel de 70° a 72°; 74° se considera cerrado y propio de carretera. Pedalier bajo para ganar estabilidad.','https://www.adventurecycling.org/blog/gravel-bike-geometry/'],
+['Ridley Grifn (BikeRadar)','Caídas de pedalier de 66 a 73 mm, vainas de 410 a 425 mm, batalla de 1.021 mm y bici completa de 8,5 kg.','https://bikeradar.com/news/ridley-grifn'],
+['Gravel bike vs road bike (BikeRadar)','El hueco para el neumático es la diferencia clave; muchas gravel admiten 50 mm.','https://www.bikeradar.com/bikeradar-news-feed/gravel-bike-vs-road-bike'],
+['Gravel bikes y geometría (Singletracks)','Caída de pedalier de unos 75 mm en las gravel actuales y relación entre el hueco del neumático y el ángulo.','https://www.singletracks.com/mtb-gear/gravel-bikes-are-90s-mountain-bikes-some-of-the-geo-is-actually-closer-to-the-2000s/'],
+['Road bikes vs gravel bikes (Bike Magazin)','Gravel con 70° a 72° y batalla de más de 1.020 mm; carretera de resistencia con neumáticos de hasta 35 mm.','https://www.bike-magazin.de/en/the-differences-between-road-bikes-and-gravel-bikes-asphalt-speedsters-or-off-road-all-rounders/'],
+['Step-through bikes (Gazelle)','El cuadro de paso bajo se monta sin levantar la pierna y da una postura erguida pensada para la comodidad.','https://www.gazellebikes.com/en-us/knowledge-base/electric-bikes/step-through-electric-bikes'],
+['Guía de bicis (Choice)','Tipos de bici urbana (ciudad, plana, de paso bajo, plegable); «híbrida» se usa con poco rigor; el acero es habitual en la holandesa de paso bajo.','https://www.choice.com.au/transport/bikes/buying-advice/buying-guides/bike'],
+['Shopper / step-thru bike (Bikeoff)','La bici de paso bajo: postura muy erguida, hecha para comodidad y no para velocidad.','https://bikeoff.arts.ac.uk/DR_bikes_typology_shopper.shtml'],
+['Hub-geared roadsters (Cycling UK)','«Roadster», bici de ciudad y bici holandesa se usan casi como sinónimos.','https://cyclinguk.org/cycle-magazine/bike-test-hub-geared-roadsters']
+];
+$('#sl').innerHTML=S.map(s=>`<div class="src"><b>${s[0]}</b><p>${s[1]}</p><code>${s[2]}</code><button class="ob" data-u="${s[2]}">↗ Abrir en otra ventana</button></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)window.open(b.dataset.u,'_blank','noopener,noreferrer')});
+show(0);
+</script>
+</body>
+</html>
