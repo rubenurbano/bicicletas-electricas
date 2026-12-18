@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>La rueda libre: trinquetes y ratchet — Rubén Sbarsky</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--ink:#edf3ff;--muted:#a9bad2;--line:#2b3c56;--blue:#5aa7ff;--cyan:#59dfd0;--orange:#ffb36b;--red:#ff7777}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#0b1220,#111d30 60%,#0b1220);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:42px 22px 30px;background:radial-gradient(ellipse at 80% 0%,#254a78 0,transparent 55%),linear-gradient(120deg,#101c30,#172c49);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto} .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.08;margin:.5rem 0 1rem;letter-spacing:-.04em}header p{max-width:780px;color:#c5d5ea;font-size:1.08rem}
+.credit{color:#9db1cb;font-size:.82rem;margin-top:22px}
+nav{position:sticky;top:0;z-index:5;background:#0d1728ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navinner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.menu{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;flex:1}
+.tabs button{white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:.9rem}
+.tabs button.active,.tabs button:hover{background:#1c3555;color:white;border-color:#365b84}
+main{max-width:1120px;margin:28px auto;padding:0 18px 70px}
+section.tabpanel{display:none;animation:fade .2s ease}section.tabpanel.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:0 0 16px}
+h3{font-size:1.15rem;color:#d9eaff;margin:24px 0 8px}
+p{margin:.65rem 0;color:#d4deed}ul,ol{color:#d4deed;padding-left:1.35rem}
+.card{background:linear-gradient(145deg,#17263c,#111d30);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.kicker{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.callout{border-left:4px solid var(--blue);background:#173252;padding:14px 17px;border-radius:0 12px 12px 0;margin:18px 0}
+.warn{border-left-color:var(--orange);background:#3a2a1c}
+.good{border-left-color:var(--cyan);background:#14343a}
+.tag{display:inline-block;background:#203d60;color:#b9dcff;border:1px solid #35577b;border-radius:99px;padding:3px 9px;font-size:.78rem;margin:3px}
+.diagram{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px;background:#0c1728;border:1px solid var(--line);border-radius:14px;margin:15px 0}
+.part{min-width:125px;text-align:center;padding:15px 12px;border:1px solid #46658b;border-radius:12px;background:#172b45}
+.arrow{font-size:1.5rem;color:var(--cyan);font-weight:900}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);background:#172a43}
+.formula{font-size:clamp(1.2rem,3vw,1.8rem);text-align:center;padding:18px;background:#0b1728;border:1px dashed #47729d;border-radius:12px;color:#fff;font-weight:800}
+.small{font-size:.88rem;color:var(--muted)}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 48px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#23466d;color:#fff;font-weight:800}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:10px 0;background:#111e31}summary{cursor:pointer;font-weight:700;color:#e5f1ff}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){header{padding:30px 18px}.navinner{padding:8px}.menu{padding:8px}.tabs button{padding:8px 10px}.card{padding:17px}table{font-size:.84rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Mecánica de bicicletas · Tema 1</div>
+<h1>La rueda libre:<br>trinquetes y ratchet</h1>
+<p>Por qué la rueda trasera puede seguir girando mientras los pedales permanecen quietos. Una guía visual para comprender el mecanismo, comparar sistemas, interpretar el sonido y diagnosticar un posible patinamiento.</p>
+<div class="credit">Material didáctico ampliado · Autor: Rubén Sbarsky</div>
+</div></header>
+<nav><div class="navinner">
+<button class="menu" id="menuBtn" aria-label="Ir a inicio">☰ Índice</button>
+<div class="tabs" id="tabs">
+<button class="active" data-tab="transcripcion">Transcripción</button>
+<button data-tab="principio">Principio</button>
+<button data-tab="trinquete">Trinquete</button>
+<button data-tab="ratchet">Ratchet</button>
+<button data-tab="sonido">Clic y enganche</button>
+<button data-tab="patina">Patinamiento</button>
+<button data-tab="ensenar">Cómo enseñarlo</button>
+<button data-tab="glosario">Glosario</button>
+</div></div></nav>
+<main>
+<section class="tabpanel active" id="transcripcion">
+<h2>1. Transcripción de la diapositiva</h2>
+<div class="card">
+<div class="kicker">Título original</div>
+<h3 style="margin-top:5px">Tema 1 · La rueda libre: trinquetes y ratchet</h3>
+<div class="callout"><strong>Pregunta central:</strong><br>¿Por qué bajando sin pedalear los pedales no giran?</div>
+<h3>Tenía que explicar:</h3>
+<ul>
+<li>Qué es un trinquete y qué hace el muelle.</li>
+<li>En qué se diferencia del ratchet (DT Swiss, Mavic).</li>
+<li>Por qué suena «clic-clic» y qué son los grados de enganche.</li>
+<li>Qué pasa si la rueda libre patina.</li>
+</ul>
+<h3>Para buscar:</h3>
+<ul><li>Freehub pawls vs ratchet.</li><li>Grados de enganche del buje.</li></ul>
+<h3>Para enseñarlo:</h3>
+<p>Dibujar un trinquete enganchado y otro saltando, y poner a la clase un vídeo de un buje abierto girando.</p>
+<div class="small">Pie de diapositiva: TMVG-02 · Unidad 3 · Enrique Caldas Vidal. El texto pequeño del pie se reproduce tal como se alcanza a leer en la fotografía.</div>
+</div>
+<div class="callout good"><strong>Idea esencial:</strong> el mecanismo permite que la transmisión impulse la rueda cuando pedaleamos y que la rueda pueda girar más rápido que la transmisión cuando dejamos de pedalear.</div>
+</section>
+
+<section class="tabpanel" id="principio">
+<h2>2. ¿Por qué los pedales no giran al bajar?</h2>
+<p>La rueda trasera y los pedales no están unidos de forma rígida en todo momento. Entre el cassette y el cuerpo del buje existe un mecanismo de rueda libre. Este mecanismo transmite el par cuando pedaleamos hacia delante, pero permite que la rueda siga girando cuando dejamos de aplicar fuerza.</p>
+<div class="diagram">
+<div class="part"><strong>Pedales y bielas</strong><br><span class="small">Movimiento del ciclista</span></div><div class="arrow">→</div>
+<div class="part"><strong>Cadena y cassette</strong><br><span class="small">Transmisión</span></div><div class="arrow">→</div>
+<div class="part"><strong>Rueda libre</strong><br><span class="small">Acopla o desacopla</span></div><div class="arrow">→</div>
+<div class="part"><strong>Rueda trasera</strong><br><span class="small">Gira</span></div>
+</div>
+<h3>Dos situaciones distintas</h3>
+<div class="grid">
+<div class="card"><span class="tag">Pedaleando</span><h3>Transmisión acoplada</h3><p>Al avanzar la cadena, el cassette hace girar el mecanismo de arrastre. Los trinquetes o los dientes del ratchet se apoyan contra la parte motriz del buje y transmiten el par a la rueda.</p></div>
+<div class="card"><span class="tag">Sin pedalear</span><h3>Rueda en rueda libre</h3><p>La rueda trasera puede girar más rápido que el cassette. Los elementos de acoplamiento dejan de transmitir fuerza y pasan por encima de sus rampas o dientes, produciendo el característico sonido en muchos sistemas.</p></div>
+</div>
+<div class="callout"><strong>Matiz importante:</strong> «los pedales no giran» es lo habitual cuando se deja de pedalear, pero no significa que estén bloqueados. Si se hace girar hacia atrás el conjunto o se manipula la transmisión, pueden moverse según el diseño, el rozamiento y el estado del sistema.</div>
+<h3>¿Dónde está la rueda libre?</h3>
+<p>En muchas bicicletas modernas con cassette, el mecanismo está integrado en el núcleo o cuerpo de rueda libre del buje trasero (freehub). En bicicletas con piñón roscado, la rueda libre puede formar parte del propio conjunto de piñones y roscarse directamente al buje. No son exactamente la misma construcción.</p>
+</section>
+
+<section class="tabpanel" id="trinquete">
+<h2>3. Trinquetes y muelles (pawls)</h2>
+<p>Un trinquete es una pequeña pieza móvil, normalmente metálica, que puede bascular o desplazarse para engancharse en dientes de una corona. En un núcleo convencional, varios trinquetes se alojan en el cuerpo del núcleo y un muelle los empuja hacia fuera para que puedan contactar con los dientes del anillo de arrastre.</p>
+<div class="grid">
+<div class="card"><h3>Trinquete</h3><p>Es la pieza que realiza el enganche mecánico. Su cara de contacto soporta la carga cuando se transmite la fuerza.</p></div>
+<div class="card"><h3>Muelle</h3><p>Empuja el trinquete hacia la posición de contacto. No es el elemento que transmite la potencia principal: facilita que el trinquete esté preparado para enganchar.</p></div>
+<div class="card"><h3>Dientes de arrastre</h3><p>Son las superficies contra las que se apoyan los trinquetes. La forma de sus rampas y caras determina cómo se produce el paso libre y el bloqueo.</p></div>
+</div>
+<h3>Dos estados que hay que saber dibujar</h3>
+<div class="grid">
+<div class="card"><span class="tag">Estado A · Enganchado</span><div class="diagram"><div class="part">Diente<br>▰▰▰</div><div class="arrow">◀</div><div class="part">Trinquete<br>↗</div></div><p>La cara del trinquete apoya contra el flanco resistente del diente. La fuerza no lo hace retroceder: el conjunto transmite par.</p></div>
+<div class="card"><span class="tag">Estado B · Paso libre</span><div class="diagram"><div class="part">Rampa<br>／／／</div><div class="arrow">↗</div><div class="part">Trinquete<br>↘</div></div><p>Al girar en el sentido de rueda libre, la geometría de las rampas hace que el trinquete se aparte o flexione contra la acción del muelle y vuelva a subir después.</p></div>
+</div>
+<div class="callout warn"><strong>Atención:</strong> la forma, número y disposición de trinquetes varían según el fabricante. No todos los bujes usan el mismo número de piezas ni el mismo sistema de muelles. No conviene desmontar ni lubricar un núcleo sin consultar el manual del modelo.</div>
+<h3>¿Qué puede fallar?</h3>
+<ul><li>Muelle roto, deformado o desplazado: el trinquete puede no salir correctamente.</li><li>Suciedad o grasa demasiado espesa: el trinquete puede quedarse pegado y no enganchar con rapidez.</li><li>Trinquete o dientes desgastados/dañados: el contacto puede ser insuficiente.</li><li>Montaje incorrecto: puede impedir que las piezas trabajen en su posición prevista.</li></ul>
+</section>
+
+<section class="tabpanel" id="ratchet">
+<h2>4. ¿Qué es un sistema Ratchet?</h2>
+<p>«Ratchet» es una palabra inglesa que se utiliza para describir un mecanismo de trinquete o rueda dentada de enganche. En el contexto de bujes de bicicleta suele distinguirse el sistema de pequeños trinquetes (pawls) de los sistemas de acoplamiento mediante dos anillos dentados enfrentados, conocidos como <em>star ratchet</em> o ratchet de estrellas.</p>
+<div class="card">
+<h3>Ratchet de dos anillos dentados</h3>
+<p>En un diseño de este tipo, dos anillos con dientes frontales se enfrentan. Un muelle los mantiene presionados uno contra otro. Al transmitir potencia, los dientes engranan y pasan el par. En rueda libre, los anillos pueden separarse ligeramente y volver a engranar diente a diente mientras la rueda gira.</p>
+<div class="diagram"><div class="part">Anillo A<br>✹✹✹</div><div class="arrow">⇄</div><div class="part">Anillo B<br>✹✹✹</div></div>
+<p class="small">Esquema conceptual: no representa el perfil ni la geometría exacta de un producto comercial.</p>
+</div>
+<h3>Comparación: trinquetes frente a ratchet de anillos</h3>
+<table>
+<thead><tr><th>Característica</th><th>Trinquetes (pawls)</th><th>Ratchet de anillos</th></tr></thead>
+<tbody>
+<tr><td>Elemento de enganche</td><td>Pequeñas piezas móviles que encajan en una corona dentada.</td><td>Dos anillos dentados enfrentados.</td></tr>
+<tr><td>Apoyo de la carga</td><td>Depende de cuántos trinquetes estén realmente apoyando y de su diseño.</td><td>El contacto se reparte entre los dientes que engranan, según diseño y tolerancias.</td></tr>
+<tr><td>Muelle</td><td>Normalmente posiciona cada trinquete.</td><td>Normalmente mantiene los anillos presionados entre sí.</td></tr>
+<tr><td>Mantenimiento</td><td>Depende del modelo; limpieza y lubricación adecuadas son esenciales.</td><td>Depende del modelo; los anillos y su zona de deslizamiento requieren lubricante especificado.</td></tr>
+<tr><td>Ejemplos</td><td>Numerosos núcleos de rueda libre convencionales.</td><td>DT Swiss Star Ratchet; Mavic utiliza sistemas propios, por ejemplo diseños de anillos dentados en determinadas familias.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Precisión con las marcas de la diapositiva:</strong> DT Swiss es un ejemplo conocido de sistema Star Ratchet. Mavic ha utilizado diferentes tecnologías de rueda libre según gama y generación; no debe suponerse que todos sus bujes emplean el mismo mecanismo. Hay que identificar el modelo concreto.</div>
+<h3>¿Cuál es mejor?</h3>
+<p>No existe una respuesta universal. Influyen el diseño, la calidad de fabricación, el número y forma de los puntos de contacto, el mantenimiento, la facilidad de conseguir repuestos, el peso y el uso previsto. Un sistema con más puntos de enganche no es automáticamente más resistente ni más eficiente.</p>
+</section>
+
+<section class="tabpanel" id="sonido">
+<h2>5. El «clic-clic» y los grados de enganche</h2>
+<h3>¿Por qué suena?</h3>
+<p>En muchos mecanismos de rueda libre, cuando dejamos de pedalear, los trinquetes o los dientes del ratchet pasan repetidamente por rampas y vuelven a contactar. Esa sucesión de pequeños contactos produce el sonido característico. El volumen y el tono dependen de la geometría, los materiales, la lubricación, la construcción del buje y la resonancia de la rueda.</p>
+<div class="callout warn"><strong>El ruido no es un medidor de calidad.</strong> Un buje ruidoso no es necesariamente mejor, y uno silencioso no es necesariamente peor. La grasa, el diseño y el mantenimiento pueden cambiar mucho el sonido.</div>
+<h3>¿Qué son los grados de enganche?</h3>
+<p>Es el ángulo máximo que puede girar el sistema desde una posición de rueda libre hasta el siguiente punto en el que puede transmitir fuerza. Cuanto menor sea ese ángulo, menor será el recorrido muerto de la transmisión antes de enganchar.</p>
+<div class="formula">Ángulo teórico = 360° ÷ número de puntos de enganche</div>
+<table>
+<thead><tr><th>Puntos de enganche</th><th>Ángulo teórico</th><th>Interpretación</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>20°</td><td>Mayor recorrido libre antes del siguiente punto.</td></tr>
+<tr><td>24</td><td>15°</td><td>Recorrido intermedio.</td></tr>
+<tr><td>36</td><td>10°</td><td>Enganche angular más frecuente.</td></tr>
+<tr><td>54</td><td>6,67°</td><td>Menor recorrido angular teórico.</td></tr>
+<tr><td>72</td><td>5°</td><td>Enganche angular muy frecuente.</td></tr>
+</tbody></table>
+<p class="small">La tabla supone puntos de enganche uniformemente espaciados y todos disponibles. En algunos sistemas, el número efectivo de posiciones puede depender de la fase de los trinquetes, el diseño y el montaje. No confundas número de dientes, número de trinquetes y número real de puntos de enganche.</p>
+<h3>¿Para qué importa?</h3>
+<ul><li>En MTB técnica, un ángulo pequeño puede ayudar a recuperar la transmisión rápidamente después de dejar de pedalear, por ejemplo al superar un obstáculo.</li><li>En trial o zonas muy técnicas, la respuesta rápida puede ser especialmente apreciable.</li><li>En uso urbano o paseo, la diferencia puede ser menos importante que la fiabilidad, el mantenimiento y el coste.</li><li>En carretera, gravel o trekking, también cuentan el peso, la durabilidad, el sellado y la disponibilidad de recambios.</li></ul>
+<div class="callout good"><strong>Ejemplo:</strong> si un buje tiene 36 puntos de enganche uniformes, el ángulo teórico entre posiciones es 360/36 = 10°. No significa que la rueda avance 10° ni que el cassette dé 36 vueltas: describe el pequeño giro angular necesario para encontrar el siguiente punto de acoplamiento.</div>
+</section>
+
+<section class="tabpanel" id="patina">
+<h2>6. ¿Qué pasa si la rueda libre patina?</h2>
+<p>Patinar significa que el mecanismo no consigue transmitir el par de forma consistente. Al pedalear con fuerza, los elementos de acoplamiento deberían bloquearse. Si resbalan, el cassette puede girar sin impulsar correctamente la rueda. El ciclista puede notar un salto brusco de los pedales o una pérdida momentánea de tracción.</p>
+<h3>Síntomas habituales</h3>
+<ul><li>Al aplicar fuerza, los pedales avanzan de golpe como si la cadena hubiera saltado.</li><li>La transmisión engancha unas veces sí y otras no.</li><li>Se oye un chasquido anormal o se percibe un salto bajo carga.</li><li>La bicicleta pierde impulso de forma repentina al pedalear fuerte.</li></ul>
+<h3>Causas posibles</h3>
+<table><thead><tr><th>Causa</th><th>Qué ocurre</th><th>Qué revisar</th></tr></thead><tbody>
+<tr><td>Trinquetes pegados</td><td>No salen a tiempo para enganchar.</td><td>Suciedad, lubricante incorrecto o falta de mantenimiento.</td></tr>
+<tr><td>Muelles dañados</td><td>No mantienen los trinquetes en su posición.</td><td>Estado y montaje de los muelles.</td></tr>
+<tr><td>Dientes desgastados</td><td>Las superficies ya no engranan correctamente.</td><td>Trinquetes y anillo dentado; sustituir piezas según manual.</td></tr>
+<tr><td>Ratchet deteriorado</td><td>Los dientes de los anillos no transmiten la carga de forma segura.</td><td>Desgaste, daños y contacto entre anillos.</td></tr>
+<tr><td>Problema distinto en transmisión</td><td>Una cadena o cassette desgastado puede saltar y parecer una avería de rueda libre.</td><td>Cadena, cassette, plato y ajuste del cambio.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>No sigas pedaleando con fuerza si patina.</strong> Puede provocar una pérdida de control y agravar los daños. Conviene dejar de usar la bicicleta hasta identificar la causa. Si no tienes el procedimiento y las herramientas del modelo, encarga la inspección a un mecánico.</div>
+<h3>Diagnóstico inicial, sin desmontar</h3>
+<ol class="steps">
+<li>Con la bicicleta estable y apagada si es eléctrica, gira la rueda trasera y observa si el cassette queda relativamente quieto al dejar de pedalear.</li>
+<li>Comprueba el funcionamiento normal de la transmisión sin aplicar una fuerza elevada. No pongas los dedos cerca de cadena, cassette o radios en movimiento.</li>
+<li>Si el salto aparece únicamente al hacer fuerza, considera tanto el núcleo como cadena, cassette y platos.</li>
+<li>Si se confirma que el núcleo patina, identifica marca y modelo del buje y consulta el despiece oficial antes de abrirlo.</li>
+</ol>
+</section>
+
+<section class="tabpanel" id="ensenar">
+<h2>7. Cómo enseñarlo en clase</h2>
+<p>La diapositiva propone dos recursos didácticos: dibujar un trinquete enganchado y otro saltando, y mostrar un vídeo de un buje abierto girando. Se puede convertir en una demostración breve y fácil de recordar.</p>
+<h3>Secuencia didáctica sugerida</h3>
+<ol class="steps">
+<li><strong>Plantear la pregunta:</strong> si la rueda trasera sigue girando, ¿por qué no arrastra los pedales?</li>
+<li><strong>Mostrar la transmisión:</strong> identificar pedales, cadena, cassette, núcleo y rueda.</li>
+<li><strong>Dibujar el trinquete:</strong> representar el muelle, la pieza móvil y los dientes de arrastre.</li>
+<li><strong>Comparar los dos estados:</strong> enganchado al transmitir fuerza y pasando sobre los dientes durante la rueda libre.</li>
+<li><strong>Reproducir un vídeo:</strong> observar el mecanismo abierto girando lentamente y reconocer qué piezas se mueven.</li>
+<li><strong>Relacionar el sonido:</strong> explicar que los clics son contactos repetidos durante el giro libre, no una señal directa de calidad.</li>
+<li><strong>Aplicar el diagnóstico:</strong> preguntar qué podría ocurrir si un trinquete no sale o si los dientes están dañados.</li>
+</ol>
+<div class="card"><div class="kicker">Pizarra · esquema mínimo</div>
+<div class="diagram"><div class="part">Pedaleo<br><strong>ENGANCHA</strong></div><div class="arrow">⇄</div><div class="part">Sin pedalear<br><strong>RUEDA LIBRE</strong></div></div>
+<p>Frase para recordar: «Cuando pedaleo, el mecanismo transmite fuerza; cuando dejo de pedalear, permite que la rueda siga girando sin arrastrar los pedales».</p></div>
+<h3>Preguntas para comprobar comprensión</h3>
+<details><summary>1. ¿Qué función cumple el muelle del trinquete?</summary><p>Empuja o mantiene el trinquete en posición para que pueda enganchar. La transmisión principal del par se realiza por el contacto mecánico entre las superficies de enganche.</p></details>
+<details><summary>2. ¿Qué diferencia básica hay entre pawls y un Star Ratchet?</summary><p>Los pawls son pequeñas piezas móviles que encajan en una corona; el Star Ratchet utiliza dos anillos dentados enfrentados.</p></details>
+<details><summary>3. ¿Qué significa que un buje tenga 10° de enganche?</summary><p>En el modelo ideal, el mecanismo necesita como máximo unos 10 grados de giro relativo para alcanzar el siguiente punto de acoplamiento.</p></details>
+<details><summary>4. ¿Un buje más ruidoso es mejor?</summary><p>No. El volumen del sonido depende de varios factores y no demuestra por sí solo calidad, resistencia ni eficiencia.</p></details>
+<details><summary>5. ¿Qué puede causar que la rueda libre patine?</summary><p>Trinquetes pegados, muelles dañados, dientes desgastados o un problema en otra parte de la transmisión que produce síntomas parecidos.</p></details>
+<div class="callout warn"><strong>Seguridad en la demostración:</strong> un buje abierto debe estar sujeto en un soporte adecuado. Mantén manos, ropa y herramientas lejos de piezas giratorias. No hagas girar un conjunto desmontado de forma improvisada ni manipules el mecanismo mientras está en movimiento.</div>
+</section>
+
+<section class="tabpanel" id="glosario">
+<h2>8. Glosario técnico</h2>
+<table><thead><tr><th>Término</th><th>Explicación sencilla</th></tr></thead><tbody>
+<tr><td>Rueda libre</td><td>Mecanismo que permite que la rueda siga girando sin obligar a los pedales a girar.</td></tr>
+<tr><td>Freehub</td><td>Núcleo o cuerpo de rueda libre integrado en muchos bujes modernos; sobre él se monta el cassette.</td></tr>
+<tr><td>Freewheel</td><td>Conjunto de piñones con mecanismo de rueda libre incorporado, que suele roscarse al buje.</td></tr>
+<tr><td>Ratchet</td><td>Mecanismo de trinquete; en bujes también puede referirse a dos anillos dentados que engranan entre sí.</td></tr>
+<tr><td>Star Ratchet</td><td>Sistema de dos anillos dentados frontales enfrentados, conocido por su uso en bujes DT Swiss.</td></tr>
+<tr><td>Pawl</td><td>Trinquete pequeño y móvil que se engancha en los dientes de arrastre.</td></tr>
+<tr><td>Trinquete</td><td>Pieza o mecanismo que permite el movimiento relativo en un sentido y bloquea o transmite fuerza en el otro.</td></tr>
+<tr><td>Muelle / resorte</td><td>Pieza elástica que empuja el trinquete o mantiene los anillos en contacto.</td></tr>
+<tr><td>Cassette</td><td>Conjunto de coronas o piñones que se monta sobre el núcleo del buje.</td></tr>
+<tr><td>Buje</td><td>Parte central de la rueda que contiene el eje y los rodamientos; el trasero aloja también el sistema de transmisión.</td></tr>
+<tr><td>Corona dentada</td><td>Anillo con dientes que recibe el enganche de los trinquetes.</td></tr>
+<tr><td>Par motor / par de giro</td><td>Fuerza de giro que se transmite a través de la transmisión.</td></tr>
+<tr><td>Grados de enganche</td><td>Ángulo de giro relativo hasta que aparece el siguiente punto de acoplamiento.</td></tr>
+<tr><td>Punto de enganche</td><td>Posición angular en la que el mecanismo puede volver a transmitir fuerza.</td></tr>
+<tr><td>Patinar</td><td>Deslizar o saltar bajo carga en vez de bloquearse y transmitir el par.</td></tr>
+<tr><td>Flanco del diente</td><td>Cara lateral del diente que contacta con el trinquete o con el diente opuesto.</td></tr>
+<tr><td>Lubricación</td><td>Uso de grasa o aceite especificado para reducir fricción y proteger las piezas.</td></tr>
+<tr><td>MTB</td><td><em>Mountain Bike</em>: bicicleta de montaña.</td></tr>
+</tbody></table>
+</section>
+</main>
+<footer><div class="wrap">La rueda libre: trinquetes y ratchet · Material de estudio basado en la diapositiva aportada y ampliado con explicaciones técnicas generales.<br>Créditos: Rubén Sbarsky</div></footer>
+<script>
+const buttons=[...document.querySelectorAll('.tabs button')], panels=[...document.querySelectorAll('.tabpanel')];
+function show(id){buttons.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));panels.forEach(p=>p.classList.toggle('active',p.id===id));const b=buttons.find(x=>x.dataset.tab===id);if(b)b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+document.getElementById('menuBtn').addEventListener('click',()=>{show('transcripcion');window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body></html>
