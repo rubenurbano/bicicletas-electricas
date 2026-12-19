@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo funciona un motor de buje trasero de una bicicleta eléctrica — by Rubén Sbarsky</title>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — PALETA OFICIAL: TERRACOTA Y EXPRESO
+       (100% autocontenido, sin dependencias externas)
+       ========================================================================= */
+    :root {
+      /* Core Brand */
+      --pastel: #FFD7D9;
+      --salmon: #F99490;
+      --terracotta: #DD6450;
+      --sienna: #A74926;
+      --espresso: #603218;
+      --mahogany: #7D361C;
+      --clay: #C4553B;
+      --rust: #843B1F;
+      --emerald: #10B981;
+
+      /* Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --border-strong: #F99490;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --text-alert: #603218;
+      --shadow-card: 0 10px 28px -10px rgba(96, 50, 24, 0.16);
+      --btn-sec-bg: rgba(255, 215, 217, 0.55);
+      --btn-sec-hover: #FFD7D9;
+      --btn-sec-text: #603218;
+      --tab-inactive-bg: #FFECEE;
+      --tab-inactive-text: #603218;
+    }
+
+    html.dark {
+      /* Modo Oscuro (Por defecto) */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1F1008;
+      --bg-header: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --border-strong: #7D361C;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --text-alert: #FFE7E8;
+      --shadow-card: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
+      --btn-sec-bg: #2D170C;
+      --btn-sec-hover: #603218;
+      --btn-sec-text: #FFD7D9;
+      --tab-inactive-bg: #2D170C;
+      --tab-inactive-text: #F8DDDC;
+    }
+
+    /* =========================================================================
+       2. RESET Y BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::selection {
+      background: var(--pastel);
+      color: var(--espresso);
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-app); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sienna); }
+
+    /* =========================================================================
+       3. BARRA DE PROGRESO Y CABECERA FIJA
+       ========================================================================= */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--bg-card);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      transition: width 0.12s linear;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-default);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+      border: 1px solid rgba(249, 148, 144, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-accent);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Botones reutilizables */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--sienna);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--espresso);
+    }
+
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border-color: var(--border-default);
+    }
+    .btn-secondary:hover {
+      background: var(--btn-sec-hover);
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. BARRA DE PESTAÑAS DE NAVEGACIÓN
+       ========================================================================= */
+    .tabs-bar {
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-app);
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-default);
+      background: var(--tab-inactive-bg);
+      color: var(--tab-inactive-text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--terracotta);
+    }
+
+    .tab-btn.is-active {
+      background: var(--sienna);
+      color: #FFFFFF;
+      border-color: var(--sienna);
+      box-shadow: 0 6px 16px -4px rgba(167, 73, 38, 0.45);
+    }
+
+    /* Paneles de pestañas */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: block;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       5. MENÚ E ÍNDICE SÁNDWICH DESLIZABLE (GLOBAL)
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.is-open {
+      display: block;
+      opacity: 1;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 88vw;
+      max-width: 360px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-default);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFFFFF;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--pastel);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .drawer-close {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 215, 217, 0.25);
+      color: var(--pastel);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .drawer-close:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .drawer-group {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .drawer-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .drawer-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-accent);
+      margin: 0 0 8px 8px;
+    }
+
+    .drawer-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+    .drawer-nav-btn:hover {
+      background: var(--bg-subtle);
+    }
+    .drawer-nav-btn.sub-step {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+    }
+    .drawer-nav-btn.sub-step strong {
+      color: var(--text-accent);
+    }
+
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Botón flotante sándwich */
+    .floating-sandwich {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      background: var(--sienna);
+      color: #FFFFFF;
+      border: 1px solid rgba(249, 148, 144, 0.45);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .floating-sandwich:hover {
+      background: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       6. HERO, TARJETAS Y ESTRUCTURA DE CONTENIDO
+       ========================================================================= */
+    .main-content {
+      flex: 1;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid rgba(249, 148, 144, 0.35);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .pill-dark {
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--pastel);
+      border: 1px solid rgba(255, 215, 217, 0.3);
+    }
+    .pill-terra {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero-author {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pastel);
+      margin-bottom: 12px;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      color: #FFE7E8;
+      max-width: 680px;
+      margin-bottom: 0;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 215, 217, 0.22);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--pastel);
+      margin: 0;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin: 2px 0;
+    }
+    .stat-sub {
+      font-size: 11px;
+      color: #F8DDDC;
+      margin: 0;
+    }
+
+    /* Tarjetas estándar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      scroll-margin-top: 135px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--sienna);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-accent);
+      margin: 0 0 2px 0;
+    }
+
+    .section-title {
+      font-size: clamp(18px, 2.3vw, 23px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .body-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .callout {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text-alert);
+      margin-top: 10px;
+    }
+
+    /* Grids de contenido */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sub-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .sub-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-accent);
+      margin-bottom: 6px;
+    }
+
+    .sub-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       7. ANATOMÍA SVG, TABLAS, SIMULADOR, GLOSARIO Y FUENTES
+       ========================================================================= */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .motor-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      user-select: none;
+    }
+
+    .svg-hit {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .svg-hit:hover {
+      opacity: 0.85;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip-btn {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip-btn:hover, .chip-btn.is-selected {
+      background: var(--sienna);
+      color: #FFFFFF;
+      border-color: var(--sienna);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 14px;
+    }
+    table.compare-table th {
+      text-align: left;
+      padding: 12px;
+      color: var(--text-accent);
+      border-bottom: 2px solid var(--border-default);
+      font-weight: 800;
+    }
+    table.compare-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-default);
+      color: var(--text-secondary);
+    }
+    table.compare-table td:first-child {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Simulador */
+    .sim-canvas-box {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #1F1008;
+      border: 2px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #motorSimCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: #DD6450;
+      cursor: pointer;
+    }
+
+    .tele-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .tele-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .tele-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-accent);
+      margin: 0;
+    }
+    .tele-val {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin: 4px 0 0 0;
+    }
+
+    /* Buscador Glosario */
+    .search-input {
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(221, 100, 80, 0.25);
+    }
+
+    /* Tarjetas de Fuentes */
+    .source-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .source-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-accent);
+      word-break: break-all;
+      margin: 6px 0 0 0;
+    }
+
+    /* Navegación inferior entre pestañas */
+    .pager-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* Créditos */
+    .credits-hero {
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .credits-box {
+      max-width: 720px;
+      margin: 20px auto;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 215, 217, 0.45);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: clamp(15px, 2.2vw, 20px);
+      font-weight: 900;
+      color: var(--pastel);
+      letter-spacing: 0.03em;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-card);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    .hide-mobile { display: none; }
+
+    @media (min-width: 640px) {
+      .hide-mobile { display: inline; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .tele-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.5fr 1fr; }
+      .anatomy-grid { grid-template-columns: 1.1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .source-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barra de progreso superior -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="readingProgressBar" class="progress-fill"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CABECERA FIJA + BOTÓN MENÚ/ÍNDICE SÁNDWICH + MODO OSCURO/CLARO          -->
+  <!-- ======================================================================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-left">
+          <!-- Botón Menú Sándwich -->
+          <button type="button" class="btn btn-secondary" data-action="open-drawer" aria-label="Abrir menú e índice sándwich">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="hide-mobile">Menú / Índice</span>
+          </button>
+
+          <!-- Identidad Visual -->
+          <div class="brand-box">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 4L56 14V31C56 46.5 45.6 56.8 32 61C18.4 56.8 8 46.5 8 31V14L32 4Z" stroke="#FFD7D9" stroke-width="3" fill="rgba(31,16,8,0.45)"/>
+                <path d="M29 18C22 18 18 23 18 30C18 37 22 43 29 43" stroke="#FFD7D9" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="42" cy="22" r="2.2" fill="#FFD7D9"/>
+                <circle cx="45" cy="31" r="2.2" fill="#F99490"/>
+                <circle cx="41" cy="40" r="2.2" fill="#FFD7D9"/>
+                <path d="M35 26L42 22M36 31H45M35 36L41 40" stroke="#F99490" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="29,25 38,31 29,37" fill="#FFD7D9"/>
+              </svg>
+            </div>
+            <div class="brand-titles">
+              <p class="brand-kicker">IA Tutoriales · Ingeniería E-Bike</p>
+              <h1 class="brand-title">Motor de Buje Trasero</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="btn btn-primary hide-mobile" data-action="open-drawer">
+            ☰ Índice Completo
+          </button>
+          <button type="button" id="themeToggleBtn" class="btn btn-secondary" data-action="toggle-theme" aria-label="Cambiar entre modo oscuro y modo claro">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel" class="hide-mobile">Modo Claro</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Pestañas (CRÉDITOS SIEMPRE ES LA ÚLTIMA) -->
+    <nav class="tabs-bar" aria-label="Pestañas principales del tutorial">
+      <div class="container">
+        <div class="tabs-scroll" role="tablist">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="tutorial">⚡ Guía Paso a Paso</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="componentes">⚙️ Componentes del Motor</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="simulador">🎛️ Simulador en Vivo</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="glosario">📖 Glosario</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="fuentes">🔗 Fuentes</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="creditos">🏅 Créditos</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MENÚ E ÍNDICE SÁNDWICH DESLIZABLE                                       -->
+  <!-- ======================================================================= -->
+  <div id="sandwichBackdrop" class="drawer-backdrop" data-action="close-drawer"></div>
+
+  <aside id="sandwichDrawer" class="drawer-panel" aria-label="Menú e índice sándwich">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-badge">Menú &amp; Índice Sándwich</span>
+        <h2 style="margin:0; font-size:18px; font-weight:800;">Navegación Completa</h2>
+        <p style="margin:4px 0 0; font-size:12px; color:#FFD7D9;">Disponible desde cualquier lugar</p>
+      </div>
+      <button type="button" class="drawer-close" data-action="close-drawer" aria-label="Cerrar menú sándwich">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <p class="drawer-group-title">Pestañas Principales</p>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="tutorial"><span>⚡ 1. Guía Paso a Paso</span><span>→</span></button>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="componentes"><span>⚙️ 2. Componentes del Motor</span><span>→</span></button>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="simulador"><span>🎛️ 3. Simulador en Vivo</span><span>→</span></button>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="glosario"><span>📖 4. Glosario</span><span>→</span></button>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="fuentes"><span>🔗 5. Fuentes</span><span>→</span></button>
+        <button type="button" class="drawer-nav-btn" data-nav-tab="creditos"><span>🏅 6. Créditos (Última)</span><span>→</span></button>
+      </div>
+
+      <div class="drawer-group">
+        <p class="drawer-group-title">Índice Paso a Paso</p>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-1"><span><strong>Paso 1:</strong> ¿Qué es un motor de buje trasero?</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-2"><span><strong>Paso 2:</strong> Pedaleo y sensores PAS / Par</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-3"><span><strong>Paso 3:</strong> Batería y Controlador trifásico</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-4"><span><strong>Paso 4:</strong> Sensores de Efecto Hall</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-5"><span><strong>Paso 5:</strong> Estator fijo vs Rotor giratorio</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-6"><span><strong>Paso 6:</strong> Geared vs Direct Drive</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-7"><span><strong>Paso 7:</strong> Embrague libre y Regenerativo</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="tutorial" data-anchor="paso-8"><span><strong>Paso 8:</strong> Ventajas, límites y cuidados</span></button>
+      </div>
+
+      <div class="drawer-group">
+        <p class="drawer-group-title">Accesos a Anatomía</p>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="componentes" data-anchor="diagrama-motor"><span>🔍 Diagrama SVG Interactivo</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="componentes" data-anchor="lista-componentes"><span>⚙️ Despiece de los 12 Componentes</span></button>
+        <button type="button" class="drawer-nav-btn sub-step" data-nav-tab="componentes" data-anchor="tabla-comparativa"><span>📊 Tabla Geared vs Direct Drive</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <strong style="color: var(--text-accent);">By Rubén Sbarsky · Valencia</strong><br />
+      Modo oscuro activado por defecto.
+    </div>
+  </aside>
+
+  <!-- Botón Flotante Sándwich (Siempre accesible) -->
+  <button type="button" class="floating-sandwich" data-action="open-drawer" aria-label="Abrir índice sándwich">
+    ☰ Índice
+  </button>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                                     -->
+  <!-- ======================================================================= -->
+  <main class="container main-content">
+
+    <!-- HERO EDITORIAL -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="pill pill-dark">Tutorial Completo Paso a Paso</span>
+            <span class="pill pill-terra">BLDC · Rear Hub Motor</span>
+          </div>
+          <h2 class="hero-title">Cómo funciona un motor de buje trasero de una bicicleta eléctrica</h2>
+          <p class="hero-author">by Rubén Sbarsky</p>
+          <p class="hero-lead">
+            Aprende de forma clara y progresiva cómo la energía de la batería se convierte en impulso silencioso dentro del eje de la rueda trasera: sensores de pedaleo, controlador trifásico, estator, imanes de neodimio y engranajes planetarios.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <p class="stat-label">Potencia Legal UE</p>
+            <p class="stat-value">250 W</p>
+            <p class="stat-sub">Nominal continua</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Tecnología</p>
+            <p class="stat-value">BLDC</p>
+            <p class="stat-sub">Sin escobillas (3 fases)</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Par Motor</p>
+            <p class="stat-value">35–65 Nm</p>
+            <p class="stat-sub">Según reductora</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Voltaje Típico</p>
+            <p class="stat-value">36V / 48V</p>
+            <p class="stat-sub">Corriente continua</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 1: GUÍA PASO A PASO                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-tutorial" class="tab-panel is-active" role="tabpanel">
+
+      <div class="card">
+        <p class="kicker">Visión General</p>
+        <h3 class="section-title" style="margin-bottom:16px;">🔄 Flujo completo de energía en 5 bloques</h3>
+        <div class="grid-5">
+          <div class="sub-card" style="text-align:center;">
+            <div style="font-size:24px; margin-bottom:6px;">🔋</div>
+            <h4>1. Batería</h4>
+            <p>Almacena corriente continua (36V–48V)</p>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div style="font-size:24px; margin-bottom:6px;">🦶</div>
+            <h4>2. Sensor PAS/Par</h4>
+            <p>Detecta tu pedaleo y esfuerzo</p>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div style="font-size:24px; margin-bottom:6px;">🧠</div>
+            <h4>3. Controlador</h4>
+            <p>Convierte CC en 3 fases alternas</p>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div style="font-size:24px; margin-bottom:6px;">🧲</div>
+            <h4>4. Estator y Rotor</h4>
+            <p>Bobinas e imanes crean el giro</p>
+          </div>
+          <div class="sub-card" style="text-align:center;">
+            <div style="font-size:24px; margin-bottom:6px;">🛞</div>
+            <h4>5. Rueda Trasera</h4>
+            <p>Empuja la bicicleta directamente</p>
+          </div>
+        </div>
+      </div>
+
+      <article id="paso-1" class="card">
+        <div class="step-header">
+          <div class="step-num">01</div>
+          <div>
+            <p class="kicker">Fundamentos</p>
+            <h3 class="section-title">¿Qué es exactamente un motor de buje trasero?</h3>
+          </div>
+        </div>
+        <p class="body-text">
+          Un <strong>motor de buje trasero</strong> (<em>rear hub motor</em>) es un motor eléctrico integrado dentro del cilindro central (buje) de la rueda trasera. A diferencia de un motor central (que tira de la cadena), el motor de buje trasero aplica su fuerza <strong>directamente sobre la rueda</strong> mediante los radios.
+        </p>
+        <p class="body-text">
+          Casi todos los modelos actuales son motores <strong>BLDC (Brushless Direct Current)</strong> de <strong>rotor externo (<em>outrunner</em>)</strong>: la pieza interior con las bobinas de cobre (<strong>estator</strong>) se queda <strong>quieta y anclada al cuadro</strong>, mientras la carcasa exterior con los imanes (<strong>rotor</strong>) gira a su alrededor.
+        </p>
+        <div class="callout">
+          <strong>💡 Dato clave:</strong> Al empujar directamente la rueda trasera, la cadena y los piñones sufren mucho menos desgaste y obtienes una tracción excelente en asfalto mojado o tierra.
+        </div>
+      </article>
+
+      <article id="paso-2" class="card">
+        <div class="step-header">
+          <div class="step-num">02</div>
+          <div>
+            <p class="kicker">Detección del ciclista</p>
+            <h3 class="section-title">El inicio: pedaleo y sensores PAS / Par</h3>
+          </div>
+        </div>
+        <p class="body-text">
+          En las bicicletas eléctricas legales en Europa (<strong>EPAC / Pedelec</strong>), el motor solo asiste cuando pedaleas. Para detectarlo se usan dos tipos de sensores en el eje del pedalier:
+        </p>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>1. Sensor de Cadencia (PAS)</h4>
+            <p>Un disco con 8 a 24 imanes gira con tus pedales frente a un lector. Al detectar movimiento hacia adelante, ordena al controlador entregar la potencia del nivel elegido (Eco, Tour, Sport). Es simple, fiable y exige poco esfuerzo.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2. Sensor de Par (Torque Sensor)</h4>
+            <p>Mide cuánta <strong>fuerza real</strong> aplicas sobre los pedales. Si pedaleas suave ayuda suave; si aprietas fuerte en una cuesta responde al instante con más empuje. Ofrece una sensación muy natural y optimiza la batería.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="paso-3" class="card">
+        <div class="step-header">
+          <div class="step-num">03</div>
+          <div>
+            <p class="kicker">Electrónica de potencia</p>
+            <h3 class="section-title">El cerebro: de la Batería al Controlador trifásico</h3>
+          </div>
+        </div>
+        <p class="body-text">
+          La batería de litio entrega <strong>corriente continua (CC)</strong> a 36V o 48V bajo la vigilancia del <strong>BMS</strong>. Un motor sin escobillas no puede conectarse directamente a la batería porque se bloquearía.
+        </p>
+        <p class="body-text">
+          El <strong>Controlador</strong> utiliza transistores rápidos <strong>MOSFET</strong> y modulación <strong>PWM</strong> para trocear esa corriente continua en <strong>tres fases eléctricas alternadas</strong> (cables gruesos azul, verde y amarillo) que entran al motor por el eje hueco.
+        </p>
+        <div class="callout">
+          <strong>🎛️ Onda Cuadrada vs Senoidal (FOC):</strong> Los controladores modernos <strong>FOC (onda senoidal)</strong> envían ondas suaves que hacen que el motor sea prácticamente inaudible y más eficiente.
+        </div>
+      </article>
+
+      <article id="paso-4" class="card">
+        <div class="step-header">
+          <div class="step-num">04</div>
+          <div>
+            <p class="kicker">Sincronización</p>
+            <h3 class="section-title">Sensores de Efecto Hall: los «ojos» dentro del motor</h3>
+          </div>
+        </div>
+        <p class="body-text">
+          Para arrancar sin tirones desde parado, el controlador debe saber en todo instante dónde están los imanes del rotor. Entre las bobinas del estator van incrustados <strong>3 pequeños sensores de efecto Hall</strong> (5 cables finos). Cada vez que pasa un polo Norte o Sur, envían una señal digital al controlador para activar la bobina exacta en el milisegundo justo.
+        </p>
+      </article>
+
+      <article id="paso-5" class="card">
+        <div class="step-header">
+          <div class="step-num">05</div>
+          <div>
+            <p class="kicker">Electromagnetismo</p>
+            <h3 class="section-title">Estator fijo contra Rotor giratorio</h3>
+          </div>
+        </div>
+        <p class="body-text">
+          Al pasar electricidad por las bobinas de cobre del estator, cada diente de acero laminado se convierte en un <strong>electroimán</strong> temporal:
+        </p>
+        <ul class="clean-list">
+          <li><strong>1. Empuje y atracción:</strong> La fase A se polariza para repeler el imán del mismo polo y atraer el polo opuesto del rotor.</li>
+          <li><strong>2. Conmutación secuencial:</strong> Milisegundos después el controlador apaga A, enciende B y luego C.</li>
+          <li><strong>3. Campo giratorio:</strong> Los imanes de neodimio del rotor «persiguen» ese campo magnético giratorio de forma continua y suave.</li>
+        </ul>
+      </article>
+
+      <article id="paso-6" class="card">
+        <div class="step-header">
+          <div class="step-num">06</div>
+          <div>
+            <p class="kicker">Transmisión interna</p>
+            <h3 class="section-title">Motores Con Engranajes (Geared) vs Tracción Directa (Direct Drive)</h3>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>⚙️ Geared Hub (Con Engranajes Planetarios)</h4>
+            <p>El motor interno gira unas 5 veces más rápido que la rueda y reduce la velocidad mediante <strong>3 engranajes de nailon</strong> (relación 5:1). Es ligero (2–3,5 kg), compacto, sube muy bien cuestas y lleva embrague libre.</p>
+          </div>
+          <div class="sub-card">
+            <h4>🧲 Direct Drive (Tracción Directa)</h4>
+            <p>Sin engranajes: los imanes van pegados a la carcasa de la rueda. Es más grande y pesado (5–7 kg), pero casi indestructible, ultrasilencioso y compatible con <strong>freno regenerativo</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="paso-7" class="card">
+        <div class="step-header">
+          <div class="step-num">07</div>
+          <div>
+            <p class="kicker">Inercia y seguridad</p>
+            <h3 class="section-title">Embrague unidireccional, corte de frenos y freno regenerativo</h3>
+          </div>
+        </div>
+        <ul class="clean-list">
+          <li><strong>• Embrague unidireccional (Geared):</strong> Cuando dejas de pedalear o se agota la batería, desacopla el motor interno para que la rueda gire libre sin arrastre magnético (<em>cogging</em>).</li>
+          <li><strong>• Sensores de freno:</strong> Al tocar la maneta, cortan inmediatamente la corriente al motor para una frenada segura.</li>
+          <li><strong>• Freno regenerativo (Direct Drive):</strong> Al bajar puertos o frenar, el motor funciona como dinamo, retiene la bici y devuelve entre un 5% y un 10% de carga a la batería.</li>
+        </ul>
+      </article>
+
+      <article id="paso-8" class="card">
+        <div class="step-header">
+          <div class="step-num">08</div>
+          <div>
+            <p class="kicker">Práctica y mantenimiento</p>
+            <h3 class="section-title">Ventajas, limitaciones y consejos clave</h3>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>✅ Ventajas principales</h4>
+            <p>Económico, fácil de mantener, protege cadena y piñones, excelente sellado contra lluvia (IP65) y empuje directo muy estable.</p>
+          </div>
+          <div class="sub-card">
+            <h4>⚠️ Aspectos a tener en cuenta</h4>
+            <p>No usa las marchas de la bici (evita subir rampas extremas muy lento), añade peso atrás y al reparar un pinchazo hay que soltar el conector del cable y tuercas del eje.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>🔧 Consejo de Rubén:</strong> Utiliza siempre <strong>arandelas antigiro (torque washers)</strong> o un brazo de par bien apretado para que el eje no gire dentro de las punteras del cuadro ni dañe el cable.
+        </div>
+      </article>
+
+      <div class="pager-bar">
+        <span></span>
+        <button type="button" class="btn btn-primary" data-nav-tab="componentes">Siguiente: Componentes del Motor →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 2: ANATOMÍA Y COMPONENTES DEL MOTOR                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-componentes" class="tab-panel" role="tabpanel">
+
+      <div id="diagrama-motor" class="card">
+        <p class="kicker">Anatomía Interactiva</p>
+        <h3 class="section-title">Corte transversal del Motor de Buje Trasero</h3>
+        <p class="body-text" style="margin-top:6px;">Haz clic en cualquier zona del dibujo o en los botones de abajo para inspeccionar cada pieza.</p>
+
+        <div class="anatomy-grid">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 420 420" class="motor-svg" role="img" aria-label="Diagrama interactivo de un motor de buje trasero">
+              <circle cx="210" cy="210" r="190" fill="#2D170C" stroke="#DD6450" stroke-width="10" class="svg-hit" data-part="carcasa" />
+              <g fill="#FFD7D9" opacity="0.75" pointer-events="none">
+                <circle cx="210" cy="30" r="3.5"/><circle cx="272" cy="41" r="3.5"/><circle cx="326" cy="72" r="3.5"/><circle cx="366" cy="120" r="3.5"/>
+                <circle cx="387" cy="179" r="3.5"/><circle cx="387" cy="241" r="3.5"/><circle cx="366" cy="300" r="3.5"/><circle cx="326" cy="348" r="3.5"/>
+                <circle cx="272" cy="379" r="3.5"/><circle cx="210" cy="390" r="3.5"/><circle cx="148" cy="379" r="3.5"/><circle cx="94" cy="348" r="3.5"/>
+                <circle cx="54" cy="300" r="3.5"/><circle cx="33" cy="241" r="3.5"/><circle cx="33" cy="179" r="3.5"/><circle cx="54" cy="120" r="3.5"/>
+                <circle cx="94" cy="72" r="3.5"/><circle cx="148" cy="41" r="3.5"/>
+              </g>
+              <circle cx="210" cy="210" r="158" fill="#1F1008" stroke="#F99490" stroke-width="16" stroke-dasharray="22 8" class="svg-hit" data-part="imanes" />
+              <circle cx="210" cy="210" r="144" fill="none" stroke="#FFD7D9" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5" pointer-events="none"/>
+              <circle cx="210" cy="210" r="134" fill="#603218" stroke="#A74926" stroke-width="6" class="svg-hit" data-part="estator" />
+              <g class="svg-hit" data-part="bobinas">
+                <circle cx="210" cy="100" r="18" fill="#DD6450" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="288" cy="132" r="18" fill="#A74926" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="320" cy="210" r="18" fill="#DD6450" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="288" cy="288" r="18" fill="#A74926" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="210" cy="320" r="18" fill="#DD6450" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="132" cy="288" r="18" fill="#A74926" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="100" cy="210" r="18" fill="#DD6450" stroke="#FFD7D9" stroke-width="2"/>
+                <circle cx="132" cy="132" r="18" fill="#A74926" stroke="#FFD7D9" stroke-width="2"/>
+              </g>
+              <g class="svg-hit" data-part="hall">
+                <rect x="203" y="135" width="14" height="10" rx="2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="258" y="160" width="14" height="10" rx="2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(45 265 165)"/>
+                <rect x="275" y="205" width="10" height="14" rx="2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+              </g>
+              <g class="svg-hit" data-part="engranajes">
+                <circle cx="210" cy="210" r="72" fill="#2D170C" stroke="#FFD7D9" stroke-width="3"/>
+                <circle cx="210" cy="166" r="20" fill="#FFF8F7" stroke="#A74926" stroke-width="4" stroke-dasharray="6 3"/>
+                <circle cx="248" cy="232" r="20" fill="#FFF8F7" stroke="#A74926" stroke-width="4" stroke-dasharray="6 3"/>
+                <circle cx="172" cy="232" r="20" fill="#FFF8F7" stroke="#A74926" stroke-width="4" stroke-dasharray="6 3"/>
+              </g>
+              <circle cx="210" cy="210" r="24" fill="#A74926" stroke="#FFD7D9" stroke-width="3" class="svg-hit" data-part="eje" />
+              <circle cx="210" cy="210" r="9" fill="#1F1008" class="svg-hit" data-part="eje" />
+              <text x="210" y="214" text-anchor="middle" fill="#FFD7D9" font-size="9" font-weight="800" pointer-events="none">EJE</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="sub-card">
+              <span id="partBadge" class="pill pill-terra" style="margin-bottom:10px;">Electroimanes</span>
+              <h4 id="partTitle" style="font-size:19px; color:var(--text-primary);">Devanados o Bobinas de Cobre</h4>
+              <p id="partDesc" style="margin-bottom:12px;">
+                Hilo de cobre esmaltado enrollado alrededor de los dientes del estator y agrupado en 3 fases (A, B y C). Al recibir electricidad del controlador se convierten en electroimanes precisos.
+              </p>
+              <div style="font-size:12px; font-weight:700; color:var(--text-accent); background:var(--bg-card); padding:8px 12px; border-radius:10px; border:1px solid var(--border-default);">
+                <span id="partMaterial">Material: Cobre puro esmaltado de alta temperatura</span>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-part="carcasa">Carcasa</button>
+              <button type="button" class="chip-btn" data-part="imanes">Imanes (Rotor)</button>
+              <button type="button" class="chip-btn" data-part="estator">Estator</button>
+              <button type="button" class="chip-btn is-selected" data-part="bobinas">Bobinas</button>
+              <button type="button" class="chip-btn" data-part="hall">Sensores Hall</button>
+              <button type="button" class="chip-btn" data-part="engranajes">Engranajes</button>
+              <button type="button" class="chip-btn" data-part="eje">Eje Hueco</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lista-componentes" class="card">
+        <p class="kicker">Despiece Completo</p>
+        <h3 class="section-title" style="margin-bottom:16px;">Los 12 componentes esenciales del motor</h3>
+        <div id="componentsGrid" class="grid-3"></div>
+      </div>
+
+      <div id="tabla-comparativa" class="card">
+        <p class="kicker">Comparativa Técnica</p>
+        <h3 class="section-title" style="margin-bottom:16px;">Con Engranajes (Geared) vs Tracción Directa (Direct Drive)</h3>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Geared Hub (Con Engranajes)</th>
+                <th>Direct Drive (Tracción Directa)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Peso aproximado</td><td>Ligero (2,0 – 3,5 kg)</td><td>Pesado (5,0 – 7,5 kg)</td></tr>
+              <tr><td>Par en subidas</td><td>Alto gracias a la reductora 5:1</td><td>Moderado a bajas revoluciones</td></tr>
+              <tr><td>Pedaleo apagado</td><td>Libre y suave (embrague unidireccional)</td><td>Ligero arrastre magnético (<em>cogging</em>)</td></tr>
+              <tr><td>Freno regenerativo</td><td>No disponible</td><td>Sí (recarga 5–10% y ahorra pastillas)</td></tr>
+              <tr><td>Ruido</td><td>Muy bajo (zumbido suave)</td><td>Prácticamente inaudible</td></tr>
+              <tr><td>Mantenimiento</td><td>Revisar engranajes/grasa cada ~10.000 km</td><td>Casi cero (solo rodamientos)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pager-bar">
+        <button type="button" class="btn btn-secondary" data-nav-tab="tutorial">← Guía Paso a Paso</button>
+        <button type="button" class="btn btn-primary" data-nav-tab="simulador">Siguiente: Simulador en Vivo →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 3: SIMULADOR INTERACTIVO EN VIVO                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-simulador" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px;">
+          <div>
+            <p class="kicker">Laboratorio Visual</p>
+            <h3 class="section-title">Simulador de Conmutación Trifásica y Giro</h3>
+            <p class="body-text" style="margin:4px 0 0;">Ajusta la asistencia y la pendiente para ver cómo el controlador enciende las fases A, B y C en tiempo real.</p>
+          </div>
+          <button type="button" id="simToggleBtn" class="btn btn-primary" data-action="toggle-sim">⏸️ Pausar Motor</button>
+        </div>
+
+        <div class="anatomy-grid">
+          <div>
+            <div class="sim-canvas-box">
+              <canvas id="motorSimCanvas" width="320" height="320"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><span class="dot" style="background:#38BDF8;"></span>Fase A</span>
+              <span><span class="dot" style="background:#34D399;"></span>Fase B</span>
+              <span><span class="dot" style="background:#FBBF24;"></span>Fase C</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="sub-card" style="display:flex; flex-direction:column; gap:16px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
+                  <label for="assistSlider">Nivel de Asistencia (PAS)</label>
+                  <span id="assistVal" style="color:var(--text-accent);">Nivel 3 (Tour)</span>
+                </div>
+                <input id="assistSlider" type="range" min="0" max="5" value="3" class="range-input" />
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
+                  <label for="slopeSlider">Pendiente del Terreno (%)</label>
+                  <span id="slopeVal" style="color:var(--text-accent);">2% (Llano)</span>
+                </div>
+                <input id="slopeSlider" type="range" min="-6" max="14" value="2" class="range-input" />
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid var(--border-default);">
+                <span style="font-size:13px; font-weight:700;">Tipo de Motor:</span>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" id="modeGearedBtn" class="btn btn-primary" data-motor-mode="geared" style="padding:6px 12px; font-size:12px;">Geared (5:1)</button>
+                  <button type="button" id="modeDirectBtn" class="btn btn-secondary" data-motor-mode="direct" style="padding:6px 12px; font-size:12px;">Direct Drive</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tele-grid">
+              <div class="tele-box">
+                <p class="tele-label">Velocidad</p>
+                <p id="teleSpeed" class="tele-val">21 km/h</p>
+              </div>
+              <div class="tele-box">
+                <p class="tele-label">Potencia</p>
+                <p id="teleWatts" class="tele-val">185 W</p>
+              </div>
+              <div class="tele-box">
+                <p class="tele-label">Par Motor</p>
+                <p id="teleTorque" class="tele-val">34 Nm</p>
+              </div>
+              <div class="tele-box">
+                <p class="tele-label">Estado</p>
+                <p id="teleStatus" class="tele-val" style="font-size:13px; margin-top:8px; color:#10B981;">Asistiendo ⚡</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pager-bar">
+        <button type="button" class="btn btn-secondary" data-nav-tab="componentes">← Componentes del Motor</button>
+        <button type="button" class="btn btn-primary" data-nav-tab="glosario">Siguiente: Glosario →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 4: GLOSARIO (EN CASTELLANO SIMPLE)                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-glosario" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px;">
+          <div>
+            <p class="kicker">Diccionario Fácil</p>
+            <h3 class="section-title">Glosario de Palabras Técnicas y Acrónimos</h3>
+            <p class="body-text" style="margin:4px 0 0;">Explicado en castellano simple para que cualquiera lo entienda a la primera.</p>
+          </div>
+          <input id="glossarySearch" type="search" class="search-input" placeholder="Buscar término (ej. BLDC, BMS, Par)..." aria-label="Buscar en el glosario" />
+        </div>
+
+        <div id="glossaryGrid" class="grid-2"></div>
+        <p id="glossaryEmpty" style="display:none; text-align:center; padding:24px; font-weight:700; color:var(--text-accent);">
+          No se encontraron términos que coincidan con tu búsqueda.
+        </p>
+      </div>
+
+      <div class="pager-bar">
+        <button type="button" class="btn btn-secondary" data-nav-tab="simulador">← Simulador en Vivo</button>
+        <button type="button" class="btn btn-primary" data-nav-tab="fuentes">Siguiente: Fuentes →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 5: FUENTES (CADA URL CON BOTÓN "ABRIR ENLACE EN NUEVA VENTANA")-->
+    <!-- ===================================================================== -->
+    <section id="tab-fuentes" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <p class="kicker">Referencias Verificadas</p>
+        <h3 class="section-title">Fuentes empleadas y sus URL</h3>
+        <p class="body-text" style="margin-top:6px;">
+          Todas las fuentes técnicas, fabricantes y normativa consultadas. Cada enlace incluye su botón <strong>«Abrir enlace en nueva ventana»</strong>.
+        </p>
+        <div id="sourcesList"></div>
+      </div>
+
+      <div class="pager-bar">
+        <button type="button" class="btn btn-secondary" data-nav-tab="glosario">← Glosario</button>
+        <button type="button" class="btn btn-primary" data-nav-tab="creditos">Siguiente: Créditos →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 6: CRÉDITOS (SIEMPRE LA ÚLTIMA PESTAÑA)                       -->
+    <!-- ===================================================================== -->
+    <section id="tab-creditos" class="tab-panel" role="tabpanel">
+      <div class="hero-card credits-hero">
+        <div class="brand-logo" style="width:74px; height:74px; border-radius:20px; margin:0 auto 18px;" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L56 14V31C56 46.5 45.6 56.8 32 61C18.4 56.8 8 46.5 8 31V14L32 4Z" stroke="#FFD7D9" stroke-width="3" fill="rgba(31,16,8,0.45)"/>
+            <path d="M29 18C22 18 18 23 18 30C18 37 22 43 29 43" stroke="#FFD7D9" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="42" cy="22" r="2.2" fill="#FFD7D9"/>
+            <circle cx="45" cy="31" r="2.2" fill="#F99490"/>
+            <circle cx="41" cy="40" r="2.2" fill="#FFD7D9"/>
+            <path d="M35 26L42 22M36 31H45M35 36L41 40" stroke="#F99490" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="29,25 38,31 29,37" fill="#FFD7D9"/>
+          </svg>
+        </div>
+
+        <span class="pill pill-dark" style="margin-bottom:14px;">Autoría y Registro Oficial</span>
+        <h3 class="hero-title" style="font-size:clamp(22px, 3vw, 30px);">
+          Cómo funciona un motor de buje trasero de una bicicleta eléctrica
+        </h3>
+
+        <div class="credits-box">
+          CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 19/12/2026. HORA 🕰: 06:35:32. VALENCIA
+        </div>
+
+        <p class="hero-lead" style="margin:0 auto 24px;">
+          Tutorial interactivo diseñado con la paleta oficial <strong>Terracota y Expreso</strong>, modo oscuro por defecto, índice y menú sándwich accesibles desde cualquier punto y código 100% autocontenido.
+        </p>
+
+        <button type="button" class="btn" data-nav-tab="tutorial" style="background:#FFFFFF; color:#603218; padding:12px 22px;">
+          ↑ Volver al inicio del Tutorial
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- PIE DE PÁGINA GLOBAL                                                    -->
+  <!-- ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 19/12/2026. HORA 🕰: 06:35:32. VALENCIA</strong>
+      <button type="button" class="btn btn-secondary" data-action="open-drawer" style="padding:6px 12px; font-size:12px;">
+        ☰ Abrir Menú / Índice Sándwich
+      </button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT 100% PURO CON DELEGACIÓN DE EVENTOS                          -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. DATOS DEL TUTORIAL (COMPONENTES, GLOSARIO, FUENTES)
+         ----------------------------------------------------------------------- */
+      const MOTOR_PARTS_MAP = {
+        carcasa: {
+          badge: 'Estructura Exterior',
+          title: 'Carcasa Exterior (Hub Shell)',
+          desc: 'Tambor de aluminio sellado donde se anclan los 32 o 36 radios de la rueda trasera. Protege los componentes del polvo y la lluvia (IP65) y disipa el calor generado.',
+          material: 'Material: Aleación de aluminio mecanizado'
+        },
+        imanes: {
+          badge: 'Parte Giratoria (Rotor)',
+          title: 'Imanes Permanentes de Neodimio',
+          desc: 'Entre 20 y 46 potentes imanes colocados alternando polos Norte y Sur en un anillo interior. Al interactuar con las bobinas generan el empuje giratorio.',
+          material: 'Material: Neodimio-Hierro-Boro (NdFeB)'
+        },
+        estator: {
+          badge: 'Núcleo Fijo',
+          title: 'Estator (Núcleo Laminado)',
+          desc: 'Permanece inmóvil sujeto al eje central. Está formado por láminas finas de acero al silicio para concentrar el campo magnético y reducir pérdidas por calor.',
+          material: 'Material: Acero al silicio laminado'
+        },
+        bobinas: {
+          badge: 'Electroimanes',
+          title: 'Devanados o Bobinas de Cobre',
+          desc: 'Hilo de cobre esmaltado enrollado alrededor de los dientes del estator y agrupado en 3 fases (A, B y C). Al recibir corriente se convierten en electroimanes precisos.',
+          material: 'Material: Cobre puro esmaltado de alta temperatura'
+        },
+        hall: {
+          badge: 'Sensores de Posición',
+          title: 'Sensores de Efecto Hall (x3)',
+          desc: 'Tres diminutos chips magnéticos montados en el estator. Informan al controlador en tiempo real dónde están los imanes para que los pulsos lleguen en el instante exacto.',
+          material: 'Material: Semiconductores de efecto Hall (5V)'
+        },
+        engranajes: {
+          badge: 'Reductora 5:1',
+          title: 'Engranajes Planetarios y Embrague',
+          desc: 'En los motores Geared, tres engranajes de nailon silencioso multiplican el par para subir cuestas e incorporan un embrague libre para rodar sin batería.',
+          material: 'Material: Nailon reforzado + acero templado'
+        },
+        eje: {
+          badge: 'Anclaje y Cableado',
+          title: 'Eje Central Hueco con Planos Antigiro',
+          desc: 'Sujeta el motor al cuadro de la bicicleta. Tiene caras planas antigiro (para usar con arandelas torque washer) y un conducto interior por donde sale el cable.',
+          material: 'Material: Acero endurecido al cromo-molibdeno'
+        }
+      };
+
+      const ALL_COMPONENTS_LIST = [
+        { icon: '🔩', name: '1. Eje Central Hueco', desc: 'Ancla el estator al cuadro. Lleva planos antigiro y túnel interno para el cable eléctrico.' },
+        { icon: '🧲', name: '2. Estator Laminado', desc: 'Núcleo interior fijo de acero al silicio que sujeta las bobinas y concentra el flujo magnético.' },
+        { icon: '🧵', name: '3. Bobinas de Cobre (3 Fases)', desc: 'Enrollamientos de cobre esmaltado divididos en fases A, B y C que crean el campo giratorio.' },
+        { icon: '⭕', name: '4. Rotor e Imanes de Neodimio', desc: 'Anillo giratorio con decenas de imanes permanentes alternados (N-S) que impulsan la rueda.' },
+        { icon: '📡', name: '5. Sensores de Efecto Hall', desc: 'Tres sensores que leen la posición exacta del rotor para sincronizar al controlador.' },
+        { icon: '⚙️', name: '6. Engranajes Planetarios', desc: 'Tres ruedas dentadas de nailon (en motores Geared) que multiplican el par en subidas.' },
+        { icon: '🔄', name: '7. Embrague Unidireccional', desc: 'Mecanismo de rueda libre interno para pedalear sin resistencia cuando el motor está apagado.' },
+        { icon: '🛡️', name: '8. Carcasa (Hub Shell)', desc: 'Cuerpo exterior de aluminio donde se radia la rueda. Protege el motor y disipa calor.' },
+        { icon: '🎯', name: '9. Rodamientos Sellados', desc: 'Cojinetes de bolas de precisión que permiten un giro suave de la carcasa sobre el eje fijo.' },
+        { icon: '⛓️', name: '10. Núcleo de Cassette / Piñón', desc: 'Lado derecho de la carcasa donde se montan los piñones de marchas de la bicicleta.' },
+        { icon: '🛑', name: '11. Anclaje de Freno de Disco', desc: 'Soporte de 6 tornillos (IS) o Centerlock en el lado izquierdo para el disco de freno.' },
+        { icon: '🔌', name: '12. Cable y Conector Impermeable', desc: 'Mazo con 3 cables gruesos de fase y 5–6 finos de señal con conector rápido estanco.' }
+      ];
+
+      const GLOSSARY_TERMS = [
+        { term: 'BLDC (Brushless Direct Current)', simple: 'Motor eléctrico sin escobillas. No tiene piezas de carbón rozando por dentro, por eso dura muchísimos años y apenas requiere mantenimiento.' },
+        { term: 'Buje (Hub)', simple: 'La pieza cilíndrica del centro de una rueda de bicicleta donde se enganchan los radios y pasa el eje.' },
+        { term: 'Estator', simple: 'La parte del motor que se queda SIEMPRE quieta. Lleva las bobinas de cobre y va sujeta al cuadro.' },
+        { term: 'Rotor', simple: 'La parte del motor que gira. En el buje trasero lleva los imanes permanentes y arrastra la rueda.' },
+        { term: 'PAS (Pedal Assist System)', simple: 'Sensor de asistencia al pedaleo que detecta que estás moviendo los pedales para activar la ayuda.' },
+        { term: 'Sensor de Par (Torque Sensor)', simple: 'Sensor avanzado que mide cuánta fuerza aplicas sobre el pedal y ajusta la ayuda al instante.' },
+        { term: 'Controlador (Controller)', simple: 'El «cerebro» electrónico de la bici: recibe señales de los sensores y reparte la energía de la batería al motor.' },
+        { term: 'BMS (Battery Management System)', simple: 'El «guardián» electrónico de la batería que la protege de sobrecargas, calor excesivo y descargas profundas.' },
+        { term: 'Sensores de Efecto Hall', simple: 'Tres diminutos detectores magnéticos dentro del motor que avisan al controlador de la posición exacta de los imanes.' },
+        { term: 'MOSFET', simple: 'Interruptores electrónicos ultrarrápidos dentro del controlador que abren y cierran miles de veces por segundo.' },
+        { term: 'PWM (Modulación por Ancho de Pulso)', simple: 'Técnica para regular la velocidad encendiendo y apagando la electricidad muy rápido.' },
+        { term: 'FOC (Control Orientado a Campo)', simple: 'Forma moderna de onda senoidal para alimentar el motor: lo vuelve casi silencioso y más eficiente.' },
+        { term: 'Geared Hub (Motor con Engranajes)', simple: 'Motor de buje con 3 engranajes internos de nailon. Es más ligero, pequeño y fuerte en cuestas.' },
+        { term: 'Direct Drive (Tracción Directa)', simple: 'Motor sin engranajes internos. Más pesado, pero muy duradero y capaz de usar freno regenerativo.' },
+        { term: 'Embrague Unidireccional', simple: 'Pieza que engancha el motor al acelerar y lo suelta al dejar de pedalear para rodar libremente.' },
+        { term: 'Cogging (Arrastre Magnético)', simple: 'Ligera resistencia que se nota al pedalear apagado en motores Direct Drive por el paso de sus imanes.' },
+        { term: 'Par Motor (Nm)', simple: 'La fuerza de empuje del motor. Cuantos más Newton-metro (Nm), más fácil subes cuestas y arrancas.' },
+        { term: 'Vatio (W) y Vatio-hora (Wh)', simple: 'El Vatio (W) es la potencia instantánea (250 W legales en UE). El Wh es la capacidad total de la batería.' },
+        { term: 'Voltio (V) y Amperio (A)', simple: 'Como una manguera: Voltios son la presión y Amperios el caudal. Multiplicados dan los Vatios (V × A = W).' },
+        { term: 'EPAC / Pedelec', simple: 'Categoría legal europea de bici eléctrica: asistencia solo al pedalear, 250 W nominales y corte a 25 km/h.' },
+        { term: 'Freno Regenerativo', simple: 'Convierte el motor en dinamo al frenar o bajar cuestas para retener la bici y recargar un poco la batería.' },
+        { term: 'IP65', simple: 'Certificación de sellado: protegido totalmente contra polvo (6) y contra lluvia o chorros de agua (5).' },
+        { term: 'Arandela Antigiro (Torque Washer)', simple: 'Arandela metálica con pestaña que evita que el eje del motor gire dentro del cuadro y retuerza los cables.' }
+      ];
+
+      const SOURCES_DATA = [
+        {
+          title: 'Grin Technologies — Hub Motor Technical Learn Center (ebikes.ca)',
+          category: 'Ingeniería de Motores Hub',
+          desc: 'Referencia técnica mundial sobre motores de buje trasero, comparativas Geared vs Direct Drive y física térmica.',
+          url: 'https://ebikes.ca/learn/hub-motors.html'
+        },
+        {
+          title: 'Bafang Electric — Catálogo Oficial de Motores Rear Hub',
+          category: 'Fabricante Internacional',
+          desc: 'Fichas técnicas de motores de buje trasero con engranajes planetarios, voltajes, pares en Nm y sellado IP.',
+          url: 'https://bafang-e.com/en/products/motors/'
+        },
+        {
+          title: 'MAHLE SmartBike Systems — Sistemas X20 y X35',
+          category: 'Ingeniería Europea',
+          desc: 'Arquitectura de motores de buje trasero ultraligeros con sensor de par integrado.',
+          url: 'https://mahle-smartbike.com/'
+        },
+        {
+          title: 'Wikipedia — Motor eléctrico sin escobillas (BLDC)',
+          category: 'Electromagnetismo',
+          desc: 'Principio de funcionamiento de motores trifásicos sin escobillas, sensores Hall, estator y rotor.',
+          url: 'https://es.wikipedia.org/wiki/Motor_el%C3%A9ctrico_sin_escobillas'
+        },
+        {
+          title: 'Wikipedia — Wheel Hub Motor (Motor en Rueda)',
+          category: 'Arquitectura Mecánica',
+          desc: 'Diseño mecánico de motores integrados en el buje y sus aplicaciones en movilidad eléctrica.',
+          url: 'https://en.wikipedia.org/wiki/Wheel_hub_motor'
+        },
+        {
+          title: 'Normativa Europea EPAC — Reglamento (UE) 168/2013 / EN 15194',
+          category: 'Marco Legal UE',
+          desc: 'Legislación oficial sobre bicicletas de pedaleo asistido de hasta 250 W nominales y corte a 25 km/h.',
+          url: 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32013R0168'
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. ESTADO GLOBAL Y NAVEGACIÓN (PESTAÑAS + MENÚ SÁNDWICH + TEMA)
+         ----------------------------------------------------------------------- */
+      let activeTab = 'tutorial';
+      let simRunning = true;
+      let motorType = 'geared';
+      let rotorAngle = 0;
+      let phaseTick = 0;
+
+      function switchTab(tabId, scrollTop) {
+        activeTab = tabId;
+
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          const isMatch = panel.id === 'tab-' + tabId;
+          panel.classList.toggle('is-active', isMatch);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-tab') === tabId;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+
+        if (scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        if (tabId === 'simulador') {
+          setTimeout(resizeSimCanvas, 40);
+        }
+      }
+
+      function openDrawer() {
+        const drawer = document.getElementById('sandwichDrawer');
+        const backdrop = document.getElementById('sandwichBackdrop');
+        if (backdrop) backdrop.classList.add('is-open');
+        if (drawer) drawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        const drawer = document.getElementById('sandwichDrawer');
+        const backdrop = document.getElementById('sandwichBackdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+        if (drawer) drawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      function navigateTo(tabId, anchorId) {
+        switchTab(tabId, !anchorId);
+        closeDrawer();
+        if (anchorId) {
+          setTimeout(function () {
+            const target = document.getElementById(anchorId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 90);
+        }
+      }
+
+      function updateThemeUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const icon = document.getElementById('themeIcon');
+        const label = document.getElementById('themeLabel');
+        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        if (label) label.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+      }
+
+      function toggleTheme() {
+        document.documentElement.classList.toggle('dark');
+        updateThemeUI();
+      }
+
+      /* -----------------------------------------------------------------------
+         3. INSPECTOR DE COMPONENTES, GLOSARIO Y FUENTES
+         ----------------------------------------------------------------------- */
+      function selectPart(partKey) {
+        const data = MOTOR_PARTS_MAP[partKey];
+        if (!data) return;
+        document.getElementById('partBadge').textContent = data.badge;
+        document.getElementById('partTitle').textContent = data.title;
+        document.getElementById('partDesc').textContent = data.desc;
+        document.getElementById('partMaterial').textContent = data.material;
+
+        document.querySelectorAll('.chip-btn').forEach(function (btn) {
+          btn.classList.toggle('is-selected', btn.getAttribute('data-part') === partKey);
+        });
+      }
+
+      function renderComponents() {
+        const grid = document.getElementById('componentsGrid');
+        if (!grid) return;
+        grid.innerHTML = ALL_COMPONENTS_LIST.map(function (item) {
+          return (
+            '<div class="sub-card">' +
+              '<div style="font-size:22px; margin-bottom:6px;">' + item.icon + '</div>' +
+              '<h4>' + item.name + '</h4>' +
+              '<p>' + item.desc + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderGlossary(queryText) {
+        const q = (queryText || '').trim().toLowerCase();
+        const grid = document.getElementById('glossaryGrid');
+        const empty = document.getElementById('glossaryEmpty');
+        if (!grid || !empty) return;
+
+        const filtered = GLOSSARY_TERMS.filter(function (item) {
+          return item.term.toLowerCase().indexOf(q) !== -1 || item.simple.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.style.display = 'block';
+          return;
+        }
+
+        empty.style.display = 'none';
+        grid.innerHTML = filtered.map(function (item) {
+          return (
+            '<div class="sub-card">' +
+              '<h4>' + item.term + '</h4>' +
+              '<p>' + item.simple + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderSources() {
+        const list = document.getElementById('sourcesList');
+        if (!list) return;
+        list.innerHTML = SOURCES_DATA.map(function (src, idx) {
+          return (
+            '<article class="source-card">' +
+              '<div style="min-width:0;">' +
+                '<span class="pill pill-terra" style="margin-bottom:8px;">Fuente ' + (idx + 1) + ' · ' + src.category + '</span>' +
+                '<h4 style="margin:0 0 6px; font-size:16px; color:var(--text-primary);">' + src.title + '</h4>' +
+                '<p style="margin:0; font-size:14px; color:var(--text-secondary);">' + src.desc + '</p>' +
+                '<p class="source-url">' + src.url + '</p>' +
+              '</div>' +
+              '<div style="flex-shrink:0;">' +
+                '<a href="' + src.url + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" role="button">' +
+                  '<span>Abrir enlace en nueva ventana</span>' +
+                  '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
+                    '<path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 5H3v16h16v-2" />' +
+                  '</svg>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* -----------------------------------------------------------------------
+         4. SIMULADOR INTERACTIVO EN CANVAS
+         ----------------------------------------------------------------------- */
+      const assistNames = ['0 (Apagado)', '1 (Eco)', '2 (Suave)', '3 (Tour)', '4 (Sport)', '5 (Turbo)'];
+
+      function resizeSimCanvas() {
+        const canvas = document.getElementById('motorSimCanvas');
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const size = Math.max(220, Math.floor(Math.min(rect.width, rect.height) - 24));
+        canvas.width = size;
+        canvas.height = size;
+      }
+
+      function updateMotorModeUI() {
+        const gBtn = document.getElementById('modeGearedBtn');
+        const dBtn = document.getElementById('modeDirectBtn');
+        if (!gBtn || !dBtn) return;
+        if (motorType === 'geared') {
+          gBtn.className = 'btn btn-primary';
+          dBtn.className = 'btn btn-secondary';
+        } else {
+          dBtn.className = 'btn btn-primary';
+          gBtn.className = 'btn btn-secondary';
+        }
+      }
+
+      function updateTelemetry() {
+        const assistSlider = document.getElementById('assistSlider');
+        const slopeSlider = document.getElementById('slopeSlider');
+        if (!assistSlider || !slopeSlider) return { speed: 0, assist: 0, watts: 0 };
+
+        const assist = parseInt(assistSlider.value, 10);
+        const slope = parseInt(slopeSlider.value, 10);
+
+        document.getElementById('assistVal').textContent = 'Nivel ' + assistNames[assist];
+        document.getElementById('slopeVal').textContent = slope + '% (' + (slope < 0 ? 'Bajada' : slope <= 3 ? 'Llano' : 'Subida') + ')';
+
+        let speed = 0;
+        let watts = 0;
+        let torque = 0;
+        let statusText = 'En reposo';
+        let statusColor = '#F99490';
+
+        if (assist === 0) {
+          if (slope < -1) {
+            speed = Math.min(35, Math.abs(slope) * 4);
+            if (motorType === 'direct') {
+              watts = -Math.round(Math.abs(slope) * 18);
+              statusText = 'Regenerando 🔋';
+              statusColor = '#38BDF8';
+            } else {
+              statusText = 'Rueda libre';
+              statusColor = '#10B981';
+            }
+          } else {
+            speed = 12;
+            statusText = motorType === 'geared' ? 'Embrague libre' : 'Ligero cogging';
+          }
+        } else {
+          const baseSpeed = 10 + assist * 3.2 - slope * 0.75;
+          speed = Math.max(6, Math.min(25, Math.round(baseSpeed)));
+          const loadFactor = Math.max(0.3, 1 + slope * 0.08);
+          watts = Math.min(250, Math.round(assist * 44 * loadFactor));
+          torque = Math.round((motorType === 'geared' ? 1.25 : 0.85) * (assist * 7 + Math.max(0, slope) * 2.2));
+          statusText = speed >= 25 ? 'Límite 25 km/h' : 'Asistiendo ⚡';
+          statusColor = '#10B981';
+        }
+
+        document.getElementById('teleSpeed').textContent = speed + ' km/h';
+        document.getElementById('teleWatts').textContent = watts + ' W';
+        document.getElementById('teleTorque').textContent = torque + ' Nm';
+        const statusEl = document.getElementById('teleStatus');
+        statusEl.textContent = statusText;
+        statusEl.style.color = statusColor;
+
+        return { speed: speed, assist: assist, watts: watts };
+      }
+
+      function drawMotorSim() {
+        try {
+          const canvas = document.getElementById('motorSimCanvas');
+          if (activeTab === 'simulador' && canvas) {
+            const ctx = canvas.getContext('2d');
+            const tele = updateTelemetry();
+            const w = canvas.width;
+            const h = canvas.height;
+            if (ctx && w > 0 && h > 0) {
+              const cx = w / 2;
+              const cy = h / 2;
+              const rOuter = w * 0.44;
+              const rRotor = w * 0.37;
+              const rStator = w * 0.25;
+
+              ctx.clearRect(0, 0, w, h);
+
+              if (simRunning) {
+                const angularStep = (tele.speed / 25) * 0.065;
+                rotorAngle += angularStep;
+                if (tele.assist > 0 || tele.watts < 0) {
+                  phaseTick += angularStep * 4;
+                }
+              }
+
+              // Carcasa giratoria + 16 imanes
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(rotorAngle);
+              ctx.beginPath();
+              ctx.arc(0, 0, rOuter, 0, Math.PI * 2);
+              ctx.fillStyle = '#2D170C';
+              ctx.fill();
+              ctx.lineWidth = 6;
+              ctx.strokeStyle = '#DD6450';
+              ctx.stroke();
+
+              for (let i = 0; i < 16; i++) {
+                const a1 = (i / 16) * Math.PI * 2;
+                const a2 = ((i + 0.78) / 16) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, rRotor, a1, a2);
+                ctx.lineWidth = 10;
+                ctx.strokeStyle = i % 2 === 0 ? '#F99490' : '#A74926';
+                ctx.stroke();
+              }
+              ctx.restore();
+
+              // Estator fijo + 9 bobinas trifásicas
+              ctx.beginPath();
+              ctx.arc(cx, cy, rStator, 0, Math.PI * 2);
+              ctx.fillStyle = '#603218';
+              ctx.fill();
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = '#FFD7D9';
+              ctx.stroke();
+
+              const activePhase = Math.floor(phaseTick) % 3;
+              const phaseColors = ['#38BDF8', '#34D399', '#FBBF24'];
+
+              for (let i = 0; i < 9; i++) {
+                const angle = (i / 9) * Math.PI * 2 - Math.PI / 2;
+                const bx = cx + Math.cos(angle) * (rStator * 0.72);
+                const by = cy + Math.sin(angle) * (rStator * 0.72);
+                const phaseIndex = i % 3;
+                const isLit = (tele.assist > 0 || tele.watts < 0) && phaseIndex === activePhase;
+
+                ctx.beginPath();
+                ctx.arc(bx, by, w * 0.042, 0, Math.PI * 2);
+                ctx.fillStyle = isLit ? phaseColors[phaseIndex] : '#4D2815';
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#FFD7D9';
+                ctx.stroke();
+              }
+
+              // Engranajes planetarios en modo Geared
+              if (motorType === 'geared') {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-rotorAngle * 2.5);
+                for (let g = 0; g < 3; g++) {
+                  const ga = (g / 3) * Math.PI * 2;
+                  const gx = Math.cos(ga) * (w * 0.085);
+                  const gy = Math.sin(ga) * (w * 0.085);
+                  ctx.beginPath();
+                  ctx.arc(gx, gy, w * 0.036, 0, Math.PI * 2);
+                  ctx.fillStyle = '#FFF8F7';
+                  ctx.fill();
+                  ctx.lineWidth = 2;
+                  ctx.strokeStyle = '#DD6450';
+                  ctx.stroke();
+                }
+                ctx.restore();
+              }
+
+              // Eje central fijo
+              ctx.beginPath();
+              ctx.arc(cx, cy, w * 0.052, 0, Math.PI * 2);
+              ctx.fillStyle = '#A74926';
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = '#FFD7D9';
+              ctx.stroke();
+            }
+          }
+        } catch (err) {
+          console.error('Simulador:', err);
+        }
+        requestAnimationFrame(drawMotorSim);
+      }
+
+      /* -----------------------------------------------------------------------
+         5. DELEGACIÓN CENTRALIZADA DE EVENTOS (100% COMPATIBLE CON CSP)
+         ----------------------------------------------------------------------- */
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-tab], [data-nav-tab], [data-action], [data-part], [data-motor-mode]');
+        if (!target) return;
+
+        // 1. Pestañas superiores
+        if (target.hasAttribute('data-tab')) {
+          switchTab(target.getAttribute('data-tab'), true);
+          return;
+        }
+
+        // 2. Navegación desde menú sándwich o botones siguiente/anterior
+        if (target.hasAttribute('data-nav-tab')) {
+          const tabId = target.getAttribute('data-nav-tab');
+          const anchorId = target.getAttribute('data-anchor');
+          navigateTo(tabId, anchorId);
+          return;
+        }
+
+        // 3. Acciones globales
+        const action = target.getAttribute('data-action');
+        if (action === 'open-drawer') {
+          openDrawer();
+          return;
+        }
+        if (action === 'close-drawer') {
+          closeDrawer();
+          return;
+        }
+        if (action === 'toggle-theme') {
+          toggleTheme();
+          return;
+        }
+        if (action === 'toggle-sim') {
+          simRunning = !simRunning;
+          target.textContent = simRunning ? '⏸️ Pausar Motor' : '▶️ Reanudar Motor';
+          return;
+        }
+
+        // 4. Piezas del diagrama SVG / botones rápidos
+        if (target.hasAttribute('data-part')) {
+          selectPart(target.getAttribute('data-part'));
+          return;
+        }
+
+        // 5. Modo de motor en simulador
+        if (target.hasAttribute('data-motor-mode')) {
+          motorType = target.getAttribute('data-motor-mode');
+          updateMotorModeUI();
+          return;
+        }
+      });
+
+      // Buscador del Glosario
+      const searchEl = document.getElementById('glossarySearch');
+      if (searchEl) {
+        searchEl.addEventListener('input', function (e) {
+          renderGlossary(e.target.value);
+        });
+      }
+
+      // Cerrar menú con Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      // Barra de progreso de lectura
+      window.addEventListener('scroll', function () {
+        const bar = document.getElementById('readingProgressBar');
+        if (!bar) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      });
+
+      window.addEventListener('resize', resizeSimCanvas);
+
+      /* -----------------------------------------------------------------------
+         6. ARRANQUE INMEDIATO
+         ----------------------------------------------------------------------- */
+      function init() {
+        updateThemeUI();
+        renderComponents();
+        renderGlossary('');
+        renderSources();
+        switchTab('tutorial', false);
+        updateMotorModeUI();
+        resizeSimCanvas();
+        requestAnimationFrame(drawMotorSim);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
