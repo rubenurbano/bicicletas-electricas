@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F1008">
+<title>El motor de buje trasero de las bicicletas eléctricas — by Rubén Sbarsky</title>
+<meta name="description" content="Curso técnico interactivo sobre motores de buje trasero: fundamentos, electromagnetismo, tipos, rendimiento, compatibilidad, montaje, diagnóstico y simulador.">
+<style>
+ :root{color-scheme:dark;--pastel:#FFD7D9;--salmon:#F99490;--terracotta:#DD6450;--sienna:#A74926;--espresso:#603218;--mahogany:#7D361C;--bg:#1F1008;--panel:#2D170C;--panel2:#321B0F;--text:#FFF1F0;--muted:#F8DDDC;--line:#4D2815;--accent:#F99490;--accent2:#FFD7D9;--warn:#F99490;--danger:#DD6450;--shadow:0 12px 32px #0006}
+:root.light{color-scheme:light;--bg:#FFF8F7;--panel:#FFFFFF;--panel2:#FFECEE;--text:#603218;--muted:#7C462A;--line:#FFD7D9;--accent:#A74926;--accent2:#DD6450;--warn:#A74926;--danger:#DD6450;--shadow:0 10px 26px #60321818}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.88rem;flex:1}.brand span{color:var(--accent)}
+.iconbtn,.themebtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;min-width:46px;min-height:44px;padding:8px 12px}
+.shell{max-width:1120px;margin:auto;padding:20px 16px 70px}.hero{padding:30px 22px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 85% 10%,#F9949030,transparent 35%),linear-gradient(135deg,#603218 0%,#7D361C 50%,#A74926 100%);box-shadow:var(--shadow)}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.04em;margin:.55em 0}.subtitle{font-size:1.08rem;color:#FFECEE;max-width:760px}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:0 0 18px}h3{font-size:1.16rem;margin:26px 0 8px}h4{margin:18px 0 6px}
+p{margin:.65em 0}a{color:var(--accent2);overflow-wrap:anywhere}.muted{color:var(--muted)}.small{font-size:.88rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:.8rem;color:var(--muted)}
+.tabs{display:flex;position:sticky;top:64px;z-index:18;gap:7px;overflow-x:auto;white-space:nowrap;padding:9px 12px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabbtn{flex:0 0 auto;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-size:.84rem;font-weight:700}
+.tabbtn.active{background:var(--sienna,#A74926);border-color:var(--terracotta,#DD6450);color:#fff;box-shadow:0 4px 14px #A7492640}
+.tabbtn:focus-visible,.navitem:focus-visible,button:focus-visible{outline:3px solid var(--salmon,#F99490);outline-offset:2px}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sectionhead{margin:26px 0 18px}.sectionhead .eyebrow{margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h3:first-child{margin-top:0}.callout{border-left:4px solid var(--accent);padding:12px 15px;background:var(--panel2);border-radius:0 12px 12px 0;margin:16px 0}.warning{border-left-color:var(--warn)}.danger{border-left-color:var(--danger)}
+ul,ol{padding-left:1.35rem}li{margin:.35em 0}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toc button,.navitem{width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}.toc button:active,.navitem:active{transform:scale(.99)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{color:var(--accent);font-weight:750;background:var(--panel2)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px} .tablewrap table{min-width:560px;margin:0}
+.diagram{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;text-align:center}.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.node{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;min-width:115px}.arrow{color:var(--accent);font-size:1.3rem;font-weight:900}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:.88rem;color:var(--muted);font-weight:650}.field input,.field select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}.metric b{display:block;font-size:1.35rem;color:var(--accent);font-variant-numeric:tabular-nums}.metric span{font-size:.78rem;color:var(--muted)}
+.bar{height:12px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}
+
+.sim-range{width:100%;accent-color:var(--terracotta);min-height:28px;padding:0!important;background:transparent!important;border:0!important;touch-action:pan-y}
+.range-scale{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.72rem;margin-top:-8px;font-variant-numeric:tabular-nums}.range-scale output{font-weight:800;color:var(--accent);font-size:.82rem}
+.motorviz-card{margin-bottom:14px}.motorviz-wrap{display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;overflow:hidden}.motorviz-wrap svg{width:min(100%,360px);height:auto;max-height:270px}.wheel-spin{transform-origin:150px 116px;animation:wheel-turn 5s linear infinite}.motorviz-readout{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:5px}.motorviz-readout .badge{font-size:.9rem;padding:5px 11px}
+@keyframes wheel-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wheel-spin{animation:none!important}}
+
+canvas{width:100%;height:220px;background:var(--bg);border:1px solid var(--line);border-radius:12px;display:block}
+.credit{border-top:1px solid var(--line);margin-top:36px;padding:17px 4px;color:var(--muted);font-size:.78rem;letter-spacing:.04em;white-space:pre-line}
+#scrim{position:fixed;inset:0;background:#0009;z-index:29;display:none}#scrim.show{display:block}
+#drawer{position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(86vw,350px);background:var(--bg);border-right:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(-105%);transition:transform .22s ease;padding:16px;display:flex;flex-direction:column}
+#drawer.open{transform:translateX(0)}.drawerhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.drawerhead strong{flex:1}.navlist{overflow:auto;display:grid;gap:7px;padding:2px}.navitem.active{border-color:var(--accent);background:var(--panel2);color:var(--accent);font-weight:800}
+.footerhint{font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:12px}
+.progress{height:4px;background:var(--line)}.progress i{display:block;height:4px;width:0;background:var(--accent)}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--accent);border-radius:10px;padding:9px 12px;text-decoration:none;font-size:.86rem;font-weight:750;margin:5px 5px 5px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:var(--panel)}summary{cursor:pointer;font-weight:700}
+.badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:.75rem;color:var(--accent)}
+.creditpage{font-size:1rem;font-weight:750;line-height:2}
+@media(max-width:650px){.shell{padding:13px 12px 55px}.hero{padding:24px 17px;border-radius:18px}.grid,.toc,.formgrid{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}table{font-size:.84rem}.topbar{padding:8px 10px}.brand{font-size:.78rem}}
+@media(min-width:900px){.shell{padding-top:28px}.hero{padding:44px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="iconbtn" id="menuOpen" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<div class="brand">RUBÉN SBARSKY <span>/ E-BIKE TECH</span></div>
+<button class="themebtn" id="themeToggle" aria-label="Cambiar tema">☀ / ☾</button>
+</header><div class="progress"><i id="progressBar"></i></div>
+<nav class="tabs" id="tabbar" role="tablist" aria-label="Pestañas del tutorial"></nav>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Navegación principal" aria-hidden="true">
+<div class="drawerhead"><strong>ÍNDICE DEL CURSO</strong><button class="iconbtn" id="menuClose" aria-label="Cerrar menú">✕</button></div>
+<nav class="navlist" id="navlist"></nav>
+<div class="footerhint">Selecciona una sección. El menú se cerrará automáticamente.</div>
+</aside>
+<main class="shell">
+<section class="page active" id="inicio">
+<div class="hero"><div class="eyebrow">Curso técnico interactivo · movilidad eléctrica</div>
+<h1>El motor de buje trasero de las bicicletas eléctricas</h1>
+<p class="subtitle">Arquitectura, electromagnetismo, transmisión, electrónica de potencia, rendimiento, montaje, diagnóstico y simulación aplicada.</p>
+<div class="pills"><span class="pill">Nivel: fundamentos → avanzado</span><span class="pill">HTML autónomo</span><span class="pill">Simulador integrado</span></div>
+</div>
+<div class="sectionhead"><div class="eyebrow">01 / Presentación</div><h2>Una rueda que también es un sistema de propulsión</h2></div>
+<p>En una bicicleta eléctrica con motor de buje trasero, el motor está integrado en el centro de la rueda posterior. En vez de transmitir el esfuerzo eléctrico a través de la cadena y los piñones, entrega par directamente a la rueda. La bicicleta conserva su transmisión convencional para el pedaleo humano, pero la propulsión eléctrica actúa en el eje de la rueda.</p>
+<div class="callout"><b>Idea clave:</b> que el motor esté en el buje no significa que todos los motores de buje sean iguales. La presencia o ausencia de engranajes internos, rueda libre, sensores, tipo de núcleo y estrategia de control cambia radicalmente su comportamiento.</div>
+<h3>Objetivos de aprendizaje</h3><div class="grid">
+<div class="card"><h3>Comprender</h3><p>Cómo se genera el par electromagnético y cómo llega a la cubierta.</p></div>
+<div class="card"><h3>Distinguir</h3><p>Motores con reductora y motores de transmisión directa, sus ventajas y límites.</p></div>
+<div class="card"><h3>Calcular</h3><p>Potencia, par, velocidad periférica, fuerza de tracción, energía y autonomía aproximada.</p></div>
+<div class="card"><h3>Evaluar</h3><p>Compatibilidad mecánica, electrónica, térmica y de rueda antes de comprar o montar.</p></div></div>
+<h3>Esquema conceptual general</h3>
+<div class="diagram"><div class="flow"><div class="node">Batería<br><small>V · Ah · BMS</small></div><span class="arrow">→</span><div class="node">Controlador<br><small>corriente y fases</small></div><span class="arrow">→</span><div class="node">Motor de buje<br><small>par electromagnético</small></div><span class="arrow">→</span><div class="node">Rueda trasera<br><small>fuerza de tracción</small></div></div><p class="muted small">Sensores, pantalla y mandos aportan información y órdenes al controlador.</p></div>
+<h3>Mapa de contenidos</h3><div class="toc" id="toc"></div>
+<h3>Cómo utilizar este curso</h3><p>Abre el menú ☰ para cambiar de pestaña. Cada pestaña es una unidad independiente. El simulador permite variar los parámetros y observar cómo cambian los resultados. Las cifras de ejemplo son didácticas: no sustituyen las curvas ni los límites térmicos del fabricante de un motor concreto.</p>
+<div class="credit"></div></section>
+
+<section class="page" id="anatomia"><div class="sectionhead"><div class="eyebrow">02 / Arquitectura</div><h2>Anatomía del motor de buje trasero</h2></div>
+<p>El conjunto se instala en el eje de la rueda trasera y combina una máquina eléctrica, un soporte estructural y una interfaz mecánica con la transmisión de la bicicleta.</p>
+<h3>Componentes principales</h3>
+<div class="grid">
+<div class="card"><h3>Estator</h3><p>Parte que permanece fija respecto del eje. Contiene el núcleo laminado y los devanados de cobre. Cuando circula corriente por las bobinas, se crea un campo magnético.</p></div>
+<div class="card"><h3>Rotor</h3><p>Parte giratoria. En muchos motores de imanes permanentes, los imanes están fijados en la cara interior de la carcasa giratoria.</p></div>
+<div class="card"><h3>Devanados</h3><p>Bobinas de cobre distribuidas en ranuras del estator. Su corriente genera campos magnéticos controlados electrónicamente.</p></div>
+<div class="card"><h3>Imanes permanentes</h3><p>Producen el campo magnético del rotor. La interacción entre este campo y el del estator genera par.</p></div>
+<div class="card"><h3>Eje y rodamientos</h3><p>El eje se fija al cuadro mediante las punteras; los rodamientos permiten que carcasa y rueda giren alrededor de él.</p></div>
+<div class="card"><h3>Cableado y sensores</h3><p>Los cables de fase transportan corriente de potencia. Los cables finos pueden llevar señales de sensores Hall o temperatura.</p></div>
+</div>
+<h3>Esquema funcional simplificado</h3><div class="diagram"><svg viewBox="0 0 700 300" role="img" aria-label="Esquema conceptual del motor de buje" style="width:100%;height:auto;max-height:300px">
+<circle cx="350" cy="145" r="118" fill="none" stroke="#55d6be" stroke-width="24" opacity=".22"/><circle cx="350" cy="145" r="90" fill="none" stroke="#7db7ff" stroke-width="22"/><circle cx="350" cy="145" r="49" fill="#263e55" stroke="#55d6be" stroke-width="4"/><circle cx="350" cy="145" r="13" fill="#eaf1f8"/>
+<g fill="#ffca75"><rect x="335" y="46" width="30" height="14" rx="4"/><rect x="335" y="230" width="30" height="14" rx="4"/><rect x="241" y="130" width="14" height="30" rx="4"/><rect x="445" y="130" width="14" height="30" rx="4"/></g>
+<g stroke="#a9bacb" stroke-width="2" fill="none"><path d="M365 52 L520 30 L620 30"/><path d="M395 105 L520 90 L620 90"/><path d="M350 145 L520 150 L620 150"/><path d="M300 180 L520 210 L620 210"/></g>
+<g fill="currentColor" font-size="16"><text x="525" y="24">Imanes / rotor</text><text x="525" y="84">Estator</text><text x="525" y="144">Eje</text><text x="525" y="204">Bobinados</text></g></svg><p class="small muted">Representación didáctica, no plano de fabricación. La geometría real varía según el diseño.</p></div>
+<h3>La carcasa y los radios</h3><p>En muchos diseños, la carcasa exterior del motor hace de cuerpo del buje y presenta bridas donde se anclan los radios. El par se transmite desde esa carcasa a la llanta a través de los radios. Por eso el radiado, el diámetro de brida, el cruce, la tensión y la longitud correcta de los radios importan tanto como en una rueda convencional, aunque las cargas no sean idénticas.</p>
+<h3>Interfaz con el cassette o rueda libre</h3><p>El lado de transmisión puede incorporar un núcleo de cassette (por ejemplo, estándar HG o XD, según modelo) o un cuerpo para rueda libre roscada. No son intercambiables por el mero hecho de que ambos acepten piñones. Hay que comprobar estándar, número de velocidades, rango admitido, línea de cadena, espacio del cuadro y compatibilidad del cambio.</p>
+<div class="callout warning"><b>Atención:</b> el estándar del núcleo no se deduce del número de velocidades. Un cassette SRAM 10–52 no entra en un núcleo Shimano HG convencional; requiere el cuerpo compatible especificado para ese cassette, como XD o XDR según la versión.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="electromagnetismo"><div class="sectionhead"><div class="eyebrow">03 / Principio físico</div><h2>Cómo produce movimiento</h2></div>
+<h3>De la electricidad al par</h3><p>La batería entrega corriente continua. El controlador utiliza transistores de potencia para conmutar esa energía hacia los devanados del motor en una secuencia sincronizada con la posición del rotor. El campo magnético del estator interactúa con el campo de los imanes y aparece un par electromagnético.</p>
+<div class="diagram"><div class="flow"><div class="node">Energía DC<br><small>batería</small></div><span class="arrow">→</span><div class="node">Conmutación<br><small>inversor</small></div><span class="arrow">→</span><div class="node">Campos magnéticos<br><small>estator + rotor</small></div><span class="arrow">→</span><div class="node">Par<br><small>giro</small></div></div></div>
+<h3>Motor brushless trifásico</h3><p>Muchos motores de buje modernos son motores síncronos de imanes permanentes sin escobillas (BLDC o PMSM, según la forma de onda y el control). Tres grupos de devanados reciben corrientes coordinadas. El controlador crea un campo magnético giratorio que arrastra al rotor.</p>
+<h3>Sensores Hall y control sensorless</h3><p>Los sensores Hall detectan el campo magnético y permiten estimar la posición del rotor, especialmente útil al arrancar y a baja velocidad. Algunos controladores estiman la posición a partir de señales eléctricas del propio motor (sensorless). Existen sistemas híbridos. No basta con que conectores y colores coincidan: la secuencia de fases y señales debe ser compatible.</p>
+<h3>Conmutación, PWM y corriente</h3><p>La modulación por ancho de pulso (PWM) regula la tensión media aplicada a los devanados. El controlador conmuta MOSFETs para dirigir corriente por las fases. La corriente de batería y la corriente de fase no son lo mismo: a baja velocidad, la corriente de fase puede ser bastante mayor que la corriente tomada de la batería, dependiendo de la estrategia de control.</p>
+<h3>Par y potencia: dos magnitudes distintas</h3>
+<div class="card"><p><b>Par:</b> capacidad de producir giro. Se mide en newton-metro (N·m).</p><p><b>Potencia mecánica:</b> rapidez con que se realiza trabajo. Se mide en vatios (W).</p><p class="small">P = τ × ω, donde τ es el par en N·m y ω es la velocidad angular en rad/s.</p></div>
+<p>Un motor puede entregar mucho par a baja velocidad y, aun así, desarrollar poca potencia mecánica porque gira despacio. A medida que aumenta la velocidad, la potencia puede crecer aunque el par disminuya.</p>
+<h3>Fuerza en el neumático</h3><p>La relación aproximada entre par en el eje de la rueda y fuerza tangencial es:</p><div class="callout"><b>F = τ rueda / r rueda</b><br>F en newtons; τ en N·m; r en metros. Con el mismo par, una rueda de menor radio produce más fuerza en el contacto con el suelo, pero recorre menos distancia por vuelta.</div>
+<h3>Pérdidas y calor</h3><p>No toda la potencia eléctrica se convierte en movimiento. Hay pérdidas resistivas en el cobre (aproximadamente I²R), pérdidas magnéticas en el hierro, pérdidas mecánicas en rodamientos y engranajes, y pérdidas en el controlador. La energía perdida acaba principalmente como calor. El calor excesivo degrada imanes, aislamiento, sensores, grasa y componentes electrónicos.</p>
+<div class="callout warning">La potencia nominal no informa por sí sola de la capacidad de subir una cuesta. También importan el par disponible a baja velocidad, la corriente, la refrigeración, el diámetro de rueda, el peso total y la duración de la carga.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="tipos"><div class="sectionhead"><div class="eyebrow">04 / Clasificación</div><h2>Tipos de motores de buje</h2></div>
+<h3>Motor con engranajes internos (geared hub)</h3><p>Un motor eléctrico pequeño gira a un régimen relativamente alto y una reductora planetaria disminuye la velocidad para aumentar el par en la rueda. Muchos incorporan un embrague unidireccional o rueda libre interna, que permite que la rueda avance sin arrastrar el motor cuando este no asiste.</p>
+<ul><li>Menor tamaño y peso habitual.</li><li>Buena capacidad de tracción a baja velocidad si el conjunto está bien dimensionado.</li><li>Rodamientos y engranajes internos sometidos a desgaste.</li><li>La mayoría no permite regeneración porque el embrague desacopla el motor al rodar.</li></ul>
+<h3>Motor de transmisión directa (direct drive)</h3><p>La carcasa del buje actúa como rotor y gira a la misma velocidad angular que la rueda. No hay reductora interna. Puede ser grande y pesado, pero su arquitectura es mecánicamente sencilla y puede admitir frenado regenerativo si el motor y el controlador están preparados.</p>
+<ul><li>Sin tren de engranajes planetarios interno.</li><li>Posible regeneración eléctrica.</li><li>Puede presentar arrastre magnético al pedalear sin asistencia.</li><li>El par a baja velocidad depende mucho del diámetro, bobinado y corriente permitida.</li></ul>
+<div class="tablewrap"><table><thead><tr><th>Característica</th><th>Geared</th><th>Direct drive</th></tr></thead><tbody>
+<tr><td>Reductora interna</td><td>Sí, normalmente planetaria</td><td>No</td></tr><tr><td>Régimen del motor</td><td>Mayor que la rueda</td><td>Igual que la rueda</td></tr><tr><td>Rueda libre interna</td><td>Habitual</td><td>No suele haber</td></tr><tr><td>Regeneración</td><td>Normalmente no</td><td>Posible si el sistema lo admite</td></tr><tr><td>Peso y volumen</td><td>Generalmente menor</td><td>Generalmente mayor</td></tr><tr><td>Mantenimiento interno</td><td>Engranajes y embrague</td><td>Menos piezas móviles</td></tr><tr><td>Uso típico</td><td>Ciudad, utilidad, cuestas moderadas</td><td>Uso sostenido, potencia elevada, regen</td></tr></tbody></table></div>
+<h3>¿Motor delantero o trasero?</h3><p>El motor trasero ofrece una sensación de empuje desde la rueda posterior, mantiene libre la rueda delantera y suele integrarse discretamente con la transmisión. La rueda delantera puede ser más sencilla de montar en ciertos kits, pero altera el reparto de tracción y exige especial atención a la horquilla. Ninguna ubicación es universalmente superior.</p>
+<h3>Motor de buje frente a motor central</h3><p>El motor central entrega fuerza a través de la cadena y aprovecha las relaciones de cambio. El motor de buje aplica par directamente a la rueda y no depende del cassette para multiplicar el par eléctrico. Esto reduce la carga eléctrica sobre cadena y piñones, pero no permite que el motor cambie de relación con el ciclista. En una pendiente lenta y prolongada, la elección debe considerar la curva térmica real de cada sistema.</p>
+<div class="credit"></div></section>
+
+<section class="page" id="rendimiento"><div class="sectionhead"><div class="eyebrow">05 / Ingeniería aplicada</div><h2>Par, potencia, velocidad y eficiencia</h2></div>
+<h3>Relaciones fundamentales</h3>
+<div class="card"><p><b>Potencia eléctrica de entrada:</b> Pₑ = V × I</p><p><b>Velocidad angular:</b> ω = 2π × n / 60</p><p><b>Potencia mecánica:</b> Pₘ = τ × ω</p><p><b>Eficiencia:</b> η = Pₘ / Pₑ × 100 %</p><p><b>Fuerza de tracción:</b> F = τ / r</p><p><b>Energía:</b> Wh = V nominal × Ah</p></div>
+<p>Estas fórmulas son relaciones físicas básicas. En un sistema real hay que distinguir la potencia eléctrica que entra en el controlador, la que llega al motor y la potencia mecánica que aparece en el eje. Las eficiencias cambian con velocidad, carga, temperatura y punto de funcionamiento.</p>
+<h3>Ejemplo resuelto: potencia a una velocidad dada</h3><p>Supongamos, solo como ejemplo, un motor que entrega 35 N·m a 250 rpm en el eje de rueda.</p>
+<ol><li>Convertimos rpm a rad/s: ω = 2π × 250 / 60 = 26,18 rad/s.</li><li>Calculamos potencia mecánica: P = 35 × 26,18 = 916 W aproximadamente.</li><li>Si la entrada eléctrica fuese 1.100 W, la eficiencia global estimada sería 916 / 1.100 = 83,3 %.</li></ol>
+<p>El ejemplo no significa que un motor rotulado como 750 W entregue siempre 916 W. La etiqueta nominal, la potencia máxima eléctrica, la potencia mecánica y el límite temporal son conceptos diferentes.</p>
+<h3>Velocidad lineal y diámetro de rueda</h3><p>La velocidad de avance depende de las rpm y de la circunferencia de la rueda: v = n × C / 60. Para convertir m/s a km/h, multiplicar por 3,6. La circunferencia real depende del neumático montado y su deformación, no solo del diámetro nominal de la llanta.</p>
+<h3>Por qué las cuestas calientan el motor</h3><p>A baja velocidad el motor puede necesitar mucha corriente para producir par, pero gira lentamente. Por tanto, la potencia mecánica útil puede ser baja mientras las pérdidas resistivas continúan elevadas. Una subida larga a baja velocidad puede ser térmicamente más exigente que circular rápido en llano. No mantengas un motor al límite si no conoces su temperatura y curva de carga.</p>
+<h3>Autonomía: cálculo orientativo</h3><p>Una batería de 48 V y 20 Ah tiene una energía nominal aproximada de 960 Wh. Si el consumo medio total fuese 12 Wh/km, la división simple daría 80 km. En uso real la energía utilizable puede ser menor y el consumo cambia con peso, pendientes, presión de neumáticos, viento, velocidad, temperatura, aceleraciones y estado de la batería.</p>
+<div class="callout warning">No confundas Ah con Wh. Los amperios-hora expresan carga eléctrica; los vatios-hora expresan energía. Para comparar baterías de distinto voltaje, Wh es una referencia mucho más útil.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="integracion"><div class="sectionhead"><div class="eyebrow">06 / Compatibilidad</div><h2>Integración mecánica y eléctrica</h2></div>
+<h3>Anchura del buje y punteras</h3><p>La dimensión OLD (Over-Locknut Dimension) es la distancia entre las caras exteriores de las contratuercas o superficies equivalentes que apoyan en el cuadro. Debe coincidir con la separación de las punteras y con el estándar de eje: cierre rápido, eje pasante y sus diámetros/anchuras específicos. No fuerces el cuadro para introducir un motor incompatible.</p>
+<h3>Transmisión: cassette o rueda libre</h3>
+<div class="tablewrap"><table><thead><tr><th>Interfaz</th><th>Qué significa</th><th>Qué comprobar</th></tr></thead><tbody>
+<tr><td>Freewheel roscada</td><td>Piñones y mecanismo de rueda libre forman una unidad que se enrosca al buje.</td><td>Rosca, número de velocidades, espacio y línea de cadena.</td></tr>
+<tr><td>Freehub / núcleo</td><td>El cuerpo estriado del buje recibe un cassette desmontable.</td><td>HG, Micro Spline, XD/XDR u otro estándar; cassette compatible.</td></tr>
+<tr><td>Single speed</td><td>Configuración de una sola relación.</td><td>Cadena, línea de cadena y fijación del piñón.</td></tr></tbody></table></div>
+<h3>Frenos y espacio</h3><p>Comprueba el estándar del disco, diámetro del rotor, posición de la pinza, separadores y espacio entre motor, cuadro y pinza. El motor puede desplazar la posición del disco respecto de una rueda convencional. Verifica además que el neumático y la llanta sean adecuados para el peso y uso previstos.</p>
+<h3>Controlador y batería</h3><ul><li>La tensión nominal de batería debe corresponder al rango del controlador.</li><li>La corriente máxima del controlador no debe superar la capacidad de descarga continua del BMS ni la especificación de celdas, cableado y conectores.</li><li>El controlador debe ser compatible con sensores Hall o trabajar correctamente en modo sensorless.</li><li>Conectores físicamente iguales no garantizan pinout ni protocolo idénticos.</li><li>La pantalla puede utilizar protocolos propietarios; no se presupone interoperabilidad.</li></ul>
+<h3>Par de reacción y brazos antitorsión</h3><p>El eje del motor recibe un par de reacción opuesto al que mueve la rueda. Las caras planas del eje, arandelas antigiros y brazos antitorsión transfieren esa carga al cuadro. Un brazo antitorsión correctamente diseñado y fijado es una pieza estructural de seguridad, no un accesorio decorativo. Inspecciona punteras, arandelas, tuercas y fijaciones según el manual del fabricante.</p>
+<div class="callout danger"><b>Riesgo mecánico:</b> un eje que gira dentro de la puntera puede dañar el cuadro, arrancar el cable del motor o provocar pérdida de control. No circules si hay holgura, marcas de giro, tuercas flojas o arandelas mal asentadas.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="montaje"><div class="sectionhead"><div class="eyebrow">07 / Montaje e inspección</div><h2>Montaje: secuencia de trabajo y controles</h2></div>
+<p>La instalación debe seguir el manual exacto del motor. Los pasos siguientes son una guía de planificación, no sustituyen pares de apriete, separadores ni procedimientos específicos del fabricante.</p>
+<ol>
+<li><b>Identificar el cuadro:</b> medir separación de punteras, tipo de eje, compatibilidad de frenos y espacio disponible.</li>
+<li><b>Identificar el motor:</b> modelo, tensión, tipo de núcleo, ancho OLD, diámetro de eje, posición del cable y conectores.</li>
+<li><b>Verificar la rueda:</b> tamaño, llanta, número de radios, diámetro de brida, longitud y patrón de radiado.</li>
+<li><b>Preparar la transmisión:</b> confirmar cassette o rueda libre compatible, línea de cadena y ajuste del cambio.</li>
+<li><b>Instalar arandelas antigiros:</b> orientar correctamente las pestañas y superficies según el manual.</li>
+<li><b>Colocar la rueda:</b> evitar pellizcar el cable, alinear el disco y asentar completamente el eje en las punteras.</li>
+<li><b>Fijar y asegurar:</b> aplicar el par de apriete indicado por el fabricante y montar los brazos antitorsión especificados.</li>
+<li><b>Conectar sin tensión:</b> batería desconectada; alinear marcas de conectores, no forzar ni conectar con pines doblados.</li>
+<li><b>Comprobar el giro:</b> rueda elevada, verificar sentido, ruido, freno, cableado y respuesta gradual.</li>
+<li><b>Prueba controlada:</b> baja velocidad en zona segura, revisar temperatura, fijaciones y funcionamiento tras la primera inspección.</li>
+</ol>
+<h3>Rueda y radios</h3><p>El motor de buje transmite par a la llanta por los radios. La tensión debe ser uniforme y adecuada a la llanta, el buje y el patrón de radiado. No copies automáticamente la longitud de los radios de una rueda anterior: cambia la geometría del buje y puede cambiar la longitud requerida. Utiliza un calculador de radios con ERD real de la llanta, diámetro de brida, distancia entre bridas y patrón.</p>
+<h3>Inspección antes de circular</h3><div class="card"><ul><li>☐ Eje completamente asentado y fijaciones según manual.</li><li>☐ Arandelas antigiros y brazo antitorsión correctamente instalados.</li><li>☐ Cable del motor sin torsión, roce ni tensión.</li><li>☐ Disco centrado, freno probado y rueda libre de rozamientos.</li><li>☐ Cassette/cadena/cambio ajustados.</li><li>☐ Radios sin holguras y rueda centrada.</li><li>☐ Conectores secos, limpios y firmes.</li><li>☐ Corte de asistencia al frenar, si el sistema lo incorpora.</li></ul></div>
+<div class="callout">Un montaje correcto empieza por medir y verificar estándares. Comprar primero y comprobar después suele acabar en adaptadores, incompatibilidades o piezas que no se pueden instalar con seguridad.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="diagnostico"><div class="sectionhead"><div class="eyebrow">08 / Mantenimiento</div><h2>Diagnóstico de averías y mantenimiento</h2></div>
+<div class="tablewrap"><table><thead><tr><th>Síntoma</th><th>Causas posibles</th><th>Comprobación inicial</th></tr></thead><tbody>
+<tr><td>No enciende</td><td>Batería descargada, BMS, fusible, interruptor, conexión o pantalla.</td><td>Estado de batería y conectores; consultar códigos de error.</td></tr>
+<tr><td>Enciende pero no impulsa</td><td>Corte de freno activo, PAS/acelerador, sensor Hall, cable de fase o configuración.</td><td>Verificar señales de freno y PAS; inspeccionar conectores sin tensión.</td></tr>
+<tr><td>Tirones o vibración</td><td>Fases/Hall incompatibles, sensor defectuoso, controlador o conexión intermitente.</td><td>Revisar pinout y códigos; no intercambiar cables al azar.</td></tr>
+<tr><td>Poca fuerza en cuesta</td><td>Límite de corriente, batería con caída de tensión, motor sobrecalentado, rueda grande o relación de diseño.</td><td>Medir tensión bajo carga y revisar parámetros del fabricante.</td></tr>
+<tr><td>Se calienta mucho</td><td>Uso prolongado a baja velocidad, sobrecarga, freno rozando o ventilación limitada.</td><td>Reducir carga y detenerse; medir temperatura con método adecuado.</td></tr>
+<tr><td>Ruido mecánico</td><td>Rodamientos, engranajes, radios, disco o fijación.</td><td>Separar ruido de rueda, freno y motor; inspección en taller.</td></tr>
+</tbody></table></div>
+<h3>Mantenimiento preventivo</h3><ul><li>Revisar periódicamente fijaciones del eje y brazo antitorsión.</li><li>Inspeccionar radios, llanta, rodamientos, neumático y freno.</li><li>Mantener conectores protegidos del agua y de la suciedad; no dirigir chorros a presión a retenes o conectores.</li><li>Vigilar ruidos, holguras, olor a aislamiento caliente y pérdida progresiva de rendimiento.</li><li>No abrir un motor sellado sin herramientas, conocimientos y documentación apropiados.</li></ul>
+<h3>Temperatura y protección</h3><p>Algunos motores incorporan termistor interno; otros no. Una lectura de temperatura en la carcasa puede retrasarse respecto de la temperatura de los devanados. Respeta los límites publicados por el fabricante y no supongas que una carcasa templada garantiza que el interior está frío.</p>
+<div class="callout warning">Si hay olor a quemado, humo, cable dañado, batería deformada, chisporroteo o calentamiento anormal, deja de usar el sistema y aísla la batería de forma segura. No continúes probando para “ver si se arregla”.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="simulador"><div class="sectionhead"><div class="eyebrow">09 / Laboratorio interactivo</div><h2>Simulador de motor de buje trasero</h2></div>
+<p>Modifica los parámetros y observa estimaciones de potencia, par, velocidad, fuerza de tracción, energía y capacidad de subida. El modelo es deliberadamente transparente: permite explorar relaciones físicas, pero no reproduce el mapa electromagnético ni la curva térmica de un motor comercial concreto.</p>
+<div class="callout warning"><b>Importante:</b> el simulador usa un modelo simplificado de régimen estable. El par indicado es el par mecánico estimado en la rueda y no una promesa de par disponible a cualquier velocidad. La potencia mecánica se limita a la potencia eléctrica estimada multiplicada por la eficiencia.</div>
+<div class="card motorviz-card"><h3>Animación del motor y la rueda</h3>
+<p class="small muted">Vista conceptual: la rueda y el rotor giran; el eje y el estator permanecen fijos. La velocidad de giro de la animación responde al parámetro «Velocidad».</p>
+<div class="motorviz-wrap">
+<svg id="motorAnimation" viewBox="0 0 320 240" role="img" aria-label="Animación esquemática de una rueda trasera con motor de buje girando">
+<defs><radialGradient id="hubGlow"><stop offset="0" stop-color="#FFD7D9"/><stop offset=".68" stop-color="#DD6450"/><stop offset="1" stop-color="#A74926"/></radialGradient></defs>
+<g id="wheelSpin" class="wheel-spin">
+<circle cx="150" cy="116" r="91" fill="none" stroke="var(--muted)" stroke-width="12" opacity=".8"/>
+<circle cx="150" cy="116" r="83" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".65"/>
+<g stroke="var(--muted)" stroke-width="2" opacity=".65">
+<line x1="150" y1="33" x2="150" y2="199"/><line x1="67" y1="116" x2="233" y2="116"/>
+<line x1="91" y1="57" x2="209" y2="175"/><line x1="91" y1="175" x2="209" y2="57"/>
+<line x1="118" y1="37" x2="182" y2="195"/><line x1="70" y1="84" x2="230" y2="148"/>
+<line x1="70" y1="148" x2="230" y2="84"/><line x1="118" y1="195" x2="182" y2="37"/>
+</g>
+<circle cx="150" cy="116" r="31" fill="url(#hubGlow)" stroke="var(--accent2)" stroke-width="3"/>
+<g stroke="#FFF1F0" stroke-width="3" stroke-linecap="round"><path d="M150 91v13 M150 128v13 M125 116h13 M162 116h13 M132 98l9 9 M159 125l9 9 M168 98l-9 9 M141 125l-9 9"/></g>
+</g>
+<circle cx="150" cy="116" r="8" fill="var(--text)" stroke="var(--accent)" stroke-width="3"/>
+<path d="M150 116 L150 220" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="150" y="235" text-anchor="middle" fill="var(--muted)" font-size="10">EJE FIJO · ESTATOR</text>
+<path d="M254 58 Q277 83 268 111" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M260 105l8 8 7-10" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<text x="260" y="43" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">GIRO</text>
+</svg>
+<div class="motorviz-readout"><span class="badge" id="animationSpeed">20 km/h</span><span class="small muted" id="animationRpm">— rpm de rueda aprox.</span></div>
+</div></div>
+<div class="card"><h3>Parámetros de entrada</h3>
+<p class="small muted">Puedes escribir una cifra o mover su deslizador. Ambos controles están sincronizados.</p>
+<div class="formgrid">
+<div class="field"><label for="voltage">Tensión de batería (V)</label><input id="voltage" type="number" min="12" max="96" step="1" value="48">
+<input class="sim-range" id="voltageRange" type="range" min="12" max="96" step="1" value="48" aria-label="Deslizador de voltage"><div class="range-scale"><span>12</span><output id="voltageOut">48</output><span>96</span></div></div>
+<div class="field"><label for="current">Corriente de batería (A)</label><input id="current" type="number" min="1" max="60" step="0.5" value="15">
+<input class="sim-range" id="currentRange" type="range" min="1" max="60" step="0.5" value="15" aria-label="Deslizador de current"><div class="range-scale"><span>1</span><output id="currentOut">15</output><span>60</span></div></div>
+<div class="field"><label for="eff">Eficiencia global estimada (%)</label><input id="eff" type="number" min="40" max="95" step="1" value="82">
+<input class="sim-range" id="effRange" type="range" min="40" max="95" step="1" value="82" aria-label="Deslizador de eff"><div class="range-scale"><span>40</span><output id="effOut">82</output><span>95</span></div></div>
+<div class="field"><label for="torque">Par en rueda (N·m)</label><input id="torque" type="number" min="1" max="160" step="1" value="40">
+<input class="sim-range" id="torqueRange" type="range" min="1" max="160" step="1" value="40" aria-label="Deslizador de torque"><div class="range-scale"><span>1</span><output id="torqueOut">40</output><span>160</span></div></div>
+<div class="field"><label for="speed">Velocidad (km/h)</label><input id="speed" type="number" min="1" max="60" step="0.5" value="20">
+<input class="sim-range" id="speedRange" type="range" min="1" max="60" step="0.5" value="20" aria-label="Deslizador de speed"><div class="range-scale"><span>1</span><output id="speedOut">20</output><span>60</span></div></div>
+<div class="field"><label for="wheel">Diámetro exterior rueda (mm)</label><input id="wheel" type="number" min="300" max="900" step="5" value="700">
+<input class="sim-range" id="wheelRange" type="range" min="300" max="900" step="5" value="700" aria-label="Deslizador de wheel"><div class="range-scale"><span>300</span><output id="wheelOut">700</output><span>900</span></div></div>
+<div class="field"><label for="mass">Masa total bicicleta + ciclista + carga (kg)</label><input id="mass" type="number" min="30" max="250" step="1" value="115">
+<input class="sim-range" id="massRange" type="range" min="30" max="250" step="1" value="115" aria-label="Deslizador de mass"><div class="range-scale"><span>30</span><output id="massOut">115</output><span>250</span></div></div>
+<div class="field"><label for="grade">Pendiente (%)</label><input id="grade" type="number" min="0" max="30" step="0.5" value="8">
+<input class="sim-range" id="gradeRange" type="range" min="0" max="30" step="0.5" value="8" aria-label="Deslizador de grade"><div class="range-scale"><span>0</span><output id="gradeOut">8</output><span>30</span></div></div>
+<div class="field"><label for="capacity">Capacidad batería (Ah)</label><input id="capacity" type="number" min="1" max="40" step="0.5" value="20">
+<input class="sim-range" id="capacityRange" type="range" min="1" max="40" step="0.5" value="20" aria-label="Deslizador de capacity"><div class="range-scale"><span>1</span><output id="capacityOut">20</output><span>40</span></div></div>
+<div class="field"><label for="rolling">Coeficiente rodadura Crr</label><input id="rolling" type="number" min="0.002" max="0.03" step="0.001" value="0.008">
+<input class="sim-range" id="rollingRange" type="range" min="0.002" max="0.03" step="0.001" value="0.008" aria-label="Deslizador de rolling"><div class="range-scale"><span>0.002</span><output id="rollingOut">0.008</output><span>0.03</span></div></div>
+</div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="iconbtn" id="resetSim">Restablecer ejemplo</button><span class="badge">Cálculo automático</span></div></div>
+<div class="resultgrid" aria-live="polite">
+<div class="metric"><b id="rElec">—</b><span>Potencia eléctrica (W)</span></div><div class="metric"><b id="rMech">—</b><span>Potencia mecánica estimada (W)</span></div>
+<div class="metric"><b id="rTorque">—</b><span>Par usado (N·m)</span></div><div class="metric"><b id="rForce">—</b><span>Fuerza tangencial (N)</span></div>
+<div class="metric"><b id="rOmega">—</b><span>Velocidad angular (rad/s)</span></div><div class="metric"><b id="rWh">—</b><span>Energía nominal batería (Wh)</span></div>
+<div class="metric"><b id="rRange">—</b><span>Autonomía ilustrativa (km)</span></div><div class="metric"><b id="rClimb">—</b><span>Fuerza requerida en pendiente (N)</span></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Balance de potencia</h3><div class="bar"><i id="powerBar"></i></div><p id="powerText" class="small muted"></p><canvas id="chart" width="700" height="250" aria-label="Gráfico de potencia eléctrica y mecánica"></canvas><p class="small muted">El gráfico compara entrada eléctrica y salida mecánica estimada. No es una curva de eficiencia del motor.</p></div>
+<div class="card" style="margin-top:14px"><h3>¿Puede mantener la subida?</h3><p id="climbText"></p><div class="bar"><i id="climbBar"></i></div><p class="small muted">Se compara la fuerza motriz estimada con la componente gravitatoria y la resistencia a la rodadura. No incluye aerodinámica, aceleración, pérdidas adicionales ni variaciones de adherencia.</p></div>
+<h3>Cómo interpretar el laboratorio</h3><ul><li>Si aumentas la corriente, sube la potencia eléctrica disponible; también aumentan las pérdidas térmicas y la exigencia sobre batería y controlador.</li><li>Si mantienes el par y aumentas la velocidad, aumenta la potencia mecánica necesaria.</li><li>Si aumentas el diámetro de rueda manteniendo el mismo par, disminuye la fuerza en el suelo.</li><li>Si aumentas masa o pendiente, crece la fuerza necesaria para subir.</li><li>La autonomía ilustrativa se basa en energía nominal y un consumo de referencia editable implícitamente por el modelo; la autonomía real puede variar mucho.</li></ul>
+<div class="callout">Para comparar motores reales hacen falta curvas de par, velocidad, corriente y eficiencia, además de límites térmicos. El dato “750 W” aislado no permite deducir una capacidad de subida fiable.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="aplicaciones"><div class="sectionhead"><div class="eyebrow">10 / Selección técnica</div><h2>Aplicaciones, elección y errores habituales</h2></div>
+<h3>¿Dónde tiene sentido un motor trasero?</h3><div class="grid">
+<div class="card"><h3>Desplazamiento urbano</h3><p>Empuje directo y una arquitectura sencilla de entender. Un geared hub compacto puede resultar atractivo si importan el peso y la rueda libre.</p></div>
+<div class="card"><h3>Transporte utilitario</h3><p>Puede mover cargas si el motor, rueda, frenos, cuadro, batería y control están dimensionados para la masa y el ciclo de trabajo.</p></div>
+<div class="card"><h3>Rutas con desnivel</h3><p>Hay que estudiar par a baja velocidad y disipación térmica. El motor central aprovecha las marchas; el buje necesita resolver la cuesta con su relación interna fija.</p></div>
+<div class="card"><h3>Uso de alta velocidad</h3><p>Un direct drive puede ser apropiado en ciertas configuraciones, pero exige valorar potencia, refrigeración, neumáticos, frenos y límites del sistema.</p></div></div>
+<h3>Lista de selección antes de comprar</h3><ol><li>¿Geared o direct drive y por qué?</li><li>¿Qué par continuo y pico especifica el fabricante, y durante cuánto tiempo?</li><li>¿Qué tensión y corriente exige el motor/controlador?</li><li>¿Qué batería y BMS pueden suministrarlas sin superar sus límites?</li><li>¿El ancho OLD, eje y punteras son compatibles?</li><li>¿Qué estándar de cassette o rueda libre incorpora?</li><li>¿Hay soporte para disco, sensor de temperatura y brazos antitorsión?</li><li>¿Qué rueda, radios y llanta corresponden al peso y uso?</li><li>¿Hay documentación, repuestos y soporte técnico?</li></ol>
+<h3>Errores frecuentes</h3><ul><li><b>Elegir solo por vatios:</b> ignora par, curva, temperatura y eficiencia.</li><li><b>Confundir par pico con continuo:</b> un pico breve no describe una subida larga.</li><li><b>Suponer compatibilidad de cassette:</b> HG, XD/XDR y Micro Spline son interfaces distintas.</li><li><b>Ignorar la batería:</b> una batería de gran capacidad en Ah no garantiza alta corriente de descarga.</li><li><b>Olvidar el anclaje del eje:</b> el par de reacción necesita una fijación estructural correcta.</li><li><b>Creer que regen siempre ahorra mucho:</b> la recuperación depende del recorrido, desnivel, sistema y pérdidas.</li></ul>
+<h3>Ejercicio de comprobación</h3><details><summary>1. ¿Por qué un motor puede tener mucho par y poca potencia a baja velocidad?</summary><p>Porque la potencia es par multiplicado por velocidad angular. Si la velocidad angular es pequeña, la potencia también puede serlo aunque el par sea alto.</p></details>
+<details><summary>2. ¿Qué diferencia mecánica esencial hay entre geared y direct drive?</summary><p>El geared incorpora una reductora interna; el direct drive hace girar la carcasa del motor a la velocidad de la rueda, sin reductora.</p></details>
+<details><summary>3. ¿Por qué un brazo antitorsión es importante?</summary><p>Porque evita que el par de reacción haga girar el eje dentro de la puntera del cuadro.</p></details>
+<details><summary>4. ¿Qué significa 48 V y 20 Ah?</summary><p>La energía nominal aproximada es 48 × 20 = 960 Wh. No indica por sí sola la corriente máxima que puede entregar la batería.</p></details>
+<div class="credit"></div></section>
+
+<section class="page" id="glosario"><div class="sectionhead"><div class="eyebrow">11 / Referencia</div><h2>Glosario técnico</h2></div><p class="muted">Términos y abreviaturas utilizados en el curso, explicados en castellano sencillo.</p>
+<div id="glossary"></div><div class="credit"></div></section>
+
+<section class="page" id="fuentes"><div class="sectionhead"><div class="eyebrow">12 / Bibliografía</div><h2>Fuentes técnicas y documentación</h2></div>
+<p>Se priorizan manuales de fabricante y documentación técnica especializada. Los enlaces se abren en una pestaña nueva para conservar el tutorial. Consulta siempre la revisión vigente y el manual específico del modelo que estés instalando.</p>
+<div class="card"><h3>Grin Technologies — Hub Motor Options</h3><p>Comparación técnica entre motores geared y direct drive; describe reductora, rueda libre, regeneración y consideraciones de montaje trasero.</p><a class="linkbtn" href="https://ebikes.ca/resources/getting-a-kit/hub-motor-options.html" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Grin Technologies — Hub Motors Explained</h3><p>Explicación de motores de buje, características electromecánicas y relación entre velocidad, par y eficiencia.</p><a class="linkbtn" href="https://ebikes.ca/resources/learn/hub-motors.html" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Grin Technologies — Ebike Parts Explained</h3><p>Componentes del sistema, sensores Hall, controladores, sensores de freno y funciones de la electrónica.</p><a class="linkbtn" href="https://ebikes.ca/resources/getting-started/ebikes-parts-explained.html" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Grin Technologies — Ebikes Basics Guide (PDF)</h3><p>Guía introductoria con diagramas de motores direct drive y geared, y explicación de sus diferencias.</p><a class="linkbtn" href="https://ebikes.ca/downloads/documents/Ebikes_Basics_Guide_Web.pdf" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Shimano — Dealer Manual CASG003 (PDF)</h3><p>Documentación de instalación del motor/buje y arandelas antigiros. Es una referencia de procedimiento para el sistema cubierto por ese manual, no una especificación universal.</p><a class="linkbtn" href="https://si.shimano.com/en/pdfs/dm/CASG003/DM-CASG003-08-ENG.pdf" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Texas Instruments — E-bike Position Sensors</h3><p>Nota técnica sobre sensores de posición y conmutación de motores de bicicleta eléctrica.</p><a class="linkbtn" href="https://www.ti.com/document-viewer/lit/html/slya077" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="card"><h3>Hyena E-Bike Systems — Product Manual MRC-B750 (PDF)</h3><p>Ejemplo de manual de motor trasero con componentes, cableado, interfaz de cassette y elementos de fijación.</p><a class="linkbtn" href="https://support.hyena-ebike.com/Product_Manual/Motor/EN_Product_Manual_MRC-B750.pdf" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA ↗</a></div>
+<div class="callout warning"><b>Alcance:</b> las especificaciones de un fabricante describen sus propios productos. No deben extrapolarse automáticamente a todos los motores de buje. Las fórmulas del curso son principios generales; las cifras de par, corriente, temperatura y apriete deben salir de la documentación del modelo exacto.</div>
+<div class="credit"></div></section>
+
+<section class="page" id="creditos"><div class="sectionhead"><div class="eyebrow">13 / Autoría</div><h2>Créditos</h2></div>
+<div class="hero"><div class="eyebrow">Material de formación técnica</div><h1 style="font-size:2.2rem">El motor de buje trasero de las bicicletas eléctricas</h1><p class="subtitle">Arquitectura · electromagnetismo · integración · diagnóstico · simulación</p><div class="creditpage">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 19/12/2026.<br>HORA 🕰: 06:35:32.<br>VALENCIA</div></div>
+<p class="muted small">Curso educativo independiente. Las marcas y estándares citados pertenecen a sus respectivos titulares. Las ilustraciones esquemáticas son originales y conceptuales.</p><div class="credit"></div></section>
+</main>
+<script>
+(function(){
+"use strict";
+const tabs=[
+["inicio","01","Inicio"],["anatomia","02","Anatomía del motor"],["electromagnetismo","03","Cómo funciona"],["tipos","04","Tipos de motores"],["rendimiento","05","Par y rendimiento"],["integracion","06","Compatibilidad"],["montaje","07","Montaje e inspección"],["diagnostico","08","Diagnóstico"],["simulador","09","Simulador interactivo"],["aplicaciones","10","Aplicaciones y selección"],["glosario","11","Glosario"],["fuentes","12","Fuentes"],["creditos","13","Créditos"]
+];
+const nav=document.getElementById("navlist"),toc=document.getElementById("toc"),tabbar=document.getElementById("tabbar");
+tabs.forEach(([id,n,name])=>{
+ const b=document.createElement("button");b.className="navitem";b.dataset.target=id;b.textContent=n+" — "+name;b.addEventListener("click",()=>show(id));nav.appendChild(b);
+ const tb=document.createElement("button");tb.className="tabbtn";tb.dataset.target=id;tb.type="button";tb.setAttribute("role","tab");tb.setAttribute("aria-controls",id);tb.textContent=n+" · "+name;tb.addEventListener("click",()=>show(id));tabbar.appendChild(tb);
+ if(id!=="inicio"&&id!=="creditos"){const t=document.createElement("button");t.textContent=n+" · "+name;t.addEventListener("click",()=>show(id));toc.appendChild(t);}
+});
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>{const active=p.id===id;p.classList.toggle("active",active);p.setAttribute("aria-hidden",String(!active));});
+ document.querySelectorAll(".navitem,.tabbtn").forEach(b=>{const active=b.dataset.target===id;b.classList.toggle("active",active);if(b.classList.contains("tabbtn"))b.setAttribute("aria-selected",String(active));});
+ closeMenu();window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#"+id);updateProgress();
+ const activeTab=tabbar.querySelector(`[data-target="${id}"]`);if(activeTab)activeTab.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+}
+const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),open=document.getElementById("menuOpen");
+function openMenu(){drawer.classList.add("open");scrim.classList.add("show");drawer.setAttribute("aria-hidden","false");open.setAttribute("aria-expanded","true");}
+function closeMenu(){drawer.classList.remove("open");scrim.classList.remove("show");drawer.setAttribute("aria-hidden","true");open.setAttribute("aria-expanded","false");}
+open.addEventListener("click",openMenu);document.getElementById("menuClose").addEventListener("click",closeMenu);scrim.addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.getElementById("themeToggle").addEventListener("click",()=>{document.documentElement.classList.toggle("light");document.querySelector("meta[name=theme-color]").content=document.documentElement.classList.contains("light")?"#FFF8F7":"#1F1008";});
+function updateProgress(){const active=document.querySelector(".page.active");const idx=tabs.findIndex(t=>t[0]===active.id);document.getElementById("progressBar").style.width=((idx+1)/tabs.length*100)+"%";}
+document.querySelectorAll(".credit").forEach(el=>el.textContent="CRÉDITOS: RUBÉN SBARSKY.\nFECHA 📆 : 19/12/2026.\nHORA 🕰: 06:35:32.\nVALENCIA");
+const glossary=[
+["Ah","Amperio-hora. Unidad de carga eléctrica de una batería; no equivale directamente a energía."],
+["BMS","Battery Management System. Sistema electrónico que vigila y protege la batería."],
+["BLDC","Brushless DC. Motor de corriente continua sin escobillas, con conmutación electrónica."],
+["Cassette","Conjunto de piñones que se monta sobre un núcleo estriado (freehub)."],
+["Conmutación","Cambio coordinado de corriente entre devanados para mantener el giro del motor."],
+["Controlador","Electrónica que regula la energía y las corrientes que recibe el motor."],
+["Crr","Coeficiente de resistencia a la rodadura del neumático."],
+["Direct drive","Motor de buje de transmisión directa, sin reductora interna."],
+["Eje","Pieza fija que se sujeta al cuadro mientras el conjunto del buje gira alrededor."],
+["Eficiencia (η)","Relación entre potencia útil de salida y potencia de entrada."],
+["Fase","Una de las salidas eléctricas del controlador hacia los devanados del motor."],
+["Freehub","Núcleo estriado que recibe un cassette."],
+["Freewheel","Rueda libre; puede referirse al mecanismo de rueda libre roscado o al embrague que permite avanzar sin arrastrar el motor."],
+["Geared hub","Motor de buje con reductora interna, normalmente de engranajes planetarios."],
+["Hall","Efecto/sensor Hall: tecnología que detecta campos magnéticos y ayuda a conocer la posición del rotor."],
+["HG","Hyperglide. Familia de núcleo de cassette Shimano compatible con determinados cassettes."],
+["OLD","Over-Locknut Dimension. Anchura entre las superficies de apoyo del buje."],
+["PAS","Pedal Assist System. Sistema de asistencia al pedaleo."],
+["PMSM","Permanent Magnet Synchronous Motor. Motor síncrono de imanes permanentes."],
+["PWM","Pulse Width Modulation. Modulación por ancho de pulso para regular la energía aplicada."],
+["Regeneración","Funcionamiento como generador durante la desaceleración para devolver parte de energía a la batería."],
+["Rotor","Parte giratoria del motor."],
+["Sensorless","Control sin sensores de posición dedicados; el controlador estima la posición mediante señales eléctricas."],
+["Estator","Parte fija del motor que contiene el núcleo y los devanados."],
+["Termistor","Resistencia sensible a la temperatura usada para medirla."],
+["Torque / par","Efecto de giro de una fuerza alrededor de un eje. Se mide en N·m."],
+["V","Voltio, unidad de tensión eléctrica."],
+["W","Vatio, unidad de potencia."],
+["Wh","Vatio-hora, unidad de energía."],
+["XD / XDR","Estándares de núcleo de cassette SRAM; no equivalen a HG."],
+["Ω (ohmio)","Unidad de resistencia eléctrica."],
+["A (amperio)","Unidad de corriente eléctrica."],
+["N·m","Newton-metro, unidad de par."],
+["rpm","Revoluciones por minuto, unidad de velocidad de giro."],
+["ω (omega)","Velocidad angular, normalmente expresada en radianes por segundo."],
+["τ (tau)","Símbolo habitual del par motor."]
+].sort((a,b)=>a[0].localeCompare(b[0],"es"));
+const gl=document.getElementById("glossary");
+gl.innerHTML=glossary.map(([term,def])=>`<details><summary>${term}</summary><p>${def}</p></details>`).join("");
+const ids=["voltage","current","eff","torque","speed","wheel","mass","grade","capacity","rolling"];
+const $=id=>document.getElementById(id);
+function val(id){const x=Number($(id).value);return Number.isFinite(x)?x:0}
+function fmt(x,d=0){return Number.isFinite(x)?x.toLocaleString("es-ES",{maximumFractionDigits:d,minimumFractionDigits:d}):"—"}
+function calculate(){
+ let V=val("voltage"),I=val("current"),eff=val("eff")/100,T=val("torque"),v=val("speed")/3.6,D=val("wheel")/1000,m=val("mass"),grade=val("grade")/100,Ah=val("capacity"),crr=val("rolling");
+ if(ids.some(id=>$(id).value==="")||V<=0||I<0||eff<=0||eff>1||D<=0||m<=0){return}
+ const Pe=V*I,PmAvailable=Pe*eff,r=D/2,omega=r>0?v/r:0,torqueLimit=omega>0?PmAvailable/omega:0;
+ const Tuse=Math.min(T,torqueLimit),Pm=Tuse*omega;const force=Tuse/r;
+ const wh=V*Ah;
+ // Modelo de consumo: energía nominal / consumo de referencia calculado con potencia eléctrica y velocidad.
+ const consumption=v>0?Pe/(v*3.6):0; // W / km/h = Wh/km
+ const range=consumption>0?wh/consumption:0;
+ const theta=Math.atan(grade),g=9.81;
+ const Fgrade=m*g*Math.sin(theta),Froll=m*g*Math.cos(theta)*crr,Fneed=Fgrade+Froll;
+ const ratio=Fneed>0?force/Fneed:Infinity;
+ $("rElec").textContent=fmt(Pe)+" W";$("rMech").textContent=fmt(Pm)+" W";
+ $("rTorque").textContent=fmt(Tuse,1)+" N·m";$("rForce").textContent=fmt(force,1)+" N";
+ $("rOmega").textContent=fmt(omega,2);$("rWh").textContent=fmt(wh)+" Wh";
+ $("rRange").textContent=fmt(range,1)+" km*";$("rClimb").textContent=fmt(Fneed,1)+" N";
+ $("powerBar").style.width=Math.max(0,Math.min(100,eff*100))+"%";
+ $("powerText").textContent=`De ${fmt(Pe)} W eléctricos, la eficiencia indicada permite hasta ${fmt(PmAvailable)} W mecánicos. Con el par seleccionado, la potencia mecánica calculada es ${fmt(Pm)} W. Eficiencia introducida: ${fmt(eff*100)} %.`;
+ $("climbBar").style.width=(Number.isFinite(ratio)?Math.max(0,Math.min(100,ratio*100)):100)+"%";
+ $("climbText").textContent=ratio>=1?`En este modelo, la fuerza motriz estimada (${fmt(force,1)} N) supera la resistencia de pendiente + rodadura (${fmt(Fneed,1)} N). Margen: ${fmt(force-Fneed,1)} N. No equivale a validar el motor térmica o dinámicamente.`:`En este modelo, la fuerza estimada (${fmt(force,1)} N) no alcanza la requerida (${fmt(Fneed,1)} N). Déficit aproximado: ${fmt(Fneed-force,1)} N.`;
+ draw(Pe,Pm);
+ updateWheelAnimation();
+}
+function draw(Pe,Pm){
+ const c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--muted");ctx.font="18px system-ui";ctx.fillText("Potencia (W)",18,25);
+ const max=Math.max(Pe,Pm,1)*1.15,base=h-40,scale=(h-85)/max;
+ ctx.fillStyle="#DD6450";ctx.fillRect(100,base-Pe*scale,140,Pe*scale);
+ ctx.fillStyle="#A74926";ctx.fillRect(330,base-Pm*scale,140,Pm*scale);
+ ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText("Entrada",125,base+25);ctx.fillText("Salida",365,base+25);
+ ctx.fillText(fmt(Pe)+" W",110,Math.max(50,base-Pe*scale-10));ctx.fillText(fmt(Pm)+" W",340,Math.max(50,base-Pm*scale-10));
+}
+function syncControl(id,source){
+ const number=$(id),range=$(id+"Range"),out=$(id+"Out");
+ const from=source==="range"?range:number;let value=Number(from.value);
+ if(!Number.isFinite(value))return;
+ number.value=value;range.value=value;
+ out.textContent=(id==="rolling"?value.toFixed(3):id==="eff"||id==="grade"||id==="current"||id==="capacity"||id==="speed"?String(value):String(value));
+}
+ids.forEach(id=>{
+ $(id).addEventListener("input",()=>{syncControl(id,"number");calculate()});
+ $(id+"Range").addEventListener("input",()=>{syncControl(id,"range");calculate()});
+});
+function updateWheelAnimation(){
+ const speed=Math.max(0,Number($("speed").value)||0),diameter=(Number($("wheel").value)||700)/1000;
+ const circumference=Math.PI*diameter,rpm=circumference>0?(speed/3.6)/circumference*60:0;
+ const duration=rpm>0?Math.max(.35,Math.min(18,60/rpm)):0;
+ const wheel=$("wheelSpin");wheel.style.animationDuration=duration?duration+"s":"0s";
+ $("animationSpeed").textContent=fmt(speed,1)+" km/h";
+ $("animationRpm").textContent=fmt(rpm,1)+" rpm de rueda aprox.";
+}
+$("resetSim").addEventListener("click",()=>{const defaults={voltage:48,current:15,eff:82,torque:40,speed:20,wheel:700,mass:115,grade:8,capacity:20,rolling:.008};Object.entries(defaults).forEach(([k,v])=>{ $(k).value=v;syncControl(k,"number")});calculate()});
+calculate();updateProgress();
+const hash=location.hash.slice(1);if(tabs.some(t=>t[0]===hash))show(hash);
+})();
+</script>
+</body></html>
