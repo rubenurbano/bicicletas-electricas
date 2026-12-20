@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>Calculadora Inteligente de Presión de Neumáticos — by Rubén Sbarsky</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #08111f;
+  --panel: #142238;
+  --panel2: #1a2c43;
+  --border: #30445e;
+  --text: #edf4ff;
+  --muted: #9aabc2;
+  --cyan: #54d6df;
+  --green: #b9ef76;
+  --orange: #ffbf69;
+  --red: #ff7d83;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% -10%, #193956 0, transparent 38%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 15px 40px;
+}
+
+.hero {
+  padding: 28px 22px;
+  border: 1px solid #2a4560;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #14263c, #0c1728);
+}
+
+.kicker {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: 1.12;
+  margin: 15px 0;
+}
+
+.by {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.hero p {
+  color: #bdcadd;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(160deg, #142238, #101b2c);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 19px;
+}
+
+.card h2 {
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  color: #c5d2e3;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 43px;
+  background: #0b1626;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--cyan);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+input[type="range"] {
+  accent-color: var(--cyan);
+  padding: 0;
+  cursor: pointer;
+}
+
+.hint,
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.results {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+}
+
+.live {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.wheel {
+  border: 1px solid #30445e;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #14253a, #0c1929);
+}
+
+.wheel-title {
+  font-weight: 800;
+  color: #c4d2e5;
+}
+
+.pressure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pressure strong {
+  font-size: 42px;
+  letter-spacing: -2px;
+}
+
+.pressure span {
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.psi {
+  color: #b4c3d6;
+}
+
+.range {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 10px;
+  background: #344052;
+}
+
+.ok {
+  background: #173d35;
+  color: #a6f1c8;
+}
+
+.warn {
+  background: #49351e;
+  color: #ffd18d;
+}
+
+.bad {
+  background: #48252d;
+  color: #ffb0b4;
+}
+
+.bar {
+  height: 7px;
+  background: #26364b;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  transition: width .2s;
+}
+
+.reason {
+  color: #c0ccdc;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.advice {
+  border-left: 3px solid var(--orange);
+  padding: 12px;
+  background: #302819;
+  color: #e8d4b4;
+  border-radius: 0 10px 10px 0;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  border: 1px solid #35516c;
+  border-radius: 11px;
+  padding: 12px;
+  background: #1a3047;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  flex: 1;
+}
+
+button.primary {
+  background: linear-gradient(110deg, #3cb9c7, #78d6c3);
+  color: #071522;
+  border: none;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+details {
+  border-top: 1px solid var(--border);
+  padding: 13px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+
+details p {
+  color: #b5c4d7;
+  font-size: 13px;
+}
+
+.warning {
+  padding: 13px;
+  border: 1px solid #70522b;
+  background: #2c2418;
+  border-radius: 12px;
+  color: #f5d6a5;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+a {
+  color: var(--cyan);
+}
+
+.footer {
+  text-align: center;
+  color: #7e91aa;
+  font-size: 11px;
+  padding: 25px 5px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .results {
+    position: static;
+    order: -1;
+  }
+}
+
+@media(max-width:480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .container {
+    padding: 12px 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="hero">
+  <div class="kicker">BIKE SETUP · HERRAMIENTA TÉCNICA</div>
+
+  <h1>CALCULADORA INTELIGENTE DE PRESIÓN DE NEUMÁTICOS</h1>
+
+  <div class="by">by Rubén Sbarsky</div>
+
+  <p>
+    Presión óptima para cada rueda.
+    Más control, comodidad y eficiencia.
+  </p>
+</header>
+
+<div class="layout">
+
+<main class="stack">
+
+<section class="card">
+<h2>01 · Mi bicicleta</h2>
+
+<div class="grid">
+
+<div class="field full">
+<label for="bike">Tipo de bicicleta</label>
+<select id="bike">
+<option value="mtb">MTB rígida</option>
+<option value="full">MTB doble suspensión</option>
+<option value="gravel">Gravel</option>
+<option value="road">Carretera</option>
+<option value="urban">Urbana</option>
+<option value="trek">Trekking / híbrida</option>
+<option value="emtb">Bicicleta eléctrica MTB</option>
+<option value="eurban">Bicicleta eléctrica urbana</option>
+<option value="cruise">Bicicleta de paseo</option>
+<option value="fat">Fat Bike</option>
+<option value="bmx">BMX</option>
+<option value="other">Otra</option>
+</select>
+</div>
+
+<div class="field">
+<label for="bikeWeight">Peso bicicleta (kg)</label>
+<div class="pair">
+<input id="bikeWeight" type="number" min="4" max="60" step=".1" value="15">
+<input type="range" min="4" max="60" step=".1" value="15" data-for="bikeWeight">
+</div>
+</div>
+
+<div class="field">
+<label for="tire">Sistema de neumático</label>
+<select id="tire">
+<option value="tube">Cámara convencional</option>
+<option value="tubeless">Tubeless</option>
+<option value="tlr">Tubeless Ready con cámara</option>
+<option value="reinforced">Cámara reforzada</option>
+<option value="other">Otro / desconocido</option>
+</select>
+</div>
+
+<div class="field">
+<label for="width">Anchura neumático (mm)</label>
+<div class="pair">
+<input id="width" type="number" min="18" max="130" value="55">
+<input type="range" min="18" max="130" value="55" data-for="width">
+</div>
+</div>
+
+<div class="field">
+<label for="diameter">Diámetro rueda</label>
+<select id="diameter">
+<option>20"</option>
+<option>24"</option>
+<option>26"</option>
+<option selected>27,5"</option>
+<option>28"</option>
+<option>29"</option>
+<option>700C</option>
+</select>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>02 · Mi peso y carga</h2>
+
+<div class="grid">
+
+<div class="field">
+<label for="rider">Peso ciclista (kg)</label>
+<div class="pair">
+<input id="rider" type="number" min="25" max="250" step=".1" value="85">
+<input type="range" min="25" max="180" step=".5" value="85" data-for="rider">
+</div>
+</div>
+
+<div class="field">
+<label for="cargo">Equipaje / carga (kg)</label>
+<div class="pair">
+<input id="cargo" type="number" min="0" max="100" step=".5" value="3">
+<input type="range" min="0" max="60" step=".5" value="3" data-for="cargo">
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>03 · Terreno y conducción</h2>
+
+<div class="grid">
+
+<div class="field">
+<label for="surface">Tipo de terreno</label>
+<select id="surface">
+<option value="smooth">Asfalto liso</option>
+<option value="rough">Asfalto irregular</option>
+<option value="lane">Carril bici</option>
+<option value="packed">Tierra compacta</option>
+<option value="forest">Pistas forestales</option>
+<option value="finegravel">Grava fina</option>
+<option value="coarse">Grava gruesa</option>
+<option value="rock">Caminos pedregosos</option>
+<option value="sand">Arena</option>
+<option value="mud">Barro</option>
+<option value="mixed" selected>Terreno mixto</option>
+</select>
+</div>
+
+<div class="field">
+<label for="condition">Estado del terreno</label>
+<select id="condition">
+<option value="dry">Seco</option>
+<option value="damp">Húmedo</option>
+<option value="wet">Mojado</option>
+</select>
+</div>
+
+<div class="field">
+<label for="style">Estilo conducción</label>
+<select id="style">
+<option value="calm">Paseo tranquilo</option>
+<option value="urban">Urbano habitual</option>
+<option value="tour">Cicloturismo</option>
+<option value="sport">Deportivo</option>
+<option value="technical">Técnico / montaña</option>
+<option value="daily">Transporte diario</option>
+</select>
+</div>
+
+<div class="field">
+<label for="comfort">Preferencia</label>
+<select id="comfort">
+<option value="comfort">Comodidad y agarre</option>
+<option value="balanced" selected>Equilibrio</option>
+<option value="efficiency">Eficiencia / firmeza</option>
+</select>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>04 · Ajustes técnicos</h2>
+
+<div class="grid">
+
+<div class="field">
+<label for="rearShare">Carga rueda trasera (%)</label>
+<div class="pair">
+<input id="rearShare" type="number" min="45" max="75" value="58">
+<input type="range" min="45" max="75" value="58" data-for="rearShare">
+</div>
+</div>
+
+<div class="field">
+<label for="temp">Temperatura ambiente (°C)</label>
+<div class="pair">
+<input id="temp" type="number" min="-20" max="50" value="18">
+<input type="range" min="-20" max="50" value="18" data-for="temp">
+</div>
+</div>
+
+<div class="field">
+<label for="frontNow">Presión actual delantera (bar)</label>
+<input id="frontNow" type="number" min="0" max="12" step=".05" placeholder="Opcional">
+</div>
+
+<div class="field">
+<label for="rearNow">Presión actual trasera (bar)</label>
+<input id="rearNow" type="number" min="0" max="12" step=".05" placeholder="Opcional">
+</div>
+
+<div class="field">
+<label for="fmin">Mínimo fabricante delantero (bar)</label>
+<input id="fmin" type="number" min=".2" max="12" step=".1" placeholder="Consultar fabricante">
+</div>
+
+<div class="field">
+<label for="fmax">Máximo fabricante delantero (bar)</label>
+<input id="fmax" type="number" min=".2" max="16" step=".1" placeholder="Consultar fabricante">
+</div>
+
+<div class="field">
+<label for="rmin">Mínimo fabricante trasero (bar)</label>
+<input id="rmin" type="number" min=".2" max="12" step=".1" placeholder="Consultar fabricante">
+</div>
+
+<div class="field">
+<label for="rmax">Máximo fabricante trasero (bar)</label>
+<input id="rmax" type="number" min=".2" max="16" step=".1" placeholder="Consultar fabricante">
+</div>
+
+</div>
+
+<p class="hint">
+Introduce los límites reales del neumático y de la llanta.
+Prevalece siempre el límite más restrictivo.
+</p>
+
+</section>
+
+<section class="card">
+<h2>06 · Información técnica y ayuda</h2>
+
+<details open>
+<summary>¿Cómo funciona el cálculo?</summary>
+<p>
+El algoritmo utiliza una estimación orientativa basada en la carga
+por rueda, anchura del neumático, diámetro, superficie y preferencias.
+No representa una fórmula física universal ni sustituye los modelos
+de cálculo específicos de los fabricantes.
+</p>
+</details>
+
+<details>
+<summary>¿Por qué la rueda trasera suele necesitar más presión?</summary>
+<p>
+En muchas bicicletas la rueda trasera soporta una proporción mayor
+del peso total. Por eso se calcula individualmente la carga de cada
+rueda y se estima una presión diferente.
+</p>
+</details>
+
+<details>
+<summary>¿Cómo influye la anchura?</summary>
+<p>
+Los neumáticos más anchos suelen necesitar menos presión para soportar
+una carga equivalente. También ofrecen mayor volumen de aire y
+permiten una huella de contacto diferente.
+</p>
+</details>
+
+<details>
+<summary>Tubeless frente a cámara</summary>
+<p>
+El sistema tubeless puede permitir presiones inferiores al reducir
+el riesgo de pellizco de cámara. Sin embargo, siguen existiendo riesgos
+de golpe de llanta, destalonamiento y daños por presión insuficiente.
+</p>
+</details>
+
+<details>
+<summary>¿Qué ocurre con una presión excesiva?</summary>
+<p>
+Puede reducir el agarre, aumentar las vibraciones y disminuir
+la comodidad y el control, especialmente sobre superficies irregulares.
+</p>
+</details>
+
+<details>
+<summary>¿Qué ocurre con una presión insuficiente?</summary>
+<p>
+Puede provocar flaneo, llantazos, daños en la cubierta, pellizcos
+de cámara o destalonamiento.
+</p>
+</details>
+
+<details>
+<summary>¿Cómo comprobar la presión?</summary>
+<p>
+Utiliza un manómetro fiable. Comprueba los neumáticos en frío.
+Realiza pequeños ajustes y vuelve a comprobar el resultado.
+</p>
+</details>
+
+<div class="warning">
+<strong>ADVERTENCIA DE SEGURIDAD</strong><br>
+Nunca superes la presión máxima permitida por el neumático,
+la llanta o el sistema de rueda. Respeta siempre el límite
+más bajo y las especificaciones de compatibilidad.
+</div>
+
+<p class="note">
+Fuentes técnicas de referencia:
+</p>
+
+<p class="note">
+<a href="https://www.schwalbe.com/en/technology-faq/tire-pressure/" target="_blank" rel="noopener">Schwalbe — Presión de neumáticos</a><br>
+<a href="https://www.sram.com/en/zipp/learn/how-to-calculate-tire-pressure" target="_blank" rel="noopener">SRAM / Zipp — Cálculo de presión</a><br>
+<a href="https://silca.cc/en-eu/blogs/silca/tire-pressure-calculator-explained" target="_blank" rel="noopener">SILCA — Modelo de presión</a><br>
+<a href="https://www.schwalbe.com/en/technology-faq/hookless/" target="_blank" rel="noopener">Schwalbe — Sistemas Hookless</a>
+</p>
+
+</section>
+
+</main>
+
+<aside class="card results">
+
+<h2>05 · PRESIÓN RECOMENDADA</h2>
+<div class="live">● ACTUALIZACIÓN EN TIEMPO REAL</div>
+
+<div class="wheel">
+
+<div class="wheel-title">RUEDA DELANTERA</div>
+
+<div class="pressure">
+<strong id="frontBar">—</strong>
+<span>BAR</span>
+</div>
+
+<div class="psi" id="frontPsi">— PSI</div>
+<div class="range" id="frontRange">Intervalo: —</div>
+
+<div class="bar"><i id="frontFill"></i></div>
+
+<div id="frontStatus" class="status warn">
+Pendiente de validar
+</div>
+
+<p id="frontReason" class="reason"></p>
+
+</div>
+
+<div class="wheel">
+
+<div class="wheel-title">RUEDA TRASERA</div>
+
+<div class="pressure">
+<strong id="rearBar">—</strong>
+<span>BAR</span>
+</div>
+
+<div class="psi" id="rearPsi">— PSI</div>
+<div class="range" id="rearRange">Intervalo: —</div>
+
+<div class="bar"><i id="rearFill"></i></div>
+
+<div id="rearStatus" class="status warn">
+Pendiente de validar
+</div>
+
+<p id="rearReason" class="reason"></p>
+
+</div>
+
+<div class="advice" id="advice">
+Introduce los límites de presión indicados por el fabricante.
+</div>
+
+<div class="buttons">
+<button class="primary" id="copy">COPIAR RESULTADOS</button>
+<button id="reset">RESTABLECER</button>
+</div>
+
+<p id="copyMsg" class="note"></p>
+
+</aside>
+
+</div>
+
+<footer class="footer">
+CRÉDITOS: RUBÉN SBARSKY. FECHA 📆 : 20/12/2026. HORA 🕰: 07:59:32. VALENCIA
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const PSI = 14.5037738;
+
+const $ = id => document.getElementById(id);
+
+const defaults = {
+  bike: "mtb",
+  bikeWeight: 15,
+  tire: "tube",
+  width: 55,
+  diameter: '27,5"',
+  rider: 85,
+  cargo: 3,
+  surface: "mixed",
+  condition: "dry",
+  style: "calm",
+  comfort: "balanced",
+  rearShare: 58,
+  temp: 18,
+  frontNow: "",
+  rearNow: "",
+  fmin: "",
+  fmax: "",
+  rmin: "",
+  rmax: ""
+};
+
+const ids = Object.keys(defaults);
+
+function value(id) {
+  const v = $(id).value.trim();
+  return v === "" ? null : Number(v);
+}
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v));
+}
+
+function fmt(v, decimals = 2) {
+  return Number(v).toFixed(decimals).replace(".", ",");
+}
+
+/*
+MODELO DE ESTIMACIÓN
+
+La curva de referencia es una heurística empírica simplificada.
+No es una fórmula física universal ni una tabla certificada.
+
+La presión debe validarse con:
+- Fabricante del neumático.
+- Fabricante de la llanta.
+- Anchura interna de llanta.
+- Tipo de carcasa.
+- Sistema tubeless o cámara.
+- Carga real por rueda.
+*/
+
+function basePressure(width, load, bike, diameter) {
+
+  const refs = [
+    [18, 6.0],
+    [23, 5.4],
+    [28, 4.4],
+    [32, 3.8],
+    [38, 3.0],
+    [45, 2.25],
+    [55, 1.65],
+    [65, 1.25],
+    [75, 1.0],
+    [90, 0.78],
+    [110, 0.62],
+    [130, 0.5]
+  ];
+
+  let p = refs[0][1];
+
+  for (let i = 1; i < refs.length; i++) {
+
+    if (width <= refs[i][0]) {
+
+      const [w0, p0] = refs[i - 1];
+      const [w1, p1] = refs[i];
+
+      const t = (width - w0) / (w1 - w0);
+
+      p = p0 + (p1 - p0) * t;
+      break;
+    }
+
+    if (i === refs.length - 1) {
+      p = refs[i][1];
+    }
+  }
+
+  p *= Math.pow(clamp(load / 45, 0.55, 1.8), 0.72);
+
+  const diameterFactor = {
+    '20"': 1.12,
+    '24"': 1.07,
+    '26"': 1.035
+  };
+
+  p *= diameterFactor[diameter] || 1;
+
+  if (["mtb", "full", "emtb"].includes(bike)) {
+    p *= 0.94;
+  }
+
+  if (bike === "fat") {
+    p *= 0.88;
+  }
+
+  if (bike === "road") {
+    p *= 1.04;
+  }
+
+  return p;
+}
+
+function adjustPressure(p, side) {
+
+  const surface = $("surface").value;
+  const condition = $("condition").value;
+  const comfort = $("comfort").value;
+  const style = $("style").value;
+  const tire = $("tire").value;
+
+  const factors = {
+    smooth: 1.04,
+    rough: 0.96,
+    lane: 1.02,
+    packed: 0.97,
+    forest: 0.94,
+    finegravel: 0.92,
+    coarse: 0.88,
+    rock: 0.86,
+    sand: 0.82,
+    mud: 0.86,
+    mixed: 0.93
+  };
+
+  p *= factors[surface] || 1;
+
+  if (condition === "damp") p *= 0.98;
+  if (condition === "wet") p *= 0.96;
+
+  if (comfort === "comfort") p *= 0.94;
+  if (comfort === "efficiency") p *= 1.04;
+
+  if (style === "technical") p *= 0.96;
+  if (style === "sport") p *= 1.02;
+
+  if (tire === "tubeless") p *= 0.96;
+
+  if (tire === "reinforced") p *= 1.01;
+
+  if (side === "rear") p *= 1.015;
+
+  return p;
+}
+
+function validate() {
+
+  const errors = [];
+
+  const ranges = {
+    bikeWeight: [4, 60],
+    width: [18, 130],
+    rider: [25, 250],
+    cargo: [0, 100],
+    rearShare: [45, 75],
+    temp: [-20, 50]
+  };
+
+  for (const [id, limits] of Object.entries(ranges)) {
+
+    const v = value(id);
+
+    if (
+      v === null ||
+      !Number.isFinite(v) ||
+      v < limits[0] ||
+      v > limits[1]
+    ) {
+      errors.push(id);
+    }
+  }
+
+  for (const id of ["frontNow", "rearNow"]) {
+
+    const v = value(id);
+
+    if (v !== null && (!Number.isFinite(v) || v < 0 || v > 12)) {
+      errors.push(id);
+    }
+  }
+
+  for (const id of ["fmin", "fmax", "rmin", "rmax"]) {
+
+    const v = value(id);
+
+    if (v !== null && (!Number.isFinite(v) || v <= 0 || v > 16)) {
+      errors.push(id);
+    }
+  }
+
+  return errors;
+}
+
+function calculate(side) {
+
+  const total =
+    value("rider") +
+    value("bikeWeight") +
+    value("cargo");
+
+  const rearShare = value("rearShare") / 100;
+
+  const load = total * (
+    side === "rear" ? rearShare : 1 - rearShare
+  );
+
+  const raw = adjustPressure(
+    basePressure(
+      value("width"),
+      load,
+      $("bike").value,
+      $("diameter").value
+    ),
+    side
+  );
+
+  const min = value(side === "front" ? "fmin" : "rmin");
+  const max = value(side === "front" ? "fmax" : "rmax");
+
+  const validLimits =
+    min !== null &&
+    max !== null &&
+    min > 0 &&
+    max > min;
+
+  let pressure = raw;
+
+  if (validLimits) {
+    pressure = clamp(raw, min, max);
+  }
+
+  const status = $(side + "Status");
+
+  if (!validLimits) {
+
+    status.className = "status warn";
+    status.textContent = "SIN VALIDAR: faltan límites";
+
+  } else if (raw > max) {
+
+    status.className = "status bad";
+    status.textContent = "Estimación superior al máximo";
+
+  } else if (raw < min) {
+
+    status.className = "status warn";
+    status.textContent = "Ajustada al mínimo";
+
+  } else {
+
+    status.className = "status ok";
+    status.textContent = "Dentro de límites declarados";
+  }
+
+  $(side + "Bar").textContent = fmt(pressure, 2);
+
+  $(side + "Psi").textContent =
+    fmt(pressure * PSI, 1) + " PSI";
+
+  $(side + "Range").textContent =
+    "Intervalo orientativo: " +
+    fmt(pressure * 0.94, 2) +
+    "–" +
+    fmt(pressure * 1.06, 2) +
+    " bar";
+
+  const percentage = validLimits
+    ? clamp((pressure - min) / (max - min) * 100, 0, 100)
+    : clamp(pressure / 7 * 100, 0, 100);
+
+  $(side + "Fill").style.width = percentage + "%";
+
+  const current = value(
+    side === "front" ? "frontNow" : "rearNow"
+  );
+
+  let reason =
+    "Carga estimada: " + fmt(load, 1) +
+    " kg. Distribución: " +
+    fmt(side === "rear" ? rearShare * 100 : (1 - rearShare) * 100, 0) +
+    "% del peso total.";
+
+  if (validLimits && raw !== pressure) {
+    reason += " La estimación ha sido limitada por los valores introducidos.";
+  }
+
+  if (current !== null) {
+
+    if (!validLimits) {
+      reason += " Presión actual: " + fmt(current, 2) +
+        " bar. Comparación no validada.";
+
+    } else if (current < pressure - 0.12) {
+      reason += " Presión actual inferior a la estimación.";
+
+    } else if (current > pressure + 0.12) {
+      reason += " Presión actual superior a la estimación.";
+
+    } else {
+      reason += " Presión actual próxima a la estimación.";
+    }
+  }
+
+  $(side + "Reason").textContent = reason;
+
+  return {
+    pressure,
+    raw,
+    load,
+    min,
+    max,
+    validLimits,
+    status: status.textContent
+  };
+}
+
+function update() {
+
+  const errors = validate();
+
+  if (errors.length) {
+
+    $("advice").textContent =
+      "Revisa los valores introducidos. Hay parámetros fuera de rango.";
+
+    return;
+  }
+
+  const front = calculate("front");
+  const rear = calculate("rear");
+
+  let message =
+    "Estimación orientativa. Ajusta en pasos pequeños después de realizar una prueba controlada.";
+
+  if (!front.validLimits || !rear.validLimits) {
+
+    message =
+      "ATENCIÓN: faltan límites completos del fabricante. Las cifras son provisionales y no deben utilizarse como instrucción de inflado.";
+
+  } else if (
+    front.raw > front.max ||
+    rear.raw > rear.max
+  ) {
+
+    message =
+      "La estimación inicial supera algún máximo declarado. Se muestra limitada. Revisa la compatibilidad de los componentes.";
+
+  } else if (
+    front.raw < front.min ||
+    rear.raw < rear.min
+  ) {
+
+    message =
+      "La estimación queda por debajo de un mínimo declarado. Se ha elevado al mínimo introducido. Revisa la compatibilidad.";
+
+  } else {
+
+    message +=
+      " Diferencia trasera-delantera: " +
+      fmt(rear.pressure - front.pressure, 2) +
+      " bar.";
+  }
+
+  if (value("temp") < 0) {
+    message +=
+      " Con frío, vuelve a comprobar la presión antes de circular.";
+  }
+
+  $("advice").textContent = message;
+
+  window.currentResults = {
+    front,
+    rear,
+    total:
+      value("rider") +
+      value("bikeWeight") +
+      value("cargo")
+  };
+}
+
+// Sincronización de controles numéricos y sliders.
+
+document.querySelectorAll('input[type="range"]').forEach(slider => {
+
+  const input = $(slider.dataset.for);
+
+  slider.addEventListener("input", () => {
+    input.value = slider.value;
+    update();
+  });
+
+  input.addEventListener("input", () => {
+    slider.value = input.value;
+    update();
+  });
+});
+
+document.querySelectorAll("input, select").forEach(element => {
+
+  if (element.type !== "range") {
+    element.addEventListener("input", update);
+  }
+});
+
+// Restablecer configuración.
+
+$("reset").addEventListener("click", () => {
+
+  for (const id of ids) {
+    $(id).value = defaults[id];
+  }
+
+  document.querySelectorAll('input[type="range"]').forEach(slider => {
+    slider.value = $(slider.dataset.for).value;
+  });
+
+  update();
+
+  $("copyMsg").textContent = "Valores restablecidos.";
+});
+
+// Copiar resultados.
+
+$("copy").addEventListener("click", async () => {
+
+  const result = window.currentResults;
+
+  if (!result) return;
+
+  const text =
+`CALCULADORA INTELIGENTE DE PRESIÓN DE NEUMÁTICOS
+by Rubén Sbarsky
+
+Peso total: ${fmt(result.total, 1)} kg
+
+RUEDA DELANTERA
+${fmt(result.front.pressure, 2)} BAR
+${fmt(result.front.pressure * PSI, 1)} PSI
+Estado: ${result.front.status}
+
+RUEDA TRASERA
+${fmt(result.rear.pressure, 2)} BAR
+${fmt(result.rear.pressure * PSI, 1)} PSI
+Estado: ${result.rear.status}
+
+Modelo orientativo. Verificar los límites del neumático y la llanta antes de inflar.`;
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    $("copyMsg").textContent = "Resultados copiados.";
+
+  } catch (error) {
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = text;
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+
+    const success = document.execCommand("copy");
+
+    textarea.remove();
+
+    $("copyMsg").textContent =
+      success
+        ? "Resultados copiados."
+        : "No se pudo copiar automáticamente.";
+  }
+});
+
+update();
+
+</script>
+
+</body>
+</html>
