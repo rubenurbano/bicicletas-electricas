@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F1008">
+<title>BeniGo · Cooperativa de trabajo asociado y dirección ejecutiva</title>
+<style>
+/* ============================================================
+   BENIGO · TUTORIAL HTML PREMIUM
+   Paleta: Terracota y Expreso
+   Modo oscuro por defecto · Mobile-first (Samsung Galaxy A02s)
+   ============================================================ */
+
+/* ---------- 1. TOKENS DE DISEÑO ---------- */
+:root{
+  /* Marca */
+  --c-pastel:#FFD7D9;
+  --c-salmon:#F99490;
+  --c-terracotta:#DD6450;
+  --c-sienna:#A74926;
+  --c-espresso:#603218;
+  --c-mahogany:#7D361C;
+  --c-clay:#C4553B;
+  --c-rust:#843B1F;
+  --c-cocoa:#7C462A;
+
+  /* Botones (constantes en ambos modos) */
+  --btn-bg:#A74926;
+  --btn-bg-hover:#603218;
+  --btn-fg:#FFFFFF;
+
+  /* Métricas */
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:9px;
+  --header-h:54px;
+  --offset-scroll:112px;
+}
+
+/* Modo oscuro (por defecto) */
+html[data-theme="dark"]{
+  --bg:#1F1008;
+  --bg-2:#2D170C;
+  --bg-3:#24120A;
+  --bg-trans:rgba(31,16,8,.92);
+  --border:#4D2815;
+  --border-soft:#3A1E10;
+  --text:#FFF1F0;
+  --text-2:#F8DDDC;
+  --text-3:#D9B4AF;
+  --accent:#F99490;
+  --accent-2:#DD6450;
+  --accent-3:#FFD7D9;
+  --chip:rgba(249,148,144,.14);
+  --shadow:0 8px 28px rgba(0,0,0,.5);
+  --warn-bg:rgba(221,100,80,.12);
+}
+
+/* Modo claro */
+html[data-theme="light"]{
+  --bg:#FFF8F7;
+  --bg-2:#FFFFFF;
+  --bg-3:#FFECEE;
+  --bg-trans:rgba(255,248,247,.94);
+  --border:#FFD7D9;
+  --border-soft:#FFE4E5;
+  --text:#603218;
+  --text-2:#7C462A;
+  --text-3:#8A5A3E;
+  --accent:#A74926;
+  --accent-2:#DD6450;
+  --accent-3:#603218;
+  --chip:rgba(167,73,38,.09);
+  --shadow:0 8px 22px rgba(96,50,24,.12);
+  --warn-bg:rgba(221,100,80,.10);
+}
+
+/* ---------- 2. RESET Y BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.62;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.no-scroll{overflow:hidden}
+img,svg{max-width:100%}
+button{font-family:inherit}
+a{color:var(--accent)}
+
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:6px}
+strong{color:var(--text);font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--bg-3);padding:1px 5px;border-radius:5px}
+
+/* ---------- 3. BARRA SUPERIOR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  height:var(--header-h);
+  display:flex;align-items:center;gap:8px;
+  padding:0 10px;
+  background:var(--bg-trans);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.icon-btn{
+  flex:0 0 auto;
+  width:44px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid transparent;border-radius:var(--r-md);
+  color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--bg-2);border-color:var(--border);outline:none}
+.brand{
+  flex:1 1 auto;min-width:0;
+  font-size:.95rem;font-weight:800;letter-spacing:.02em;
+  color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand span{color:var(--accent-2);margin:0 3px}
+.progress{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:transparent;pointer-events:none;
+}
+.progress i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#A74926 0%,#DD6450 50%,#F99490 100%);
+  transition:width .08s linear;
+}
+
+/* ---------- 4. BARRA DE PESTAÑAS ---------- */
+.tabbar{
+  position:sticky;top:var(--header-h);z-index:55;
+  display:flex;gap:8px;
+  padding:8px 10px;
+  overflow-x:auto;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:38px;padding:6px 14px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--bg-2);
+  color:var(--text-2);
+  font-size:.8rem;font-weight:700;
+  white-space:nowrap;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tab-btn .n{font-size:.68rem;opacity:.7;font-variant-numeric:tabular-nums}
+.tab-btn.visited:not(.active){border-color:var(--accent-2);color:var(--accent-3)}
+.tab-btn.active{
+  background:var(--btn-bg);border-color:var(--btn-bg);color:#fff;
+}
+.tab-btn.active .n{opacity:.85}
+
+/* ---------- 5. CONTENIDO ---------- */
+main{max-width:940px;margin:0 auto;padding:16px 12px 90px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeUp .26s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.panel-head{margin-bottom:16px}
+.kicker{
+  display:inline-block;
+  font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);
+  background:var(--chip);
+  padding:5px 10px;border-radius:999px;
+}
+.panel-head h2{
+  font-size:1.5rem;line-height:1.26;margin:12px 0 10px;letter-spacing:-.01em;
+}
+.lead{color:var(--text-2);font-size:1rem}
+
+h3{
+  font-size:1.1rem;line-height:1.35;
+  margin:30px 0 12px;padding-left:12px;
+  border-left:3px solid var(--accent-2);
+  color:var(--text);
+}
+h4{font-size:.98rem;margin:18px 0 8px;color:var(--accent);font-weight:800}
+
+/* Cajas y avisos */
+.box{
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:14px;margin:14px 0;
+}
+.note{
+  border-left:3px solid var(--accent-2);
+  background:var(--bg-3);
+  padding:12px 14px;margin:14px 0;
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  font-size:.93rem;
+}
+.warn{
+  border-left:3px solid var(--c-terracotta);
+  background:var(--warn-bg);
+  padding:12px 14px;margin:14px 0;
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  font-size:.93rem;
+}
+.note p:last-child,.warn p:last-child,.box p:last-child{margin-bottom:0}
+
+/* Tablas */
+.tw{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:14px 0;border:1px solid var(--border);
+  border-radius:var(--r-md);background:var(--bg-2);
+}
+.tw table{border-collapse:collapse;width:100%;font-size:.86rem}
+.tw--wide table{min-width:520px}
+.tw th,.tw td{
+  padding:10px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--border-soft);
+}
+.tw thead th{
+  background:var(--bg-3);color:var(--accent);
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;
+  position:sticky;top:0;
+}
+.tw tbody tr:last-child td{border-bottom:none}
+.tw td:first-child{font-weight:700;color:var(--text)}
+
+/* Listas de tarjetas */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:660px){.grid{grid-template-columns:1fr 1fr}}
+
+/* Organigrama vertical */
+.org{margin:16px 0;text-align:center}
+.org-node{
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:12px 10px;
+  font-weight:800;font-size:.92rem;
+}
+.org-node small{display:block;font-weight:500;font-size:.76rem;color:var(--text-3);margin-top:3px;line-height:1.4}
+.org-node.l1{border-left:4px solid var(--c-espresso);}
+.org-node.l2{border-left:4px solid var(--c-sienna);}
+.org-node.l3{border-left:4px solid var(--c-terracotta);}
+.org-line{width:2px;height:16px;background:var(--border);margin:0 auto}
+
+/* Flujo de conceptos */
+.flow{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.flow-step{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:10px 12px;
+  font-size:.88rem;
+}
+.flow-n{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--btn-bg);color:#fff;font-size:.76rem;font-weight:800;
+}
+.flow-arrow{text-align:center;color:var(--accent-2);font-size:.9rem;line-height:.9}
+
+/* Mapa de contenidos */
+.map-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media(min-width:560px){.map-grid{grid-template-columns:1fr 1fr}}
+.map-card{
+  display:flex;flex-direction:column;gap:4px;
+  text-align:left;width:100%;
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:12px;cursor:pointer;
+  color:var(--text);font-family:inherit;
+  transition:border-color .18s,transform .18s,background .18s;
+}
+.map-card:hover,.map-card:focus-visible{border-color:var(--accent-2);background:var(--bg-3);transform:translateY(-1px);outline:none}
+.map-n{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.map-card strong{font-size:.9rem;line-height:1.3}
+.map-d{font-size:.76rem;color:var(--text-3);line-height:1.4}
+
+/* Índice general */
+.idx{list-style:none;padding:0;margin:14px 0;counter-reset:none}
+.idx>li{
+  border-bottom:1px solid var(--border-soft);
+  padding:10px 0;
+}
+.idx>li:last-child{border-bottom:none}
+.idx-link{
+  background:none;border:0;padding:4px 0;cursor:pointer;
+  color:var(--accent);font-family:inherit;font-size:.88rem;
+  text-align:left;font-weight:700;
+  min-height:36px;
+}
+.idx-link:hover{text-decoration:underline}
+.idx-sub{list-style:none;padding-left:14px;margin:4px 0 0}
+.idx-sub li{margin-bottom:2px}
+.idx-sub .idx-link{font-weight:500;color:var(--text-2);font-size:.83rem}
+
+/* Botón de enlace externo */
+.url{
+  display:block;word-break:break-all;
+  font-size:.74rem;color:var(--text-3);
+  background:var(--bg-3);border:1px solid var(--border-soft);
+  border-radius:var(--r-sm);padding:8px 10px;margin:8px 0 6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.ext{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 18px;
+  background:var(--btn-bg);color:var(--btn-fg);
+  text-decoration:none;border-radius:var(--r-sm);
+  font-size:.78rem;font-weight:800;letter-spacing:.04em;
+  transition:background .18s;
+}
+.ext:hover,.ext:focus-visible{background:var(--btn-bg-hover);outline:none}
+.ext::after{content:"↗";font-size:.95rem;line-height:1}
+
+/* Checklist */
+.check{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;margin-bottom:8px;
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-md);cursor:pointer;
+  font-size:.88rem;line-height:1.45;
+}
+.check input{
+  flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+  accent-color:var(--c-sienna);cursor:pointer;
+}
+.check input:checked + span{color:var(--text-3);text-decoration:line-through}
+.check-counter{
+  display:inline-block;margin:6px 0 12px;
+  font-size:.8rem;font-weight:800;color:var(--accent);
+  background:var(--chip);padding:6px 12px;border-radius:999px;
+}
+
+/* Acordeón del glosario */
+.acc-item{
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--bg-2);margin-bottom:8px;overflow:hidden;
+}
+.acc-btn{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:13px 14px;min-height:50px;
+  background:none;border:0;cursor:pointer;
+  color:var(--text);font-size:.93rem;font-weight:700;text-align:left;
+  transition:background .18s;
+}
+.acc-btn:hover,.acc-btn:focus-visible{background:var(--bg-3);outline:none}
+.acc-icon{
+  flex:0 0 auto;color:var(--accent);font-size:1.3rem;line-height:1;
+  transition:transform .28s ease;
+}
+.acc-item.open .acc-icon{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-body{
+  padding:12px 14px 14px;
+  border-top:1px solid var(--border-soft);
+  font-size:.88rem;color:var(--text-2);line-height:1.6;
+}
+.acc-body p{margin-bottom:8px}
+.acc-body p:last-child{margin-bottom:0}
+.acc-body .simple{
+  display:block;margin-top:8px;padding:8px 10px;
+  background:var(--bg-3);border-radius:var(--r-sm);
+  border-left:2px solid var(--accent-2);
+  font-size:.82rem;color:var(--text-2);
+}
+
+/* Etiquetas */
+.tag{
+  display:inline-block;font-size:.68rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;
+  background:var(--chip);color:var(--accent);
+  margin-right:6px;
+}
+
+/* Créditos en cada pestaña */
+.credits{
+  margin-top:32px;padding:16px 0 4px;
+  border-top:1px solid var(--border);
+  font-size:.76rem;line-height:1.9;
+  color:var(--text-3);letter-spacing:.05em;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 6. MENÚ SÁNDWICH ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:110;
+  background:rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;
+  transition:opacity .25s,visibility .25s;
+}
+.backdrop.show{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:120;
+  width:min(86vw,330px);
+  display:flex;flex-direction:column;
+  background:var(--bg-2);
+  border-right:1px solid var(--border);
+  transform:translateX(-102%);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+  box-shadow:none;
+}
+.drawer.open{transform:none;box-shadow:10px 0 34px rgba(0,0,0,.45)}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--border);
+  min-height:var(--header-h);
+}
+.drawer-head strong{font-size:.9rem;letter-spacing:.04em}
+.drawer-nav{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0}
+.drawer-item{
+  display:flex;align-items:center;gap:10px;
+  width:100%;min-height:48px;
+  padding:10px 14px;
+  background:none;border:0;border-bottom:1px solid var(--border-soft);
+  color:var(--text);font-size:.88rem;font-weight:600;
+  text-align:left;cursor:pointer;
+  transition:background .16s;
+}
+.drawer-item:hover,.drawer-item:focus-visible{background:var(--bg-3);outline:none}
+.drawer-item.active{background:var(--chip);color:var(--accent);font-weight:800}
+.dn{
+  flex:0 0 auto;font-size:.68rem;font-weight:800;
+  color:var(--accent);font-variant-numeric:tabular-nums;
+  min-width:20px;
+}
+.drawer-foot{
+  padding:12px 14px;border-top:1px solid var(--border);
+  font-size:.68rem;color:var(--text-3);line-height:1.6;letter-spacing:.04em;
+}
+
+/* ---------- 7. BOTÓN VOLVER ARRIBA ---------- */
+.to-top{
+  position:fixed;right:12px;bottom:14px;z-index:70;
+  width:46px;height:46px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--btn-bg);color:#fff;border:0;cursor:pointer;
+  font-size:1.1rem;font-weight:800;
+  box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .22s,transform .22s,visibility .22s,background .18s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--btn-bg-hover)}
+
+/* ---------- 8. ACCESIBILIDAD ---------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= BARRA SUPERIOR ================= -->
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="drawer">☰</button>
+  <div class="brand">BeniGo<span>·</span>Guía cooperativa</div>
+  <button class="icon-btn" id="themeBtn" aria-label="Cambiar a modo claro">☾</button>
+  <div class="progress"><i id="progressBar"></i></div>
+</header>
+
+<!-- ================= BARRA DE PESTAÑAS ================= -->
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="Pestañas del tutorial"></nav>
+
+<!-- ================= MENÚ SÁNDWICH ================= -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menú de navegación">
+  <div class="drawer-head">
+    <strong>ÍNDICE DE PESTAÑAS</strong>
+    <button class="icon-btn" id="closeDrawer" aria-label="Cerrar menú">✕</button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav"></nav>
+  <div class="drawer-foot">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32. · VALENCIA
+  </div>
+</aside>
+
+<!-- ================= CONTENIDO ================= -->
+<main id="main">
+
+<!-- ============================================================
+     PESTAÑA 01 — INICIO
+     ============================================================ -->
+<section class="panel active" id="p-inicio" data-tab="01" data-short="Inicio"
+         data-label="Inicio" data-desc="Presentación, objetivos, esquema conceptual, mapa de contenidos e instrucciones de navegación.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 01 · Inicio</span>
+    <h2>Constituir BeniGo: cooperativa de trabajo asociado y dirección ejecutiva protegida</h2>
+    <p class="lead">Curso interactivo para diseñar, antes de firmar nada, la estructura jurídica y organizativa de BeniGo en la Comunitat Valenciana.</p>
+  </div>
+
+  <div class="warn">
+    <p><strong>Aviso importante.</strong> Este material es una guía explicativa y de planificación, no un dictamen jurídico ni unos estatutos listos para firmar. Antes de constituir BeniGo hay que encargar la revisión de los estatutos, del régimen de Seguridad Social y del nombramiento y contrato de dirección a un profesional especializado en cooperativas valencianas. La normativa y los trámites deben volver a comprobarse el día de la constitución.</p>
+  </div>
+
+  <h3>Presentación</h3>
+  <p>BeniGo quiere ser una plataforma de reparto gestionada por quienes reparten. Esta guía explica cómo se traduce esa idea en una figura jurídica concreta —la <strong>cooperativa de trabajo asociado</strong>— y cómo se puede construir, dentro de esa figura, una <strong>dirección ejecutiva profesional, estable y con competencias reales</strong>.</p>
+  <p>El documento de trabajo original se ha reorganizado aquí en forma de curso: primero los conceptos, después la organización, luego la protección del cargo directivo y, finalmente, el procedimiento de constitución y las decisiones que hay que tomar antes de acudir a la notaría.</p>
+  <p>El objetivo no es que memorices artículos. El objetivo es que, cuando llegues a la reunión con tu asesor, sepas exactamente qué preguntar, por qué importa y qué respuestas necesitas por escrito.</p>
+
+  <h3>Objetivos de aprendizaje</h3>
+  <ol>
+    <li>Explicar con precisión qué es una cooperativa de trabajo asociado y en qué se diferencia de una sociedad de capital.</li>
+    <li>Distinguir cinco conceptos que se confunden constantemente: capital social, tesorería, gastos de constitución, anticipo societario y remuneración de la dirección.</li>
+    <li>Determinar el número mínimo de socios y las especialidades legales de la cooperativa con dos socios.</li>
+    <li>Describir la estructura de gobierno (Asamblea General y Consejo Rector) y la alternativa del administrador único.</li>
+    <li>Identificar la incompatibilidad legal entre miembro del Consejo Rector y director de la cooperativa.</li>
+    <li>Diseñar una matriz de facultades que separe gobierno, supervisión y gestión diaria.</li>
+    <li>Enumerar las cinco vías de protección del cargo directivo y, sobre todo, sus límites.</li>
+    <li>Ordenar el proceso de constitución paso a paso, con sus plazos legales.</li>
+  </ol>
+
+  <h3>Qué aprenderé</h3>
+  <ul>
+    <li>Por qué la aportación al capital <strong>no</strong> compra poder de voto.</li>
+    <li>Cómo se reparte el capital mínimo de 3.000 € entre dos socios sin incumplir la ley.</li>
+    <li>Qué diferencia hay entre ser <em>director</em>, <em>administrador</em> y <em>apoderado</em>.</li>
+    <li>Cómo se calcula la tesorería real que necesita la cooperativa para arrancar.</li>
+    <li>Qué se puede blindar por contrato y qué no se puede blindar de ninguna manera.</li>
+    <li>Qué cláusulas deben estar en los estatutos y cuáles no deben estar nunca.</li>
+    <li>Cómo se evita que la cooperativa se vuelva ingobernable.</li>
+    <li>Qué doce preguntas llevar por escrito al asesor cooperativista.</li>
+  </ul>
+
+  <h3>Esquema conceptual general</h3>
+  <p>La guía sigue una secuencia lógica: primero la idea, luego la forma jurídica, después la organización y finalmente la protección del cargo. Cada paso se apoya en el anterior.</p>
+
+  <div class="flow">
+    <div class="flow-step"><span class="flow-n">1</span><span><strong>La idea.</strong> ¿Qué es una cooperativa de trabajo asociado y por qué encaja con BeniGo?</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">2</span><span><strong>La forma jurídica.</strong> Socios, capital social y tesorería de lanzamiento.</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">3</span><span><strong>El gobierno.</strong> Asamblea General y Consejo Rector: quién decide qué.</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">4</span><span><strong>La dirección.</strong> El director del artículo 48.4, sus facultades y sus límites.</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">5</span><span><strong>La protección.</strong> Cinco capas de estabilidad para el cargo directivo.</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">6</span><span><strong>La constitución.</strong> Ocho pasos hasta la inscripción registral.</span></div>
+  </div>
+
+  <p>Y este es el organigrama que se va a estudiar con más detalle en las pestañas 04 a 07:</p>
+
+  <div class="org">
+    <div class="org-node l1">ASAMBLEA GENERAL<small>Órgano soberano · un socio, un voto</small></div>
+    <div class="org-line"></div>
+    <div class="org-node l2">CONSEJO RECTOR<small>Gobierno, representación y supervisión</small></div>
+    <div class="org-line"></div>
+    <div class="org-node l3">DIRECCIÓN EJECUTIVA<small>Estrategia · operaciones · tecnología · comercios</small></div>
+  </div>
+
+  <h3>Mapa de contenidos</h3>
+  <p>Pulsa en cualquier tarjeta para ir directamente a esa pestaña.</p>
+  <div class="map-grid" id="contentMap"></div>
+
+  <h3>Índice general de apartados y subapartados</h3>
+  <p>Este índice se genera automáticamente a partir de los títulos del tutorial. Pulsa en cualquier entrada para saltar a ese punto exacto, aunque esté en otra pestaña.</p>
+  <ol class="idx" id="generalIndex"></ol>
+
+  <h3>Instrucciones de navegación</h3>
+  <ul>
+    <li><strong>Barra de pestañas:</strong> está justo debajo de la cabecera. Se puede deslizar horizontalmente con el dedo y la pestaña activa queda resaltada en color terracota.</li>
+    <li><strong>Menú sándwich (☰):</strong> siempre visible en la esquina superior izquierda. Ábrelo para saltar a cualquier pestaña. Se cierra solo al elegir una, o pulsando fuera de él.</li>
+    <li><strong>Modo claro / oscuro:</strong> el botón ☾ / ☀ de la esquina superior derecha cambia el tema. El modo oscuro es el predeterminado.</li>
+    <li><strong>Glosario:</strong> la pestaña 15 contiene un glosario con acordeones. Pulsa en cada término para desplegar su explicación y vuelve a pulsar para cerrarla. Puedes tener varios términos abiertos a la vez.</li>
+    <li><strong>Enlaces externos:</strong> todos los enlaces a normativa llevan un botón «ABRIR ENLACE EN NUEVA VENTANA» que abre la web en otra pestaña del navegador, sin cerrar este tutorial.</li>
+    <li><strong>Barra de progreso:</strong> la línea fina bajo la cabecera indica cuánto has avanzado en la lectura.</li>
+    <li><strong>Volver arriba:</strong> el botón flotante ↑ aparece al desplazarte hacia abajo.</li>
+  </ul>
+
+  <div class="note">
+    <p><strong>Cómo estudiar esta guía.</strong> No la leas de un tirón. Lee la pestaña 02 y 03, para y escribe en un papel cuántos socios reales hay y cuánto dinero real hace falta. Después sigue con 04 a 07. Solo cuando tengas claro el modelo, pasa a 08 y 09, que son los apartados operativos.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 02 — COOPERATIVA DE TRABAJO ASOCIADO
+     ============================================================ -->
+<section class="panel" id="p-cta" data-tab="02" data-short="Cooperativa"
+         data-label="La cooperativa de trabajo asociado" data-desc="Qué es, de dónde viene, los siete principios y qué no debe confundirse.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 02 · Fundamentos</span>
+    <h2>La cooperativa de trabajo asociado</h2>
+    <p class="lead">Antes de discutir cargos y poderes hay que entender qué tipo de empresa estamos creando. Si esta base no está clara, todo lo demás se construye sobre arena.</p>
+  </div>
+
+  <h3>Qué es una cooperativa</h3>
+  <p>La definición clásica, formulada por la <strong>Alianza Cooperativa Internacional</strong>, dice que una cooperativa es una <em>asociación autónoma de personas que se han unido voluntariamente para hacer frente a sus necesidades y aspiraciones económicas, sociales y culturales comunes por medio de una empresa de propiedad conjunta y democráticamente controlada</em>.</p>
+  <p>Hay que quedarse con tres ideas de esa definición:</p>
+  <ul>
+    <li><strong>Es una empresa.</strong> No es una asociación benéfica ni un club. Factura, gasta, contrata, asume riesgos y responde frente a terceros.</li>
+    <li><strong>Es de propiedad conjunta.</strong> El capital lo ponen los socios y los medios de producción pertenecen a la cooperativa, no a una persona.</li>
+    <li><strong>Está democráticamente controlada.</strong> El poder no se mide en acciones, sino en personas.</li>
+  </ul>
+  <p>En España, y en concreto en la Comunitat Valenciana, la cooperativa es una sociedad regulada por la Ley de Cooperativas. Tiene personalidad jurídica propia, se inscribe en un registro público y se somete a un régimen legal específico.</p>
+
+  <h3>Qué es una cooperativa de trabajo asociado</h3>
+  <p>La <strong>cooperativa de trabajo asociado</strong> es la modalidad en la que el trabajo de los socios es la actividad principal de la empresa. Los socios son, al mismo tiempo, <strong>trabajadores y propietarios</strong>.</p>
+  <p>En BeniGo eso significa que los repartidores que se incorporen como socios trabajadores no serán «empleados de alguien»: serán <strong>copropietarios de la cooperativa</strong>. Y el fundador tampoco será un dueño único con empleados: será un socio más, con una función ejecutiva que hay que definir y documentar.</p>
+
+  <h3>Los siete principios cooperativos</h3>
+  <p>Los principios no son decoración: explican por qué la ley prohíbe ciertas cosas y por qué algunas cláusulas «blindadoras» sencillamente no funcionan.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Principio</th><th>Qué implica en la práctica</th></tr></thead>
+      <tbody>
+        <tr><td>1. Adhesión voluntaria y abierta</td><td>Nadie puede ser obligado a entrar ni a permanecer. Las condiciones de admisión deben ser transparentes.</td></tr>
+        <tr><td>2. Gestión democrática</td><td>Un socio, un voto. La aportación económica no da votos extra.</td></tr>
+        <tr><td>3. Participación económica</td><td>Los socios aportan capital y participan en los resultados según reglas acordadas.</td></tr>
+        <tr><td>4. Autonomía e independencia</td><td>La cooperativa se controla a sí misma, aunque reciba financiación externa.</td></tr>
+        <tr><td>5. Educación, formación e información</td><td>Hay que informar a los socios de verdad, en lenguaje comprensible.</td></tr>
+        <tr><td>6. Cooperación entre cooperativas</td><td>Se puede colaborar con otras entidades de economía social.</td></tr>
+        <tr><td>7. Interés por la comunidad</td><td>El impacto en el entorno cuenta como parte del proyecto.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Cómo se traduce en BeniGo</h3>
+  <p>El planteamiento concreto que se estudia en esta guía es el siguiente:</p>
+  <ul>
+    <li>Los repartidores que se incorporen como socios trabajadores participan en la propiedad cooperativa.</li>
+    <li>La cooperativa organiza la actividad de reparto y los servicios que ofrece.</li>
+    <li>Los socios participan en las decisiones mediante los órganos cooperativos.</li>
+    <li>La cooperativa factura los servicios y administra los ingresos y gastos.</li>
+    <li>Los socios reciben <strong>anticipos societarios</strong> por su trabajo y, cuando corresponda y se acuerde legalmente, pueden participar en los <strong>retornos cooperativos</strong>.</li>
+    <li>La <strong>dirección profesional</strong> se encarga de ejecutar la estrategia y gestionar el funcionamiento diario dentro de las competencias que se le atribuyan.</li>
+  </ul>
+
+  <h3>Dos analogías para no perderse</h3>
+  <h4>El taller de bicicletas</h4>
+  <p>Imagina un taller de reparación donde los tres mecánicos son los dueños. Nadie contrata a nadie: se reparten el trabajo, se reparten los gastos, deciden juntos cuánto cobrar y qué comprar, y si un mes va mal, el que pierde es el taller y, en consecuencia, los tres. Eso es, en esencia, una cooperativa de trabajo asociado.</p>
+  <h4>El club de socios frente a la sociedad de accionistas</h4>
+  <p>En una sociedad de accionistas, cada acción vale un voto: quien tiene el 51 % decide. En una cooperativa de primer grado ocurre lo contrario: <strong>cada socio vale un voto</strong>, con independencia de lo que haya aportado. Es la diferencia entre un club de socios y una empresa controlada por inversores.</p>
+
+  <h3>Qué no debe confundirse</h3>
+  <p>Estos seis conceptos aparecen mezclados en casi todas las conversaciones sobre cooperativas. Cuando se confunden, se toman decisiones malas.</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Concepto</th><th>Qué significa</th><th>Error típico</th></tr></thead>
+      <tbody>
+        <tr><td>Capital social</td><td>Dinero o bienes aportados a la cooperativa para formar su capital.</td><td>Creer que es el presupuesto para arrancar.</td></tr>
+        <tr><td>Gastos de constitución</td><td>Notaría, asesoramiento, trámites y otros costes de puesta en marcha.</td><td>No presupuestarlos o pagarlos de la tesorería operativa.</td></tr>
+        <tr><td>Tesorería</td><td>Dinero disponible para pagar gastos, proveedores y anticipos.</td><td>Pensar que con el capital mínimo ya hay liquidez.</td></tr>
+        <tr><td>Anticipo societario</td><td>Cantidad que recibe el socio trabajador por su trabajo.</td><td>Llamarlo «sueldo» y tratarlo como salario ordinario sin analizarlo.</td></tr>
+        <tr><td>Retorno cooperativo</td><td>Distribución de excedentes, si procede, conforme a la ley y a la actividad cooperativizada.</td><td>Prometerlo antes de que existan excedentes.</td></tr>
+        <tr><td>Remuneración de la dirección</td><td>Retribución por las funciones ejecutivas, si la estructura jurídica elegida permite y documenta esa remuneración.</td><td>Mezclarla con el anticipo societario o con la retribución del cargo de consejero.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>Regla de oro.</strong> La aportación al capital <strong>no es el precio de comprar un puesto de trabajo</strong> ni una participación accionarial que otorgue automáticamente más votos. En una cooperativa de primer grado, la regla general es <strong>un socio, un voto</strong>, con las excepciones legales que correspondan.</p>
+  </div>
+
+  <h3>¿Por qué esta forma y no otra?</h3>
+  <h4>Ventajas</h4>
+  <ul>
+    <li><strong>Propiedad conjunta:</strong> el valor que genera el trabajo se queda, en buena medida, en quien lo genera.</li>
+    <li><strong>Implicación:</strong> los socios cuidan un negocio que es suyo.</li>
+    <li><strong>Voto igualitario:</strong> nadie controla la empresa solo porque tenga más dinero.</li>
+    <li><strong>Marco legal específico:</strong> existe una ley propia, un registro y un régimen fiscal y de Seguridad Social con particularidades que conviene estudiar.</li>
+    <li><strong>Coherencia con el discurso:</strong> si BeniGo se presenta como una plataforma gestionada por repartidores, la forma cooperativa lo hace verificable.</li>
+  </ul>
+  <h4>Inconvenientes</h4>
+  <ul>
+    <li><strong>Decisiones más lentas:</strong> los procesos democráticos exigen informar, debatir y votar.</li>
+    <li><strong>Capital más limitado:</strong> reunir dinero entre socios trabajadores es más difícil que con inversores.</li>
+    <li><strong>Pedagogía constante:</strong> cada socio nuevo debe entender sus derechos, obligaciones y riesgos.</li>
+    <li><strong>Riesgo de conflicto personal:</strong> si las reglas no están escritas, cada desacuerdo se convierte en un problema de relación.</li>
+  </ul>
+
+  <h3>Errores de concepto más habituales</h3>
+  <ol>
+    <li>«Como pongo más dinero, decido más». <strong>Falso</strong> en una cooperativa de primer grado.</li>
+    <li>«El capital social es el dinero que tengo para empezar». <strong>Falso</strong>: es la garantía mínima frente a terceros.</li>
+    <li>«El socio es un empleado con papeles». <strong>Falso</strong>: el socio asume riesgo y participa en la propiedad.</li>
+    <li>«El fundador es el dueño de la cooperativa». <strong>Falso</strong>: es socio, como los demás.</li>
+  </ol>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 03 — SOCIOS, CAPITAL Y TESORERÍA
+     ============================================================ -->
+<section class="panel" id="p-socios" data-tab="03" data-short="Socios y capital"
+         data-label="Socios, capital y tesorería" data-desc="Número mínimo de socios, reglas especiales de la cooperativa de dos socios, capital de 3.000 € y cálculo real de la tesorería.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 03 · Forma jurídica</span>
+    <h2>Socios, capital y tesorería</h2>
+    <p class="lead">Cuántas personas hacen falta, cuánto hay que aportar obligatoriamente y —lo más importante— cuánto dinero hace falta de verdad para arrancar.</p>
+  </div>
+
+  <h3>¿Se puede empezar con dos personas?</h3>
+  <p><strong>Sí.</strong> El artículo 9.3 de la Ley de Cooperativas de la Comunitat Valenciana permite constituir una cooperativa de trabajo asociado con <strong>dos personas socias trabajadoras</strong>.</p>
+  <p>Pero mientras la cooperativa tenga únicamente dos socios, se aplican reglas especiales que hay que conocer antes de decidir el número de fundadores.</p>
+
+  <h3>Las seis reglas especiales de la cooperativa con dos socios</h3>
+  <p>Estas reglas proceden del artículo 89.11, modificado por la Ley 8/2022.</p>
+  <ol>
+    <li><strong>Unanimidad en las mayorías.</strong> Los acuerdos que necesiten mayoría de socios o de votos requieren el voto favorable de <em>los dos</em>. Con dos socios, cualquier mayoría se convierte en unanimidad.</li>
+    <li><strong>Consejo Rector de dos.</strong> El Consejo Rector puede estar formado por dos personas: presidencia y secretaría.</li>
+    <li><strong>No son obligatorias</strong> la comisión de recursos ni la comisión de control de la gestión.</li>
+    <li><strong>Límite de aportación.</strong> Ningún socio puede aportar más del 50 % del capital social.</li>
+    <li><strong>Dotación adicional.</strong> Si la cooperativa permanece con solo dos socios durante más de cinco años, se aplica una dotación adicional a la reserva obligatoria.</li>
+    <li><strong>Baja de un socio.</strong> Si uno causa baja, el socio que permanece asume temporalmente las funciones de administrador único durante el plazo legal previsto para recuperar el número mínimo.</li>
+  </ol>
+
+  <div class="warn">
+    <p><strong>Consecuencia práctica de la regla 1.</strong> Con dos socios, la regla general de «un socio, un voto» significa que <em>cualquier</em> decisión que exija mayoría necesita el acuerdo de los dos. Es decir: con dos socios, el bloqueo mutuo es estructural. Esto refuerza la necesidad de diseñar bien las competencias de la dirección ejecutiva, para que la gestión diaria no dependa de una votación permanente.</p>
+  </div>
+
+  <h3>Recomendación práctica: el número de socios no es un trámite</h3>
+  <p>Aunque la ley permite empezar con dos, <strong>no elegiría el número de socios únicamente por la facilidad de constitución</strong>. Antes de decidir conviene comparar tres escenarios:</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Escenario</th><th>Ventajas</th><th>Riesgos</th></tr></thead>
+      <tbody>
+        <tr><td>Dos socios fundadores reales y comprometidos</td><td>Constitución rápida, decisiones simples, reparto claro.</td><td>Bloqueo mutuo; reglas especiales del art. 89.11; dependencia total del entendimiento personal.</td></tr>
+        <tr><td>Tres o más socios trabajadores</td><td>Mayorías posibles; reparto de carga; más capital.</td><td>Más complejidad en la redacción de estatutos y en la gestión del día a día.</td></tr>
+        <tr><td>Núcleo pequeño y admisión progresiva</td><td>Se incorpora gente cuando la actividad y las reglas ya funcionan.</td><td>Hay que tener muy claro el procedimiento de admisión y el periodo de prueba.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p><strong>No se debe incorporar a alguien como socio solo para alcanzar un número.</strong> Cada socio debe comprender sus derechos, obligaciones, aportaciones y responsabilidades. Un socio que no entiende las reglas es una fuente segura de conflicto.</p>
+  </div>
+
+  <h3>Capital social mínimo: 3.000 euros</h3>
+  <p>La ley valenciana establece un <strong>capital social mínimo de 3.000 euros</strong> para constituir una cooperativa.</p>
+  <p>Hay que distinguir dos reglas que aparecen en artículos distintos:</p>
+  <ul>
+    <li>La <strong>regla general de desembolso</strong> del artículo 55.</li>
+    <li>La <strong>exigencia específica del artículo 10</strong> para el capital mínimo constitutivo: la escritura debe acreditar que el capital social mínimo está íntegramente <strong>suscrito y desembolsado</strong>.</li>
+  </ul>
+  <p>Por tanto, el plan prudente es presupuestar los 3.000 euros como capital mínimo <strong>totalmente aportado</strong>, sin confundirlos con el dinero adicional necesario para arrancar la actividad.</p>
+
+  <h3>Ejemplo de reparto de aportaciones</h3>
+  <p>Si BeniGo empieza con dos socios, se puede estudiar una aportación de <strong>1.500 euros por persona</strong> para formar los 3.000 euros de capital mínimo.</p>
+  <div class="box">
+    <p><span class="tag">Ejemplo</span><strong>Cálculo:</strong> 1.500 € (socio A) + 1.500 € (socio B) = 3.000 € = capital social mínimo.</p>
+    <p><strong>Verificación del límite del 50 %:</strong> 1.500 € / 3.000 € = 50 %. El límite legal se sitúa en «no más del 50 %», por lo que el reparto encaja justo en el borde. Cualquier aportación desigual exigiría revisar este punto.</p>
+  </div>
+  <p>Es solo un ejemplo de reparto. <strong>No es una obligación</strong> que cada socio aporte exactamente 1.500 euros. El diseño debe respetar el límite de aportación individual aplicable a una cooperativa de dos socios.</p>
+  <p><strong>No conviene fijar aportaciones definitivas sin estudiar antes la tesorería y las reglas de reembolso.</strong></p>
+
+  <h3>El capital no es el presupuesto de lanzamiento</h3>
+  <p>Además del capital social, BeniGo necesitará dinero para funcionar. Estos son los conceptos que suelen olvidarse:</p>
+  <ul>
+    <li>Constitución y asesoramiento (notaría, abogado, gestoría).</li>
+    <li>Seguros (responsabilidad civil, accidentes, mercancías).</li>
+    <li>Equipos, teléfonos y material.</li>
+    <li>Bicicletas o elementos de trabajo, si los aporta la cooperativa.</li>
+    <li>Software, alojamiento web y comunicaciones.</li>
+    <li>Gestoría y contabilidad mensual.</li>
+    <li>Publicidad y captación de comercios.</li>
+    <li>Tesorería para cubrir los primeros meses.</li>
+  </ul>
+  <div class="warn">
+    <p>El capital social de 3.000 euros <strong>no</strong> significa que la cooperativa pueda arrancar correctamente con solo 3.000 euros.</p>
+  </div>
+
+  <h3>Ejercicio práctico: calcular la tesorería de lanzamiento</h3>
+  <p>Este es el cálculo que de verdad importa antes de constituir. La fórmula es sencilla:</p>
+  <div class="box">
+    <p><strong>Tesorería inicial necesaria</strong> = Gastos de constitución + Inversión inicial + (Costes fijos mensuales × Meses sin ingresos suficientes) − Ingresos esperados en ese periodo.</p>
+  </div>
+  <p>Apliquémoslo con cifras <em>inventadas a modo de ejemplo</em>. Sirven para mostrar el método, no para presupuestar BeniGo.</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Concepto</th><th>Importe</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td>Constitución (notaría + asesoría)</td><td>900 €</td><td>Gasto de constitución</td></tr>
+        <tr><td>Alta censal y gestoría inicial</td><td>400 €</td><td>Gasto de constitución</td></tr>
+        <tr><td>Plataforma: desarrollo y mantenimiento (6 meses)</td><td>3.600 €</td><td>Inversión / coste fijo</td></tr>
+        <tr><td>Teléfonos y material operativo</td><td>800 €</td><td>Inversión inicial</td></tr>
+        <tr><td>Seguros (primer año)</td><td>600 €</td><td>Coste fijo</td></tr>
+        <tr><td>Publicidad y captación de comercios</td><td>1.500 €</td><td>Gasto comercial</td></tr>
+        <tr><td>Contabilidad mensual (6 meses)</td><td>900 €</td><td>Coste fijo</td></tr>
+        <tr><td>Colchón de tesorería</td><td>3.000 €</td><td>Reserva</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>11.700 €</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box">
+    <p><strong>Resultado:</strong> 11.700 € de necesidad total − 3.000 € de capital social = <strong>8.700 € adicionales</strong> que hay que financiar de alguna manera (aportaciones voluntarias, préstamos, subvenciones o ingresos tempranos).</p>
+    <p><strong>Unidades:</strong> importes en euros (€) y periodos en meses. No mezcles euros con miles de euros ni meses con años en la misma fórmula.</p>
+  </div>
+  <p>Este ejercicio, hecho con cifras reales y conservadoras, te dirá si con dos socios es suficiente o si necesitas más gente antes de empezar.</p>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 04 — GOBIERNO Y ÓRGANOS SOCIALES
+     ============================================================ -->
+<section class="panel" id="p-gobierno" data-tab="04" data-short="Gobierno"
+         data-label="Gobierno y órganos sociales" data-desc="Asamblea General, Consejo Rector y la alternativa del administrador único para cooperativas de hasta diez socios.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 04 · Organización</span>
+    <h2>Gobierno y órganos sociales</h2>
+    <p class="lead">Quién manda, quién supervisa y quién gestiona. Tres verbos que no significan lo mismo y que hay que separar desde el primer día.</p>
+  </div>
+
+  <h3>Dos preguntas que hay que separar</h3>
+  <p>En cualquier organización hay que distinguir dos cosas:</p>
+  <ul>
+    <li><strong>Gobierno:</strong> quién establece las reglas, controla y toma las decisiones reservadas a los órganos sociales.</li>
+    <li><strong>Dirección ejecutiva:</strong> quién dirige el trabajo cotidiano y convierte los acuerdos en resultados.</li>
+  </ul>
+  <p>Esta separación es especialmente importante para BeniGo, porque el objetivo del fundador es dirigir la actividad sin tener que estar presente en cada votación de cada pedido.</p>
+
+  <h3>La Asamblea General</h3>
+  <p>Es el <strong>órgano soberano</strong> de la cooperativa. Está formada por los socios.</p>
+  <p>Entre sus funciones están las decisiones que la ley reserva a la Asamblea, como:</p>
+  <ul>
+    <li>Aprobar las cuentas anuales.</li>
+    <li>Modificar los estatutos.</li>
+    <li>Elegir o revocar los órganos de administración.</li>
+    <li>Adoptar otros acuerdos de especial importancia.</li>
+  </ul>
+  <p>En una cooperativa de primer grado, la regla general es que <strong>cada socio tiene un voto</strong> (artículo 37).</p>
+  <div class="warn">
+    <p><strong>Consecuencia:</strong> el fundador no puede convertir su aportación económica en un derecho automático a controlar todos los votos. Cualquier diseño que pretenda lo contrario choca de frente con la ley.</p>
+  </div>
+
+  <h3>El Consejo Rector</h3>
+  <p>Es el <strong>órgano colegiado de gobierno, representación y gestión</strong> de la cooperativa en el régimen ordinario. La ley regula su composición, elección, funcionamiento, competencias y responsabilidad (artículos 42, 43, 45 y 46).</p>
+  <p>Aspectos importantes:</p>
+  <ul>
+    <li>Sus miembros son <strong>elegidos por la Asamblea General</strong>.</li>
+    <li>El <strong>mandato</strong> se fija dentro de los límites legales.</li>
+    <li>Sus acuerdos se adoptan conforme a la ley y los estatutos.</li>
+    <li>Tiene facultades que <strong>no puede entregar por completo</strong> a la dirección.</li>
+    <li>Sus miembros <strong>responden</strong> por los daños causados cuando concurren los requisitos legales.</li>
+    <li>El cargo de miembro del Consejo Rector <strong>no es remunerado como tal</strong>, aunque pueden compensarse gastos o perjuicios en los términos legales (artículo 46.5).</li>
+  </ul>
+  <p>En la estructura ordinaria, el Consejo Rector <strong>no debe convertirse en una reunión diaria</strong> que gestione cada pedido o cada incidencia. Su función es gobernar, supervisar y establecer las directrices generales.</p>
+
+  <h3>La alternativa para cooperativas de hasta diez socios</h3>
+  <p>El artículo 41.2 de la ley valenciana permite que las cooperativas con <strong>diez socios o menos</strong> confíen la representación, gobierno y gestión a:</p>
+  <ul>
+    <li>Un <strong>administrador único</strong>; o</li>
+    <li><strong>Dos administradores</strong>, solidarios o mancomunados.</li>
+  </ul>
+  <p>Esta alternativa merece estudiarse con un abogado cooperativista antes de elegir el modelo de BeniGo. <strong>No es simplemente cambiar el nombre del Consejo Rector.</strong> Hay diferencias en la concentración de facultades, la representación, la responsabilidad y la remuneración. La ley establece que este órgano se rige, en general, por el régimen del Consejo Rector, salvo las especialidades legales.</p>
+  <div class="warn">
+    <p><strong>No debe utilizarse esta opción como un truco para evitar incompatibilidades.</strong> El profesional que redacte los estatutos debe analizar expresamente cómo se coordinaría esta forma de administración con el nombramiento de director ejecutivo.</p>
+  </div>
+
+  <h3>Comparativa de estructuras de gobierno</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Rasgo</th><th>Consejo Rector</th><th>Administrador único (art. 41.2)</th></tr></thead>
+      <tbody>
+        <tr><td>Número de miembros</td><td>Colegiado (presidencia, secretaría y vocales)</td><td>Uno (o dos, solidarios o mancomunados)</td></tr>
+        <tr><td>Ámbito</td><td>Cualquier cooperativa</td><td>Cooperativas de hasta 10 socios</td></tr>
+        <tr><td>Elección</td><td>Asamblea General</td><td>Asamblea General</td></tr>
+        <tr><td>Retribución del cargo</td><td>No retribuido como tal; dietas y gastos sí</td><td>La ley contempla su remuneración con previsión estatutaria y acuerdo de Asamblea</td></tr>
+        <tr><td>Responsabilidad</td><td>Colegiada, con reglas propias</td><td>Personal del administrador</td></tr>
+        <tr><td>Encaje con una dirección profesional</td><td>Alto</td><td>Debe estudiarse caso por caso</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Por qué el Consejo Rector no debe gestionar el día a día</h3>
+  <p>Es tentador pensar que, como el Consejo Rector representa a los socios, debe decidir sobre cada incidencia. Eso produce tres problemas:</p>
+  <ol>
+    <li><strong>Parálisis.</strong> Un pedido que llega tarde porque falta un ingrediente no puede esperar a una votación.</li>
+    <li><strong>Agotamiento.</strong> Los consejeros acaban reuniéndose a diario para cosas menores.</li>
+    <li><strong>Dilución de responsabilidad.</strong> Si todos deciden todo, nadie responde de nada.</li>
+  </ol>
+  <p>La solución no es dar poder ilimitado al director, sino <strong>repartir competencias con precisión</strong> y escribirlas en los estatutos y en la matriz de facultades (pestaña 05).</p>
+
+  <div class="note">
+    <p><strong>Idea clave.</strong> El gobierno fija el rumbo y controla. La dirección ejecuta y rinde cuentas. Cuando esa frontera está escrita, casi todos los conflictos se resuelven solos.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 05 — LA DIRECCIÓN EJECUTIVA
+     ============================================================ -->
+<section class="panel" id="p-direccion" data-tab="05" data-short="Dirección"
+         data-label="La dirección ejecutiva" data-desc="La incompatibilidad del artículo 44.3, la figura del director del artículo 48.4, sus facultades y la matriz de decisión.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 05 · El cargo</span>
+    <h2>La dirección ejecutiva</h2>
+    <p class="lead">Cómo se nombra al director, qué puede hacer, qué no puede hacer y por qué no puede sentarse a la vez en el Consejo Rector.</p>
+  </div>
+
+  <h3>La incompatibilidad del artículo 44.3</h3>
+  <p>El artículo 44.3 de la Ley de Cooperativas valenciana establece que son <strong>incompatibles entre sí</strong> los cargos sociales de:</p>
+  <ul>
+    <li>Miembro del Consejo Rector.</li>
+    <li>Director o directora de la cooperativa.</li>
+  </ul>
+  <p>La persona afectada debe <strong>optar por uno de los dos dentro del plazo legal de cinco días</strong> desde la elección para el segundo cargo. Si no lo hace, la segunda designación es nula.</p>
+  <div class="note">
+    <p><strong>Conclusión sencilla:</strong> si tu objetivo principal es ser director ejecutivo, el diseño ordinario que estamos estudiando <strong>no debe colocarte simultáneamente como miembro del Consejo Rector</strong>.</p>
+  </div>
+  <p>No conviene intentar resolver esta incompatibilidad cambiando el nombre del cargo. Lo importante es la <strong>función jurídica real</strong>, no la etiqueta.</p>
+
+  <h3>La figura del director o directora (artículo 48.4)</h3>
+  <p>El artículo 48.4 permite al Consejo Rector designar un director o directora. La ley establece que:</p>
+  <ol>
+    <li>El director <strong>representa a la cooperativa</strong> en los asuntos relativos al giro y tráfico de la actividad.</li>
+    <li>El nombramiento se formaliza en <strong>escritura de poder autorizada por notario</strong>.</li>
+    <li>El nombramiento debe <strong>inscribirse en el Registro de Cooperativas</strong> en el plazo de un mes desde la escritura.</li>
+  </ol>
+  <div class="warn">
+    <p>No basta con que los socios te llamen «director general» en una reunión o en una tarjeta. Hay que <strong>documentar correctamente</strong> el nombramiento, las facultades y su inscripción.</p>
+  </div>
+
+  <h3>Qué puede decidir la dirección ejecutiva</h3>
+  <p>La propuesta es que la dirección ejecutiva tenga responsabilidad sobre:</p>
+  <ul>
+    <li>Estrategia general y desarrollo del proyecto.</li>
+    <li>Organización diaria del servicio.</li>
+    <li>Tecnología y plataformas digitales.</li>
+    <li>Operaciones y logística.</li>
+    <li>Relación operativa con comercios.</li>
+    <li>Atención al cliente.</li>
+    <li>Coordinación de repartidores.</li>
+    <li>Calidad del servicio.</li>
+    <li>Marketing y crecimiento comercial.</li>
+    <li>Preparación de presupuestos y planes de actividad.</li>
+    <li>Propuestas de expansión territorial.</li>
+    <li>Contratación de proveedores dentro de los límites aprobados.</li>
+    <li>Seguimiento de indicadores y resultados.</li>
+  </ul>
+  <p>La lista definitiva debe transformarse en una <strong>matriz de facultades</strong>, con límites económicos y materias reservadas a la Asamblea o al órgano de administración.</p>
+
+  <h3>La matriz de facultades</h3>
+  <p>Esta tabla es el corazón del diseño organizativo. Sin ella, todo se decide por intuición o por conflicto.</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Decisión</th><th>Dirección ejecutiva</th><th>Órgano de gobierno / Asamblea</th></tr></thead>
+      <tbody>
+        <tr><td>Organizar turnos y operaciones</td><td>Decide dentro de las reglas aprobadas</td><td>Supervisa</td></tr>
+        <tr><td>Resolver incidencias de pedidos</td><td>Decide</td><td>No interviene en cada incidencia</td></tr>
+        <tr><td>Configurar la plataforma tecnológica</td><td>Decide dentro del presupuesto</td><td>Aprueba presupuesto y políticas generales</td></tr>
+        <tr><td>Negociar con comercios</td><td>Gestiona y negocia</td><td>Autoriza operaciones extraordinarias si procede</td></tr>
+        <tr><td>Gastos ordinarios</td><td>Autoriza hasta el límite delegado</td><td>Aprueba presupuesto y límites</td></tr>
+        <tr><td>Endeudamiento extraordinario</td><td>Propone</td><td>Decide el órgano competente</td></tr>
+        <tr><td>Modificar estatutos</td><td>No decide unilateralmente</td><td>Asamblea General</td></tr>
+        <tr><td>Aprobar cuentas anuales</td><td>Prepara información y propuesta</td><td>Órgano competente y Asamblea conforme a ley</td></tr>
+        <tr><td>Nombrar o cesar al director</td><td>No decide sobre sí mismo</td><td>Órgano competente conforme a ley y estatutos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Cuatro palabras que no significan lo mismo</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Término</th><th>Qué es</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>Director (art. 48.4)</td><td>Figura designada por el Consejo Rector para dirigir la actividad ordinaria y representar a la cooperativa en el giro y tráfico.</td><td>Incompatible con ser miembro del Consejo Rector (art. 44.3).</td></tr>
+        <tr><td>Administrador</td><td>Miembro del órgano de administración (Consejo Rector, administrador único, administradores solidarios o mancomunados).</td><td>Es gobierno, no gestión diaria.</td></tr>
+        <tr><td>Apoderado</td><td>Persona con poder notarial para actuar en nombre de la cooperativa en los términos del poder.</td><td>El director suele llevar poder, pero el poder no lo define todo.</td></tr>
+        <tr><td>Gerente</td><td>Denominación coloquial o contractual; no es por sí sola una figura legal.</td><td>Hay que ver qué función jurídica real cumple.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Un caso práctico: una semana en BeniGo</h3>
+  <p>Para ver cómo funciona la matriz, imagina ocho situaciones reales y quién decide cada una:</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Situación</th><th>Quién decide</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Un repartidor no puede cubrir su turno del sábado</td><td>Dirección</td><td>Operación diaria; existe procedimiento aprobado.</td></tr>
+        <tr><td>Un comercio propone una comisión especial</td><td>Dirección (dentro de límites)</td><td>Negociación ordinaria con comercios.</td></tr>
+        <tr><td>Comprar 12 teléfonos nuevos</td><td>Dirección si cabe en presupuesto; si no, órgano de gobierno</td><td>Depende del importe delegado.</td></tr>
+        <tr><td>Pedir un préstamo de 20.000 €</td><td>Órgano de gobierno</td><td>Endeudamiento relevante.</td></tr>
+        <tr><td>Cambiar el nombre de la cooperativa</td><td>Asamblea General</td><td>Modificación de estatutos.</td></tr>
+        <tr><td>Contratar una empresa de software</td><td>Dirección dentro del presupuesto</td><td>Proveedor ordinario.</td></tr>
+        <tr><td>Despedir al director</td><td>Órgano competente conforme a ley</td><td>Nadie decide sobre sí mismo.</td></tr>
+        <tr><td>Repartir excedentes</td><td>Asamblea, con propuesta</td><td>Decisión económica reservada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 06 — PROTECCIÓN DEL CARGO
+     ============================================================ -->
+<section class="panel" id="p-proteccion" data-tab="06" data-short="Protección"
+         data-label="Protección del cargo" data-desc="Las cinco capas de estabilidad del cargo directivo, sus límites legales y lo que no funciona.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 06 · Blindaje</span>
+    <h2>Cómo proteger tu cargo de la forma más sólida posible</h2>
+    <p class="lead">No existe una fórmula mágica. Sí existe una estructura que da estabilidad, claridad y protección contractual.</p>
+  </div>
+
+  <h3>Qué se puede y qué no se puede garantizar</h3>
+  <p><strong>No existe un mecanismo que garantice que una cooperativa nunca pueda cambiar su dirección.</strong> La Asamblea y los órganos competentes conservan las facultades que les reconoce la ley.</p>
+  <p>Pero sí se puede diseñar una estructura que dé <strong>estabilidad, claridad y protección contractual</strong>. La protección se construye con cinco capas que se refuerzan entre sí.</p>
+
+  <h3>Protección 1: estatutos bien redactados</h3>
+  <p>Los estatutos deben prever expresamente que la cooperativa puede contar con una dirección ejecutiva profesional. Deben definir, como mínimo:</p>
+  <ul>
+    <li>Existencia de la figura de dirección ejecutiva.</li>
+    <li>Forma de nombramiento.</li>
+    <li>Órgano competente para nombrarla.</li>
+    <li>Facultades generales.</li>
+    <li>Materias reservadas al órgano de gobierno.</li>
+    <li>Límites de gasto y contratación.</li>
+    <li>Obligaciones de información y rendición de cuentas.</li>
+    <li>Causas y procedimiento de cese.</li>
+    <li>Reglas para cubrir una vacante.</li>
+    <li>Régimen de remuneración, si corresponde a la estructura elegida.</li>
+  </ul>
+  <div class="warn">
+    <p><strong>Importante:</strong> los estatutos <strong>no deben prometer</strong> que el fundador será director para siempre ni impedir cualquier cese. Una cláusula así podría ser impugnable o ineficaz. Lo útil es que los estatutos creen una estructura ejecutiva profesional y estable, no un privilegio personal contrario a los principios cooperativos.</p>
+  </div>
+
+  <h3>Protección 2: nombramiento formal y poder notarial</h3>
+  <p>Si se utiliza la figura de director del artículo 48.4:</p>
+  <ol>
+    <li>El Consejo Rector adopta el acuerdo de nombramiento.</li>
+    <li>Se concreta el alcance de la representación.</li>
+    <li>Se formaliza la escritura de poder ante notario.</li>
+    <li>Se inscribe en el Registro de Cooperativas dentro del plazo legal (un mes).</li>
+  </ol>
+  <p>El poder debe describir las facultades de forma precisa. <strong>No debe ser una autorización ambigua</strong> del tipo «se encargará de todo». Debe distinguir entre:</p>
+  <ul>
+    <li>Representación ordinaria.</li>
+    <li>Firma de contratos.</li>
+    <li>Gestión de cuentas y pagos.</li>
+    <li>Contratación de servicios.</li>
+    <li>Relaciones con clientes y proveedores.</li>
+    <li>Gestión tecnológica y operativa.</li>
+    <li>Límites de importe.</li>
+    <li>Operaciones que requieren autorización previa.</li>
+  </ul>
+
+  <h3>Protección 3: contrato de dirección</h3>
+  <p>Además del nombramiento societario, hay que estudiar un documento contractual que regule la relación entre la cooperativa y la persona que ejerce la dirección.</p>
+  <div class="note">
+    <p>No se debe dar por supuesto que será un <strong>contrato laboral ordinario</strong>. La relación concreta depende de la posición jurídica, de las funciones reales y del régimen aplicable.</p>
+  </div>
+  <p>El contrato debería regular, como mínimo:</p>
+  <ol>
+    <li>Cargo y funciones.</li>
+    <li>Duración o sistema de continuidad.</li>
+    <li>Retribución y forma de actualización.</li>
+    <li>Objetivos y evaluación.</li>
+    <li>Facultades de gestión.</li>
+    <li>Deber de información al órgano de gobierno.</li>
+    <li>Confidencialidad y protección de datos.</li>
+    <li>Propiedad intelectual y titularidad del software.</li>
+    <li>Uso de herramientas y activos de la cooperativa.</li>
+    <li>Conflictos de intereses.</li>
+    <li>Causas justificadas de terminación.</li>
+    <li>Procedimiento de cese.</li>
+    <li>Preaviso, si resulta válido.</li>
+    <li>Consecuencias económicas de una terminación anticipada, si legalmente proceden.</li>
+    <li>Resolución de conflictos.</li>
+  </ol>
+  <div class="warn">
+    <p>La duración, la indemnización y la posibilidad de exigir un preaviso deben revisarse jurídicamente. <strong>No basta con escribirlas para que sean automáticamente válidas.</strong></p>
+  </div>
+
+  <h3>Protección 4: mayorías reforzadas, con cuidado</h3>
+  <p>La ley permite que los estatutos refuercen determinadas mayorías de los órganos sociales <strong>dentro de los límites legales</strong>. Esto puede servir para proteger decisiones estructurales importantes, por ejemplo:</p>
+  <ul>
+    <li>Modificación del modelo de dirección ejecutiva.</li>
+    <li>Eliminación de la figura de dirección profesional.</li>
+    <li>Cambios sustanciales en el reparto de competencias.</li>
+    <li>Modificaciones de determinadas reglas organizativas.</li>
+  </ul>
+  <p>Pero hay que tener cuidado:</p>
+  <ul>
+    <li>No todas las decisiones admiten el mismo tratamiento.</li>
+    <li>Las mayorías reforzadas no pueden superar los límites legales aplicables.</li>
+    <li>No se puede utilizar una mayoría reforzada para anular derechos indisponibles.</li>
+    <li>La revocación de cargos y las competencias de la Asamblea tienen reglas propias.</li>
+  </ul>
+  <p>La redacción debe hacerla un abogado cooperativista y debe señalar <strong>qué acuerdos concretos</strong> se someten a mayoría reforzada.</p>
+
+  <h3>Protección 5: separar dirección y control</h3>
+  <p>La mejor protección <strong>no</strong> es que el director pueda hacer cualquier cosa. La mejor protección es que las competencias estén tan claras que nadie tenga que improvisar.</p>
+  <ul>
+    <li>La Asamblea define el rumbo y toma las decisiones reservadas.</li>
+    <li>El órgano de gobierno controla y supervisa.</li>
+    <li>La dirección ejecutiva gestiona la actividad diaria.</li>
+    <li>La contabilidad permite comprobar los resultados.</li>
+    <li>Los socios reciben información periódica.</li>
+    <li>Las decisiones extraordinarias quedan documentadas.</li>
+  </ul>
+  <p>Así se evita que cada socio intente dirigir personalmente el negocio y, al mismo tiempo, se evita que la dirección actúe sin control.</p>
+
+  <h3>Lo que no funciona</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Intento</th><th>Por qué falla</th></tr></thead>
+      <tbody>
+        <tr><td>Cláusula que nombra director vitalicio al fundador</td><td>Contradice el régimen legal y los principios cooperativos; puede ser impugnable o ineficaz.</td></tr>
+        <tr><td>Cambiar el nombre del cargo para evitar la incompatibilidad</td><td>Lo que importa es la función jurídica real, no la etiqueta.</td></tr>
+        <tr><td>Dar al director poder ilimitado para todo</td><td>Choca con las competencias indelegables de los órganos sociales.</td></tr>
+        <tr><td>Acuerdos verbales «de palabra»</td><td>Sin documento no hay prueba ni protección.</td></tr>
+        <tr><td>Mayorías reforzadas imposibles de alcanzar</td><td>Bloquean la propia cooperativa y pueden ser nulas si superan los límites legales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Lista de comprobación de la protección del cargo</h3>
+  <ul>
+    <li>☐ Los estatutos prevén la figura de dirección ejecutiva.</li>
+    <li>☐ Los estatutos definen el órgano competente para nombrar y cesar.</li>
+    <li>☐ Existe una matriz de facultades escrita y aprobada.</li>
+    <li>☐ El poder notarial delimita importes y materias.</li>
+    <li>☐ El nombramiento está inscrito en el Registro.</li>
+    <li>☐ Existe contrato de dirección revisado por abogado.</li>
+    <li>☐ Están identificadas las materias reservadas a la Asamblea.</li>
+    <li>☐ Existe un procedimiento de cese con causas y plazos.</li>
+    <li>☐ Existe un procedimiento de sustitución en caso de vacante.</li>
+    <li>☐ La remuneración está aprobada conforme a ley y estatutos.</li>
+  </ul>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 07 — MODELOS A Y B
+     ============================================================ -->
+<section class="panel" id="p-modelos" data-tab="07" data-short="Modelos"
+         data-label="Comparativa de modelos organizativos" data-desc="Modelo A (Consejo Rector más director) frente a Modelo B (administrador único), con criterios de decisión.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 07 · Comparativa</span>
+    <h2>Dos modelos organizativos que debemos comparar</h2>
+    <p class="lead">No hay que elegir todavía. Estos son los dos modelos principales que conviene llevar a un abogado especializado.</p>
+  </div>
+
+  <h3>Modelo A — Consejo Rector más director ejecutivo</h3>
+  <div class="box">
+    <p><strong>Estructura:</strong></p>
+    <ul>
+      <li>Asamblea General.</li>
+      <li>Consejo Rector.</li>
+      <li>Director ejecutivo, nombrado conforme al artículo 48.4.</li>
+    </ul>
+  </div>
+  <h4>Ventajas</h4>
+  <ul>
+    <li>Separa claramente gobierno y gestión.</li>
+    <li>La ley contempla expresamente la figura de director.</li>
+    <li>Permite definir una dirección profesional con facultades concretas.</li>
+    <li>El fundador puede concentrarse en estrategia, tecnología y operaciones sin formar parte del Consejo Rector.</li>
+  </ul>
+  <h4>Inconvenientes</h4>
+  <ul>
+    <li>El director depende del nombramiento y de las facultades que legalmente correspondan al Consejo Rector.</li>
+    <li>El Consejo Rector conserva facultades esenciales y responsabilidad.</li>
+    <li>No se puede garantizar la permanencia absoluta del director.</li>
+  </ul>
+  <div class="note">
+    <p><strong>Es el modelo que mejor encaja, en principio, con la idea de un fundador que quiere dedicarse a dirigir profesionalmente BeniGo.</strong></p>
+  </div>
+
+  <h3>Modelo B — Administrador único en cooperativa pequeña</h3>
+  <p>La ley permite que una cooperativa de hasta diez socios confíe su representación, gobierno y gestión a un administrador único (artículo 41.2).</p>
+  <h4>Ventajas</h4>
+  <ul>
+    <li>Estructura más sencilla.</li>
+    <li>Concentración de la gestión y representación.</li>
+    <li>La ley contempla que estos cargos puedan ser retribuidos si los estatutos establecen el régimen correspondiente y la Asamblea fija el importe.</li>
+  </ul>
+  <h4>Inconvenientes</h4>
+  <ul>
+    <li>El administrador asume una posición jurídica y responsabilidades propias.</li>
+    <li>No es un cargo que pueda considerarse propiedad personal del fundador.</li>
+    <li>La Asamblea conserva las facultades que le atribuye la ley.</li>
+    <li>Hay que estudiar cómo se articula la continuidad del cargo y su cese.</li>
+    <li>Debe comprobarse expresamente la compatibilidad con cualquier otro nombramiento o contrato de dirección que se pretenda utilizar.</li>
+  </ul>
+  <div class="warn">
+    <p>Este modelo podría resultar interesante en una cooperativa muy pequeña, pero <strong>no debe elegirse sin un análisis jurídico específico</strong>.</p>
+  </div>
+
+  <h3>Comparación técnica</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Criterio</th><th>Modelo A: Consejo + director</th><th>Modelo B: administrador único</th></tr></thead>
+      <tbody>
+        <tr><td>Separación gobierno/gestión</td><td>Clara</td><td>Menor</td></tr>
+        <tr><td>Figura de director regulada</td><td>Sí</td><td>No es la figura central</td></tr>
+        <tr><td>Concentración de gestión</td><td>Delegada y delimitada</td><td>Mayor</td></tr>
+        <tr><td>Control colegiado</td><td>Sí</td><td>No en el órgano de administración</td></tr>
+        <tr><td>Posibilidad de remuneración</td><td>Debe estructurarse correctamente</td><td>La ley contempla remuneración del administrador con previsión estatutaria y acuerdo de Asamblea</td></tr>
+        <tr><td>Encaje con una dirección profesional diferenciada</td><td>Alto</td><td>Debe estudiarse</td></tr>
+        <tr><td>Riesgo de confusión de funciones</td><td>Menor si se redacta bien</td><td>Mayor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Criterios de decisión</h3>
+  <ul>
+    <li>Si la prioridad es <strong>separar gobierno y gestión</strong> y construir una dirección profesional reconocible → tiende al Modelo A.</li>
+    <li>Si la cooperativa tiene <strong>muy pocos socios</strong> y se busca simplicidad máxima → conviene estudiar el Modelo B.</li>
+    <li>Si se pretende <strong>compatibilizar el cargo con la fundación</strong> sin conflicto → el Modelo A evita el problema del artículo 44.3 por construcción.</li>
+    <li>Si se quiere <strong>remunerar</strong> la función de administración por la vía del artículo 46 → hay que analizar qué figura encaja.</li>
+  </ul>
+
+  <h3>Orientación inicial</h3>
+  <div class="note">
+    <p><strong>Estudiar primero el Modelo A.</strong> Mantener el Modelo B como alternativa para comparar, <strong>no como una solución automática para blindar el cargo</strong>.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 08 — LOS ESTATUTOS
+     ============================================================ -->
+<section class="panel" id="p-estatutos" data-tab="08" data-short="Estatutos"
+         data-label="Cómo diseñar los estatutos" data-desc="Los seis bloques que hay que trabajar con especial cuidado y un esquema orientativo de cláusula de dirección ejecutiva.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 08 · Redacción</span>
+    <h2>Cómo diseñar los estatutos de BeniGo</h2>
+    <p class="lead">Los estatutos son las reglas fundamentales de la cooperativa. No son un simple formulario que se rellena y se firma.</p>
+  </div>
+
+  <h3>Qué son los estatutos</h3>
+  <p>Los estatutos son el contrato social de la cooperativa: fijan su identidad, su capital, la entrada y salida de socios, la organización del trabajo, el gobierno, la dirección y las reglas económicas. Todo lo que no esté en los estatutos habrá que decidirlo después, a menudo en medio de un conflicto.</p>
+  <p>Como mínimo, deben contemplar los contenidos exigidos por el <strong>artículo 10</strong> de la ley valenciana.</p>
+
+  <h3>Contenido mínimo exigido por la ley</h3>
+  <ul>
+    <li>Denominación, domicilio, duración y ámbito territorial.</li>
+    <li>Objeto social y actividades económicas.</li>
+    <li>Capital social mínimo y aportaciones.</li>
+    <li>Requisitos y procedimientos de admisión y baja de socios.</li>
+    <li>Derechos y obligaciones de los socios.</li>
+    <li>Órganos sociales y sus competencias.</li>
+    <li>Régimen económico y de reparto de excedentes.</li>
+    <li>Reglas de disolución y liquidación.</li>
+  </ul>
+
+  <h3>Bloque 1: identidad de la cooperativa</h3>
+  <ul>
+    <li>Denominación social.</li>
+    <li>Domicilio social.</li>
+    <li>Duración.</li>
+    <li>Ámbito territorial.</li>
+    <li>Objeto social.</li>
+    <li>Actividades económicas que podrá desarrollar.</li>
+  </ul>
+  <p>El objeto social debería permitir prestar servicios de reparto, mensajería, logística urbana, entrega de compras y otros servicios relacionados, siempre con una redacción validada por el profesional que prepare los estatutos.</p>
+  <div class="note">
+    <p><strong>Consejo:</strong> no conviene limitar la actividad a «reparto de comida» si el proyecto quiere ofrecer también compras, recados y mensajería. Un objeto social demasiado estrecho obliga a modificar los estatutos cada vez que se amplía el negocio.</p>
+  </div>
+
+  <h3>Bloque 2: capital y aportaciones</h3>
+  <ul>
+    <li>Capital social mínimo.</li>
+    <li>Aportación obligatoria inicial.</li>
+    <li>Forma y plazo de desembolso.</li>
+    <li>Aportaciones voluntarias.</li>
+    <li>Reglas de actualización y remuneración del capital, si se prevén.</li>
+    <li>Reembolso de aportaciones cuando un socio cause baja.</li>
+    <li>Tratamiento de las aportaciones en caso de pérdidas.</li>
+  </ul>
+
+  <h3>Bloque 3: entrada y salida de socios</h3>
+  <ul>
+    <li>Requisitos para incorporarse.</li>
+    <li>Procedimiento de admisión.</li>
+    <li>Periodo de prueba, si se establece.</li>
+    <li>Derechos y obligaciones.</li>
+    <li>Baja voluntaria.</li>
+    <li>Baja obligatoria.</li>
+    <li>Expulsión y garantías de procedimiento.</li>
+    <li>Liquidación de aportaciones.</li>
+  </ul>
+  <div class="warn">
+    <p>La admisión de socios debe ser transparente. <strong>No conviene prometer a una persona que será socia sin explicarle antes las obligaciones y las reglas de la cooperativa.</strong></p>
+  </div>
+
+  <h3>Bloque 4: organización del trabajo</h3>
+  <p>El <strong>artículo 89.3</strong> exige que el estatuto profesional de los socios trabajadores regule, como mínimo:</p>
+  <ul>
+    <li>Organización de la prestación del trabajo.</li>
+    <li>Movilidad funcional y geográfica.</li>
+    <li>Clasificación profesional.</li>
+    <li>Vacaciones, fiestas y permisos.</li>
+    <li>Jornada, turnos y descanso semanal.</li>
+    <li>Causas de suspensión o extinción de la prestación laboral.</li>
+    <li>Anticipos societarios.</li>
+    <li>Otros derechos y obligaciones relativos al trabajo.</li>
+  </ul>
+  <p>Este bloque es esencial para BeniGo porque los repartidores necesitan reglas claras sobre horarios, disponibilidad, asignación de servicios, seguridad, incidencias y pagos.</p>
+
+  <h3>Bloque 5: gobierno y dirección</h3>
+  <ul>
+    <li>Órganos sociales elegidos.</li>
+    <li>Facultades de la Asamblea.</li>
+    <li>Facultades del Consejo Rector o administradores.</li>
+    <li>Existencia de dirección ejecutiva.</li>
+    <li>Procedimiento de nombramiento.</li>
+    <li>Facultades delegadas.</li>
+    <li>Límites de autorización.</li>
+    <li>Control e información.</li>
+    <li>Régimen de sustitución.</li>
+    <li>Causas y procedimiento de cese.</li>
+  </ul>
+
+  <h3>Bloque 6: economía y transparencia</h3>
+  <ul>
+    <li>Ejercicio económico.</li>
+    <li>Contabilidad.</li>
+    <li>Cuentas anuales.</li>
+    <li>Aplicación de excedentes.</li>
+    <li>Imputación de pérdidas.</li>
+    <li>Reservas obligatorias.</li>
+    <li>Información económica a los socios.</li>
+    <li>Política de gastos y autorizaciones.</li>
+  </ul>
+
+  <h3>Esquema orientativo de una cláusula de dirección ejecutiva</h3>
+  <p>Este es un <strong>esquema estructural</strong>, no un texto para copiar. Sirve para entender qué decisiones hay que tomar al redactar.</p>
+  <div class="box">
+    <p><strong>Artículo [ ] · Dirección ejecutiva</strong></p>
+    <ol>
+      <li>La cooperativa podrá contar con una dirección ejecutiva, nombrada por <em>[órgano competente]</em> conforme al artículo 48 de la Ley de Cooperativas.</li>
+      <li>La dirección ejercerá las facultades de gestión ordinaria que se le atribuyan, con los límites de importe <em>[ ]</em> euros y las materias reservadas <em>[ ]</em>.</li>
+      <li>El nombramiento se formalizará en escritura de poder e se inscribirá en el Registro de Cooperativas.</li>
+      <li>La dirección informará <em>[periodicidad]</em> al <em>[órgano]</em> sobre <em>[contenidos]</em>.</li>
+      <li>El cese se producirá por <em>[causas]</em>, previa tramitación de <em>[procedimiento]</em>.</li>
+      <li>En caso de vacante, <em>[regla de sustitución]</em>.</li>
+      <li>La remuneración, si procede, será la aprobada por <em>[órgano]</em> conforme a <em>[previsión estatutaria]</em>.</li>
+    </ol>
+    <p><em>Documento meramente ilustrativo. No sirve para firmar ni sustituye al asesoramiento de un profesional.</em></p>
+  </div>
+
+  <h3>Errores frecuentes al redactar estatutos</h3>
+  <ol>
+    <li>Copiar un modelo genérico sin adaptarlo a BeniGo.</li>
+    <li>No mencionar la dirección ejecutiva y dejar que se resuelva después.</li>
+    <li>Regular la remuneración de forma vaga («lo que decida el Consejo»).</li>
+    <li>Olvidar el estatuto profesional de los socios trabajadores.</li>
+    <li>Fijar mayorías imposibles de alcanzar.</li>
+    <li>No prever el procedimiento de cese ni la sustitución.</li>
+    <li>Mezclar la figura del director con la de miembro del Consejo Rector.</li>
+  </ol>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 09 — CONSTITUCIÓN PASO A PASO
+     ============================================================ -->
+<section class="panel" id="p-constitucion" data-tab="09" data-short="Constitución"
+         data-label="Constitución paso a paso" data-desc="Los ocho pasos desde la definición del proyecto hasta la inscripción registral y la puesta en marcha.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 09 · Procedimiento</span>
+    <h2>Cómo constituir BeniGo: orden práctico</h2>
+    <p class="lead">El procedimiento concreto debe confirmarse con el Registro de Cooperativas y la notaría. Este es el mapa general.</p>
+  </div>
+
+  <h3>Mapa general del proceso</h3>
+  <div class="flow">
+    <div class="flow-step"><span class="flow-n">1</span><span>Definir el proyecto</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">2</span><span>Elegir la denominación</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">3</span><span>Redactar los estatutos</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">4</span><span>Acordar las aportaciones</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">5</span><span>Otorgar escritura pública</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">6</span><span>Inscribir la cooperativa</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">7</span><span>Altas y obligaciones administrativas</span></div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><span class="flow-n">8</span><span>Nombrar e inscribir la dirección ejecutiva</span></div>
+  </div>
+
+  <h3>Paso 1. Definir el proyecto</h3>
+  <p>Antes de firmar nada, deja por escrito:</p>
+  <ul>
+    <li>Qué servicios prestará BeniGo.</li>
+    <li>Dónde comenzará a operar.</li>
+    <li>Quiénes serán los socios fundadores.</li>
+    <li>Qué trabajo aportará cada socio.</li>
+    <li>Qué estructura de gobierno se quiere.</li>
+    <li>Qué estructura de dirección se quiere.</li>
+    <li>Cuánto dinero hace falta para empezar.</li>
+  </ul>
+
+  <h3>Paso 2. Elegir la denominación</h3>
+  <p>Comprobar que la denominación que se quiere utilizar está disponible y obtener la certificación correspondiente para la constitución.</p>
+  <div class="note">
+    <p>No se debe dar por hecho que el nombre comercial BeniGo está disponible como denominación social o marca. <strong>Son comprobaciones diferentes.</strong></p>
+  </div>
+
+  <h3>Paso 3. Redactar los estatutos</h3>
+  <p>Preparar los estatutos con asesoramiento especializado. No utilizar un modelo genérico sin adaptar, especialmente en estos puntos:</p>
+  <ul>
+    <li>Dirección ejecutiva.</li>
+    <li>Facultades y límites.</li>
+    <li>Remuneración.</li>
+    <li>Procedimiento de cese.</li>
+    <li>Entrada y salida de socios.</li>
+    <li>Régimen de trabajo de los repartidores.</li>
+    <li>Reglas de decisión y mayorías.</li>
+  </ul>
+
+  <h3>Paso 4. Acordar las aportaciones</h3>
+  <p>Determinar:</p>
+  <ul>
+    <li>Capital mínimo.</li>
+    <li>Aportación de cada socio.</li>
+    <li>Desembolso.</li>
+    <li>Gastos de lanzamiento.</li>
+    <li>Tesorería inicial.</li>
+  </ul>
+  <p>El capital mínimo legal no debe confundirse con el presupuesto de funcionamiento.</p>
+
+  <h3>Paso 5. Otorgar escritura pública</h3>
+  <p>La cooperativa se constituye mediante escritura pública. La escritura incorpora los estatutos, la voluntad de constituir la cooperativa, la identificación de los fundadores, el capital y la designación inicial de los órganos que correspondan, entre otros contenidos legales.</p>
+
+  <h3>Paso 6. Inscribir la cooperativa</h3>
+  <p>La personalidad jurídica nace con la inscripción en el <strong>Registro de Cooperativas de la Comunitat Valenciana</strong>.</p>
+  <p>La ley establece un plazo para presentar la escritura. Como regla general, el <strong>artículo 12</strong> fija <strong>dos meses</strong> desde el otorgamiento.</p>
+  <div class="warn">
+    <p>No conviene empezar a operar antes de la inscripción sin asesoramiento: la ley establece consecuencias de <strong>responsabilidad personal</strong> para determinados actos realizados durante el periodo de constitución.</p>
+  </div>
+
+  <h3>Paso 7. Completar las altas y obligaciones administrativas</h3>
+  <p>Con la cooperativa inscrita, habrá que completar, según corresponda:</p>
+  <ul>
+    <li>Identificación fiscal y obligaciones censales.</li>
+    <li>Alta de actividad y epígrafes aplicables.</li>
+    <li>Seguridad Social de los socios trabajadores.</li>
+    <li>Régimen fiscal de la cooperativa.</li>
+    <li>Cuenta bancaria.</li>
+    <li>Contabilidad y libros obligatorios.</li>
+    <li>Protección de datos.</li>
+    <li>Seguros.</li>
+    <li>Prevención de riesgos y seguridad en el trabajo.</li>
+    <li>Obligaciones relacionadas con la actividad de reparto y transporte.</li>
+  </ul>
+  <div class="warn">
+    <p>La elección del <strong>régimen de Seguridad Social</strong> de los socios trabajadores y sus consecuencias debe estudiarse <strong>antes</strong> de constituir la cooperativa, no después.</p>
+  </div>
+
+  <h3>Paso 8. Nombrar e inscribir la dirección ejecutiva</h3>
+  <p>Si se elige el Modelo A:</p>
+  <ol>
+    <li>El Consejo Rector adopta el acuerdo de nombramiento.</li>
+    <li>Se redacta la delimitación de funciones.</li>
+    <li>Se otorga el poder notarial.</li>
+    <li>Se presenta la inscripción registral dentro del plazo legal.</li>
+    <li>Se firma el contrato o documento jurídico que corresponda.</li>
+  </ol>
+
+  <h3>Los plazos legales en una tabla</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Acto</th><th>Plazo</th><th>Base legal</th></tr></thead>
+      <tbody>
+        <tr><td>Elegir entre miembro del Consejo Rector y director cuando se ocupan ambos cargos</td><td>5 días desde la elección para el segundo cargo</td><td>Art. 44.3</td></tr>
+        <tr><td>Presentar la escritura de constitución en el Registro</td><td>2 meses desde el otorgamiento</td><td>Art. 12</td></tr>
+        <tr><td>Inscribir el nombramiento de director</td><td>1 mes desde la escritura de poder</td><td>Art. 48.4</td></tr>
+        <tr><td>Dotación adicional a la reserva obligatoria si persisten dos socios</td><td>Más de 5 años con dos socios</td><td>Art. 89.11</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Antes de empezar a operar</h3>
+  <ul>
+    <li>Estatutos inscritos y NIF de la cooperativa.</li>
+    <li>Cuenta bancaria abierta a nombre de la cooperativa.</li>
+    <li>Régimen de Seguridad Social de los socios trabajadores decidido y tramitado.</li>
+    <li>Seguros contratados.</li>
+    <li>Contabilidad organizada desde el primer euro.</li>
+    <li>Protección de datos: registro de actividades de tratamiento y avisos legales.</li>
+    <li>Poder del director inscrito.</li>
+  </ul>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 10 — REMUNERACIÓN Y ECONOMÍA
+     ============================================================ -->
+<section class="panel" id="p-remuneracion" data-tab="10" data-short="Remuneración"
+         data-label="Remuneración y economía" data-desc="Los cuatro conceptos que no se deben mezclar, la remuneración de los órganos y la economía de la cooperativa.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 10 · Dinero</span>
+    <h2>Remuneración y economía</h2>
+    <p class="lead">Cómo se paga al fundador, cómo se reparten los excedentes y qué hay que decidir antes de que llegue el primer euro.</p>
+  </div>
+
+  <h3>Cuatro conceptos que no se deben mezclar</h3>
+  <p>La dirección ejecutiva debe tener una remuneración clara y aprobada correctamente. No conviene mezclar:</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Concepto</th><th>Por qué existe</th><th>Riesgo de confusión</th></tr></thead>
+      <tbody>
+        <tr><td>Anticipo societario</td><td>Retribución al socio por su trabajo</td><td>Llamarlo «salario» y tratarlo como empleo ordinario</td></tr>
+        <tr><td>Retribución por cargo de administración</td><td>Compensación por el ejercicio de la administración en los casos permitidos</td><td>Confundirla con el anticipo societario</td></tr>
+        <tr><td>Retribución por funciones de dirección</td><td>Pago por la función ejecutiva</td><td>No documentar su naturaleza jurídica</td></tr>
+        <tr><td>Reembolso de gastos</td><td>Devolución de gastos pagados por la persona</td><td>Usarlo como complemento salarial encubierto</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Qué dice la ley sobre la remuneración de los órganos</h3>
+  <ul>
+    <li>El <strong>artículo 46.5</strong> regula que el cargo ordinario de miembro del Consejo Rector <strong>no da derecho a retribución</strong>, aunque pueden existir dietas y compensación de gastos.</li>
+    <li>Ese mismo artículo permite <strong>remunerar determinadas formas de administración</strong>, como administrador único, administradores solidarios o mancomunados, consejero delegado o miembro de comisión ejecutiva, si se cumplen las condiciones estatutarias y de aprobación.</li>
+    <li>La remuneración de un <strong>director ejecutivo</strong> debe diseñarse y documentarse atendiendo a su naturaleza jurídica, al nombramiento y a la relación real con la cooperativa.</li>
+  </ul>
+
+  <h3>Cómo se construye la remuneración del director</h3>
+  <p>Hay que decidir, y dejarlo por escrito:</p>
+  <ul>
+    <li>Importe fijo.</li>
+    <li>Componente variable, si lo hay.</li>
+    <li>Objetivos medibles.</li>
+    <li>Actualización anual.</li>
+    <li>Gastos reembolsables.</li>
+    <li>Tratamiento fiscal y de Seguridad Social.</li>
+    <li>Quién aprueba la remuneración.</li>
+    <li>Cómo se gestionan los conflictos de intereses.</li>
+  </ul>
+  <div class="warn">
+    <p>No se debe fijar una remuneración unilateralmente ni aprobarla sin respetar las <strong>reglas de conflicto de intereses</strong>.</p>
+  </div>
+
+  <h3>Conflictos de intereses</h3>
+  <p>El artículo 49 regula el conflicto de intereses. La idea de fondo es sencilla: quien tiene un interés personal en una decisión <strong>no debe votarla</strong> como si fuera un socio cualquiera. Si el fundador es a la vez socio y director, habrá situaciones en las que tenga que abstenerse, y eso debe estar previsto en los estatutos y en el contrato.</p>
+  <p><strong>Ejemplos típicos:</strong> aprobación de su propia remuneración, contratación de una empresa suya, fijación de sus objetivos variables, concesión de anticipos extraordinarios.</p>
+
+  <h3>La economía de la cooperativa</h3>
+  <p>Los estatutos deben regular:</p>
+  <ul>
+    <li><strong>Ejercicio económico:</strong> fecha de inicio y cierre.</li>
+    <li><strong>Contabilidad:</strong> obligaciones y libros.</li>
+    <li><strong>Cuentas anuales:</strong> quién las formula y quién las aprueba.</li>
+    <li><strong>Aplicación de excedentes:</strong> reservas obligatorias, fondos y retornos.</li>
+    <li><strong>Imputación de pérdidas:</strong> cómo se reparten.</li>
+    <li><strong>Información económica a los socios:</strong> qué se comunica y cuándo.</li>
+    <li><strong>Política de gastos y autorizaciones:</strong> quién puede gastar y hasta cuánto.</li>
+  </ul>
+  <div class="note">
+    <p><strong>Nota sobre porcentajes.</strong> La ley establece un porcentaje mínimo de los excedentes destinado a la reserva obligatoria. Su cuantía concreta y los casos especiales (por ejemplo, la dotación adicional por mantener dos socios durante más de cinco años) deben confirmarse en la ley aplicable el día de la constitución.</p>
+  </div>
+
+  <h3>Fiscalidad y Seguridad Social: dos decisiones tempranas</h3>
+  <p>Estas dos cuestiones deben estudiarse <strong>antes</strong> de constituir, porque condicionan la viabilidad económica del proyecto:</p>
+  <ul>
+    <li><strong>Régimen fiscal:</strong> las cooperativas tienen un régimen fiscal específico en la normativa estatal y autonómica aplicable. Hay que confirmar qué requisitos cumple BeniGo y qué consecuencias tiene.</li>
+    <li><strong>Seguridad Social:</strong> los socios trabajadores de las cooperativas de trabajo asociado quedan encuadrados, con carácter general, en el <strong>RETA</strong> (Régimen Especial de Trabajadores por Cuenta Propia o Autónomos), sin perjuicio de las opciones de encuadramiento como asimilados a trabajadores por cuenta ajena que la normativa permite a las cooperativas si cumplen los requisitos. La elección debe estudiarse antes de constituir.</li>
+  </ul>
+  <div class="warn">
+    <p>Ni el régimen fiscal ni el de Seguridad Social son «temas de gestoría» que se resuelven después. Afectan a cuánto cobra cada socio y a cuánto cuesta la cooperativa cada mes.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 11 — GOBERNABILIDAD
+     ============================================================ -->
+<section class="panel" id="p-gobernabilidad" data-tab="11" data-short="Gobernabilidad"
+         data-label="Gobernabilidad y transparencia" data-desc="Reglamento interno, cuadro de competencias, información periódica a los socios y gestión de conflictos.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 11 · Cultura operativa</span>
+    <h2>Cómo evitar que BeniGo se convierta en una cooperativa ingobernable</h2>
+    <p class="lead">La estabilidad no depende solo de los estatutos. También depende de cómo se organiza el trabajo y de cómo se informa a los socios.</p>
+  </div>
+
+  <h3>Por qué la gobernabilidad es parte del diseño</h3>
+  <p>Muchas cooperativas no fracasan por falta de clientes, sino por falta de reglas. Cuando no está escrito quién decide qué, cada decisión pequeña se convierte en una negociación y cada negociación se convierte en un conflicto personal.</p>
+
+  <h3>El reglamento interno</h3>
+  <p>Debe desarrollar cuestiones operativas que no necesitan estar todas en los estatutos:</p>
+  <ul>
+    <li>Uso de la aplicación.</li>
+    <li>Asignación de pedidos.</li>
+    <li>Reglas de disponibilidad.</li>
+    <li>Comunicación de incidencias.</li>
+    <li>Atención a comercios.</li>
+    <li>Calidad del servicio.</li>
+    <li>Seguridad de los repartidores.</li>
+    <li>Gestión de reclamaciones.</li>
+    <li>Uso de vehículos y equipos.</li>
+    <li>Protección de datos.</li>
+    <li>Procedimiento disciplinario dentro de los límites legales.</li>
+  </ul>
+
+  <h3>El cuadro de competencias</h3>
+  <p>Cada persona debe saber qué puede decidir y qué no. Ejemplo:</p>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Materia</th><th>Responsable</th></tr></thead>
+      <tbody>
+        <tr><td>Estrategia anual</td><td>Asamblea y órgano de gobierno, con propuesta de dirección</td></tr>
+        <tr><td>Operaciones diarias</td><td>Dirección ejecutiva</td></tr>
+        <tr><td>Desarrollo tecnológico</td><td>Dirección ejecutiva</td></tr>
+        <tr><td>Atención al cliente</td><td>Equipo operativo bajo dirección</td></tr>
+        <tr><td>Incidencias de pedidos</td><td>Procedimiento operativo</td></tr>
+        <tr><td>Presupuesto anual</td><td>Órgano competente</td></tr>
+        <tr><td>Gastos ordinarios</td><td>Dirección dentro de límites aprobados</td></tr>
+        <tr><td>Endeudamiento relevante</td><td>Órgano competente</td></tr>
+        <tr><td>Modificación de estatutos</td><td>Asamblea General</td></tr>
+        <tr><td>Cuentas anuales</td><td>Preparación por la gestión y aprobación por los órganos legalmente competentes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Información periódica a los socios</h3>
+  <p>Una dirección estable no significa una dirección opaca. La cooperativa debe compartir información útil y comprensible:</p>
+  <ul>
+    <li>Pedidos realizados.</li>
+    <li>Facturación.</li>
+    <li>Costes.</li>
+    <li>Comisiones o tarifas.</li>
+    <li>Anticipos societarios.</li>
+    <li>Incidencias.</li>
+    <li>Satisfacción de comercios y clientes.</li>
+    <li>Evolución de tesorería.</li>
+    <li>Objetivos y resultados.</li>
+  </ul>
+
+  <h3>La cultura de la transparencia</h3>
+  <p>La transparencia reduce sospechas y evita que las decisiones se conviertan en conflictos personales. Un informe mensual de una página, bien hecho, vale más que diez reuniones extraordinarias.</p>
+  <div class="note">
+    <p><strong>Regla práctica.</strong> Si un socio pregunta «¿cómo vamos?», la respuesta debería estar ya publicada antes de que pregunte.</p>
+  </div>
+
+  <h3>Gestión de conflictos</h3>
+  <ul>
+    <li>Definir un procedimiento escrito para reclamaciones internas.</li>
+    <li>Separar el conflicto laboral del conflicto societario.</li>
+    <li>Documentar los acuerdos y las abstenciones.</li>
+    <li>Prever un mecanismo de mediación antes de acudir a los tribunales.</li>
+    <li>Dejar claro qué decisiones son urgentes y quién puede tomarlas.</li>
+  </ul>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 12 — RIESGOS Y ERRORES
+     ============================================================ -->
+<section class="panel" id="p-riesgos" data-tab="12" data-short="Riesgos"
+         data-label="Riesgos y errores frecuentes" data-desc="Los diez riesgos principales, los errores de enfoque y las señales de alarma.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 12 · Control de calidad</span>
+    <h2>Riesgos que debemos evitar</h2>
+    <p class="lead">Casi todos los problemas de una cooperativa nacen de una decisión que se dejó sin tomar a tiempo.</p>
+  </div>
+
+  <h3>Los diez riesgos principales</h3>
+  <div class="grid">
+    <div class="box">
+      <p><span class="tag">01</span><strong>Constituir sin definir el cargo ejecutivo.</strong></p>
+      <p>Después puede ser difícil conseguir que todos acepten la estructura.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">02</span><strong>Confundir fundador con propietario absoluto.</strong></p>
+      <p>Una cooperativa tiene socios con derechos políticos.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">03</span><strong>Intentar acumular cargos incompatibles.</strong></p>
+      <p>La incompatibilidad del artículo 44.3 debe respetarse.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">04</span><strong>Creer que una cláusula garantiza el cargo para siempre.</strong></p>
+      <p>No existe blindaje absoluto.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">05</span><strong>No regular el cese.</strong></p>
+      <p>Deben existir causas, procedimiento y consecuencias jurídicas claras.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">06</span><strong>No regular la remuneración.</strong></p>
+      <p>Puede generar conflictos y problemas de validez.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">07</span><strong>Empezar con capital insuficiente para operar.</strong></p>
+      <p>El capital mínimo no sustituye a la tesorería.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">08</span><strong>Admitir socios sin explicarles las reglas.</strong></p>
+      <p>Cada incorporación debe ser consciente.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">09</span><strong>Dejar todo en manos de acuerdos verbales.</strong></p>
+      <p>Nombramientos, poderes y acuerdos importantes deben documentarse.</p>
+    </div>
+    <div class="box">
+      <p><span class="tag">10</span><strong>Confundir autonomía ejecutiva con ausencia de control.</strong></p>
+      <p>El órgano de gobierno debe supervisar y la dirección debe rendir cuentas.</p>
+    </div>
+  </div>
+
+  <h3>Errores frecuentes de enfoque</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Error</th><th>Qué hacer en su lugar</th></tr></thead>
+      <tbody>
+        <tr><td>Elegir el número de socios por comodidad</td><td>Elegir por necesidad real de trabajo y de capital</td></tr>
+        <tr><td>Redactar estatutos copiando un modelo</td><td>Redactarlos con un abogado cooperativista</td></tr>
+        <tr><td>Llamar «director» al fundador sin documento</td><td>Nombramiento, poder notarial e inscripción</td></tr>
+        <tr><td>Pensar que 3.000 € son suficientes</td><td>Hacer el cálculo de tesorería de la pestaña 03</td></tr>
+        <tr><td>Dejar la Seguridad Social para el final</td><td>Decidir el encuadramiento antes de constituir</td></tr>
+        <tr><td>Mezclar remuneración y anticipo societario</td><td>Separar los cuatro conceptos de la pestaña 10</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Señales de alarma</h3>
+  <ul>
+    <li>Un socio empieza a tomar decisiones operativas por su cuenta.</li>
+    <li>Las reuniones del Consejo Rector se dedican a incidencias diarias.</li>
+    <li>Nadie sabe cuánto dinero hay en la cuenta.</li>
+    <li>Los acuerdos importantes no tienen acta.</li>
+    <li>Alguien pregunta «¿y esto quién lo decidió?» con frecuencia.</li>
+    <li>La remuneración del director nunca se aprobó formalmente.</li>
+  </ul>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 13 — PROPUESTA Y DECISIONES
+     ============================================================ -->
+<section class="panel" id="p-propuesta" data-tab="13" data-short="Propuesta"
+         data-label="Propuesta inicial y decisiones pendientes" data-desc="La estructura recomendada como punto de partida y la lista interactiva de decisiones antes de la notaría.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 13 · Síntesis</span>
+    <h2>Propuesta inicial para BeniGo</h2>
+    <p class="lead">Con la información disponible, esta es la estructura que merece estudiarse primero.</p>
+  </div>
+
+  <h3>La estructura recomendada como punto de partida</h3>
+  <div class="org">
+    <div class="org-node l1">ASAMBLEA GENERAL<small>Órgano soberano · un socio, un voto</small></div>
+    <div class="org-line"></div>
+    <div class="org-node l2">CONSEJO RECTOR<small>Marca directrices, aprueba lo que le corresponde y supervisa la gestión</small></div>
+    <div class="org-line"></div>
+    <div class="org-node l3">DIRECCIÓN EJECUTIVA<small>Estrategia · operaciones · tecnología · comercios · marketing · coordinación del servicio</small></div>
+  </div>
+  <p>La dirección ejecutiva tendría un responsable principal —el fundador, si así se acuerda y se formaliza— y competencias definidas.</p>
+  <p>El Consejo Rector <strong>no debería gestionar cada pedido</strong> ni decidir cada incidencia. Su función sería gobernar, supervisar y controlar.</p>
+  <p>La dirección tampoco debería poder cambiar estatutos, disponer libremente de los fondos sin límites o tomar decisiones reservadas a la Asamblea.</p>
+
+  <h3>Por qué esta estructura y no otra</h3>
+  <ul>
+    <li>Respeta la incompatibilidad del artículo 44.3 por construcción: el fundador es director, no consejero.</li>
+    <li>Aprovecha una figura expresamente regulada: el director del artículo 48.4.</li>
+    <li>Permite delimitar facultades con precisión mediante poder notarial.</li>
+    <li>Deja el control en manos de los socios, como exige la ley y los principios cooperativos.</li>
+    <li>Permite crecer: cuando entren más socios, la estructura sigue funcionando.</li>
+  </ul>
+
+  <div class="note">
+    <p><strong>El objetivo es una cooperativa democrática con una dirección profesional estable, no una cooperativa sin dirección ni una empresa personal disfrazada de cooperativa.</strong></p>
+  </div>
+
+  <h3>Decisiones pendientes antes de la notaría</h3>
+  <p>Marca las casillas a medida que vayas resolviendo cada punto. El contador se actualiza automáticamente.</p>
+  <div class="check-counter" id="checkCounter">0 de 17 decisiones marcadas</div>
+
+  <div id="checklist">
+    <label class="check"><input type="checkbox"><span>Confirmar que la forma elegida será cooperativa de trabajo asociado.</span></label>
+    <label class="check"><input type="checkbox"><span>Decidir el número real de socios fundadores.</span></label>
+    <label class="check"><input type="checkbox"><span>Comprobar la denominación social y la marca BeniGo.</span></label>
+    <label class="check"><input type="checkbox"><span>Definir el objeto social y las actividades.</span></label>
+    <label class="check"><input type="checkbox"><span>Estimar el capital y la tesorería de lanzamiento.</span></label>
+    <label class="check"><input type="checkbox"><span>Elegir entre Consejo Rector más director o administrador único.</span></label>
+    <label class="check"><input type="checkbox"><span>Solicitar un informe jurídico sobre la incompatibilidad de cargos.</span></label>
+    <label class="check"><input type="checkbox"><span>Definir las facultades de la dirección ejecutiva.</span></label>
+    <label class="check"><input type="checkbox"><span>Definir límites de gasto, contratación y firma.</span></label>
+    <label class="check"><input type="checkbox"><span>Diseñar el procedimiento de nombramiento y cese.</span></label>
+    <label class="check"><input type="checkbox"><span>Estudiar duración, continuidad y protección contractual.</span></label>
+    <label class="check"><input type="checkbox"><span>Definir la remuneración de la dirección.</span></label>
+    <label class="check"><input type="checkbox"><span>Redactar el estatuto profesional de los socios trabajadores.</span></label>
+    <label class="check"><input type="checkbox"><span>Elegir y documentar el régimen de Seguridad Social.</span></label>
+    <label class="check"><input type="checkbox"><span>Preparar el reglamento interno.</span></label>
+    <label class="check"><input type="checkbox"><span>Preparar el plan económico y de tesorería.</span></label>
+    <label class="check"><input type="checkbox"><span>Revisar seguros, protección de datos y obligaciones de la actividad.</span></label>
+  </div>
+
+  <h3>Cómo usar esta lista</h3>
+  <p>No son diecisiete trámites: son diecisiete decisiones. Algunas se resuelven en una tarde; otras exigen hablar con un profesional. <strong>Ninguna debería quedar abierta el día de la firma.</strong></p>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 14 — PREGUNTAS AL ASESOR
+     ============================================================ -->
+<section class="panel" id="p-preguntas" data-tab="14" data-short="Preguntas"
+         data-label="Preguntas para el asesor" data-desc="Doce preguntas concretas para llevar por escrito al abogado o asesor cooperativista.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 14 · Consulta profesional</span>
+    <h2>Preguntas concretas para el abogado o asesor cooperativista</h2>
+    <p class="lead">Llevar estas preguntas por escrito ayudará a obtener respuestas precisas y a detectar si el profesional domina la materia.</p>
+  </div>
+
+  <h3>Cómo aprovechar la consulta</h3>
+  <ul>
+    <li>Envía las preguntas por correo <strong>antes</strong> de la reunión.</li>
+    <li>Pide respuestas <strong>por escrito</strong> y con <strong>cita del artículo legal</strong> aplicable.</li>
+    <li>Pregunta expresamente qué no se puede hacer.</li>
+    <li>Pide una estimación de plazos y costes.</li>
+    <li>Pregunta si el profesional ha constituido cooperativas de trabajo asociado en la Comunitat Valenciana.</li>
+  </ul>
+
+  <h3>Las doce preguntas</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>#</th><th>Pregunta</th><th>Por qué importa</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Para BeniGo, ¿es más conveniente el Consejo Rector con director del artículo 48.4 o el administrador único del artículo 41.2?</td><td>Define toda la estructura posterior.</td></tr>
+        <tr><td>2</td><td>¿Puede el fundador ser socio trabajador y director de la cooperativa sin formar parte del Consejo Rector?</td><td>Confirma que el diseño elude el artículo 44.3.</td></tr>
+        <tr><td>3</td><td>¿Qué naturaleza jurídica tendría la relación del director con la cooperativa?</td><td>Determina el contrato, la fiscalidad y la Seguridad Social.</td></tr>
+        <tr><td>4</td><td>¿Qué contrato se debe utilizar para regular sus funciones, remuneración y cese?</td><td>Sin contrato no hay protección contractual.</td></tr>
+        <tr><td>5</td><td>¿Qué duración, preaviso e indemnización pueden pactarse válidamente?</td><td>Evita cláusulas nulas.</td></tr>
+        <tr><td>6</td><td>¿Qué materias pueden someterse a mayorías estatutarias reforzadas?</td><td>Diseña la protección estructural sin exceder la ley.</td></tr>
+        <tr><td>7</td><td>¿Qué límites de facultades y poderes conviene inscribir?</td><td>El poder define lo que el director puede firmar.</td></tr>
+        <tr><td>8</td><td>¿Cómo se evita que cada socio intervenga en la gestión diaria sin restringir sus derechos legales?</td><td>Es el núcleo de la gobernabilidad.</td></tr>
+        <tr><td>9</td><td>¿Qué régimen de Seguridad Social conviene para los socios trabajadores?</td><td>Afecta al coste mensual y a la viabilidad.</td></tr>
+        <tr><td>10</td><td>¿Qué obligaciones específicas se aplican a una cooperativa de reparto que utiliza una plataforma digital?</td><td>Protección de datos, consumo, transporte y riesgos.</td></tr>
+        <tr><td>11</td><td>¿Qué obligaciones fiscales y contables tendrá BeniGo?</td><td>Presupuesto y cumplimiento.</td></tr>
+        <tr><td>12</td><td>¿Qué ocurre si un socio fundador causa baja o deja de trabajar?</td><td>Anticipa la salida de un fundador sin romper la cooperativa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Qué pedir por escrito</h3>
+  <ul>
+    <li>Un informe con las respuestas y la cita de los artículos.</li>
+    <li>Un borrador de estatutos adaptado a BeniGo.</li>
+    <li>Un esquema de la matriz de facultades.</li>
+    <li>Un modelo de acuerdo de nombramiento del director.</li>
+    <li>Un borrador de contrato de dirección.</li>
+    <li>Un presupuesto detallado del proceso de constitución.</li>
+  </ul>
+
+  <h3>Cómo evaluar la respuesta</h3>
+  <ul>
+    <li>¿Cita artículos concretos o habla en general?</li>
+    <li>¿Distingue entre lo que la ley permite y lo que la práctica aconseja?</li>
+    <li>¿Advierte de los riesgos o solo dice «sí, se puede»?</li>
+    <li>¿Pregunta por el número de socios, la tesorería y la actividad real?</li>
+    <li>¿Le incomoda el artículo 44.3 o lo explica con naturalidad?</li>
+  </ul>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 15 — GLOSARIO
+     ============================================================ -->
+<section class="panel" id="p-glosario" data-tab="15" data-short="Glosario"
+         data-label="Glosario interactivo" data-desc="Todos los términos técnicos, siglas y conceptos, ordenados alfabéticamente y con acordeón desplegable.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 15 · Glosario</span>
+    <h2>Glosario interactivo</h2>
+    <p class="lead">Pulsa en cualquier término para desplegar su explicación. Puedes abrir varios a la vez. Vuelve a pulsar para cerrar.</p>
+  </div>
+
+  <div class="acc" id="glosario">
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Acuerdo social</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Decisión adoptada por un órgano social (Asamblea General o Consejo Rector) conforme a las reglas de convocatoria, quórum y mayoría establecidas en la ley y en los estatutos.</p>
+        <span class="simple">En cristiano: la votación que queda en el acta y obliga a todos, hayan votado a favor o en contra.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Administrador único</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Forma de administración en la que una sola persona asume la representación, el gobierno y la gestión de la cooperativa. En la Comunitat Valenciana puede utilizarse en cooperativas de hasta diez socios (artículo 41.2).</p>
+        <span class="simple">En cristiano: una sola persona lleva el timón del órgano de administración. No es automáticamente igual que ser director.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Anticipo societario</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Cantidad que el socio trabajador recibe periódicamente como retribución por su trabajo en la cooperativa. No es un salario en sentido estricto: forma parte del régimen societario del socio trabajador.</p>
+        <span class="simple">En cristiano: lo que cobras cada mes por trabajar, pero como socio, no como empleado.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Aportación obligatoria</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Cantidad que todo socio debe aportar al capital social como condición para ser socio. Su cuantía y forma de desembolso se fijan en los estatutos.</p>
+        <span class="simple">En cristiano: la cuota de entrada que todos los socios tienen que poner.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Aportación voluntaria</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Aportación adicional que un socio puede realizar por encima de la obligatoria, según lo previsto en los estatutos. Puede tener reglas propias de retribución y reembolso.</p>
+        <span class="simple">En cristiano: dinero extra que un socio decide poner, con condiciones distintas de la cuota obligatoria.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Asamblea General</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Órgano soberano de la cooperativa, formado por todos los socios. Le corresponden las decisiones reservadas por la ley: aprobar cuentas, modificar estatutos, elegir y revocar órganos de administración, entre otras.</p>
+        <span class="simple">En cristiano: la reunión de todos los socios donde se decide lo importante. Cada socio vale un voto.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Baja del socio</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Pérdida de la condición de socio. Puede ser voluntaria (por decisión del socio) u obligatoria (por causas previstas en la ley o los estatutos), y en algunos casos por expulsión.</p>
+        <span class="simple">En cristiano: salir de la cooperativa. Tiene consecuencias sobre el capital aportado.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">BOE</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p><strong>Boletín Oficial del Estado.</strong> Diario oficial donde se publican las leyes estatales. Su versión web ofrece textos consolidados de la normativa, con las modificaciones ya incorporadas.</p>
+        <span class="simple">En cristiano: el boletín oficial del Gobierno de España. En su web se consulta la ley actualizada.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Capital social</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Suma de las aportaciones de los socios. En la Comunitat Valenciana el mínimo legal para constituir una cooperativa es de 3.000 euros, y debe estar íntegramente suscrito y desembolsado en la escritura.</p>
+        <span class="simple">En cristiano: el dinero que los socios ponen como garantía mínima. No es el presupuesto para arrancar.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Consejo Rector</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Órgano colegiado de gobierno, representación y gestión de la cooperativa en el régimen ordinario. Sus miembros son elegidos por la Asamblea General y responden conforme a la ley.</p>
+        <span class="simple">En cristiano: la junta directiva. Gobierna y supervisa, pero no tiene por qué gestionar cada pedido.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Consejero delegado</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Miembro del órgano de administración al que se le delegan facultades. El artículo 46.5 lo menciona entre las formas de administración que pueden ser remuneradas si se cumplen las condiciones estatutarias y de aprobación.</p>
+        <span class="simple">En cristiano: un consejero al que le pasan poderes concretos de gestión.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Cooperativa de primer grado</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Cooperativa cuyos socios son personas físicas o jurídicas que desarrollan directamente la actividad. Se distingue de las cooperativas de segundo grado, cuyos socios son otras cooperativas.</p>
+        <span class="simple">En cristiano: una cooperativa normal, de personas. BeniGo sería de primer grado.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Cooperativa de trabajo asociado (CTA)</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Modalidad de cooperativa en la que los socios son simultáneamente propietarios y trabajadores, y en la que el trabajo es la actividad cooperativizada principal. La ley valenciana le dedica el artículo 89.</p>
+        <span class="simple">En cristiano: la cooperativa de toda la vida: los que trabajan son los dueños.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Cuentas anuales</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Documentos contables que reflejan la situación económica y financiera del ejercicio: balance, cuenta de pérdidas y ganancias, memoria y, en su caso, otros estados. Se someten a aprobación de la Asamblea General.</p>
+        <span class="simple">En cristiano: las cuentas del año, que los socios tienen que aprobar.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Denominación social</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Nombre oficial de la cooperativa, que debe ser único y figurar en la escritura y en el Registro. Debe comprobarse su disponibilidad antes de constituir.</p>
+        <span class="simple">En cristiano: el nombre legal de la empresa. No es lo mismo que la marca comercial.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Desembolso</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Entrega efectiva del dinero correspondiente a una aportación. Suscribir es comprometerse a aportar; desembolsar es pagarlo. El capital mínimo constitutivo debe estar íntegramente suscrito y desembolsado.</p>
+        <span class="simple">En cristiano: poner el dinero de verdad, no solo prometerlo.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Director o directora (art. 48.4)</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Figura designada por el Consejo Rector para dirigir la actividad ordinaria y representar a la cooperativa en los asuntos relativos al giro y tráfico de la actividad. Su nombramiento se formaliza en escritura de poder notarial y se inscribe en el Registro en el plazo de un mes. Es incompatible con ser miembro del Consejo Rector (art. 44.3).</p>
+        <span class="simple">En cristiano: el jefe de la operación diaria, con poderes firmados ante notario y apuntado en el registro.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">DOGV</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p><strong>Diari Oficial de la Generalitat Valenciana.</strong> Diario oficial donde se publican las normas de la Comunitat Valenciana, como la Ley de Cooperativas valenciana.</p>
+        <span class="simple">En cristiano: el boletín oficial de la Generalitat Valenciana.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Domicilio social</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Lugar donde la cooperativa tiene su sede legal y donde se entienden realizadas las notificaciones. Debe figurar en los estatutos.</p>
+        <span class="simple">En cristiano: la dirección oficial de la empresa.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Ejercicio económico</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Periodo de tiempo, normalmente anual, al que se refieren las cuentas y los resultados. Sus fechas de inicio y cierre se fijan en los estatutos.</p>
+        <span class="simple">En cristiano: «el año» de la empresa, que puede empezar en enero o en otra fecha.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Escritura pública</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Documento autorizado por notario. La constitución de la cooperativa se produce mediante escritura pública, que incorpora los estatutos y los demás contenidos legales.</p>
+        <span class="simple">En cristiano: el documento que firma el notario y que da fe de que os habéis constituido.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Estatuto profesional</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Conjunto de normas que regulan la relación de trabajo de los socios trabajadores: organización del trabajo, movilidad, clasificación profesional, vacaciones, jornada, anticipos societarios, etc. El artículo 89.3 fija un contenido mínimo.</p>
+        <span class="simple">En cristiano: las reglas laborales internas de la cooperativa, escritas en los estatutos.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Estatutos sociales</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Norma fundamental de la cooperativa. Regulan identidad, capital, socios, trabajo, órganos, economía y disolución. Su contenido mínimo lo fija el artículo 10 de la ley valenciana.</p>
+        <span class="simple">En cristiano: las reglas del juego de la cooperativa, firmadas ante notario.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Excedente cooperativo</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Resultado positivo del ejercicio antes de su aplicación. No es exactamente el «beneficio» de una sociedad mercantil: su destino está condicionado por la ley y los estatutos (reservas, fondos, retornos).</p>
+        <span class="simple">En cristiano: lo que sobra al final del año. Se reparte según reglas, no a capricho.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Expulsión</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Separación forzosa de un socio por causas previstas en la ley o los estatutos, con procedimiento y garantías. Debe estar regulada con precisión para evitar impugnaciones.</p>
+        <span class="simple">En cristiano: echar a un socio. Solo se puede por las causas que estén escritas y con un procedimiento.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Gastos de constitución</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Costes necesarios para crear la cooperativa: notaría, asesoramiento, certificaciones, trámites registrales y otros. Se pagan una vez y no forman parte del capital social.</p>
+        <span class="simple">En cristiano: lo que cuesta montar la empresa, antes de empezar a trabajar.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Incompatibilidad de cargos</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Prohibición legal de ocupar simultáneamente dos cargos. En la ley valenciana, el artículo 44.3 declara incompatibles el cargo de miembro del Consejo Rector y el de director. La persona afectada debe optar en cinco días; si no lo hace, la segunda designación es nula.</p>
+        <span class="simple">En cristiano: no puedes ser a la vez consejero y director. Tienes que elegir uno.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Inscripción registral</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Anotación de la escritura y de determinados actos en el Registro de Cooperativas. La personalidad jurídica de la cooperativa nace con la inscripción.</p>
+        <span class="simple">En cristiano: apuntar la empresa en el registro oficial. Hasta que no se hace, la cooperativa no existe como tal.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Mancomunado / solidario</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Dos formas de actuar conjuntamente varios administradores. <strong>Solidario</strong> significa que cada uno puede actuar por separado y obliga a la sociedad; <strong>mancomunado</strong> significa que hace falta la actuación conjunta de todos.</p>
+        <span class="simple">En cristiano: solidario = firma cualquiera; mancomunado = tienen que firmar todos.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Matriz de facultades</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Documento que cruza cada tipo de decisión con la persona u órgano competente y con los límites aplicables (importes, materias reservadas). Es la herramienta práctica que convierte los estatutos en funcionamiento cotidiano.</p>
+        <span class="simple">En cristiano: una tabla que dice quién decide qué y hasta cuánto dinero.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Mayoría reforzada</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Porcentaje de votos superior al de la mayoría ordinaria, exigido para determinadas decisiones. Los estatutos pueden reforzar ciertas mayorías dentro de los límites legales.</p>
+        <span class="simple">En cristiano: hace falta más gente de acuerdo para cambiar cosas importantes.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Objeto social</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Descripción de las actividades que la cooperativa puede desarrollar. Debe redactarse con amplitud suficiente para no tener que modificar los estatutos ante cada ampliación del negocio.</p>
+        <span class="simple">En cristiano: a qué se dedica la empresa, escrito en los estatutos.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Órgano de administración</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Órgano encargado de la representación y del gobierno de la cooperativa: Consejo Rector, administrador único o administradores solidarios o mancomunados.</p>
+        <span class="simple">En cristiano: quien administra la cooperativa como órgano social, no como empleado.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Personalidad jurídica</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Reconocimiento por el ordenamiento de que la cooperativa es un sujeto de derecho distinto de sus socios: puede contratar, demandar, ser demandada, tener patrimonio propio y responder con él.</p>
+        <span class="simple">En cristiano: la cooperativa es «alguien» distinto de los socios.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Poder notarial</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Documento autorizado por notario en el que la cooperativa confiere a una persona facultades de representación, con el alcance que en él se determine. El nombramiento del director del artículo 48.4 se formaliza en escritura de poder.</p>
+        <span class="simple">En cristiano: el papel del notario que dice exactamente qué puede firmar y hacer otra persona en nombre de la cooperativa.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Preaviso</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Aviso previo con un plazo mínimo que una parte debe comunicar a la otra antes de que produzca efectos la terminación de una relación. Su validez y alcance en el contrato de dirección deben revisarse jurídicamente.</p>
+        <span class="simple">En cristiano: avisar con tiempo antes de irse o antes de que alguien deje el cargo.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Presidencia y secretaría</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Cargos internos del Consejo Rector. La presidencia ostenta la representación del órgano y la secretaría se encarga de la documentación y de las actas. En la cooperativa con dos socios, el Consejo Rector puede estar formado por dos personas: presidencia y secretaría.</p>
+        <span class="simple">En cristiano: quién lleva la voz cantante y quién levanta acta.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Registro de Cooperativas</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Registro público autonómico donde se inscriben la constitución de la cooperativa, los estatutos, los nombramientos de órganos y otros actos. La inscripción confiere publicidad y seguridad jurídica.</p>
+        <span class="simple">En cristiano: el registro oficial donde está apuntada la cooperativa y sus cargos.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Reglamento interno</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Norma interna que desarrolla cuestiones operativas no recogidas en los estatutos: uso de la aplicación, asignación de pedidos, incidencias, seguridad, reclamaciones, etc.</p>
+        <span class="simple">En cristiano: el manual de funcionamiento del día a día.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Reserva obligatoria</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Fondo de la cooperativa al que la ley obliga a destinar un porcentaje mínimo de los excedentes, con el fin de consolidar su patrimonio. La cooperativa con dos socios durante más de cinco años debe realizar una dotación adicional.</p>
+        <span class="simple">En cristiano: la hucha obligatoria de la cooperativa, a la que va parte de lo que se gana.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">RETA</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p><strong>Régimen Especial de Trabajadores por Cuenta Propia o Autónomos</strong> de la Seguridad Social. Los socios trabajadores de las cooperativas de trabajo asociado quedan encuadrados en él con carácter general, sin perjuicio de las opciones de encuadramiento como asimilados a trabajadores por cuenta ajena que la normativa permite si se cumplen los requisitos.</p>
+        <span class="simple">En cristiano: el régimen de autónomos. Es la opción habitual para socios trabajadores, pero hay que confirmarlo antes de constituir.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Retorno cooperativo</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Distribución de los excedentes a los socios, cuando procede, conforme a la ley y a la actividad cooperativizada. No es un dividendo por tener acciones: se calcula según reglas específicas.</p>
+        <span class="simple">En cristiano: el reparto de lo que sobra al final del año, cuando la cooperativa decide hacerlo.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Socio fundador</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Persona que participa en la constitución de la cooperativa y firma la escritura. Ser fundador no concede derechos políticos superiores a los de los socios que se incorporen después.</p>
+        <span class="simple">En cristiano: el que estaba al principio. No manda más por haber llegado antes.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Socio trabajador</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Socio de una cooperativa de trabajo asociado que presta su trabajo en ella y participa en la propiedad y en las decisiones. Percibe anticipos societarios y, cuando procede, retornos.</p>
+        <span class="simple">En cristiano: el que trabaja y a la vez es dueño de parte de la cooperativa.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Tesorería</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Dinero disponible en la cooperativa para atender pagos inmediatos: proveedores, anticipos, gastos corrientes. Es distinta del capital social y del resultado.</p>
+        <span class="simple">En cristiano: el dinero que hay en la cuenta ahora mismo.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Transparencia</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Obligación y práctica de informar a los socios de manera comprensible y periódica sobre la marcha económica y operativa de la cooperativa. Es uno de los principios cooperativos y una herramienta de gobernabilidad.</p>
+        <span class="simple">En cristiano: contarlo todo, claro y a tiempo, para que nadie sospeche.</span>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-term">Voto (un socio, un voto)</span><span class="acc-icon" aria-hidden="true">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        <p>Regla general del derecho de voto en las cooperativas de primer grado: cada socio dispone de un voto, con independencia de su aportación al capital, con las excepciones legales que correspondan. Se regula en el artículo 37.</p>
+        <span class="simple">En cristiano: todos valéis igual en la votación, pongas lo que pongas.</span>
+      </div></div>
+    </div>
+
+  </div><!-- /glosario -->
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 16 — FUENTES
+     ============================================================ -->
+<section class="panel" id="p-fuentes" data-tab="16" data-short="Fuentes"
+         data-label="Fuentes legales y oficiales" data-desc="Normativa consultada, artículos citados y enlaces verificados.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 16 · Fuentes</span>
+    <h2>Fuentes legales y oficiales</h2>
+    <p class="lead">Todas las fuentes realmente utilizadas para elaborar esta guía, con su URL completa y una descripción de lo que aportan.</p>
+  </div>
+
+  <h3>Normativa principal</h3>
+
+  <div class="box">
+    <p><span class="tag">Fuente 01</span><strong>Ley de Cooperativas de la Comunitat Valenciana (texto refundido)</strong></p>
+    <p><strong>Autor / organización:</strong> Generalitat Valenciana · Consell.<br>
+       <strong>Documento:</strong> Decreto Legislativo 2/2015, de 15 de mayo, del Consell, por el que se aprueba el texto refundido de la Ley de Cooperativas de la Comunitat Valenciana.<br>
+       <strong>Aportación:</strong> Es la norma básica del tutorial. De ella proceden el número mínimo de socios (art. 9), el contenido de la escritura y los estatutos (art. 10), la inscripción (art. 12), el derecho de voto (art. 37), la alternativa del administrador único (art. 41.2), la composición del Consejo Rector (art. 42), la presidencia y secretaría (art. 43), la incompatibilidad del art. 44.3, el cese (art. 45), la remuneración de determinados órganos (art. 46), la delegación y el nombramiento de director (art. 48), el conflicto de intereses (art. 49), el capital social mínimo (art. 55), las aportaciones obligatorias (art. 56) y el estatuto profesional (art. 89).</p>
+    <span class="url">https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416</span>
+    <a class="ext" href="https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a>
+  </div>
+
+  <div class="box">
+    <p><span class="tag">Fuente 02</span><strong>Ley 8/2022, de 29 de diciembre</strong></p>
+    <p><strong>Autor / organización:</strong> Cortes Generales · publicación oficial en el BOE.<br>
+       <strong>Documento:</strong> Ley 8/2022, de 29 de diciembre, de modificación de diversas normas para la transposición de determinadas directivas en materia de servicios financieros y otras.<br>
+       <strong>Aportación:</strong> Modificó, entre otras cuestiones, el artículo 89.11 relativo a las cooperativas de trabajo asociado con dos socios. De aquí proceden las seis reglas especiales de la cooperativa de dos socios: unanimidad en las mayorías, Consejo Rector de dos, no obligatoriedad de comisiones, límite del 50 % de aportación, dotación adicional a la reserva tras cinco años y asunción temporal de funciones de administrador único si uno causa baja.</p>
+    <span class="url">https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5482</span>
+    <a class="ext" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5482" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a>
+  </div>
+
+  <h3>Portal de consulta</h3>
+  <div class="box">
+    <p><span class="tag">Fuente 03</span><strong>Portal del Boletín Oficial del Estado</strong></p>
+    <p><strong>Autor / organización:</strong> Agencia Estatal Boletín Oficial del Estado.<br>
+       <strong>Aportación:</strong> Punto de entrada para localizar los textos consolidados de la normativa estatal y autonómica citada, así como para comprobar la vigencia de las modificaciones en la fecha efectiva de constitución.</p>
+    <span class="url">https://www.boe.es/</span>
+    <a class="ext" href="https://www.boe.es/" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a>
+  </div>
+
+  <h3>Artículos especialmente importantes</h3>
+  <div class="tw tw--wide">
+    <table>
+      <thead><tr><th>Artículo</th><th>Materia</th></tr></thead>
+      <tbody>
+        <tr><td>9</td><td>Requisitos de constitución y número mínimo de socios</td></tr>
+        <tr><td>10</td><td>Escritura de constitución y estatutos</td></tr>
+        <tr><td>12</td><td>Inscripción en el Registro</td></tr>
+        <tr><td>37</td><td>Derecho de voto</td></tr>
+        <tr><td>41</td><td>Órgano de administración y alternativa para cooperativas de hasta diez socios</td></tr>
+        <tr><td>42</td><td>Composición del Consejo Rector</td></tr>
+        <tr><td>43</td><td>Presidencia y secretaría</td></tr>
+        <tr><td>44.3</td><td>Incompatibilidad entre miembro del Consejo Rector y director</td></tr>
+        <tr><td>45</td><td>Cese de miembros del Consejo Rector</td></tr>
+        <tr><td>46</td><td>Funcionamiento y remuneración de determinados órganos</td></tr>
+        <tr><td>48</td><td>Delegación de facultades y nombramiento de director</td></tr>
+        <tr><td>49</td><td>Conflicto de intereses</td></tr>
+        <tr><td>55</td><td>Capital social mínimo</td></tr>
+        <tr><td>56</td><td>Aportaciones obligatorias</td></tr>
+        <tr><td>89</td><td>Cooperativas de trabajo asociado y estatuto profesional</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>Nota de vigencia.</strong> El BOE ofrece un texto consolidado informativo. Antes de firmar, el profesional debe comprobar la publicación oficial de cada modificación y la normativa vigente en la fecha efectiva de constitución.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+<!-- ============================================================
+     PESTAÑA 17 — CRÉDITOS
+     ============================================================ -->
+<section class="panel" id="p-creditos" data-tab="17" data-short="Créditos"
+         data-label="Créditos" data-desc="Autoría, fecha, hora y ciudad de elaboración del tutorial.">
+
+  <div class="panel-head">
+    <span class="kicker">Pestaña 17 · Créditos</span>
+    <h2>Créditos</h2>
+    <p class="lead">Datos de autoría y fecha de elaboración de este tutorial.</p>
+  </div>
+
+  <div class="box" style="text-align:center;padding:28px 16px">
+    <p style="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:14px">Tutorial HTML premium</p>
+    <p style="font-size:1.35rem;font-weight:800;letter-spacing:.04em;line-height:1.5;margin-bottom:6px">
+      CRÉDITOS: RUBÉN SBARSKY.<br>
+      FECHA 📆 : 20/12/2026.<br>
+      HORA 🕰: 13:15:32.<br>
+      VALENCIA
+    </p>
+  </div>
+
+  <h3>Sobre este material</h3>
+  <ul>
+    <li><strong>Tema:</strong> constitución de una cooperativa de trabajo asociado y protección de la dirección ejecutiva del fundador (BeniGo).</li>
+    <li><strong>Ámbito jurídico analizado:</strong> Comunitat Valenciana, España.</li>
+    <li><strong>Número de pestañas:</strong> 17.</li>
+    <li><strong>Formato:</strong> archivo HTML5 único, autónomo, sin dependencias externas para su funcionamiento.</li>
+    <li><strong>Diseño:</strong> mobile-first, optimizado para pantallas de 360 × 800 px (Samsung Galaxy A02s) y adaptable a tablets y ordenadores.</li>
+    <li><strong>Paleta de color:</strong> Terracota y Expreso.</li>
+    <li><strong>Modo:</strong> oscuro por defecto, con conmutador a modo claro.</li>
+  </ul>
+
+  <h3>Advertencia final</h3>
+  <div class="warn">
+    <p>Este material es una guía explicativa y de planificación, no un dictamen jurídico ni unos estatutos listos para firmar. Antes de constituir BeniGo hay que encargar la revisión de los estatutos, del régimen de Seguridad Social y del nombramiento y contrato de dirección a un profesional especializado en cooperativas valencianas. La normativa y los trámites deben volver a comprobarse el día de la constitución.</p>
+  </div>
+
+  <footer class="credits">
+    CRÉDITOS: RUBÉN SBARSKY.<br>
+    FECHA 📆 : 20/12/2026.<br>
+    HORA 🕰: 13:15:32.<br>
+    VALENCIA
+  </footer>
+</section>
+
+</main>
+
+<!-- Botón volver arriba -->
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+<script>
+/* ============================================================
+   BENIGO · LÓGICA DE NAVEGACIÓN
+   Sin dependencias externas. Funciona con file://
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var html      = document.documentElement;
+  var panels    = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabbar    = document.getElementById('tabbar');
+  var drawer    = document.getElementById('drawer');
+  var backdrop  = document.getElementById('backdrop');
+  var menuBtn   = document.getElementById('menuBtn');
+  var closeBtn  = document.getElementById('closeDrawer');
+  var drawerNav = document.getElementById('drawerNav');
+  var themeBtn  = document.getElementById('themeBtn');
+  var progress  = document.getElementById('progressBar');
+  var toTop     = document.getElementById('toTop');
+  var SCROLL_OFFSET = 112;
+
+  var tabBtns = [];
+  var currentId = panels[0] ? panels[0].id : null;
+
+  /* ---------- 1. Asignar ids automáticos a los h3 ---------- */
+  panels.forEach(function(panel){
+    var hs = panel.querySelectorAll('h3');
+    Array.prototype.forEach.call(hs, function(h, i){
+      if(!h.id){ h.id = panel.id + '-s' + (i + 1); }
+    });
+  });
+
+  /* ---------- 2. Construir la barra de pestañas ---------- */
+  panels.forEach(function(panel){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab-btn';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', 'false');
+    btn.dataset.target = panel.id;
+    btn.innerHTML = '<span class="n">' + (panel.dataset.tab || '') + '</span>' +
+                    '<span>' + (panel.dataset.short || panel.dataset.label || '') + '</span>';
+    btn.addEventListener('click', function(){
+      showTab(panel.id, null);
+    });
+    tabbar.appendChild(btn);
+    tabBtns.push(btn);
+  });
+
+  /* ---------- 3. Construir el menú sándwich ---------- */
+  panels.forEach(function(panel){
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'drawer-item';
+    item.dataset.target = panel.id;
+    item.innerHTML = '<span class="dn">' + (panel.dataset.tab || '') + '</span>' +
+                     '<span>' + (panel.dataset.label || '') + '</span>';
+    item.addEventListener('click', function(){
+      closeDrawer();
+      showTab(panel.id, null);
+    });
+    drawerNav.appendChild(item);
+  });
+
+  /* ---------- 4. Construir mapa de contenidos e índice general ---------- */
+  var contentMap = document.getElementById('contentMap');
+  var generalIndex = document.getElementById('generalIndex');
+
+  panels.forEach(function(panel){
+    /* Tarjeta del mapa */
+    if(contentMap){
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'map-card';
+      card.innerHTML = '<span class="map-n">' + (panel.dataset.tab || '') + '</span>' +
+                       '<strong>' + (panel.dataset.label || '') + '</strong>' +
+                       '<span class="map-d">' + (panel.dataset.desc || '') + '</span>';
+      card.addEventListener('click', function(){ showTab(panel.id, null); });
+      contentMap.appendChild(card);
+    }
+
+    /* Grupo del índice */
+    if(generalIndex){
+      var li = document.createElement('li');
+      var topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'idx-link';
+      topBtn.textContent = (panel.dataset.tab || '') + ' · ' + (panel.dataset.label || '');
+      topBtn.addEventListener('click', function(){ showTab(panel.id, null); });
+      li.appendChild(topBtn);
+
+      var h3s = panel.querySelectorAll('h3[id]');
+      if(h3s.length){
+        var ul = document.createElement('ul');
+        ul.className = 'idx-sub';
+        Array.prototype.forEach.call(h3s, function(h){
+          var sli = document.createElement('li');
+          var sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'idx-link';
+          sb.textContent = h.textContent;
+          sb.addEventListener('click', function(){
+            showTab(panel.id, h.id);
+          });
+          sli.appendChild(sb);
+          ul.appendChild(sli);
+        });
+        li.appendChild(ul);
+      }
+      generalIndex.appendChild(li);
+    }
+  });
+
+  /* ---------- 5. Mostrar pestaña ---------- */
+  function centerTab(btn){
+    if(!btn) return;
+    var left = btn.offsetLeft - (tabbar.clientWidth - btn.offsetWidth) / 2;
+    if(left < 0) left = 0;
+    try{
+      tabbar.scrollTo({ left: left, behavior: 'smooth' });
+    }catch(e){
+      tabbar.scrollLeft = left;
+    }
+  }
+
+  function showTab(id, anchor){
+    currentId = id;
+
+    panels.forEach(function(p){
+      if(p.id === id){ p.classList.add('active'); }
+      else { p.classList.remove('active'); }
+    });
+
+    tabBtns.forEach(function(b){
+      var on = (b.dataset.target === id);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if(on){ b.classList.add('visited'); }
+    });
+
+    Array.prototype.forEach.call(drawerNav.children, function(item){
+      item.classList.toggle('active', item.dataset.target === id);
+    });
+
+    var activeBtn = null;
+    tabBtns.forEach(function(b){ if(b.dataset.target === id) activeBtn = b; });
+    centerTab(activeBtn);
+
+    if(anchor){
+      requestAnimationFrame(function(){
+        var el = document.getElementById(anchor);
+        if(el){
+          var y = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY) - SCROLL_OFFSET;
+          if(y < 0) y = 0;
+          try{ window.scrollTo({ top: y, behavior: 'smooth' }); }
+          catch(e){ window.scrollTo(0, y); }
+        }
+      });
+    } else {
+      try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch(e){ window.scrollTo(0, 0); }
+    }
+  }
+
+  /* ---------- 6. Menú sándwich ---------- */
+  function openDrawer(){
+    drawer.classList.add('open');
+    backdrop.classList.add('show');
+    drawer.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('no-scroll');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    backdrop.classList.remove('show');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('no-scroll');
+  }
+  menuBtn.addEventListener('click', function(){
+    if(drawer.classList.contains('open')){ closeDrawer(); } else { openDrawer(); }
+  });
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && drawer.classList.contains('open')){ closeDrawer(); }
+  });
+
+  /* ---------- 7. Tema claro / oscuro ---------- */
+  function applyTheme(theme){
+    html.setAttribute('data-theme', theme);
+    if(theme === 'dark'){
+      themeBtn.textContent = '☾';
+      themeBtn.setAttribute('aria-label', 'Cambiar a modo claro');
+    } else {
+      themeBtn.textContent = '☀';
+      themeBtn.setAttribute('aria-label', 'Cambiar a modo oscuro');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta){ meta.setAttribute('content', theme === 'dark' ? '#1F1008' : '#FFF8F7'); }
+  }
+
+  var savedTheme = null;
+  try{ savedTheme = window.localStorage.getItem('benigo-theme'); }catch(e){}
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+  themeBtn.addEventListener('click', function(){
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try{ window.localStorage.setItem('benigo-theme', next); }catch(e){}
+  });
+
+  /* ---------- 8. Barra de progreso y botón volver arriba ---------- */
+  function onScroll(){
+    var doc = document.documentElement;
+    var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+    var height = doc.scrollHeight - window.innerHeight;
+    var pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    if(pct < 0) pct = 0;
+    if(pct > 100) pct = 100;
+    if(progress){ progress.style.width = pct.toFixed(2) + '%'; }
+
+    if(toTop){
+      if(scrollTop > 420){ toTop.classList.add('show'); }
+      else { toTop.classList.remove('show'); }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    catch(e){ window.scrollTo(0, 0); }
+  });
+
+  /* ---------- 9. Acordeón del glosario ---------- */
+  var accButtons = document.querySelectorAll('.acc-btn');
+  Array.prototype.forEach.call(accButtons, function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.acc-panel');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if(isOpen){
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else {
+        panel.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  /* Recalcular alturas al rotar o redimensionar */
+  window.addEventListener('resize', function(){
+    var opens = document.querySelectorAll('.acc-item.open .acc-panel');
+    Array.prototype.forEach.call(opens, function(p){
+      p.style.maxHeight = p.scrollHeight + 'px';
+    });
+  });
+
+  /* ---------- 10. Contador de la checklist ---------- */
+  var checkCounter = document.getElementById('checkCounter');
+  var checkList = document.getElementById('checklist');
+  if(checkList && checkCounter){
+    var boxes = checkList.querySelectorAll('input[type="checkbox"]');
+    var total = boxes.length;
+    function updateCounter(){
+      var done = 0;
+      Array.prototype.forEach.call(boxes, function(b){ if(b.checked) done++; });
+      checkCounter.textContent = done + ' de ' + total + ' decisiones marcadas';
+    }
+    checkList.addEventListener('change', updateCounter);
+    updateCounter();
+  }
+
+  /* ---------- 11. Estado inicial ---------- */
+  if(panels.length){
+    showTab(panels[0].id, null);
+    /* Evitar el desplazamiento suave al arrancar */
+    window.scrollTo(0, 0);
+  }
+
+})();
+</script>
+</body>
+</html>
