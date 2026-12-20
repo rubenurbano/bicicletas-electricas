@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="es" data-th="d"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BeniGo: cooperativa y dirección ejecutiva · Rubén Sbarsky</title><style>*{box-sizing:border-box}:root{--bg:#1F1008;--cd:#2D170C;--bd:#4D2815;--tx:#FFF1F0;--t2:#F8DDDC;--ac:#F99490;--pr:#A74926;--sf:#3a1d10}[data-th=l]{--bg:#FFF8F7;--cd:#FFF;--bd:#FFD7D9;--tx:#603218;--t2:#7C462A;--ac:#A74926;--pr:#A74926;--sf:#FFECEE}html{scroll-behavior:smooth;scroll-padding-top:120px}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:30;background:var(--cd);border-bottom:1px solid var(--bd)}.bar{display:flex;align-items:center;gap:10px;padding:8px 12px}.bar img{height:44px;border-radius:8px}.bar b{flex:1;font-size:15px;line-height:1.2}button,.btn{font:inherit;cursor:pointer}.ib{min-width:48px;height:48px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:10px;font-size:22px}#pg{height:4px;background:linear-gradient(90deg,#A74926,#DD6450,#F99490);width:0}
+nav.tabs{display:flex;overflow-x:auto;gap:6px;padding:6px 12px;border-top:1px solid var(--bd);scrollbar-width:thin}nav.tabs button{flex:none;padding:10px 14px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);border-radius:999px;font-size:14px;white-space:nowrap}nav.tabs button.on,#dr button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 90px}section{display:none;animation:f .3s}section.on{display:block}@keyframes f{from{opacity:0;transform:translateY(6px)}}h2{font-size:26px;line-height:1.25;color:var(--ac)}h3{font-size:21px;color:var(--ac);border-bottom:1px solid var(--bd);padding-bottom:4px;margin-top:1.6em}h4{font-size:18px;color:var(--tx)}.num{display:inline-block;background:var(--pr);color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;margin-bottom:6px}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--pr);color:#fff}td{background:var(--cd)}pre{background:var(--cd);border:1px solid var(--bd);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.35}blockquote{margin:14px 0;padding:10px 14px;border-left:5px solid #DD6450;background:var(--sf);border-radius:0 10px 10px 0}a{color:var(--ac);word-break:break-all}.btn{display:inline-block;margin:6px 0 14px;padding:14px 18px;background:var(--pr);color:#fff;border-radius:10px;font-weight:700;text-decoration:none;word-break:normal}li{margin:4px 0}li.ck{list-style:none;margin-left:-22px}li.ck label{display:flex;gap:10px;padding:10px;background:var(--cd);border:1px solid var(--bd);border-radius:10px}li.ck input{width:24px;height:24px;flex:none;accent-color:#DD6450}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}.map{display:grid;grid-template-columns:1fr 1fr;gap:8px}.map button{padding:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;text-align:left;font-size:15px}.svgh{border-radius:18px;overflow:hidden;margin:14px 0;aspect-ratio:16/9;background:#603218}.svgh svg{display:block;width:100%;height:100%}.cred{margin-top:34px;padding:14px;border:1px solid var(--bd);background:var(--sf);border-radius:10px;font-size:14px;color:var(--t2);font-weight:600}
+.ac{border:1px solid var(--bd);border-radius:10px;margin:8px 0;background:var(--cd);overflow:hidden}.ach{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--sf);color:var(--tx);border:0;font-weight:700;text-align:left;min-height:52px}.ach i{font-style:normal;color:var(--ac);transition:transform .25s}.ac.o .ach i{transform:rotate(45deg)}.acb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.ac.o .acb{grid-template-rows:1fr}.acb>div{overflow:hidden;padding:0 14px}.ac.o .acb>div{padding:8px 14px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:10px;font-size:16px}.q button.ok{background:#10B981;color:#fff}.q button.ko{background:#C4553B;color:#fff}
+#dr{position:fixed;inset:0 auto 0 0;width:min(88vw,340px);background:var(--cd);z-index:50;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:12px;border-right:1px solid var(--bd)}#dr.o{transform:none}#ov{position:fixed;inset:0;background:#0008;z-index:40;display:none}#ov.o{display:block}#dr button{display:block;width:100%;text-align:left;padding:12px;margin:3px 0;border:0;background:none;color:var(--tx);border-radius:8px;font-size:15px}#dr .sub{padding-left:26px;font-size:13px;color:var(--t2)}#dr h5{margin:10px 4px;color:var(--ac)}#up{position:fixed;right:14px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;background:var(--pr);color:#fff;border:0;font-size:22px}footer{text-align:center;padding:20px;font-size:13px;color:var(--t2)}@media(max-width:420px){body{font-size:16px}.map{grid-template-columns:1fr}.bar b{font-size:13px}}</style></head><body><header><div class="bar"><button class="ib" id="mn" aria-label="Abrir menú">☰</button><img src="data:image/jpeg;base64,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" alt="IA Tutoriales"><b>BeniGo · Cooperativa y dirección ejecutiva<br><small>by Rubén Sbarsky</small></b><button class="ib" id="th" aria-label="Cambiar tema">🌓</button></div><nav class="tabs"></nav><div id="pg"></div></header><div id="ov"></div><aside id="dr"></aside><main><section id="s0" data-n="01 · Inicio"><div class="svgh"></div><span class="num">TUTORIAL INTERACTIVO</span><h2 class="ht">BENIGO</h2>
+<h2>Guía de estudio para constituir una cooperativa de trabajo asociado y proteger la dirección ejecutiva de su fundador</h2>
+<p><strong>Documento de trabajo — versión 1.0 — 20 de diciembre de 2026</strong><br />
+<strong>Ámbito jurídico analizado:</strong> Comunitat Valenciana, España.<br />
+<strong>Objetivo:</strong> servir como base de estudio y como fuente estructurada para desarrollar posteriormente un tutorial HTML.</p>
+<blockquote>
+<p><strong>Aviso importante:</strong> este documento es una guía explicativa y de planificación, no un dictamen jurídico ni unos estatutos listos para firmar. Antes de constituir BeniGo hay que encargar la revisión de los estatutos, del régimen de Seguridad Social y del nombramiento y contrato de dirección a un profesional especializado en cooperativas valencianas. La normativa y los trámites deben volver a comprobarse el día de la constitución.</p>
+</blockquote><div class="card"><h3 style="margin-top:0">Objetivos y qué aprenderás</h3><p>Entender qué es una cooperativa de trabajo asociado, cómo se organiza (Asamblea General, Consejo Rector, dirección ejecutiva), qué protege realmente la dirección del fundador, cómo se constituye BeniGo paso a paso y qué preguntas llevar a un abogado cooperativista.</p></div><h3>Mapa de contenidos</h3><div class="map"><button data-t="s1">02 · La idea</button><button data-t="s2">03 · Forma y socios</button><button data-t="s3">04 · Órganos</button><button data-t="s4">05 · Dirección ejecutiva</button><button data-t="s5">06 · Proteger el cargo</button><button data-t="s6">07 · Modelos A y B</button><button data-t="s7">08 · Estatutos</button><button data-t="s8">09 · Constitución</button><button data-t="s9">10 · Remuneración</button><button data-t="s10">11 · Gobernabilidad</button><button data-t="s11">12 · Riesgos</button><button data-t="s12">13 · Propuesta</button><button data-t="s13">14 · Decisiones pendientes</button><button data-t="s14">15 · Preguntas al asesor</button><button data-t="s15">16 · Fuentes</button><button data-t="s16">17 · Conclusión</button><button data-t="ev">Autoevaluación</button><button data-t="gl">Glosario</button></div><h3>Cómo navegar</h3><p>Usa ☰ para abrir el índice con todos los apartados, la barra de pestañas para saltar de tema, y 🌓 para cambiar entre modo oscuro y claro.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s1" data-n="02 · La idea"><span class="num">02 · La idea</span><h2>La idea básica: qué cooperativa queremos crear</h2><p>La fórmula que estamos estudiando para BeniGo es una <strong>cooperativa de trabajo asociado</strong>.</p>
+<p>Esto significa que las personas que trabajan en el proyecto son, al mismo tiempo, socias de la cooperativa. No se trata de crear una empresa que contrata repartidores como empleados convencionales y se queda con el control del negocio.</p>
+<p>En BeniGo, el planteamiento sería:</p>
+<ul>
+<li>Los repartidores que se incorporen como socios trabajadores participan en la propiedad cooperativa.</li>
+<li>La cooperativa organiza la actividad de reparto y los servicios que ofrece.</li>
+<li>Los socios participan en las decisiones mediante los órganos cooperativos.</li>
+<li>La cooperativa factura los servicios y administra los ingresos y gastos.</li>
+<li>Los socios reciben anticipos societarios por su trabajo y, cuando corresponda y se acuerde legalmente, pueden participar en los retornos cooperativos.</li>
+<li>La dirección profesional se encarga de ejecutar la estrategia y gestionar el funcionamiento diario dentro de las competencias que se le atribuyan.</li>
+</ul>
+<h3>1.1. Qué no debe confundirse</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capital social</td>
+<td>Dinero o bienes aportados a la cooperativa para formar su capital.</td>
+</tr>
+<tr>
+<td>Gastos de constitución</td>
+<td>Notaría, asesoramiento, trámites y otros costes de puesta en marcha.</td>
+</tr>
+<tr>
+<td>Tesorería</td>
+<td>Dinero disponible para pagar gastos, proveedores y anticipos.</td>
+</tr>
+<tr>
+<td>Anticipo societario</td>
+<td>Cantidad que recibe el socio trabajador por su trabajo.</td>
+</tr>
+<tr>
+<td>Retorno cooperativo</td>
+<td>Distribución de excedentes, si procede, conforme a la ley y a la actividad cooperativizada.</td>
+</tr>
+<tr>
+<td>Remuneración de la dirección</td>
+<td>Retribución por las funciones ejecutivas, si la estructura jurídica elegida permite y documenta esa remuneración.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La aportación al capital no es el precio de comprar un puesto de trabajo ni una participación accionarial que otorgue automáticamente más votos.</strong> En una cooperativa de primer grado, la regla general es un socio, un voto, con las excepciones legales que correspondan.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s2" data-n="03 · Forma y socios"><span class="num">03 · Forma y socios</span><h2>La forma jurídica y el número de socios</h2><h3>2.1. ¿Se puede empezar con dos personas?</h3>
+<p>Sí. El artículo 9.3 de la Ley de Cooperativas de la Comunitat Valenciana permite constituir una cooperativa de trabajo asociado con <strong>dos personas socias trabajadoras</strong>.</p>
+<p>Pero hay reglas especiales mientras la cooperativa tenga únicamente dos socios:</p>
+<ol>
+<li>Los acuerdos que necesiten mayoría de socios o de votos requieren el voto favorable de los dos.</li>
+<li>El Consejo Rector puede estar formado por dos personas: presidencia y secretaría.</li>
+<li>No son obligatorias la comisión de recursos ni la comisión de control de la gestión.</li>
+<li>Ningún socio puede aportar más del 50 % del capital social.</li>
+<li>Si permanece con solo dos socios durante más de cinco años, se aplica una dotación adicional a la reserva obligatoria.</li>
+<li>Si uno causa baja, el socio que permanece asume temporalmente las funciones de administrador único durante el plazo legal previsto para recuperar el número mínimo.</li>
+</ol>
+<p>Estas reglas proceden del artículo 89.11, modificado por la Ley 8/2022.</p>
+<h4>Mi recomendación práctica</h4>
+<p>Aunque la ley permite empezar con dos, <strong>no elegiría el número de socios únicamente por la facilidad de constitución</strong>.</p>
+<p>Antes de decidir, conviene comparar:</p>
+<ul>
+<li>Empezar con dos socios fundadores reales y comprometidos.</li>
+<li>Empezar con tres o más socios trabajadores.</li>
+<li>Constituir primero un núcleo pequeño y admitir nuevos socios cuando exista una actividad y unas reglas claras.</li>
+</ul>
+<p>No se debe incorporar a alguien como socio solo para alcanzar un número. Cada socio debe comprender sus derechos, obligaciones, aportaciones y responsabilidades.</p>
+<h3>2.2. Capital social mínimo</h3>
+<p>La ley valenciana establece un capital social mínimo de <strong>3.000 euros</strong> para constituir una cooperativa.</p>
+<p>La ley también regula el desembolso del capital. Para evitar errores, hay que distinguir la regla general de desembolso del artículo 55 y la exigencia específica del artículo 10 para el capital mínimo constitutivo: la escritura debe acreditar que el capital social mínimo está íntegramente suscrito y desembolsado.</p>
+<p>Por tanto, el plan prudente es presupuestar los 3.000 euros como capital mínimo totalmente aportado, sin confundirlos con el dinero adicional necesario para arrancar la actividad.</p>
+<h4>Ejemplo orientativo</h4>
+<p>Si BeniGo empieza con dos socios, se puede estudiar una aportación de 1.500 euros por persona para formar los 3.000 euros de capital mínimo.</p>
+<p>Es solo un ejemplo de reparto. No es una obligación de que cada socio aporte exactamente 1.500 euros. El diseño debe respetar el límite de aportación individual aplicable a una cooperativa de dos socios.</p>
+<p><strong>No conviene fijar aportaciones definitivas sin estudiar antes la tesorería y las reglas de reembolso.</strong></p>
+<h3>2.3. El capital no es el presupuesto de lanzamiento</h3>
+<p>Además del capital social, BeniGo necesitará dinero para funcionar.</p>
+<p>Por ejemplo:</p>
+<ul>
+<li>Constitución y asesoramiento.</li>
+<li>Seguros.</li>
+<li>Equipos, teléfonos y material.</li>
+<li>Bicicletas o elementos de trabajo, si los aporta la cooperativa.</li>
+<li>Software, alojamiento web y comunicaciones.</li>
+<li>Gestoría y contabilidad.</li>
+<li>Publicidad y captación de comercios.</li>
+<li>Tesorería para cubrir los primeros meses.</li>
+</ul>
+<p>El capital social de 3.000 euros no significa que la cooperativa pueda arrancar correctamente con solo 3.000 euros.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s3" data-n="04 · Órganos"><span class="num">04 · Órganos</span><h2>Cómo se organiza una cooperativa</h2><p>Hay que separar dos cosas:</p>
+<ul>
+<li><strong>Gobierno:</strong> quién establece las reglas, controla y toma las decisiones reservadas a los órganos sociales.</li>
+<li><strong>Dirección ejecutiva:</strong> quién dirige el trabajo cotidiano y convierte los acuerdos en resultados.</li>
+</ul>
+<p>Esta separación es especialmente importante para BeniGo.</p>
+<h3>3.1. Asamblea General</h3>
+<p>Es el órgano soberano de la cooperativa. Está formada por los socios.</p>
+<p>Entre sus funciones están las decisiones que la ley reserva a la Asamblea, como aprobar las cuentas, modificar los estatutos, elegir o revocar los órganos de administración y adoptar otros acuerdos de especial importancia.</p>
+<p>En una cooperativa de primer grado, la regla general es que cada socio tiene un voto.</p>
+<p><strong>Consecuencia:</strong> el fundador no puede convertir su aportación económica en un derecho automático a controlar todos los votos.</p>
+<h3>3.2. Consejo Rector</h3>
+<p>Es el órgano colegiado de gobierno, representación y gestión de la cooperativa en el régimen ordinario.</p>
+<p>La ley regula su composición, elección, funcionamiento, competencias y responsabilidad.</p>
+<p>Aspectos importantes:</p>
+<ul>
+<li>Sus miembros son elegidos por la Asamblea General.</li>
+<li>El mandato se fija dentro de los límites legales.</li>
+<li>Sus acuerdos se adoptan conforme a la ley y los estatutos.</li>
+<li>Tiene facultades que no puede entregar por completo a la dirección.</li>
+<li>Sus miembros responden por los daños causados cuando concurren los requisitos legales.</li>
+<li>El cargo de miembro del Consejo Rector no es remunerado como tal, aunque pueden compensarse gastos o perjuicios en los términos legales.</li>
+</ul>
+<p>En la estructura ordinaria, el Consejo Rector no debe convertirse en una reunión diaria que gestione cada pedido o cada incidencia. Su función es gobernar, supervisar y establecer las directrices generales.</p>
+<h3>3.3. Una alternativa legal para cooperativas pequeñas</h3>
+<p>El artículo 41.2 de la ley valenciana permite que las cooperativas con <strong>diez socios o menos</strong> confíen la representación, gobierno y gestión a:</p>
+<ul>
+<li>Un administrador único; o</li>
+<li>Dos administradores, solidarios o mancomunados.</li>
+</ul>
+<p>Esta alternativa merece estudiarse con un abogado cooperativista antes de elegir el modelo de BeniGo.</p>
+<p>No es simplemente cambiar el nombre del Consejo Rector. Hay diferencias en la concentración de facultades, la representación, la responsabilidad y la remuneración.</p>
+<p>La ley establece que este órgano se rige, en general, por el régimen del Consejo Rector salvo las especialidades legales.</p>
+<p><strong>No debe utilizarse esta opción como un truco para evitar incompatibilidades.</strong> El profesional que redacte los estatutos debe analizar expresamente cómo se coordinaría esta forma de administración con el nombramiento de director ejecutivo.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s4" data-n="05 · Dirección ejecutiva"><span class="num">05 · Dirección ejecutiva</span><h2>Tu objetivo: dirigir BeniGo durante muchos años</h2><p>El objetivo que se pretende proteger es que el fundador pueda dirigir la cooperativa de forma estable, con competencias reales y sin que cada cambio de opinión de un socio pueda paralizar la gestión cotidiana.</p>
+<p>Esto es razonable como objetivo de diseño organizativo.</p>
+<p>Pero hay que distinguir:</p>
+<ul>
+<li>Proteger una función ejecutiva profesional.</li>
+<li>Dar al fundador poderes ilimitados.</li>
+<li>Impedir que los socios puedan ejercer sus derechos legales.</li>
+</ul>
+<p>La primera opción es la que debemos estudiar. Las otras dos no son una base jurídica segura para una cooperativa democrática.</p>
+<h3>4.1. La incompatibilidad que hay que respetar</h3>
+<p>El artículo 44.3 de la Ley de Cooperativas valenciana establece que son incompatibles entre sí los cargos sociales de:</p>
+<ul>
+<li>Miembro del Consejo Rector.</li>
+<li>Director o directora de la cooperativa.</li>
+</ul>
+<p>La persona afectada debe optar por uno de los dos dentro del plazo legal de cinco días desde la elección para el segundo cargo. Si no lo hace, la segunda designación es nula.</p>
+<p><strong>Conclusión sencilla:</strong> si tu objetivo principal es ser director ejecutivo, el diseño ordinario que estamos estudiando no debe colocarte simultáneamente como miembro del Consejo Rector.</p>
+<p>No conviene intentar resolver esta incompatibilidad cambiando el nombre del cargo. Lo importante es la función jurídica real.</p>
+<h3>4.2. La figura del director o directora</h3>
+<p>El artículo 48.4 permite al Consejo Rector designar un director o directora.</p>
+<p>La ley establece que:</p>
+<ol>
+<li>El director representa a la cooperativa en los asuntos relativos al giro y tráfico de la actividad.</li>
+<li>El nombramiento se formaliza en escritura de poder autorizada por notario.</li>
+<li>El nombramiento debe inscribirse en el Registro de Cooperativas en el plazo de un mes desde la escritura.</li>
+</ol>
+<p>Esta es una figura legal expresa y relevante para el proyecto.</p>
+<p>No basta con que los socios te llamen director general en una reunión o en una tarjeta. Hay que documentar correctamente el nombramiento, las facultades y su inscripción.</p>
+<h3>4.3. Qué puede hacer la dirección ejecutiva</h3>
+<p>La propuesta es que la dirección ejecutiva tenga responsabilidad sobre:</p>
+<ul>
+<li>Estrategia general y desarrollo del proyecto.</li>
+<li>Organización diaria del servicio.</li>
+<li>Tecnología y plataformas digitales.</li>
+<li>Operaciones y logística.</li>
+<li>Relación operativa con comercios.</li>
+<li>Atención al cliente.</li>
+<li>Coordinación de repartidores.</li>
+<li>Calidad del servicio.</li>
+<li>Marketing y crecimiento comercial.</li>
+<li>Preparación de presupuestos y planes de actividad.</li>
+<li>Propuestas de expansión territorial.</li>
+<li>Contratación de proveedores dentro de los límites aprobados.</li>
+<li>Seguimiento de indicadores y resultados.</li>
+</ul>
+<p>La lista definitiva debe transformarse en una <strong>matriz de facultades</strong>, con límites económicos y materias reservadas a la Asamblea o al órgano de administración.</p>
+<p>Ejemplo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Dirección ejecutiva</th>
+<th>Órgano de gobierno / Asamblea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organizar turnos y operaciones</td>
+<td>Decide dentro de las reglas aprobadas</td>
+<td>Supervisa</td>
+</tr>
+<tr>
+<td>Resolver incidencias de pedidos</td>
+<td>Decide</td>
+<td>No interviene en cada incidencia</td>
+</tr>
+<tr>
+<td>Configurar la plataforma tecnológica</td>
+<td>Decide dentro del presupuesto</td>
+<td>Aprueba presupuesto y políticas generales</td>
+</tr>
+<tr>
+<td>Negociar con comercios</td>
+<td>Gestiona y negocia</td>
+<td>Autoriza operaciones extraordinarias si procede</td>
+</tr>
+<tr>
+<td>Gastos ordinarios</td>
+<td>Autoriza hasta el límite delegado</td>
+<td>Aprueba presupuesto y límites</td>
+</tr>
+<tr>
+<td>Endeudamiento extraordinario</td>
+<td>Propone</td>
+<td>Decide el órgano competente</td>
+</tr>
+<tr>
+<td>Modificar estatutos</td>
+<td>No decide unilateralmente</td>
+<td>Asamblea General</td>
+</tr>
+<tr>
+<td>Aprobar cuentas anuales</td>
+<td>Prepara información y propuesta</td>
+<td>Órgano competente y Asamblea conforme a ley</td>
+</tr>
+<tr>
+<td>Nombrar o cesar al director</td>
+<td>No decide sobre sí mismo</td>
+<td>Órgano competente conforme a ley y estatutos</td>
+</tr>
+</tbody>
+</table></div><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s5" data-n="06 · Proteger el cargo"><span class="num">06 · Proteger el cargo</span><h2>Cómo proteger tu cargo de la forma más sólida posible</h2><p>No existe un mecanismo que garantice que una cooperativa nunca pueda cambiar su dirección. La Asamblea y los órganos competentes conservan las facultades que les reconoce la ley.</p>
+<p>Pero sí se puede diseñar una estructura que dé estabilidad, claridad y protección contractual.</p>
+<h3>5.1. Primera protección: estatutos bien redactados</h3>
+<p>Los estatutos deben prever expresamente que la cooperativa puede contar con una dirección ejecutiva profesional.</p>
+<p>Deben definir, como mínimo:</p>
+<ul>
+<li>Existencia de la figura de dirección ejecutiva.</li>
+<li>Forma de nombramiento.</li>
+<li>Órgano competente para nombrarla.</li>
+<li>Facultades generales.</li>
+<li>Materias reservadas al órgano de gobierno.</li>
+<li>Límites de gasto y contratación.</li>
+<li>Obligaciones de información y rendición de cuentas.</li>
+<li>Causas y procedimiento de cese.</li>
+<li>Reglas para cubrir una vacante.</li>
+<li>Régimen de remuneración, si corresponde a la estructura elegida.</li>
+</ul>
+<p><strong>Importante:</strong> los estatutos no deben prometer que el fundador será director para siempre ni impedir cualquier cese. Una cláusula así podría ser impugnable o ineficaz.</p>
+<p>Lo útil es que los estatutos creen una estructura ejecutiva profesional y estable, no un privilegio personal contrario a los principios cooperativos.</p>
+<h3>5.2. Segunda protección: nombramiento formal y poder notarial</h3>
+<p>Si se utiliza la figura de director del artículo 48.4:</p>
+<ul>
+<li>El Consejo Rector adopta el acuerdo de nombramiento.</li>
+<li>Se concreta el alcance de la representación.</li>
+<li>Se formaliza la escritura de poder ante notario.</li>
+<li>Se inscribe en el Registro de Cooperativas dentro del plazo legal.</li>
+</ul>
+<p>El poder debe describir las facultades de forma precisa.</p>
+<p>No debe ser una autorización ambigua del tipo «se encargará de todo».</p>
+<p>Debe distinguir entre:</p>
+<ul>
+<li>Representación ordinaria.</li>
+<li>Firma de contratos.</li>
+<li>Gestión de cuentas y pagos.</li>
+<li>Contratación de servicios.</li>
+<li>Relaciones con clientes y proveedores.</li>
+<li>Gestión tecnológica y operativa.</li>
+<li>Límites de importe.</li>
+<li>Operaciones que requieren autorización previa.</li>
+</ul>
+<h3>5.3. Tercera protección: contrato de dirección</h3>
+<p>Además del nombramiento societario, hay que estudiar un documento contractual que regule la relación entre la cooperativa y la persona que ejerce la dirección.</p>
+<p>No se debe dar por supuesto que será un contrato laboral ordinario. La relación concreta depende de la posición jurídica, de las funciones reales y del régimen aplicable.</p>
+<p>El contrato debería regular:</p>
+<ol>
+<li>Cargo y funciones.</li>
+<li>Duración o sistema de continuidad.</li>
+<li>Retribución y forma de actualización.</li>
+<li>Objetivos y evaluación.</li>
+<li>Facultades de gestión.</li>
+<li>Deber de información al órgano de gobierno.</li>
+<li>Confidencialidad y protección de datos.</li>
+<li>Propiedad intelectual y titularidad del software.</li>
+<li>Uso de herramientas y activos de la cooperativa.</li>
+<li>Conflictos de intereses.</li>
+<li>Causas justificadas de terminación.</li>
+<li>Procedimiento de cese.</li>
+<li>Preaviso, si resulta válido.</li>
+<li>Consecuencias económicas de una terminación anticipada, si legalmente proceden.</li>
+<li>Resolución de conflictos.</li>
+</ol>
+<p>La duración, la indemnización y la posibilidad de exigir un preaviso deben revisarse jurídicamente. No basta con escribirlas para que sean automáticamente válidas.</p>
+<h3>5.4. Cuarta protección: mayorías reforzadas donde la ley lo permita</h3>
+<p>La ley permite que los estatutos refuercen determinadas mayorías de los órganos sociales dentro de los límites legales.</p>
+<p>Esto puede servir para proteger decisiones estructurales importantes, por ejemplo:</p>
+<ul>
+<li>Modificación del modelo de dirección ejecutiva.</li>
+<li>Eliminación de la figura de dirección profesional.</li>
+<li>Cambios sustanciales en el reparto de competencias.</li>
+<li>Modificaciones de determinadas reglas organizativas.</li>
+</ul>
+<p>Pero hay que tener cuidado:</p>
+<ul>
+<li>No todas las decisiones admiten el mismo tratamiento.</li>
+<li>Las mayorías reforzadas no pueden superar los límites legales aplicables.</li>
+<li>No se puede utilizar una mayoría reforzada para anular derechos indisponibles.</li>
+<li>La revocación de cargos y las competencias de la Asamblea tienen reglas propias.</li>
+</ul>
+<p>La redacción debe hacerla un abogado cooperativista y debe señalar qué acuerdos concretos se someten a mayoría reforzada.</p>
+<h3>5.5. Quinta protección: separar dirección y control</h3>
+<p>La mejor protección no es que el director pueda hacer cualquier cosa.</p>
+<p>La mejor protección es que las competencias estén tan claras que nadie tenga que improvisar.</p>
+<p>Propuesta:</p>
+<ul>
+<li>La Asamblea define el rumbo y toma las decisiones reservadas.</li>
+<li>El órgano de gobierno controla y supervisa.</li>
+<li>La dirección ejecutiva gestiona la actividad diaria.</li>
+<li>La contabilidad permite comprobar los resultados.</li>
+<li>Los socios reciben información periódica.</li>
+<li>Las decisiones extraordinarias quedan documentadas.</li>
+</ul>
+<p>Así se evita que cada socio intente dirigir personalmente el negocio y, al mismo tiempo, se evita que la dirección actúe sin control.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s6" data-n="07 · Modelos A y B"><span class="num">07 · Modelos A y B</span><h2>Dos modelos organizativos que debemos comparar</h2><p>No hay que elegir todavía. Estos son los dos modelos principales que conviene llevar a un abogado especializado.</p>
+<h3>Modelo A — Consejo Rector más director ejecutivo</h3>
+<p><strong>Estructura:</strong></p>
+<ul>
+<li>Asamblea General.</li>
+<li>Consejo Rector.</li>
+<li>Director ejecutivo, nombrado conforme al artículo 48.4.</li>
+</ul>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>Separa claramente gobierno y gestión.</li>
+<li>La ley contempla expresamente la figura de director.</li>
+<li>Permite definir una dirección profesional con facultades concretas.</li>
+<li>El fundador puede concentrarse en estrategia, tecnología y operaciones sin formar parte del Consejo Rector.</li>
+</ul>
+<p><strong>Inconvenientes:</strong></p>
+<ul>
+<li>El director depende del nombramiento y de las facultades que legalmente correspondan al Consejo Rector.</li>
+<li>El Consejo Rector conserva facultades esenciales y responsabilidad.</li>
+<li>No se puede garantizar la permanencia absoluta del director.</li>
+</ul>
+<p><strong>Es el modelo que mejor encaja, en principio, con la idea de un fundador que quiere dedicarse a dirigir profesionalmente BeniGo.</strong></p>
+<h3>Modelo B — Administrador único en cooperativa pequeña</h3>
+<p>La ley permite que una cooperativa de hasta diez socios confíe su representación, gobierno y gestión a un administrador único.</p>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>Estructura más sencilla.</li>
+<li>Concentración de la gestión y representación.</li>
+<li>La ley contempla que estos cargos puedan ser retribuidos si los estatutos establecen el régimen correspondiente y la Asamblea fija el importe.</li>
+</ul>
+<p><strong>Inconvenientes:</strong></p>
+<ul>
+<li>El administrador asume una posición jurídica y responsabilidades propias.</li>
+<li>No es un cargo que pueda considerarse propiedad personal del fundador.</li>
+<li>La Asamblea conserva las facultades que le atribuye la ley.</li>
+<li>Hay que estudiar cómo se articula la continuidad del cargo y su cese.</li>
+<li>Debe comprobarse expresamente la compatibilidad con cualquier otro nombramiento o contrato de dirección que se pretenda utilizar.</li>
+</ul>
+<p><strong>Este modelo podría resultar interesante en una cooperativa muy pequeña, pero no debe elegirse sin un análisis jurídico específico.</strong></p>
+<h3>Comparación rápida</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Modelo A: Consejo + director</th>
+<th>Modelo B: administrador único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separación gobierno/gestión</td>
+<td>Clara</td>
+<td>Menor</td>
+</tr>
+<tr>
+<td>Figura de director expresamente regulada</td>
+<td>Sí</td>
+<td>No es la figura central</td>
+</tr>
+<tr>
+<td>Concentración de gestión</td>
+<td>Delegada y delimitada</td>
+<td>Mayor</td>
+</tr>
+<tr>
+<td>Control colegiado</td>
+<td>Sí</td>
+<td>No en el órgano de administración</td>
+</tr>
+<tr>
+<td>Posibilidad de remuneración</td>
+<td>Debe estructurarse correctamente</td>
+<td>La ley contempla remuneración del administrador, con previsión estatutaria y acuerdo de Asamblea</td>
+</tr>
+<tr>
+<td>Encaje con una dirección profesional diferenciada</td>
+<td>Alto</td>
+<td>Debe estudiarse</td>
+</tr>
+<tr>
+<td>Riesgo de confusión de funciones</td>
+<td>Menor si se redacta bien</td>
+<td>Mayor</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Orientación inicial:</strong> estudiar primero el Modelo A. Mantener el Modelo B como alternativa para comparar, no como una solución automática para blindar el cargo.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s7" data-n="08 · Estatutos"><span class="num">08 · Estatutos</span><h2>Cómo diseñar los estatutos de BeniGo</h2><p>Los estatutos son las reglas fundamentales de la cooperativa. No son un simple formulario.</p>
+<p>Como mínimo, deben contemplar los contenidos exigidos por el artículo 10 de la ley valenciana.</p>
+<p>Para BeniGo hay que trabajar especialmente estos bloques:</p>
+<h3>7.1. Identidad de la cooperativa</h3>
+<ul>
+<li>Denominación social.</li>
+<li>Domicilio social.</li>
+<li>Duración.</li>
+<li>Ámbito territorial.</li>
+<li>Objeto social.</li>
+<li>Actividades económicas que podrá desarrollar.</li>
+</ul>
+<p>El objeto social debería permitir prestar servicios de reparto, mensajería, logística urbana, entrega de compras y otros servicios relacionados, siempre con una redacción validada por el profesional que prepare los estatutos.</p>
+<p>No conviene limitar la actividad a «reparto de comida» si el proyecto quiere ofrecer también compras, recados y mensajería.</p>
+<h3>7.2. Capital y aportaciones</h3>
+<ul>
+<li>Capital social mínimo.</li>
+<li>Aportación obligatoria inicial.</li>
+<li>Forma y plazo de desembolso.</li>
+<li>Aportaciones voluntarias.</li>
+<li>Reglas de actualización y remuneración del capital, si se prevén.</li>
+<li>Reembolso de aportaciones cuando un socio cause baja.</li>
+<li>Tratamiento de las aportaciones en caso de pérdidas.</li>
+</ul>
+<h3>7.3. Entrada y salida de socios</h3>
+<ul>
+<li>Requisitos para incorporarse.</li>
+<li>Procedimiento de admisión.</li>
+<li>Periodo de prueba, si se establece.</li>
+<li>Derechos y obligaciones.</li>
+<li>Baja voluntaria.</li>
+<li>Baja obligatoria.</li>
+<li>Expulsión y garantías de procedimiento.</li>
+<li>Liquidación de aportaciones.</li>
+</ul>
+<p>La admisión de socios debe ser transparente. No conviene prometer a una persona que será socia sin explicarle antes las obligaciones y las reglas de la cooperativa.</p>
+<h3>7.4. Organización del trabajo</h3>
+<p>El artículo 89.3 exige que el estatuto profesional de los socios trabajadores regule, como mínimo:</p>
+<ul>
+<li>Organización de la prestación del trabajo.</li>
+<li>Movilidad funcional y geográfica.</li>
+<li>Clasificación profesional.</li>
+<li>Vacaciones, fiestas y permisos.</li>
+<li>Jornada, turnos y descanso semanal.</li>
+<li>Causas de suspensión o extinción de la prestación laboral.</li>
+<li>Anticipos societarios.</li>
+<li>Otros derechos y obligaciones relativos al trabajo.</li>
+</ul>
+<p>Este bloque es esencial para BeniGo porque los repartidores necesitan reglas claras sobre horarios, disponibilidad, asignación de servicios, seguridad, incidencias y pagos.</p>
+<h3>7.5. Gobierno y dirección</h3>
+<ul>
+<li>Órganos sociales elegidos.</li>
+<li>Facultades de la Asamblea.</li>
+<li>Facultades del Consejo Rector o administradores.</li>
+<li>Existencia de dirección ejecutiva.</li>
+<li>Procedimiento de nombramiento.</li>
+<li>Facultades delegadas.</li>
+<li>Límites de autorización.</li>
+<li>Control e información.</li>
+<li>Régimen de sustitución.</li>
+<li>Causas y procedimiento de cese.</li>
+</ul>
+<h3>7.6. Economía y transparencia</h3>
+<ul>
+<li>Ejercicio económico.</li>
+<li>Contabilidad.</li>
+<li>Cuentas anuales.</li>
+<li>Aplicación de excedentes.</li>
+<li>Imputación de pérdidas.</li>
+<li>Reservas obligatorias.</li>
+<li>Información económica a los socios.</li>
+<li>Política de gastos y autorizaciones.</li>
+</ul><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s8" data-n="09 · Constitución"><span class="num">09 · Constitución</span><h2>Cómo constituir BeniGo: orden práctico</h2><p>El procedimiento concreto debe confirmarse con el Registro de Cooperativas y la notaría. Como mapa general, el proceso sería:</p>
+<h3>Paso 1. Definir el proyecto</h3>
+<p>Antes de firmar nada, dejar por escrito:</p>
+<ul>
+<li>Qué servicios prestará BeniGo.</li>
+<li>Dónde comenzará a operar.</li>
+<li>Quiénes serán los socios fundadores.</li>
+<li>Qué trabajo aportará cada socio.</li>
+<li>Qué estructura de gobierno se quiere.</li>
+<li>Qué estructura de dirección se quiere.</li>
+<li>Cuánto dinero hace falta para empezar.</li>
+</ul>
+<h3>Paso 2. Elegir la denominación</h3>
+<p>Comprobar que la denominación que se quiere utilizar está disponible y obtener la certificación correspondiente para la constitución.</p>
+<p>No se debe dar por hecho que el nombre comercial BeniGo está disponible como denominación social o marca. Son comprobaciones diferentes.</p>
+<h3>Paso 3. Redactar los estatutos</h3>
+<p>Preparar los estatutos con asesoramiento especializado.</p>
+<p>No utilizar un modelo genérico sin adaptar, especialmente en estos puntos:</p>
+<ul>
+<li>Dirección ejecutiva.</li>
+<li>Facultades y límites.</li>
+<li>Remuneración.</li>
+<li>Procedimiento de cese.</li>
+<li>Entrada y salida de socios.</li>
+<li>Régimen de trabajo de los repartidores.</li>
+<li>Reglas de decisión y mayorías.</li>
+</ul>
+<h3>Paso 4. Acordar las aportaciones</h3>
+<p>Determinar:</p>
+<ul>
+<li>Capital mínimo.</li>
+<li>Aportación de cada socio.</li>
+<li>Desembolso.</li>
+<li>Gastos de lanzamiento.</li>
+<li>Tesorería inicial.</li>
+</ul>
+<p>El capital mínimo legal no debe confundirse con el presupuesto de funcionamiento.</p>
+<h3>Paso 5. Otorgar escritura pública</h3>
+<p>La cooperativa se constituye mediante escritura pública.</p>
+<p>La escritura incorpora los estatutos, la voluntad de constituir la cooperativa, la identificación de los fundadores, el capital y la designación inicial de los órganos que correspondan, entre otros contenidos legales.</p>
+<h3>Paso 6. Inscribir la cooperativa</h3>
+<p>La personalidad jurídica nace con la inscripción en el Registro de Cooperativas de la Comunitat Valenciana.</p>
+<p>La ley establece un plazo para presentar la escritura. Como regla general, el artículo 12 fija dos meses desde el otorgamiento.</p>
+<p>No conviene empezar a operar antes de la inscripción sin asesoramiento: la ley establece consecuencias de responsabilidad personal para determinados actos realizados durante el periodo de constitución.</p>
+<h3>Paso 7. Completar las altas y obligaciones administrativas</h3>
+<p>Con la cooperativa inscrita, habrá que completar, según corresponda:</p>
+<ul>
+<li>Identificación fiscal y obligaciones censales.</li>
+<li>Alta de actividad y epígrafes aplicables.</li>
+<li>Seguridad Social de los socios trabajadores.</li>
+<li>Régimen fiscal de la cooperativa.</li>
+<li>Cuenta bancaria.</li>
+<li>Contabilidad y libros obligatorios.</li>
+<li>Protección de datos.</li>
+<li>Seguros.</li>
+<li>Prevención de riesgos y seguridad en el trabajo.</li>
+<li>Obligaciones relacionadas con la actividad de reparto y transporte.</li>
+</ul>
+<p>La elección del régimen de Seguridad Social de los socios trabajadores y sus consecuencias debe estudiarse antes de constituir la cooperativa, no después.</p>
+<h3>Paso 8. Nombrar e inscribir la dirección ejecutiva</h3>
+<p>Si se elige el Modelo A:</p>
+<ul>
+<li>El Consejo Rector adopta el acuerdo de nombramiento.</li>
+<li>Se redacta la delimitación de funciones.</li>
+<li>Se otorga el poder notarial.</li>
+<li>Se presenta la inscripción registral dentro del plazo legal.</li>
+<li>Se firma el contrato o documento jurídico que corresponda.</li>
+</ul><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s9" data-n="10 · Remuneración"><span class="num">10 · Remuneración</span><h2>La remuneración del fundador</h2><p>La dirección ejecutiva debe tener una remuneración clara y aprobada correctamente.</p>
+<p>No conviene mezclar:</p>
+<ul>
+<li>Anticipos societarios por trabajo como socio trabajador.</li>
+<li>Retribución por el ejercicio de un cargo de administración.</li>
+<li>Retribución por funciones de dirección.</li>
+<li>Reembolso de gastos.</li>
+</ul>
+<p>El tratamiento depende de la estructura jurídica elegida.</p>
+<p>En particular:</p>
+<ul>
+<li>El artículo 46.5 regula que el cargo ordinario de miembro del Consejo Rector no da derecho a retribución, aunque pueden existir dietas y compensación de gastos.</li>
+<li>Ese mismo artículo permite remunerar determinadas formas de administración, como administrador único, administradores solidarios o mancomunados, consejero delegado o miembro de comisión ejecutiva, si se cumplen las condiciones estatutarias y de aprobación.</li>
+<li>La remuneración de un director ejecutivo debe diseñarse y documentarse atendiendo a su naturaleza jurídica, al nombramiento y a la relación real con la cooperativa.</li>
+</ul>
+<h4>Qué debe decidirse</h4>
+<ul>
+<li>Importe fijo.</li>
+<li>Componente variable, si lo hay.</li>
+<li>Objetivos medibles.</li>
+<li>Actualización anual.</li>
+<li>Gastos reembolsables.</li>
+<li>Tratamiento fiscal y de Seguridad Social.</li>
+<li>Quién aprueba la remuneración.</li>
+<li>Cómo se gestionan los conflictos de intereses.</li>
+</ul>
+<p>No se debe fijar una remuneración unilateralmente ni aprobarla sin respetar las reglas de conflicto de intereses.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s10" data-n="11 · Gobernabilidad"><span class="num">11 · Gobernabilidad</span><h2>Cómo evitar que BeniGo se convierta en una cooperativa ingobernable</h2><p>La estabilidad no depende solo de los estatutos. También depende de cómo se organiza el trabajo.</p>
+<p>Recomiendo establecer desde el principio:</p>
+<h3>10.1. Un reglamento interno</h3>
+<p>Debe desarrollar cuestiones operativas que no necesitan estar todas en los estatutos:</p>
+<ul>
+<li>Uso de la aplicación.</li>
+<li>Asignación de pedidos.</li>
+<li>Reglas de disponibilidad.</li>
+<li>Comunicación de incidencias.</li>
+<li>Atención a comercios.</li>
+<li>Calidad del servicio.</li>
+<li>Seguridad de los repartidores.</li>
+<li>Gestión de reclamaciones.</li>
+<li>Uso de vehículos y equipos.</li>
+<li>Protección de datos.</li>
+<li>Procedimiento disciplinario dentro de los límites legales.</li>
+</ul>
+<h3>10.2. Un cuadro de competencias</h3>
+<p>Cada persona debe saber qué puede decidir y qué no.</p>
+<p>Ejemplo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Materia</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrategia anual</td>
+<td>Asamblea y órgano de gobierno, con propuesta de dirección</td>
+</tr>
+<tr>
+<td>Operaciones diarias</td>
+<td>Dirección ejecutiva</td>
+</tr>
+<tr>
+<td>Desarrollo tecnológico</td>
+<td>Dirección ejecutiva</td>
+</tr>
+<tr>
+<td>Atención al cliente</td>
+<td>Equipo operativo bajo dirección</td>
+</tr>
+<tr>
+<td>Incidencias de pedidos</td>
+<td>Procedimiento operativo</td>
+</tr>
+<tr>
+<td>Presupuesto anual</td>
+<td>Órgano competente</td>
+</tr>
+<tr>
+<td>Gastos ordinarios</td>
+<td>Dirección dentro de límites aprobados</td>
+</tr>
+<tr>
+<td>Endeudamiento relevante</td>
+<td>Órgano competente</td>
+</tr>
+<tr>
+<td>Modificación de estatutos</td>
+<td>Asamblea General</td>
+</tr>
+<tr>
+<td>Cuentas anuales</td>
+<td>Preparación por la gestión y aprobación por los órganos legalmente competentes</td>
+</tr>
+</tbody>
+</table></div>
+<h3>10.3. Información periódica a los socios</h3>
+<p>Una dirección estable no significa una dirección opaca.</p>
+<p>La cooperativa debe compartir información útil y comprensible:</p>
+<ul>
+<li>Pedidos realizados.</li>
+<li>Facturación.</li>
+<li>Costes.</li>
+<li>Comisiones o tarifas.</li>
+<li>Anticipos societarios.</li>
+<li>Incidencias.</li>
+<li>Satisfacción de comercios y clientes.</li>
+<li>Evolución de tesorería.</li>
+<li>Objetivos y resultados.</li>
+</ul>
+<p>La transparencia reduce sospechas y evita que las decisiones se conviertan en conflictos personales.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s11" data-n="12 · Riesgos"><span class="num">12 · Riesgos</span><h2>Riesgos que debemos evitar</h2><ol>
+<li><strong>Constituir sin definir el cargo ejecutivo.</strong> Después puede ser difícil conseguir que todos acepten la estructura.</li>
+<li><strong>Confundir fundador con propietario absoluto.</strong> Una cooperativa tiene socios con derechos políticos.</li>
+<li><strong>Intentar acumular cargos incompatibles.</strong> La incompatibilidad del artículo 44.3 debe respetarse.</li>
+<li><strong>Creer que una cláusula garantiza el cargo para siempre.</strong> No existe blindaje absoluto.</li>
+<li><strong>No regular el cese.</strong> Deben existir causas, procedimiento y consecuencias jurídicas claras.</li>
+<li><strong>No regular la remuneración.</strong> Puede generar conflictos y problemas de validez.</li>
+<li><strong>Empezar con capital insuficiente para operar.</strong> El capital mínimo no sustituye a la tesorería.</li>
+<li><strong>Admitir socios sin explicarles las reglas.</strong> Cada incorporación debe ser consciente.</li>
+<li><strong>Dejar todo en manos de acuerdos verbales.</strong> Nombramientos, poderes y acuerdos importantes deben documentarse.</li>
+<li><strong>Confundir autonomía ejecutiva con ausencia de control.</strong> El órgano de gobierno debe supervisar y la dirección debe rendir cuentas.</li>
+</ol><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s12" data-n="13 · Propuesta"><span class="num">13 · Propuesta</span><h2>Propuesta inicial para BeniGo</h2><p>Con la información disponible, la estructura que merece estudiarse primero es:</p>
+<pre><code class="language-text">ASAMBLEA GENERAL
+        |
+        v
+CONSEJO RECTOR
+        |
+        |  Marca directrices, aprueba lo que le corresponde
+        |  y supervisa la gestión
+        v
+DIRECCIÓN EJECUTIVA
+        |
+        +-- Estrategia y desarrollo
+        |
+        +-- Operaciones y logística
+        |
+        +-- Tecnología y plataforma
+        |
+        +-- Comercios y clientes
+        |
+        +-- Marketing y expansión
+        |
+        +-- Coordinación del servicio
+</code></pre>
+<p>La dirección ejecutiva tendría un responsable principal —el fundador, si así se acuerda y se formaliza— y competencias definidas.</p>
+<p>El Consejo Rector no debería gestionar cada pedido ni decidir cada incidencia. Su función sería gobernar, supervisar y controlar.</p>
+<p>La dirección tampoco debería poder cambiar estatutos, disponer libremente de los fondos sin límites o tomar decisiones reservadas a la Asamblea.</p>
+<p><strong>El objetivo es una cooperativa democrática con una dirección profesional estable, no una cooperativa sin dirección ni una empresa personal disfrazada de cooperativa.</strong></p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s13" data-n="14 · Decisiones pendientes"><span class="num">14 · Decisiones pendientes</span><h2>Lista de decisiones pendientes</h2><div class="card" id="ckc"></div><p>Antes de acudir a notaría, hay que resolver estos puntos:</p>
+<ul>
+<li class="ck"><label><input type="checkbox"> Confirmar que la forma elegida será cooperativa de trabajo asociado.</label></li>
+<li class="ck"><label><input type="checkbox"> Decidir el número real de socios fundadores.</label></li>
+<li class="ck"><label><input type="checkbox"> Comprobar la denominación social y la marca BeniGo.</label></li>
+<li class="ck"><label><input type="checkbox"> Definir el objeto social y las actividades.</label></li>
+<li class="ck"><label><input type="checkbox"> Estimar el capital y la tesorería de lanzamiento.</label></li>
+<li class="ck"><label><input type="checkbox"> Elegir entre Consejo Rector más director o administrador único.</label></li>
+<li class="ck"><label><input type="checkbox"> Solicitar un informe jurídico sobre la incompatibilidad de cargos.</label></li>
+<li class="ck"><label><input type="checkbox"> Definir las facultades de la dirección ejecutiva.</label></li>
+<li class="ck"><label><input type="checkbox"> Definir límites de gasto, contratación y firma.</label></li>
+<li class="ck"><label><input type="checkbox"> Diseñar el procedimiento de nombramiento y cese.</label></li>
+<li class="ck"><label><input type="checkbox"> Estudiar duración, continuidad y protección contractual.</label></li>
+<li class="ck"><label><input type="checkbox"> Definir la remuneración de la dirección.</label></li>
+<li class="ck"><label><input type="checkbox"> Redactar el estatuto profesional de los socios trabajadores.</label></li>
+<li class="ck"><label><input type="checkbox"> Elegir y documentar el régimen de Seguridad Social.</label></li>
+<li class="ck"><label><input type="checkbox"> Preparar el reglamento interno.</label></li>
+<li class="ck"><label><input type="checkbox"> Preparar el plan económico y de tesorería.</label></li>
+<li class="ck"><label><input type="checkbox"> Revisar seguros, protección de datos y obligaciones de la actividad.</label></li>
+</ul><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s14" data-n="15 · Preguntas al asesor"><span class="num">15 · Preguntas al asesor</span><h2>Preguntas concretas para el abogado o asesor cooperativista</h2><p>Llevar estas preguntas por escrito ayudará a obtener respuestas precisas:</p>
+<ol>
+<li>Para BeniGo, ¿es más conveniente el Consejo Rector con director del artículo 48.4 o el administrador único del artículo 41.2?</li>
+<li>¿Puede el fundador ser socio trabajador y director de la cooperativa sin formar parte del Consejo Rector?</li>
+<li>¿Qué naturaleza jurídica tendría la relación del director con la cooperativa?</li>
+<li>¿Qué contrato se debe utilizar para regular sus funciones, remuneración y cese?</li>
+<li>¿Qué duración, preaviso e indemnización pueden pactarse válidamente?</li>
+<li>¿Qué materias pueden someterse a mayorías estatutarias reforzadas?</li>
+<li>¿Qué límites de facultades y poderes conviene inscribir?</li>
+<li>¿Cómo se evita que cada socio intervenga en la gestión diaria sin restringir sus derechos legales?</li>
+<li>¿Qué régimen de Seguridad Social conviene para los socios trabajadores?</li>
+<li>¿Qué obligaciones específicas se aplican a una cooperativa de reparto que utiliza una plataforma digital?</li>
+<li>¿Qué obligaciones fiscales y contables tendrá BeniGo?</li>
+<li>¿Qué ocurre si un socio fundador causa baja o deja de trabajar?</li>
+</ol>
+<p>Solicitar respuestas por escrito y que el profesional cite los artículos legales aplicables.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s16" data-n="16 · Conclusión"><span class="num">16 · Conclusión</span><h2>Conclusión</h2><p>BeniGo puede organizarse como una cooperativa de trabajo asociado y contar con una dirección ejecutiva profesional.</p>
+<p>La ley valenciana contempla expresamente la figura de director nombrado por el Consejo Rector. También establece que ese director no puede ser simultáneamente miembro del Consejo Rector.</p>
+<p>Por eso, la primera estructura que conviene estudiar es:</p>
+<ul>
+<li>Socios trabajadores que participan en la cooperativa.</li>
+<li>Asamblea General como órgano soberano.</li>
+<li>Consejo Rector como órgano de gobierno y supervisión.</li>
+<li>Dirección ejecutiva profesional con competencias expresas, poder formalizado e inscrito y relación contractual correctamente regulada.</li>
+</ul>
+<p>La protección del fundador debe basarse en cuatro elementos:</p>
+<ol>
+<li>Estatutos bien diseñados.</li>
+<li>Nombramiento y poder correctamente formalizados.</li>
+<li>Contrato de dirección con condiciones claras y legalmente válidas.</li>
+<li>Reparto de competencias que permita gestionar sin improvisaciones.</li>
+</ol>
+<p>No se puede garantizar que el fundador conserve el cargo pase lo que pase. Sí se puede construir una estructura seria para que la dirección tenga estabilidad, autonomía operativa y protección frente a decisiones arbitrarias, respetando los derechos de los socios y la ley.</p>
+<p><strong>La decisión más importante no es qué cargo ocuparás en el papel. Es diseñar desde el principio qué puede decidir la dirección, qué controla el órgano de gobierno y qué corresponde exclusivamente a los socios.</strong></p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="ev" data-n="17 · Autoevaluación"><span class="num">AUTOEVALUACIÓN</span><h2>Comprueba lo aprendido</h2><p>Ocho preguntas basadas solo en el contenido de la guía.</p><div id="quiz"></div><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="gl" data-n="18 · Glosario"><span class="num">GLOSARIO</span><h2>Términos y siglas</h2><p>Pulsa un término para abrir o cerrar su explicación. Puedes dejar varios abiertos.</p><div class="ac"><button class="ach" aria-expanded="false">Administrador único<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Una sola persona que gobierna y representa la cooperativa pequeña.</p><p><b>Definición técnica:</b> Alternativa del art. 41.2 para cooperativas de diez socios o menos: administrador único o dos administradores (solidarios o mancomunados).</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Anticipo societario<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Lo que cobra el socio trabajador por su trabajo.</p><p><b>Definición técnica:</b> Cantidad que recibe el socio trabajador por su trabajo; no es un salario convencional.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Asamblea General<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> La reunión de todos los socios; manda más que nadie.</p><p><b>Definición técnica:</b> Órgano soberano formado por los socios. Regla general: un socio, un voto.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">BOE<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> El diario oficial donde se publican las leyes.</p><p><b>Definición técnica:</b> Boletín Oficial del Estado; ofrece textos consolidados de carácter informativo.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Capital social<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Dinero o bienes que los socios ponen para formar la cooperativa.</p><p><b>Definición técnica:</b> Mínimo de 3.000 euros, íntegramente suscrito y desembolsado en la escritura. No es el presupuesto de lanzamiento.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Conflicto de intereses<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Cuando alguien decide sobre algo que le afecta personalmente.</p><p><b>Definición técnica:</b> Regulado en el art. 49; obliga a cuidar cómo se aprueba, por ejemplo, la remuneración propia.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Consejo Rector<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> El grupo que gobierna y vigila; no gestiona cada pedido.</p><p><b>Definición técnica:</b> Órgano colegiado de gobierno, representación y gestión elegido por la Asamblea General.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Cooperativa de trabajo asociado<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Quienes trabajan en ella son también socios.</p><p><b>Definición técnica:</b> Fórmula elegida para BeniGo: las personas que trabajan en el proyecto son a la vez socias.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Dieta<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Compensación de gastos de quien ejerce un cargo.</p><p><b>Definición técnica:</b> El miembro del Consejo Rector no cobra por el cargo, pero pueden compensarse gastos (art. 46.5).</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Dirección ejecutiva<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Quien dirige el trabajo de cada día.</p><p><b>Definición técnica:</b> Función que ejecuta la estrategia y gestiona la actividad diaria dentro de las competencias atribuidas.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Director o directora<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Persona nombrada por el Consejo Rector con poder inscrito.</p><p><b>Definición técnica:</b> Figura del art. 48.4: nombramiento en escritura de poder notarial, inscrito en el Registro en un mes. Incompatible con ser miembro del Consejo Rector (art. 44.3).</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Escritura pública<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> El documento firmado ante notario que crea la cooperativa.</p><p><b>Definición técnica:</b> Incorpora estatutos, fundadores, capital y órganos iniciales.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Estatuto profesional<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Las reglas de trabajo de los socios.</p><p><b>Definición técnica:</b> Art. 89.3: organización del trabajo, jornada, permisos, anticipos, suspensión o extinción.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Estatutos<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Las reglas fundamentales de la cooperativa.</p><p><b>Definición técnica:</b> Contenido mínimo según el art. 10. No son un formulario genérico.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Gastos de constitución<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Lo que cuesta ponerla en marcha.</p><p><b>Definición técnica:</b> Notaría, asesoramiento y trámites.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Matriz de facultades<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Una tabla de quién decide qué.</p><p><b>Definición técnica:</b> Lista de decisiones con límites económicos y materias reservadas a Asamblea u órgano de administración.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Mayoría reforzada<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Más votos de los normales para decidir algo importante.</p><p><b>Definición técnica:</b> Los estatutos pueden reforzar ciertas mayorías dentro de los límites legales.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Poder notarial<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Autorización escrita ante notario.</p><p><b>Definición técnica:</b> Debe describir las facultades con precisión, sin fórmulas ambiguas.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Registro de Cooperativas<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Donde se inscribe la cooperativa.</p><p><b>Definición técnica:</b> La personalidad jurídica nace con la inscripción; el art. 12 fija dos meses para presentar la escritura.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Reglamento interno<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Normas del día a día.</p><p><b>Definición técnica:</b> Desarrolla cuestiones operativas: pedidos, disponibilidad, incidencias, seguridad, reclamaciones.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Retorno cooperativo<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Reparto de excedentes, si los hay.</p><p><b>Definición técnica:</b> Distribución conforme a la ley y a la actividad cooperativizada.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Socio trabajador<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> Persona que trabaja y es socia.</p><p><b>Definición técnica:</b> Participa en órganos y recibe anticipos societarios.</p></div></div></div><div class="ac"><button class="ach" aria-expanded="false">Tesorería<i>＋</i></button><div class="acb"><div><p><b>En sencillo:</b> El dinero disponible para pagar.</p><p><b>Definición técnica:</b> Cubre gastos, proveedores y anticipos; distinta del capital social.</p></div></div></div><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="s15" data-n="19 · Fuentes"><span class="num">FUENTES</span><h2>Fuentes legales y oficiales</h2><p>Las fuentes principales consultadas para esta guía son:</p>
+<ol>
+<li>
+<p><strong>Decreto Legislativo 2/2015, de 15 de mayo, del Consell</strong>, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana. Texto consolidado del BOE:<br />
+   <a href="https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416" target="_blank" rel="noopener noreferrer">https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416</a><br><a class="btn" href="https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></p>
+</li>
+<li>
+<p><strong>Ley 8/2022, de 29 de diciembre</strong>, que modificó, entre otras cuestiones, el artículo 89.11 relativo a cooperativas de trabajo asociado con dos socios:<br />
+   <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5482" target="_blank" rel="noopener noreferrer">https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5482</a><br><a class="btn" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5482" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></p>
+</li>
+</ol>
+<h3>Artículos especialmente importantes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Artículo</th>
+<th>Materia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Requisitos de constitución y número mínimo de socios</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Escritura de constitución y estatutos</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Inscripción en el Registro</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Derecho de voto</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Órgano de administración y alternativa para cooperativas de hasta diez socios</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Composición del Consejo Rector</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Presidencia y secretaría</td>
+</tr>
+<tr>
+<td>44.3</td>
+<td>Incompatibilidad entre miembro del Consejo Rector y director</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Cese de miembros del Consejo Rector</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Funcionamiento y remuneración de determinados órganos</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Delegación de facultades y nombramiento de director</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Conflicto de intereses</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Capital social mínimo</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Aportaciones obligatorias</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Cooperativas de trabajo asociado y estatuto profesional</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nota de vigencia:</strong> el BOE ofrece un texto consolidado informativo. Antes de firmar, el profesional debe comprobar la publicación oficial de cada modificación y la normativa vigente en la fecha efectiva de constitución.</p><h3>Qué aporta cada fuente</h3><p>El Decreto Legislativo 2/2015 aporta el articulado de la ley valenciana (constitución, órganos, director, capital, estatuto del socio trabajador). La Ley 8/2022 aporta la modificación del artículo 89.11 sobre cooperativas de trabajo asociado con dos socios.</p><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section><section id="cr" data-n="20 · Créditos"><div class="svgh"></div><span class="num">CRÉDITOS</span><h2>BeniGo: constitución de la cooperativa y dirección ejecutiva</h2><div class="card" style="text-align:center"><img src="data:image/jpeg;base64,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" alt="Logo IA Tutoriales" style="height:110px;border-radius:12px"><p><b>Rubén Sbarsky</b><br>Versión V001 · 20/12/2026 · 13:15:32 · Valencia</p><p>Tutorial solo con fines educativos y de divulgación. No es un dictamen jurídico.</p></div><div class="cred">CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 20/12/2026.<br>HORA 🕰: 13:15:32.<br>VALENCIA</div></section></main><footer>📚 Tutorial solo con fines Educativos y Divulgación · 👨‍💻 Rubén Sbarsky · V001</footer><button id="up" aria-label="Subir">↑</button><template id="svgT"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Flujo de gobierno de BeniGo"><defs><linearGradient id="g__I" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#603218"/><stop offset=".5" stop-color="#7D361C"/><stop offset="1" stop-color="#A74926"/></linearGradient><path id="d__I" d="M400 112V178M400 232V298"/><path id="u__I" d="M440 298V232M440 178V112"/></defs><rect width="800" height="450" rx="18" fill="url(#g__I)"/><g font-family="Segoe UI,sans-serif" text-anchor="middle" font-weight="700"><rect x="270" y="50" width="260" height="62" rx="12" fill="#2D170C" stroke="#FFD7D9"/><text x="400" y="88" fill="#FFD7D9" font-size="20">ASAMBLEA GENERAL</text><rect x="270" y="178" width="260" height="54" rx="12" fill="#2D170C" stroke="#F99490"/><text x="400" y="212" fill="#F99490" font-size="20">CONSEJO RECTOR</text><rect x="250" y="298" width="300" height="54" rx="12" fill="#DD6450"/><text x="400" y="332" fill="#fff" font-size="20">DIRECCIÓN EJECUTIVA</text>
+<g font-size="13" fill="#FFF1F0"><rect x="30" y="385" width="140" height="36" rx="8" fill="#2D170C"/><text x="100" y="408">Operaciones</text><rect x="185" y="385" width="140" height="36" rx="8" fill="#2D170C"/><text x="255" y="408">Tecnología</text><rect x="340" y="385" width="140" height="36" rx="8" fill="#2D170C"/><text x="410" y="408">Comercios</text><rect x="495" y="385" width="140" height="36" rx="8" fill="#2D170C"/><text x="565" y="408">Marketing</text><rect x="650" y="385" width="120" height="36" rx="8" fill="#2D170C"/><text x="710" y="408">Servicio</text></g>
+<g font-size="13" fill="#FFD7D9" font-weight="400" text-anchor="start"><text x="30" y="150">▼ directrices y presupuesto</text><text x="570" y="150">▲ información y control</text><text x="570" y="270">▲ rendición de cuentas</text><text x="30" y="270">▼ facultades delegadas</text></g></g>
+<path d="M400 112V178M400 232V298M400 352V385" stroke="#FFD7D9" stroke-width="2" stroke-dasharray="5 5" fill="none"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1s" repeatCount="indefinite"/></path>
+<g fill="#FFD7D9"><circle r="7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#d__I"/></animateMotion></circle><circle r="7"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#d__I"/></animateMotion></circle></g><g fill="#10B981"><circle r="6"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#u__I"/></animateMotion></circle></g><circle cx="400" cy="325" r="0" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="r" values="0;40" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle></svg></template><script type="application/json" id="qz">[["¿Cuál es el capital social mínimo?", ["1.000 euros", "3.000 euros", "6.000 euros"], 1], ["¿Con cuántos socios trabajadores puede constituirse como mínimo?", ["Dos", "Tres", "Cinco"], 0], ["¿Qué dos cargos son incompatibles (art. 44.3)?", ["Presidente y secretario", "Consejo Rector y director", "Socio y director"], 1], ["¿En qué plazo se inscribe el nombramiento del director?", ["Un mes desde la escritura", "Cinco días", "Un año"], 0], ["¿Cuál es la regla general de voto?", ["Un voto por euro aportado", "Un socio, un voto", "Voto doble al fundador"], 1], ["¿Cuándo permite la ley un administrador único?", ["Con diez socios o menos", "Solo con dos socios", "Nunca"], 0], ["¿Plazo general para presentar la escritura (art. 12)?", ["Dos meses", "Diez días", "Seis meses"], 0], ["¿Se puede garantizar al fundador el cargo de director para siempre?", ["Sí, con una cláusula", "No, no existe blindaje absoluto", "Sí, con poder notarial"], 1]]</script><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const T=$('#svgT').innerHTML;let n=0;
+function mount(h){if(!h)return;const id='m'+(++n);h.innerHTML=T.replace(/__I/g,id);const s=h.firstElementChild;try{s.setCurrentTime(0)}catch(e){}setTimeout(()=>{try{if(s.isConnected&&s.getCurrentTime()<.4){h.innerHTML='<img alt="" style="width:100%;display:block" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(T.replace(/__I/g,id+'b'))+'">'}}catch(e){}},1800)}
+function show(id,sub){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav.tabs button,#dr button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));const b=$('nav.tabs button.on');if(b)b.scrollIntoView({inline:'center',block:'nearest'});closeD();$$('#'+id+' .svgh').forEach(mount);window.scrollTo(0,0);if(sub){const e=document.getElementById(sub);if(e)setTimeout(()=>e.scrollIntoView(),50)}upd()}
+function openD(){$('#dr').classList.add('o');$('#ov').classList.add('o')}function closeD(){$('#dr').classList.remove('o');$('#ov').classList.remove('o')}
+const secs=$$('section'),nav=$('nav.tabs');let dr='<h5>Índice de contenidos</h5>';secs.forEach(s=>{const t=s.dataset.n;nav.insertAdjacentHTML('beforeend',`<button data-t="${s.id}">${t}</button>`);dr+=`<button data-t="${s.id}">${t}</button>`;s.querySelectorAll('h3').forEach((h,i)=>{if(s.id==='gl'||s.id==='ev')return;h.id=s.id+'-h'+i;dr+=`<button class="sub" data-t="${s.id}" data-s="${h.id}">${h.textContent}</button>`})});$('#dr').innerHTML=dr;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){show(b.dataset.t,b.dataset.s);return}const a=e.target.closest('.ach');if(a){const p=a.parentNode.classList.toggle('o');a.setAttribute('aria-expanded',p)}});
+$('#mn').onclick=openD;$('#ov').onclick=closeD;document.onkeydown=e=>{if(e.key==='Escape')closeD()};$('#th').onclick=()=>{const d=document.documentElement;d.dataset.th=d.dataset.th==='l'?'d':'l'};$('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+function upd(){const h=document.documentElement,m=h.scrollHeight-h.clientHeight;$('#pg').style.width=(m>0?scrollY/m*100:0)+'%';$('#up').style.display=scrollY>400?'block':'none'}addEventListener('scroll',upd);
+const QZ=JSON.parse($('#qz').textContent);$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="card q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`).join('')+'<div class="card" id="sc">Aciertos: 0 / '+QZ.length+'</div>';let ok=0,done={};
+$('#quiz').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||done[b.dataset.q])return;const i=+b.dataset.q,j=+b.dataset.o,c=QZ[i][2];done[i]=1;b.classList.add(j===c?'ok':'ko');if(j===c)ok++;else b.parentNode.querySelector(`[data-o="${c}"]`).classList.add('ok');$('#sc').textContent='Aciertos: '+ok+' / '+QZ.length};
+$$('li.ck input').forEach((c,i,all)=>{c.onchange=()=>{$('#ckc').textContent=all.filter(x=>x.checked).length+' de '+all.length+' decisiones marcadas'}});if($('#ckc'))$('#ckc').textContent='0 de '+$$('li.ck input').length+' decisiones marcadas';
+setInterval(()=>{$$('section.on .svgh').forEach(h=>{if(!h.firstElementChild)mount(h)})},2000);addEventListener('beforeprint',()=>$$('.svgh').forEach(h=>{if(!h.firstElementChild)mount(h)}));
+show('s0')</script></body></html>
