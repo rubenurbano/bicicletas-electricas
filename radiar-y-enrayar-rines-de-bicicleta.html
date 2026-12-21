@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Radiar y Enrayar Rines de Bicicleta by Rubén Sbarsky</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            palette: {
+              pastel: '#FFD7D9',
+              salmon: '#F99490',
+              terracotta: '#DD6450',
+              sienna: '#A74926',
+              espresso: '#603218',
+              cream: '#FFF8F7',
+              blush: '#FFECEE',
+              bark: '#1F1008',
+              barkCard: '#2D170C',
+              barkBorder: '#4D2815',
+              mahogany: '#7D361C',
+              clay: '#C4553B',
+              rust: '#843B1F',
+              darkText: '#FFF1F0',
+              darkTextMuted: '#F8DDDC',
+              darkAlert: '#FFE7E8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-accent: #A74926;
+    }
+
+    .dark {
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1F1008;
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+    }
+
+    .progress-gradient {
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+    }
+
+    .brand-icon-gradient {
+      background: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animaciones multicapa del SVG Hero de rueda de bicicleta */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-spin-slow { transform-origin: 200px 210px; animation: spinSlow 28s linear infinite; }
+    .anim-spin-reverse { transform-origin: 200px 210px; animation: spinReverse 40s linear infinite; }
+    .anim-pulse-glow { transform-origin: 200px 210px; animation: pulseGlow 3.6s ease-in-out infinite; }
+    .anim-dash { stroke-dasharray: 12 8; animation: dashFlow 5s linear infinite; }
+    .anim-float { animation: floatSoft 4.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-spin-slow, .anim-spin-reverse, .anim-pulse-glow, .anim-dash, .anim-float {
+        animation: none !important;
+      }
+    }
+
+    /* Botones flotantes arrastrables */
+    .floating-btn {
+      position: fixed;
+      z-index: 60;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      box-shadow: 0 10px 25px rgba(31, 16, 8, 0.55);
+    }
+    .floating-btn:active { cursor: grabbing; }
+
+    /* Transición de pestañas */
+    .tab-panel { display: none; animation: fadeInPanel 0.25s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-palette-cream text-palette-espresso dark:bg-palette-bark dark:text-palette-darkText min-h-screen transition-colors duration-200">
+
+  <!-- Barra superior fija con logo integrado, menú sándwich y cambio de tema -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 dark:bg-palette-barkCard/95 backdrop-blur border-b border-palette-pastel dark:border-palette-barkBorder">
+    <div class="max-w-5xl mx-auto px-3 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="menuOpenBtn" type="button" aria-label="Abrir índice" class="p-2 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-blush dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso transition shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+
+        <!-- Logo Tutoriales IA integrado en SVG -->
+        <button type="button" data-go-tab="inicio" class="flex items-center gap-2 min-w-0 text-left">
+          <span class="w-8 h-8 rounded-lg overflow-hidden shrink-0 ring-1 ring-palette-salmon/50 brand-icon-gradient flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGradTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#818CF8" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" fill="#071326" />
+              <path d="M32 6 C46 8 54 14 54 20 C54 39 43 51 32 58 C21 51 10 39 10 20 C10 14 18 8 32 6 Z" fill="none" stroke="url(#logoGradTop)" stroke-width="3" />
+              <path d="M30 19 C22 19 19 25 22 30 C19 35 23 41 30 41 Z" fill="none" stroke="#38BDF8" stroke-width="2.2" />
+              <path d="M34 19 C42 19 45 25 42 30 C45 35 41 41 34 41" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="32" cy="30" r="8" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2" />
+              <polygon points="30,26 30,34 37,30" fill="#38BDF8" />
+            </svg>
+          </span>
+          <span class="text-xs sm:text-sm font-extrabold tracking-tight truncate text-palette-espresso dark:text-palette-pastel">
+            Radiar Rines 36H
+          </span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder text-palette-sienna dark:text-palette-salmon font-semibold">
+          21/12/2026 · 06:08:15
+        </span>
+        <button id="themeToggleBtn" type="button" aria-label="Cambiar modo oscuro o claro" class="px-2.5 py-1.5 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-blush dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel text-xs font-bold hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de pestañas desplazable -->
+    <nav id="tabsNav" class="border-t border-palette-pastel/70 dark:border-palette-barkBorder/80 bg-palette-cream/95 dark:bg-palette-bark/95 overflow-x-auto no-scrollbar">
+      <div id="tabsContainer" class="max-w-5xl mx-auto px-2 py-1.5 flex items-center gap-1.5 whitespace-nowrap"></div>
+    </nav>
+    <div class="h-1 w-full bg-palette-blush dark:bg-palette-bark">
+      <div id="progressBar" class="h-full progress-gradient transition-all duration-300" style="width: 7%;"></div>
+    </div>
+  </header>
+
+  <!-- Menú sándwich lateral (Índice completo) -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
+  <aside id="drawerPanel" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[88vw] bg-white dark:bg-palette-barkCard border-r border-palette-pastel dark:border-palette-barkBorder transform -translate-x-full transition-transform duration-250 flex flex-col">
+    <div class="p-4 border-b border-palette-pastel dark:border-palette-barkBorder flex items-center justify-between hero-gradient text-white">
+      <div>
+        <h2 class="text-sm font-extrabold tracking-wide uppercase">Índice del Tutorial</h2>
+        <p class="text-[11px] text-palette-pastel mt-0.5">Sincronizado: 21/12/2026 · 06:08:15</p>
+      </div>
+      <button id="menuCloseBtn" type="button" aria-label="Cerrar índice" class="p-2 rounded-lg bg-white/15 hover:bg-white/25 text-white">✕</button>
+    </div>
+    <div id="drawerLinks" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
+    <div class="p-3 border-t border-palette-pastel dark:border-palette-barkBorder text-center text-[11px] text-palette-sienna dark:text-palette-salmon font-semibold">
+      RUBÉN SBARSKY · VENI, VIDI, COGITAVI.
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-28 pb-24">
+    <div id="tabPanels">
+
+      <!-- PESTAÑA 1: INICIO -->
+      <section class="tab-panel active" data-tab="inicio">
+        <div class="hero-gradient rounded-2xl p-4 sm:p-6 text-white shadow-xl border border-palette-salmon/30 overflow-hidden relative">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7 space-y-3">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-palette-pastel border border-white/20">
+                Guía Técnica Autodidacta · 36 Hoyos
+              </span>
+              <div class="flex items-start gap-3">
+                <!-- Logo pequeño a la izquierda del título principal -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 ring-2 ring-palette-pastel/60 shadow-lg mt-1">
+                  <svg viewBox="0 0 64 64" class="w-full h-full" aria-label="Logo Tutoriales IA">
+                    <rect width="64" height="64" fill="#071326" />
+                    <path d="M32 6 C46 8 54 14 54 20 C54 39 43 51 32 58 C21 51 10 39 10 20 C10 14 18 8 32 6 Z" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <path d="M30 19 C22 19 19 25 22 30 C19 35 23 41 30 41 Z" fill="none" stroke="#38BDF8" stroke-width="2.2" />
+                    <path d="M34 19 C42 19 45 25 42 30 C45 35 41 41 34 41" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="3 2" />
+                    <circle cx="32" cy="30" r="8" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2" />
+                    <polygon points="30,26 30,34 37,30" fill="#38BDF8" />
+                  </svg>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight">
+                  Radiar y Enrayar Rines de Bicicleta <span class="text-palette-pastel">by Rubén Sbarsky</span>
+                </h1>
+              </div>
+              <p class="text-sm sm:text-base text-palette-darkAlert leading-relaxed">
+                Aprende paso a paso a radiar (enrayar) un rin delantero de 36 hoyos desde cero hasta dejarlo nivelado, tensado de forma uniforme y listo para la etapa posterior de centrado. Sigue la metodología exacta de <strong>Armek Bikes</strong> sin omitir ni un solo conteo o verificación.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="bg-black/20 border border-white/15 rounded-xl p-2.5 text-center">
+                  <div class="text-lg font-black text-palette-pastel">36</div>
+                  <div class="text-[11px] text-palette-darkTextMuted">Rayos totales</div>
+                </div>
+                <div class="bg-black/20 border border-white/15 rounded-xl p-2.5 text-center">
+                  <div class="text-lg font-black text-palette-pastel">4 × 9</div>
+                  <div class="text-[11px] text-palette-darkTextMuted">Capas exactas</div>
+                </div>
+                <div class="bg-black/20 border border-white/15 rounded-xl p-2.5 text-center">
+                  <div class="text-lg font-black text-palette-pastel">33</div>
+                  <div class="text-[11px] text-palette-darkTextMuted">Preguntas Q&amp;A</div>
+                </div>
+                <div class="bg-black/20 border border-white/15 rounded-xl p-2.5 text-center">
+                  <div class="text-lg font-black text-palette-pastel">10 + 10</div>
+                  <div class="text-[11px] text-palette-darkTextMuted">Casos y Proyectos</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG HERO ESPECTACULAR, MULTICAPA Y ANIMADO (4:5) -->
+            <div class="md:col-span-5 flex justify-center">
+              <svg viewBox="0 0 400 440" class="w-full max-w-[300px] sm:max-w-[340px] h-auto drop-shadow-2xl" role="img" aria-label="Ilustración animada de un rin de bicicleta de 36 hoyos con capas de rayos en montaje">
+                <defs>
+                  <radialGradient id="wheelBgGlow" cx="50%" cy="48%" r="50%">
+                    <stop offset="0%" stop-color="#DD6450" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#7D361C" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#1F1008" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="rimMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFD7D9" />
+                    <stop offset="50%" stop-color="#F99490" />
+                    <stop offset="100%" stop-color="#DD6450" />
+                  </linearGradient>
+                  <linearGradient id="hubGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFE7E8" />
+                    <stop offset="100%" stop-color="#A74926" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Resplandor de fondo -->
+                <circle cx="200" cy="210" r="185" fill="url(#wheelBgGlow)" class="anim-pulse-glow" />
+
+                <!-- Anillo orbital técnico exterior -->
+                <circle cx="200" cy="210" r="172" fill="none" stroke="#FFD7D9" stroke-opacity="0.35" stroke-width="1.5" class="anim-dash" />
+                <circle cx="200" cy="210" r="158" fill="none" stroke="#F99490" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 10" class="anim-spin-reverse" />
+
+                <!-- Grupo de rayos rotando lentamente -->
+                <g class="anim-spin-slow">
+                  <!-- Capa 1 y 2: rayos exteriores -->
+                  <g stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.9">
+                    <line x1="200" y1="184" x2="200" y2="62" />
+                    <line x1="218" y1="192" x2="310" y2="112" />
+                    <line x1="226" y1="210" x2="348" y2="210" />
+                    <line x1="218" y1="228" x2="310" y2="308" />
+                    <line x1="200" y1="236" x2="200" y2="358" />
+                    <line x1="182" y1="228" x2="90" y2="308" />
+                    <line x1="174" y1="210" x2="52" y2="210" />
+                    <line x1="182" y1="192" x2="90" y2="112" />
+                  </g>
+                  <!-- Capa 3: rayos cruzados rojos/terracota -->
+                  <g stroke="#DD6450" stroke-width="1.8" stroke-opacity="0.95">
+                    <line x1="208" y1="186" x2="288" y2="90" />
+                    <line x1="224" y1="200" x2="340" y2="165" />
+                    <line x1="222" y1="220" x2="335" y2="262" />
+                    <line x1="208" y1="234" x2="262" y2="344" />
+                    <line x1="192" y1="234" x2="112" y2="330" />
+                    <line x1="176" y1="220" x2="60" y2="255" />
+                    <line x1="178" y1="200" x2="65" y2="158" />
+                    <line x1="192" y1="186" x2="138" y2="76" />
+                  </g>
+                  <!-- Capa 4: rayos interiores crema/pastel -->
+                  <g stroke="#FFD7D9" stroke-width="1.3" stroke-opacity="0.8">
+                    <line x1="192" y1="186" x2="260" y2="74" />
+                    <line x1="215" y1="195" x2="334" y2="134" />
+                    <line x1="224" y1="215" x2="324" y2="292" />
+                    <line x1="202" y1="236" x2="168" y2="355" />
+                    <line x1="180" y1="224" x2="72" y2="282" />
+                    <line x1="176" y1="198" x2="96" y2="100" />
+                  </g>
+                </g>
+
+                <!-- Aro exterior metálico -->
+                <circle cx="200" cy="210" r="146" fill="none" stroke="url(#rimMetal)" stroke-width="12" />
+                <circle cx="200" cy="210" r="140" fill="none" stroke="#603218" stroke-width="2" />
+
+                <!-- Marca del pivote (válvula) -->
+                <g class="anim-float">
+                  <rect x="195" y="54" width="10" height="16" rx="3" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />
+                  <circle cx="200" cy="46" r="5" fill="#FFD7D9" />
+                  <text x="200" y="34" text-anchor="middle" fill="#FFD7D9" font-size="11" font-weight="800" letter-spacing="1">PIVOTE</text>
+                </g>
+
+                <!-- Masa central (maza) -->
+                <circle cx="200" cy="210" r="30" fill="url(#hubGrad)" stroke="#603218" stroke-width="3" />
+                <circle cx="200" cy="210" r="22" fill="none" stroke="#603218" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="200" cy="210" r="10" fill="#1F1008" stroke="#FFD7D9" stroke-width="2.5" />
+
+                <!-- Etiqueta inferior de control -->
+                <rect x="65" y="384" width="270" height="36" rx="18" fill="#1F1008" fill-opacity="0.88" stroke="#F99490" stroke-width="1.4" />
+                <text x="200" y="406" text-anchor="middle" fill="#FFD7D9" font-size="12" font-weight="800" letter-spacing="0.8">9 + 9 + 9 + 9 = 36 RAYOS</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-5 border border-palette-pastel dark:border-palette-barkBorder shadow-sm">
+            <h2 class="text-lg font-extrabold text-palette-sienna dark:text-palette-salmon mb-2">¿Qué vas a lograr?</h2>
+            <p class="text-sm leading-relaxed text-palette-espresso dark:text-palette-darkTextMuted">
+              Armarás un rin delantero de 36 hoyos sin experiencia previa. Entenderás la simetría de la masa, la alternancia del aro, el desfase entre caras, el Método Armek, el cruce «dos arriba, uno abajo», la nivelación de niples y la tensión progresiva en rondas parejas.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-5 border border-palette-pastel dark:border-palette-barkBorder shadow-sm">
+            <h2 class="text-lg font-extrabold text-palette-sienna dark:text-palette-salmon mb-2">Acceso rápido al vídeo fuente</h2>
+            <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted mb-3">
+              Basado íntegramente en <em>Como enrayar un rin de bicicleta - Guía completa</em> del canal <strong>Armek Bikes</strong>.
+            </p>
+            <button type="button" onclick="openExternalUrl('https://youtube.com/watch?v=Vn0RBd-1zyY&is=xiIb28hghnHtDjmE')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-sm transition shadow">
+              Abrir enlace en nueva ventana ↗
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 2: ÍNDICE -->
+      <section class="tab-panel" data-tab="indice">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder shadow-sm">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel mb-2">Índice maestro jerárquico</h2>
+          <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted mb-4">
+            Estructura completa organizada de menor a mayor complejidad. Toca cualquier sección para saltar directamente a su pestaña.
+          </p>
+          <div id="indiceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 3: MATERIALES Y ANATOMÍA -->
+      <section class="tab-panel" data-tab="materiales">
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder">
+            <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel mb-2">Requisitos previos, materiales y herramientas</h2>
+            <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted mb-4">
+              Antes de tocar una sola pieza, reúne los elementos físicos y comprende la función de cada uno.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-palette-blush dark:bg-palette-bark text-palette-sienna dark:text-palette-salmon">
+                  <tr>
+                    <th class="p-3 font-bold">Componente</th>
+                    <th class="p-3 font-bold">Especificación</th>
+                    <th class="p-3 font-bold">Función principal</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-palette-pastel/60 dark:divide-palette-barkBorder">
+                  <tr>
+                    <td class="p-3 font-bold">Masa (maza) delantera</td>
+                    <td class="p-3">36 hoyos (18 por lado)</td>
+                    <td class="p-3">Pieza central que sostiene las cabezas de todos los rayos.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Aro</td>
+                    <td class="p-3">36 hoyos (18 derecha, 18 izquierda)</td>
+                    <td class="p-3">Estructura circular exterior donde se alojan los niples y el pivote.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Rayos (radios)</td>
+                    <td class="p-3">36 unidades</td>
+                    <td class="p-3">Varillas metálicas con tope (cabeza), codo y cuerda (rosca).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Niples (niplex)</td>
+                    <td class="p-3">36 unidades (una bolsa)</td>
+                    <td class="p-3">Tuercas pequeñas que enroscan en la cuerda desde el aro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 border border-palette-pastel dark:border-palette-barkBorder">
+              <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-1">1. Llave de niples</h3>
+              <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Se recomienda una llave circular con distintas medidas en una sola pieza. La medida más común es la <strong>14</strong>.</p>
+            </div>
+            <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 border border-palette-pastel dark:border-palette-barkBorder">
+              <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-1">2. Cinta adhesiva</h3>
+              <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Marca el hoyo del pivote en el aro y el primer rayo colocado en la Capa 1.</p>
+            </div>
+            <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 border border-palette-pastel dark:border-palette-barkBorder">
+              <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-1">3. Desarmador</h3>
+              <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Auxiliar práctico en la última capa cuando el espacio entre rayos se reduce.</p>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder">
+            <h2 class="text-xl font-black text-palette-sienna dark:text-palette-pastel mb-2">Anatomía y matemática del rin de 36 hoyos</h2>
+            <ul class="space-y-2 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-disc pl-5">
+              <li><strong>Masa simétrica:</strong> 18 hoyos por lado. En cada lado, 9 rayos entran de <em>afuera hacia adentro</em> (se ve el tope) y 9 de <em>adentro hacia afuera</em> (se ve el codo).</li>
+              <li><strong>Aro alternado:</strong> 18 hoyos cargados a la derecha y 18 a la izquierda, intercalados uno y uno.</li>
+              <li><strong>Hoyo del pivote:</strong> Es más grande que los demás y está justo al centro. Garantiza espacio libre para inflar la llanta.</li>
+              <li><strong>Regla de las cuatro capas:</strong> Lado A (Capa 1 y Capa 3) y Lado B (Capa 2 y Capa 4). Cada capa coloca <strong>9 rayos</strong> (9 × 4 = 36).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 4: CAPA 1 -->
+      <section class="tab-panel" data-tab="capa1">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Capa 1 — Lado A (Primera mitad exterior)</h2>
+          <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Separa los 36 rayos en 4 grupos de 9 unidades. Esta capa sienta las bases geométricas de toda la rueda.</p>
+
+          <ol class="space-y-3 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-decimal pl-5">
+            <li><strong>Marca el pivote:</strong> Encuentra el hoyo más grande y centrado del aro y pégale un trozo de cinta adhesiva.</li>
+            <li><strong>Inserción en la masa (de afuera hacia adentro):</strong> Elige el Lado A y mete el primer rayo viendo el tope hacia ti. Deja un hoyo libre y mete el segundo. Repite hasta colocar los 9 rayos.</li>
+            <li><strong>Regla del 2.º hoyo:</strong> Desde el pivote, cuenta dos hoyitos hacia la derecha (1 y 2) e inserta cualquier rayo de la masa. Enrosca su niple un par de vueltas.</li>
+            <li><strong>Marca crítica:</strong> Coloca cinta adhesiva en este primer rayo. Te servirá en la Capa 2 y la Capa 3.</li>
+            <li><strong>Saltos de 4 hoyos:</strong> Desde ese primer rayo, cuenta 4 hoyos hacia la derecha (1, 2, 3 y 4) e inserta el siguiente rayo consecutivo de la masa. Entre ambos quedan exactamente <strong>3 hoyos libres</strong>. Repite hasta completar los 9.</li>
+          </ol>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-terracotta/40">
+            <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-2">Verificación obligatoria (4 puntos de control)</h3>
+            <ul class="space-y-1.5 text-sm text-palette-espresso dark:text-palette-darkAlert list-disc pl-5">
+              <li>El primer rayo está en el <strong>segundo hoyo a la derecha del pivote</strong>.</li>
+              <li>Existen exactamente <strong>3 hoyos libres</strong> entre cada rayo en el aro.</li>
+              <li>El <strong>tope (cabeza)</strong> de los 9 rayos mira hacia ti en la masa.</li>
+              <li>Hay <strong>un espacio libre</strong> entre rayo y rayo en la masa.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 5: CAPA 2 -->
+      <section class="tab-panel" data-tab="capa2">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Capa 2 — Lado B (Segunda mitad exterior)</h2>
+          <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Da la vuelta completa al rin. Los hoyos de las dos caras de la masa están <strong>desfasados</strong>: una línea recta choca contra la pared entre dos hoyos del lado opuesto.</p>
+
+          <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-palette-blush dark:bg-palette-bark text-palette-sienna dark:text-palette-salmon">
+                <tr>
+                  <th class="p-3 font-bold">Método</th>
+                  <th class="p-3 font-bold">Cómo aplicarlo</th>
+                  <th class="p-3 font-bold">Dónde entra el 1.er rayo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-palette-pastel/60 dark:divide-palette-barkBorder">
+                <tr>
+                  <td class="p-3 font-bold">Línea recta</td>
+                  <td class="p-3">Localiza el 1.er rayo azul (con cinta) y proyecta una línea recta hacia la pared opuesta.</td>
+                  <td class="p-3">En el hoyo <strong>justo a la derecha</strong> del choque.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">Método Armek</td>
+                  <td class="p-3">Imagina una letra «A» simétrica desde el rayo con cinta hacia los dos hoyos de abajo del lado opuesto.</td>
+                  <td class="p-3">En la <strong>patita derecha de la «A»</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ol class="space-y-2 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-decimal pl-5">
+            <li>Inserta el primer rayo del Lado B de afuera hacia adentro (viendo el tope).</li>
+            <li>En el aro, colócalo <strong>justo a la derecha del primer rayo azul</strong> con su niple.</li>
+            <li>Para los 8 restantes, salta un hoyo libre en la masa y colócalos un hoyo a la derecha de cada rayo azul en el aro.</li>
+          </ol>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-terracotta/40">
+            <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-2">Verificación obligatoria (Capa 2)</h3>
+            <ul class="space-y-1.5 text-sm text-palette-espresso dark:text-palette-darkAlert list-disc pl-5">
+              <li>Los topes de los 9 rayos miran hacia ti.</li>
+              <li>Hay un espacio libre entre rayo y rayo en la masa.</li>
+              <li>En el aro se ve el patrón repetido de <strong>dos rayos puestos y dos hoyos libres</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 6: CAPA 3 -->
+      <section class="tab-panel" data-tab="capa3">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Capa 3 — Lado A (Primera mitad interior y cruce)</h2>
+          <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Regresa al Lado A donde está la cinta adhesiva del primer rayo azul.</p>
+
+          <ol class="space-y-2.5 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-decimal pl-5">
+            <li><strong>Cuenta 7 hoyos a la izquierda:</strong> Desde el primer rayo azul marcado con cinta, cuenta 7 hoyos hacia la izquierda en la masa. El 7.º hoyo <strong>debe estar vacío sí o sí</strong>.</li>
+            <li><strong>Inserción de adentro hacia afuera:</strong> Mete el rayo viendo el <strong>codo</strong> abrazando el agujero por fuera.</li>
+            <li><strong>Cruce «dos arriba, uno abajo»:</strong> Pasa el rayo negro por encima del 1.er rayo azul, por encima del 2.º rayo azul y por debajo del 3.er rayo azul.</li>
+            <li><strong>Fijación en el aro:</strong> Insértalo en el <strong>primer hoyo a la izquierda del pivote</strong> (justo a la izquierda del rayo rojo del Lado B). Repite con los 8 restantes (cada rayo negro queda a 4 hoyitos del siguiente).</li>
+          </ol>
+
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-terracotta/40">
+            <h3 class="font-extrabold text-palette-sienna dark:text-palette-salmon mb-2">Verificación obligatoria (Capa 3)</h3>
+            <ul class="space-y-1.5 text-sm text-palette-espresso dark:text-palette-darkAlert list-disc pl-5">
+              <li>En la masa: secuencia intercalada <strong>codo, tope, codo, tope</strong>.</li>
+              <li>En el aro: <strong>tres hoyos ocupados y uno vacío</strong> en toda la vuelta.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 7: CAPA 4 Y TENSIÓN -->
+      <section class="tab-panel" data-tab="capa4">
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-3">
+            <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Capa 4 — Lado B (Cierre del enrayado)</h2>
+            <ol class="space-y-2 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-decimal pl-5">
+              <li>Voltea al Lado B e inserta los últimos 9 rayos de adentro hacia afuera (viendo el codo). Puedes meter los 9 en la masa de una sola vez.</li>
+              <li>Cruza cada rayo hacia la izquierda pasando <strong>por encima de dos rayos y por debajo del tercero</strong>.</li>
+              <li>Insértalo en el aro a la izquierda del rayo azul (el único hoyo libre disponible). Si tus dedos no alcanzan el niple, ayúdate con un <strong>desarmador</strong>.</li>
+              <li>Comprueba que toda el área del pivote (válvula) quede libre entre los cruces.</li>
+            </ol>
+          </div>
+
+          <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-3">
+            <h2 class="text-xl font-black text-palette-sienna dark:text-palette-pastel">Nivelación de niples y tensión uniforme</h2>
+            <ul class="space-y-2 text-sm text-palette-espresso dark:text-palette-darkTextMuted list-disc pl-5">
+              <li><strong>Nivelación visual:</strong> Aprieta cada uno de los 36 niples hasta el punto exacto donde termina la <strong>cuerda (rosca)</strong> del rayo.</li>
+              <li><strong>Tensión por rondas:</strong> Con la llave medida 14, da el mismo número de vueltas a los 36 niples en cada pasada.</li>
+              <li><strong>Límite seguro:</strong> Avanza en rondas de <strong>1 o 2 vueltas</strong>, máximo <strong>3 vueltas por rayo</strong>. Dar más vueltas de golpe descompensa el rin.</li>
+              <li><strong>Transición:</strong> Cuando todos los rayos están tensos de manera pareja, el rin queda listo para la etapa posterior de centrado.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 8: 33 PREGUNTAS (Q&A) — OBLIGATORIAMENTE ANTES DE ERRORES -->
+      <section class="tab-panel" data-tab="qa">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">33 Preguntas (Q&amp;A)</h2>
+              <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">Ordenadas por nivel de dificultad: Nivel 1 (Básico), Nivel 2 (Avanzado) y Nivel 3 (PRO).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="expandAllQaBtn" type="button" class="px-3.5 py-2 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs sm:text-sm font-bold transition shadow">
+                + Desplegar todas respuestas
+              </button>
+              <button id="collapseAllQaBtn" type="button" class="px-3.5 py-2 rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-blush dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel text-xs sm:text-sm font-bold hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso transition">
+                - Plegar todas las respuestas
+              </button>
+            </div>
+          </div>
+
+          <div id="qaContainer" class="space-y-5"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 9: ERRORES -->
+      <section class="tab-panel" data-tab="errores">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Buenas prácticas, seguridad y errores frecuentes</h2>
+          <div class="overflow-x-auto rounded-xl border border-palette-pastel dark:border-palette-barkBorder">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-palette-blush dark:bg-palette-bark text-palette-sienna dark:text-palette-salmon">
+                <tr>
+                  <th class="p-3 font-bold">Problema detectado</th>
+                  <th class="p-3 font-bold">Causa probable</th>
+                  <th class="p-3 font-bold">Solución inmediata</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-palette-pastel/60 dark:divide-palette-barkBorder">
+                <tr>
+                  <td class="p-3 font-semibold">Rayos de Capa 2 cruzados o desfasados</td>
+                  <td class="p-3">Error al proyectar línea recta o Método Armek.</td>
+                  <td class="p-3">Detente y corrige el primer rayo rojo antes de pasar a la Capa 3.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">En Capa 3 el 7.º hoyo está ocupado</td>
+                  <td class="p-3">Contaste desde el rayo equivocado o hacia la derecha.</td>
+                  <td class="p-3">Verifica la cinta del primer rayo azul y cuenta 7 hoyos hacia la izquierda.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Los dedos no alcanzan el niple en Capa 4</td>
+                  <td class="p-3">Mayor densidad de rayos cruzados en el aro.</td>
+                  <td class="p-3">Usa un desarmador para darle las primeras vueltas al niple.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Un lado queda durísimo al tensar</td>
+                  <td class="p-3">Más de 3 vueltas de golpe en una sola pasada.</td>
+                  <td class="p-3">Afloja al fin de la cuerda y retoma en rondas parejas de 1 a 2 vueltas.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">La válvula choca con los rayos</td>
+                  <td class="p-3">No se inició en el 2.º hoyo a la derecha del pivote.</td>
+                  <td class="p-3">Corrige la posición inicial respecto al hoyo más grande (pivote).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-palette-espresso dark:text-palette-darkTextMuted">
+            <strong>Alcance y limitaciones:</strong> Guía demostrada en masa y aro delantero de 36 hoyos. No cubre cálculo de longitud de rayos, particularidades de masas traseras ni el centrado final.
+          </p>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 10: 10 CASOS PRÁCTICOS -->
+      <section class="tab-panel" data-tab="casos">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">10 Casos Prácticos aplicados</h2>
+          <div id="casosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 11: 10 PROYECTOS -->
+      <section class="tab-panel" data-tab="proyectos">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">10 Proyectos integradores de aprendizaje</h2>
+          <div id="proyectosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 12: GLOSARIO -->
+      <section class="tab-panel" data-tab="glosario">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">Glosario técnico para principiantes</h2>
+          <div id="glosarioGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 13: PROMPTS -->
+      <section class="tab-panel" data-tab="prompts">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">PROMPTS y guía de autoevaluación</h2>
+          <p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">
+            El vídeo original de <strong>Armek Bikes</strong> es una guía de mecánica de bicicletas y no contiene prompts de IA. Para respetar la fidelidad a la fuente, se incluyen los 4 prompts de verificación paso a paso listos para copiar y usar en tu banco de trabajo.
+          </p>
+          <div id="promptsGrid" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 14: FUENTES -->
+      <section class="tab-panel" data-tab="fuentes">
+        <div class="bg-white dark:bg-palette-barkCard rounded-2xl p-4 sm:p-6 border border-palette-pastel dark:border-palette-barkBorder space-y-4">
+          <h2 class="text-2xl font-black text-palette-sienna dark:text-palette-pastel">FUENTES fiables y referencias oficiales</h2>
+          <div class="p-4 rounded-xl bg-palette-blush dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-palette-espresso dark:text-palette-pastel">Como enrayar un rin de bicicleta - Guía completa</h3>
+              <p class="text-sm text-palette-sienna dark:text-palette-salmon">Canal oficial: Armek Bikes (YouTube)</p>
+              <p class="text-xs break-all text-palette-espresso/80 dark:text-palette-darkTextMuted mt-1">https://youtube.com/watch?v=Vn0RBd-1zyY&amp;is=xiIb28hghnHtDjmE</p>
+            </div>
+            <button type="button" onclick="openExternalUrl('https://youtube.com/watch?v=Vn0RBd-1zyY&is=xiIb28hghnHtDjmE')" class="px-4 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-sm font-bold transition shadow shrink-0">
+              Abrir enlace en nueva ventana ↗
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 15: CRÉDITOS -->
+      <section class="tab-panel" data-tab="creditos">
+        <div class="hero-gradient rounded-2xl p-5 sm:p-8 text-white shadow-xl border border-palette-salmon/30 space-y-6">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden shrink-0 ring-2 ring-palette-pastel/70 shadow-lg">
+              <svg viewBox="0 0 64 64" class="w-full h-full" aria-label="Logo Tutoriales IA">
+                <rect width="64" height="64" fill="#071326" />
+                <path d="M32 6 C46 8 54 14 54 20 C54 39 43 51 32 58 C21 51 10 39 10 20 C10 14 18 8 32 6 Z" fill="none" stroke="#38BDF8" stroke-width="3" />
+                <path d="M30 19 C22 19 19 25 22 30 C19 35 23 41 30 41 Z" fill="none" stroke="#38BDF8" stroke-width="2.2" />
+                <path d="M34 19 C42 19 45 25 42 30 C45 35 41 41 34 41" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="3 2" />
+                <circle cx="32" cy="30" r="8" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2" />
+                <polygon points="30,26 30,34 37,30" fill="#38BDF8" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-palette-pastel border border-white/20 mb-2">
+                Créditos y Autoría
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tight">CRÉDITOS</h2>
+              <p class="text-sm text-palette-darkAlert mt-1">
+                Edición digital interactiva de la guía paso a paso para radiar y enrayar rines de bicicleta de 36 hoyos.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/25 border border-white/15 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-palette-salmon">Autor y Curaduría</div>
+              <div class="text-base font-extrabold text-white">Rubén Sbarsky</div>
+              <p class="text-xs text-palette-darkTextMuted">VENI, VIDI, COGITAVI.</p>
+            </div>
+            <div class="bg-black/25 border border-white/15 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-palette-salmon">Metodología y Fuente Original</div>
+              <div class="text-base font-extrabold text-white">Armek Bikes (YouTube)</div>
+              <p class="text-xs text-palette-darkTextMuted">Como enrayar un rin de bicicleta - Guía completa</p>
+            </div>
+            <div class="bg-black/25 border border-white/15 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-palette-salmon">Identidad Visual</div>
+              <div class="text-sm font-bold text-white">Paleta Oficial Terracota y Expreso</div>
+              <p class="text-xs text-palette-darkTextMuted">Modo oscuro por defecto · SVG Hero animado multicapa · Optimizado para Samsung Galaxy A02s.</p>
+            </div>
+            <div class="bg-black/25 border border-white/15 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-palette-salmon">Sincronización</div>
+              <div class="text-sm font-bold text-white">21/12/2026 · 06:08:15</div>
+              <p class="text-xs text-palette-darkTextMuted">Revisión técnica y control de calidad Clean Code.</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/15">
+            <p class="text-xs text-palette-pastel text-center sm:text-left">
+              Todos los conteos, reglas de cruce y verificaciones respetan íntegramente el material de referencia.
+            </p>
+            <button type="button" onclick="openExternalUrl('https://youtube.com/watch?v=Vn0RBd-1zyY&is=xiIb28hghnHtDjmE')" class="px-4 py-2 rounded-xl bg-palette-terracotta hover:bg-palette-sienna text-white text-xs font-bold transition shadow shrink-0">
+              Abrir enlace en nueva ventana ↗
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="mt-8 pt-6 border-t border-palette-pastel dark:border-palette-barkBorder text-center">
+      <p class="text-sm font-black tracking-widest text-palette-sienna dark:text-palette-salmon uppercase">RUBÉN SBARSKY</p>
+      <p class="text-xs font-semibold tracking-wider text-palette-espresso dark:text-palette-pastel mt-1">VENI, VIDI, COGITAVI.</p>
+    </footer>
+  </main>
+
+  <!-- Botón flotante arrastrable: INICIO -->
+  <button id="fabInicio" type="button" aria-label="Ir a Inicio" class="floating-btn right-3 bottom-20 px-3.5 py-2.5 rounded-full bg-palette-sienna text-white text-xs font-extrabold border border-palette-pastel/60 flex items-center gap-1.5">
+    <span>🏠</span><span>INICIO</span>
+  </button>
+
+  <!-- Botón flotante arrastrable: ARRIBA -->
+  <button id="fabArriba" type="button" aria-label="Subir al comienzo de la pestaña" class="floating-btn right-3 bottom-6 px-3.5 py-2.5 rounded-full bg-palette-espresso text-palette-pastel text-xs font-extrabold border border-palette-salmon/60 flex items-center gap-1.5">
+    <span>↑</span><span>ARRIBA</span>
+  </button>
+
+  <!-- Notificación toast (sin alert) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-xl bg-palette-espresso text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // Orden exacto de pestañas (33 Preguntas (Q&A) va inmediatamente antes que ERRORES)
+    const TABS = [
+      { id: 'inicio', label: 'INICIO' },
+      { id: 'indice', label: 'Índice' },
+      { id: 'materiales', label: 'Materiales y Anatomía' },
+      { id: 'capa1', label: 'Capa 1: Lado A' },
+      { id: 'capa2', label: 'Capa 2: Lado B' },
+      { id: 'capa3', label: 'Capa 3: Cruce' },
+      { id: 'capa4', label: 'Capa 4 y Tensión' },
+      { id: 'qa', label: '33 Preguntas (Q&A)' },
+      { id: 'errores', label: 'ERRORES' },
+      { id: 'casos', label: '10 Casos Prácticos' },
+      { id: 'proyectos', label: '10 Proyectos' },
+      { id: 'glosario', label: 'Glosario' },
+      { id: 'prompts', label: 'PROMPTS' },
+      { id: 'fuentes', label: 'FUENTES' },
+      { id: 'creditos', label: 'CRÉDITOS' }
+    ];
+
+    const QA_LEVELS = [
+      {
+        title: 'Nivel 1 — Básico (Preguntas 1 a 11)',
+        items: [
+          ['¿Cuántos rayos en total utiliza el rin estándar explicado en la guía?', 'Utiliza 36 rayos en total, distribuidos en 18 rayos para el lado derecho y 18 rayos para el lado izquierdo.'],
+          ['¿Cuántos hoyos tiene la masa delantera utilizada en el tutorial y cómo se reparten?', 'Tiene 36 hoyos en total, repartidos en 18 hoyos de un lado y 18 hoyos del otro lado.'],
+          ['¿Cómo se distinguen los hoyos del aro respecto a su orientación?', 'De los 36 hoyos del aro, 18 están cargados hacia el lado derecho y 18 hacia el lado izquierdo, intercalados uno y uno para mantener el equilibrio.'],
+          ['¿Cómo se identifica físicamente el hoyo del pivote en el aro?', 'Es el agujero más grande de todo el aro y se encuentra ubicado exactamente al centro.'],
+          ['¿Para qué sirve marcar el hoyo del pivote con cinta adhesiva antes de empezar?', 'Sirve como referencia visual constante para iniciar el conteo ordenado y asegurar que quede espacio libre para que quepa la bomba de inflar sin problemas.'],
+          ['¿Qué herramienta se recomienda para tensar los niples y cuál es la medida más común?', 'Se recomienda una llave circular de niples con distintas medidas, siendo la medida 14 la más común.'],
+          ['¿Por qué el autor pinta o agrupa los rayos en cuatro colores distintos?', 'Para representar las cuatro capas de 9 rayos del armado y facilitar visualmente el aprendizaje sin confundir capas.'],
+          ['En la Capa 1, ¿en qué sentido se insertan los rayos en la masa?', 'Se insertan de afuera hacia adentro, dejando visible el tope (cabeza) del rayo hacia nosotros.'],
+          ['Al insertar los rayos de la Capa 1 en la masa, ¿cuántos hoyos libres se dejan entre rayo y rayo?', 'Se deja exactamente un hoyo libre entre cada rayo colocado.'],
+          ['¿Cuántas vueltas iniciales se le dan a cada niple al colocar los rayos en el aro durante las capas de armado?', 'Basta con dar un par de vueltas para que el niple no se zafe mientras se completa el resto del armado.'],
+          ['¿Por qué es obligatorio marcar con cinta el primer rayo colocado en la Capa 1?', 'Porque ese rayo marcado será la referencia indispensable para ubicar el inicio del Lado B (Capa 2) y el conteo de la Capa 3.']
+        ]
+      },
+      {
+        title: 'Nivel 2 — Avanzado (Preguntas 12 a 22)',
+        items: [
+          ['En la Capa 1, ¿en qué hoyo exacto del aro se inserta el primer rayo respecto al pivote?', 'Se cuenta hacia la derecha desde el pivote y se inserta en el segundo hoyo (hoyo 2).'],
+          ['¿Cuántos hoyos se cuentan en el aro para colocar el segundo rayo de la Capa 1 y cuántos quedan libres en medio?', 'Se cuentan 4 hoyos hacia la derecha desde el primer rayo y se inserta en ese cuarto hoyo, quedando exactamente 3 hoyos libres de separación entre rayo y rayo.'],
+          ['¿Cuáles son los 4 puntos de verificación obligatorios al terminar la Capa 1?', '(1) Primer rayo en el 2.º hoyo desde el pivote; (2) 3 hoyos libres entre cada rayo en el aro; (3) tope de los rayos mirando hacia nosotros; (4) un espacio libre entre rayo y rayo en la masa.'],
+          ['¿Qué ocurre geométricamente si proyectas una línea recta a través de un hoyo de la masa hacia el lado opuesto?', 'La línea no coincide con otro hoyo, sino que choca contra la pared que existe entre ambos hoyos del lado opuesto, debido a que los hoyos están desfasados.'],
+          ['¿En qué consiste el Método Armek para iniciar la Capa 2 en el Lado B?', 'Consiste en imaginar una letra «A» simétrica desde el primer rayo azul (marcado con cinta) hacia los dos hoyos de abajo del lado opuesto, e insertar el primer rayo rojo en el hoyo de la patita derecha de esa «A».'],
+          ['En el aro, ¿dónde se coloca el primer rayo del Lado B respecto al primer rayo del Lado A?', 'Se coloca justo a la derecha del primer rayo azul (en el hoyo inmediatamente siguiente).'],
+          ['¿Qué consecuencias tiene equivocarse al colocar el primer rayo del Lado B?', 'Si ese paso queda mal, tendrás que desenrayar casi todo el rin para corregirlo.'],
+          ['¿Qué patrón visual debe observarse en el aro al concluir la Capa 2?', 'Deben verse dos rayos puestos y dos hoyos libres repetidos de manera uniforme alrededor de todo el aro.'],
+          ['Al regresar al Lado A para iniciar la Capa 3, ¿cuántos hoyos y hacia qué dirección se cuentan en la masa?', 'Se cuentan 7 hoyos hacia la izquierda a partir del primer rayo azul marcado con cinta, y ese séptimo hoyo debe estar vacío sí o sí.'],
+          ['¿En qué se diferencia visualmente la inserción en la masa de la Capa 3 respecto a las Capas 1 y 2?', 'En las Capas 1 y 2 se inserta de afuera hacia adentro (se ve el tope); en la Capa 3 se inserta de adentro hacia afuera (se ve el codo del rayo).'],
+          ['¿Cómo se ejecuta exactamente el cruce de la Capa 3?', 'Desde donde sale el rayo negro en la masa, pasa por encima del primer rayo azul, por encima del segundo rayo azul y por debajo del tercer rayo azul («dos arriba, uno abajo»), insertándose en el aro en el primer hoyo a la izquierda del pivote.']
+        ]
+      },
+      {
+        title: 'Nivel 3 — PRO (Preguntas 23 a 33)',
+        items: [
+          ['¿Cómo se verifica en la masa y en el aro que la Capa 3 quedó correctamente instalada?', 'En la masa debe verse una alternancia perfecta de «codo, tope, codo, tope» en toda la vuelta, y en el aro deben observarse 3 hoyos ocupados seguidos de 1 hoyo vacío.'],
+          ['¿Qué ventaja práctica ofrece la Capa 4 al momento de insertar los rayos en la masa?', 'Permite insertar los 9 rayos restantes en los hoyos vacíos de la masa todos a la vez y luego ir acomodando cada cruce uno por uno.'],
+          ['En la Capa 4, ¿hacia qué dirección se realiza el cruce y en qué hoyo del aro se inserta cada rayo?', 'El cruce se realiza hacia la izquierda (dos rayos por encima y uno por debajo) y se inserta a la izquierda del rayo azul, que será el único hoyo libre disponible.'],
+          ['¿Qué recurso práctico propone la guía si en la Capa 4 tus dedos no alcanzan bien el niple?', 'Utilizar un desarmador para alcanzar el niple y darle las primeras vueltas dentro del aro.'],
+          ['¿Por qué es importante verificar el área del pivote al terminar la Capa 4?', 'Para confirmar que quedó todo el espacio libre necesario en el área de la válvula y no tener ningún problema al inflar las llantas.'],
+          ['¿Qué significa «nivelar todos los niples» antes de tensar y qué referencia usa el autor?', 'Significa llevar los 36 niples a un mismo nivel inicial para ahorrar trabajo al centrar; el autor usa como referencia exacta el punto donde termina la cuerda (rosca) de cada rayo.'],
+          ['¿Cuál es la regla para aplicar tensión uniforme después de nivelar los niples?', 'Dar exactamente el mismo número de vueltas a los 36 niples en cada pasada (por ejemplo, si das 3 vueltas al primero, das 3 vueltas a todos los demás).'],
+          ['¿Cuántas vueltas por rayo recomienda dar la guía en cada ronda de tensión y cuál es el límite máximo?', 'Recomienda dar de 1 a 2 vueltas por ronda, con un máximo de 3 vueltas por rayo.'],
+          ['¿Qué problema mecánico ocurre si das más de 3 vueltas de golpe a unos rayos antes de tensar el resto?', 'Esos rayos se tensan demasiado y, cuando intentas tensar el otro lado del rin, se aprieta muchísimo.'],
+          ['¿En qué se divide matemáticamente cada lado de 18 rayos de la masa y del aro?', 'Cada lado de 18 rayos se divide en 2 mitades de 9 rayos: 9 van hacia un sentido (de afuera hacia adentro) y 9 hacia el sentido opuesto (de adentro hacia afuera).'],
+          ['¿Cuál es el estado exacto en que queda el rin al finalizar este tutorial?', 'Queda completamente enrayado con sus 36 rayos cruzados, sus 36 niples nivelados al fin de la cuerda y con tensión inicial uniforme, listo para empezar a centrar.']
+        ]
+      }
+    ];
+
+    const CASOS = [
+      'Identificación del pivote: localiza el único hoyo más grande y centrado del aro y márcalo con cinta.',
+      'Primer rayo de la Capa 1: cuenta «1, 2» hacia la derecha del pivote, pon el rayo, un par de vueltas al niple y cinta.',
+      'Separación en el aro (Capa 1): cuenta «1, 2, 3, 4» hacia la derecha y confirma 3 agujeros vacíos entre ambos rayos.',
+      'Método Armek en Capa 2: imagina una «A» simétrica desde el rayo azul con cinta y entra en la patita derecha.',
+      'Comprobación de Capa 2: gira el rin y verifica el patrón «dos rayos puestos, dos hoyos libres».',
+      'Hoyo vacío en Capa 3: desde la cinta del Lado A cuenta 7 hoyos hacia la izquierda en la masa y verifica el codo por fuera.',
+      'Cruce «dos arriba, uno abajo»: sobre el 1.º y 2.º rayo azul, por debajo del 3.º, al hoyo a la izquierda del pivote.',
+      'Inserción con desarmador en Capa 4: sujeta el niple con la punta del desarmador para enroscarlo sin que estorben los rayos.',
+      'Nivelación por la cuerda: aprieta cada niple hasta el punto exacto donde termina la rosca de su rayo.',
+      'Tensión uniforme en rondas: con llave medida 14 da 2 vueltas exactas a los 36 niples sin exceder 3 por pasada.'
+    ];
+
+    const PROYECTOS = [
+      'Inventario y clasificación de los 36 rayos en 4 grupos exactos de 9 unidades.',
+      'Mapeo visual del aro (alternancia derecha/izquierda) y del desfase de hoyos en la masa.',
+      'Montaje y auditoría de los 4 puntos de control de la Capa 1.',
+      'Práctica comparada entre el método de línea recta y el Método Armek en el Lado B.',
+      'Montaje y verificación del patrón 2 puestos / 2 libres en la Capa 2.',
+      'Conteo de 7 hoyos a la izquierda y cruce «dos arriba, uno abajo» en la Capa 3.',
+      'Auditoría de la secuencia «codo, tope, codo, tope» en la masa del Lado A.',
+      'Cierre rápido de la Capa 4 insertando los 9 rayos finales a la vez en la masa.',
+      'Nivelación al fin de la cuerda y tensión progresiva con llave medida 14.',
+      'Enrayado completo autónomo de principio a fin sin consultar las notas.'
+    ];
+
+    const GLOSARIO = [
+      ['Aro', 'Anillo metálico exterior con 36 hoyos alternados y un hoyo central más grande para el pivote.'],
+      ['Centrado', 'Ajuste posterior de alineación de la rueda una vez concluido el enrayado y tensado inicial.'],
+      ['Codo del rayo', 'Curvatura cercana a la cabeza; visible por fuera cuando el rayo entra de adentro hacia afuera.'],
+      ['Cruce', 'Entrelazado «dos arriba, uno abajo» necesario para dar tensión estructural a los rayos.'],
+      ['Cuerda del rayo', 'Sección roscada donde enrosca el niple; su final sirve para nivelar los 36 niples.'],
+      ['Desfase de hoyos', 'Desplazamiento geométrico entre caras de la masa: un hoyo apunta a la pared del lado opuesto.'],
+      ['Lado A / Lado B', 'Referencias usadas para distinguir la cara inicial (A) de la opuesta (B).'],
+      ['Llave de niples', 'Herramienta circular multimetida (medida 14 común) para tensar los niples.'],
+      ['Masa (maza)', 'Pieza central del rin con 18 hoyos por cada lado (36 en total).'],
+      ['Método Armek', 'Técnica de la «A» simétrica para hallar el primer rayo del Lado B.'],
+      ['Niple (niplex)', 'Tuerca roscada que sujeta el rayo al aro y regula su tensión.'],
+      ['Pivote', 'Hoyo más grande y centrado del aro para la válvula de la cámara.'],
+      ['Rayo (radio)', 'Varilla metálica que une la masa con el aro (4 capas de 9).'],
+      ['Tope del rayo', 'Cabeza que frena contra la masa; visible por fuera al entrar de afuera hacia adentro.']
+    ];
+
+    const PROMPTS = [
+      { where: 'Verificación al terminar la Capa 1 (Lado A)', text: 'Acabo de terminar la Capa 1 en el Lado A: ¿mi primer rayo está en el 2.º hoyo a la derecha del pivote, tengo 3 hoyos libres entre rayos en el aro, veo los topes hacia mí y hay un espacio libre entre rayo y rayo en la masa?' },
+      { where: 'Verificación al terminar la Capa 2 (Lado B)', text: 'Estoy en la Capa 2 (Lado B): ¿apliqué correctamente el Método Armek de la "A" simétrica desde el primer rayo marcado con cinta y obtengo en el aro el patrón de 2 rayos puestos y 2 hoyos libres?' },
+      { where: 'Verificación durante la Capa 3 (Lado A)', text: 'Al comenzar la Capa 3 en el Lado A: ¿conté 7 hoyos hacia la izquierda desde el primer rayo marcado, caí en un hoyo vacío, veo el codo del rayo y estoy pasando por encima de dos rayos y por debajo del tercero?' },
+      { where: 'Verificación final antes del centrado', text: 'Al finalizar el enrayado: ¿quedó libre el espacio de la válvula, nivelé los 36 niples al final de la cuerda del rayo y di entre 1 y 3 vueltas idénticas a todos antes de empezar a centrar?' }
+    ];
+
+    let currentTabIndex = 0;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    }
+
+    function openExternalUrl(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextFallback(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('Prompt copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(area);
+    }
+
+    function goToTab(tabId) {
+      const idx = TABS.findIndex(t => t.id === tabId);
+      if (idx === -1) return;
+      currentTabIndex = idx;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.tab === tabId);
+      });
+
+      document.querySelectorAll('#tabsContainer button').forEach((btn, i) => {
+        const isActive = i === idx;
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-palette-sienna text-white shadow transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-palette-blush dark:bg-palette-barkCard text-palette-espresso dark:text-palette-darkTextMuted border border-palette-pastel dark:border-palette-barkBorder hover:bg-palette-pastel/60 dark:hover:bg-palette-espresso transition';
+        if (isActive) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+
+      const pct = Math.round(((idx + 1) / TABS.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.getElementById('prevTabBtn').disabled = idx === 0;
+      document.getElementById('nextTabBtn').disabled = idx === TABS.length - 1;
+
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('drawerPanel').classList.remove('-translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('drawerPanel').classList.add('-translate-x-full');
+    }
+
+    function renderNavigationAndLists() {
+      const tabsContainer = document.getElementById('tabsContainer');
+      const drawerLinks = document.getElementById('drawerLinks');
+      const indiceGrid = document.getElementById('indiceGrid');
+
+      TABS.forEach((tab, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = tab.label;
+        btn.addEventListener('click', () => goToTab(tab.id));
+        tabsContainer.appendChild(btn);
+
+        const dBtn = document.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-palette-espresso dark:text-palette-darkText hover:bg-palette-blush dark:hover:bg-palette-bark border border-transparent hover:border-palette-pastel dark:hover:border-palette-barkBorder transition';
+        dBtn.textContent = `${idx + 1}. ${tab.label}`;
+        dBtn.addEventListener('click', () => goToTab(tab.id));
+        drawerLinks.appendChild(dBtn);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left p-3.5 rounded-xl bg-palette-blush/70 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder hover:border-palette-terracotta transition';
+        card.innerHTML = `<div class="text-xs font-bold text-palette-sienna dark:text-palette-salmon">Sección ${idx + 1}</div><div class="text-sm font-extrabold text-palette-espresso dark:text-palette-pastel">${tab.label}</div>`;
+        card.addEventListener('click', () => goToTab(tab.id));
+        indiceGrid.appendChild(card);
+      });
+
+      // Q&A (por defecto todas plegadas)
+      const qaContainer = document.getElementById('qaContainer');
+      let qCounter = 1;
+      QA_LEVELS.forEach(level => {
+        const block = document.createElement('div');
+        block.className = 'space-y-2';
+        block.innerHTML = `<h3 class="text-base font-extrabold text-palette-sienna dark:text-palette-salmon pt-2">${level.title}</h3>`;
+        level.items.forEach(([q, a]) => {
+          const details = document.createElement('details');
+          details.className = 'qa-item rounded-xl border border-palette-pastel dark:border-palette-barkBorder bg-palette-blush/40 dark:bg-palette-bark/70 p-3';
+          details.innerHTML = `
+            <summary class="cursor-pointer font-bold text-sm text-palette-espresso dark:text-palette-pastel list-none flex items-start justify-between gap-2">
+              <span>${qCounter}. ${q}</span>
+              <span class="text-palette-sienna dark:text-palette-salmon shrink-0">+</span>
+            </summary>
+            <p class="mt-2 pt-2 border-t border-palette-pastel/60 dark:border-palette-barkBorder text-sm text-palette-espresso dark:text-palette-darkTextMuted leading-relaxed">${a}</p>
+          `;
+          block.appendChild(details);
+          qCounter++;
+        });
+        qaContainer.appendChild(block);
+      });
+
+      document.getElementById('expandAllQaBtn').addEventListener('click', () => {
+        document.querySelectorAll('.qa-item').forEach(el => { el.open = true; });
+      });
+      document.getElementById('collapseAllQaBtn').addEventListener('click', () => {
+        document.querySelectorAll('.qa-item').forEach(el => { el.open = false; });
+      });
+
+      // Casos
+      const casosGrid = document.getElementById('casosGrid');
+      CASOS.forEach((text, i) => {
+        const el = document.createElement('div');
+        el.className = 'p-3.5 rounded-xl bg-palette-blush/50 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder';
+        el.innerHTML = `<div class="text-xs font-extrabold text-palette-sienna dark:text-palette-salmon mb-1">Ejemplo ${i + 1}</div><p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">${text}</p>`;
+        casosGrid.appendChild(el);
+      });
+
+      // Proyectos
+      const proyectosGrid = document.getElementById('proyectosGrid');
+      PROYECTOS.forEach((text, i) => {
+        const el = document.createElement('div');
+        el.className = 'p-3.5 rounded-xl bg-palette-blush/50 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder';
+        el.innerHTML = `<div class="text-xs font-extrabold text-palette-sienna dark:text-palette-salmon mb-1">Proyecto ${i + 1}</div><p class="text-sm text-palette-espresso dark:text-palette-darkTextMuted">${text}</p>`;
+        proyectosGrid.appendChild(el);
+      });
+
+      // Glosario
+      const glosarioGrid = document.getElementById('glosarioGrid');
+      GLOSARIO.forEach(([term, def]) => {
+        const el = document.createElement('div');
+        el.className = 'p-3.5 rounded-xl bg-palette-blush/50 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder';
+        el.innerHTML = `<div class="text-sm font-extrabold text-palette-sienna dark:text-palette-salmon">${term}</div><p class="text-xs sm:text-sm text-palette-espresso dark:text-palette-darkTextMuted mt-1">${def}</p>`;
+        glosarioGrid.appendChild(el);
+      });
+
+      // Prompts
+      const promptsGrid = document.getElementById('promptsGrid');
+      PROMPTS.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'p-4 rounded-xl bg-palette-blush/50 dark:bg-palette-bark border border-palette-pastel dark:border-palette-barkBorder space-y-2';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-palette-sienna dark:text-palette-salmon uppercase">Prompt ${i + 1} · ${p.where}</span>
+            <button type="button" class="copy-prompt-btn px-2.5 py-1 rounded-lg bg-palette-sienna text-white text-xs font-bold">Copiar</button>
+          </div>
+          <p class="text-sm italic text-palette-espresso dark:text-palette-darkText">${p.text}</p>
+        `;
+        el.querySelector('.copy-prompt-btn').addEventListener('click', () => copyTextFallback(p.text));
+        promptsGrid.appendChild(el);
+      });
+    }
+
+    // Hacer arrastrables los botones flotantes (mouse + touch)
+    function makeDraggable(el, onClickAction) {
+      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      const onStart = (clientX, clientY) => {
+        const rect = el.getBoundingClientRect();
+        dragging = true;
+        moved = false;
+        startX = clientX;
+        startY = clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+        el.style.left = `${origLeft}px`;
+        el.style.top = `${origTop}px`;
+      };
+
+      const onMove = (clientX, clientY) => {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+        const maxX = window.innerWidth - el.offsetWidth - 4;
+        const maxY = window.innerHeight - el.offsetHeight - 4;
+        el.style.left = `${Math.max(4, Math.min(maxX, origLeft + dx))}px`;
+        el.style.top = `${Math.max(4, Math.min(maxY, origTop + dy))}px`;
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) onClickAction();
+      };
+
+      el.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      el.addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (!dragging) return;
+        const t = e.touches[0];
+        onMove(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavigationAndLists();
+      goToTab('inicio');
+
+      document.getElementById('menuOpenBtn').addEventListener('click', openDrawer);
+      document.getElementById('menuCloseBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('prevTabBtn').addEventListener('click', () => {
+        if (currentTabIndex > 0) goToTab(TABS[currentTabIndex - 1].id);
+      });
+      document.getElementById('nextTabBtn').addEventListener('click', () => {
+        if (currentTabIndex < TABS.length - 1) goToTab(TABS[currentTabIndex + 1].id);
+      });
+
+      document.querySelectorAll('[data-go-tab]').forEach(el => {
+        el.addEventListener('click', () => goToTab(el.dataset.goTab));
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      });
+
+      makeDraggable(document.getElementById('fabInicio'), () => goToTab('inicio'));
+      makeDraggable(document.getElementById('fabArriba'), () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    });
+  </script>
+</body>
+</html>
