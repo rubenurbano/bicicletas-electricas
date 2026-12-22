@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F1008">
+<meta name="description" content="Curso interactivo de construcción de ruedas de bicicleta: radiado, tensado, centrado y aparaguado.">
+<title>Cómo radiar una rueda de bicicleta — by Rubén Sbarsky</title>
+<style>
+:root{
+ --pastel:#FFD7D9;--salmon:#F99490;--terracotta:#DD6450;--sienna:#A74926;--espresso:#603218;
+ --mahogany:#7D361C;--clay:#C4553B;--rust:#843B1F;--cream:#FFF8F7;--white:#FFFFFF;--blush:#FFECEE;
+ --bark:#1F1008;--bark-card:#2D170C;--bark-border:#4D2815;--dark-text:#FFF1F0;--dark-muted:#F8DDDC;
+ --bg:var(--bark);--surface:var(--bark-card);--surface-2:#261309;--border:var(--bark-border);
+ --text:var(--dark-text);--muted:var(--dark-muted);--accent:var(--salmon);--cta:var(--sienna);
+ --shadow:0 12px 32px rgba(0,0,0,.24);--radius:18px;
+}
+:root.light{
+ --bg:var(--cream);--surface:var(--white);--surface-2:var(--blush);--border:#E8B9B8;
+ --text:var(--espresso);--muted:#704C40;--accent:var(--sienna);--cta:var(--sienna);
+ --shadow:0 10px 28px rgba(96,50,24,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--salmon);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1180px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(135deg,var(--terracotta),var(--espresso));display:grid;place-items:center;color:white;font-weight:900}
+.brand{min-width:0;flex:1}
+.brand strong{display:block;font-size:.92rem;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;min-width:42px;min-height:42px;padding:8px 11px;font-weight:750}
+.icon-btn:hover,.tab:hover,.nav-link:hover{border-color:var(--salmon);background:var(--surface-2)}
+.tabs-wrap{border-top:1px solid var(--border);background:var(--bg)}
+.tabs{max-width:1180px;margin:auto;display:flex;gap:7px;overflow-x:auto;padding:9px 14px 11px;scrollbar-width:thin;scrollbar-color:var(--sienna) transparent}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:.82rem;font-weight:750;white-space:nowrap;min-height:40px}
+.tab[aria-selected="true"]{background:var(--sienna);color:#fff;border-color:var(--sienna);box-shadow:0 5px 16px rgba(167,73,38,.25)}
+.progress-shell{height:3px;background:var(--surface-2)}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--sienna),var(--terracotta),var(--salmon));transition:width .25s}
+main{max-width:1050px;margin:0 auto;padding:24px 15px 70px}
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:27px 22px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(135deg,var(--espresso),var(--mahogany) 55%,var(--sienna));color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,215,217,.25);border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 22px rgba(255,215,217,.05),0 0 0 48px rgba(255,215,217,.04)}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;font-weight:850;color:var(--salmon)}
+.hero h1{font-size:clamp(1.9rem,6vw,3.35rem);line-height:1.08;max-width:800px;margin:10px 0 13px}
+.hero p{max-width:760px;color:#FFF1F0;margin:0}
+.hero .byline{margin-top:20px;font-weight:800;color:var(--pastel)}
+h2{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.2;margin:0 0 14px}
+h3{font-size:1.18rem;line-height:1.3;margin:25px 0 9px;color:var(--accent)}
+h4{font-size:1rem;margin:18px 0 7px}
+p{margin:9px 0 13px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:850px}
+.section-head{display:flex;align-items:flex-start;gap:12px;margin:8px 0 22px}
+.section-no{flex:0 0 42px;height:42px;border-radius:13px;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent);font-weight:900}
+.section-head small{color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.section-head h2{margin:3px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0}
+.card h3:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.card-kicker{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:850}
+.callout{border-left:4px solid var(--terracotta);background:var(--surface-2);padding:14px 16px;border-radius:0 13px 13px 0;margin:18px 0}
+.callout strong{color:var(--accent)}
+.warning{border-left-color:#E4A44D}
+.success{border-left-color:#4FAF83}
+.pill{display:inline-block;background:var(--surface-2);border:1px solid var(--border);padding:4px 9px;border-radius:999px;font-size:.76rem;color:var(--accent);font-weight:750;margin:2px}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin:14px 0;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);color:var(--accent);font-weight:850}
+tr:last-child td{border-bottom:0}
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;margin:15px 0}
+.diagram svg{display:block;width:100%;height:auto;max-height:340px}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin:7px 4px 0}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;margin:15px 0}
+.step-num{width:36px;height:36px;border-radius:12px;background:var(--sienna);color:white;display:grid;place-items:center;font-weight:900}
+.step-body{border-bottom:1px solid var(--border);padding-bottom:12px}
+.step-body h3{margin:3px 0 5px}
+.formula{padding:14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--border);font:600 .98rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.index-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+.index-list button,.nav-link{width:100%;text-align:left;border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--surface);color:var(--text);min-height:44px}
+.index-list button span{color:var(--accent);font-weight:850;margin-right:6px}
+.index-list button small{display:block;color:var(--muted);font-size:.78rem}
+.source{padding:14px 0;border-bottom:1px solid var(--border)}
+.source:last-child{border-bottom:0}
+.external{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--sienna);color:#fff!important;padding:10px 13px;border-radius:10px;font-size:.76rem;font-weight:850;letter-spacing:.02em;margin-top:8px;min-height:42px}
+.external:hover{background:var(--espresso)}
+.glossary-tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.glossary-tools button{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:9px 12px;min-height:42px}
+.glossary-item{border:1px solid var(--border);border-radius:13px;margin:8px 0;overflow:hidden;background:var(--surface)}
+.glossary-item summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:850;color:var(--accent);min-height:48px}
+.glossary-item summary::-webkit-details-marker{display:none}
+.glossary-item summary:after{content:"＋";font-size:1.2rem;color:var(--salmon);transition:transform .2s}
+.glossary-item[open] summary:after{content:"−";transform:rotate(180deg)}
+.glossary-definition{padding:0 15px 14px;color:var(--muted);animation:fade .18s ease}
+.glossary-definition strong{color:var(--text)}
+.credit{margin:26px 0 0;padding:13px 15px;border-top:1px solid var(--border);color:var(--muted);font-size:.75rem;letter-spacing:.035em;text-align:center;line-height:1.8}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:50;opacity:0;visibility:hidden;transition:.2s}
+.drawer{position:fixed;z-index:51;top:0;bottom:0;left:0;width:min(86vw,350px);background:var(--surface);border-right:1px solid var(--border);box-shadow:var(--shadow);transform:translateX(-105%);transition:transform .24s ease;padding:18px;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer nav{display:grid;gap:7px}
+.nav-link.active{background:var(--surface-2);border-color:var(--sienna);color:var(--accent);font-weight:850}
+.drawer-note{font-size:.8rem;color:var(--muted);margin-top:18px}
+.bottom-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--border)}
+.bottom-nav button{flex:1;min-height:46px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;font-weight:800}
+.bottom-nav button.primary{background:var(--sienna);color:#fff;border-color:var(--sienna)}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.checklist input{width:20px;height:20px;accent-color:var(--sienna);flex:0 0 auto;margin-top:3px}
+.meter{height:8px;background:var(--surface-2);border-radius:20px;overflow:hidden;margin:12px 0}
+.meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sienna),var(--terracotta),var(--salmon));transition:width .2s}
+footer{max-width:1050px;margin:auto;padding:0 15px 30px;color:var(--muted);font-size:.78rem}
+@media(max-width:650px){
+ body{font-size:15px}
+ main{padding:17px 12px 55px}
+ .top-inner{padding:8px 11px}
+ .brand strong{font-size:.82rem}
+ .brand small{font-size:.67rem}
+ .hero{padding:23px 18px;border-radius:19px}
+ .grid{grid-template-columns:1fr}
+ .index-list{grid-template-columns:1fr}
+ .card{padding:15px}
+ .tab{font-size:.78rem;padding:8px 12px}
+ .section-head{gap:9px}
+ .section-no{flex-basis:38px;height:38px}
+ .bottom-nav button{font-size:.83rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <button class="icon-btn" id="menuOpen" aria-label="Abrir índice y menú" aria-expanded="false">☰</button>
+  <div class="brand"><strong>RUEDAS · TALLER DE CONSTRUCCIÓN</strong><small>Formación técnica · by Rubén Sbarsky</small></div>
+  <button class="icon-btn" id="themeToggle" aria-label="Cambiar entre modo oscuro y claro" title="Cambiar tema">☀</button>
+ </div>
+ <div class="tabs-wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Pestañas del curso"></nav></div>
+ <div class="progress-shell"><div class="progress-bar" id="progress"></div></div>
+</header>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Índice general">
+ <div class="drawer-head"><strong>ÍNDICE DEL CURSO</strong><button class="icon-btn" id="menuClose" aria-label="Cerrar menú">✕</button></div>
+ <nav id="drawerNav"></nav>
+ <p class="drawer-note">Selecciona un módulo para abrirlo. El menú se cerrará automáticamente.</p>
+</aside>
+
+<main id="main">
+<section class="panel active" id="p-inicio" role="tabpanel">
+ <div class="hero">
+  <div class="eyebrow">Curso interactivo · Mecánica de bicicletas</div>
+  <h1>Cómo radiar una rueda de bicicleta: montaje desde cero</h1>
+  <p>Del primer radio al control final: aprende a comprender la geometría del radiado, montar los grupos de radios, tensar la rueda y corregir sus desviaciones.</p>
+  <div class="byline">by Rubén Sbarsky</div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card"><div class="card-kicker">Presentación</div><h3>Una rueda es una estructura pretensada</h3><p>Una rueda radiada no es una colección de varillas colocadas al azar. Es un conjunto en el que los radios trabajan principalmente a tracción y mantienen la llanta suspendida alrededor del buje. La geometría y la tensión determinan su estabilidad.</p></article>
+  <article class="card"><div class="card-kicker">Objetivo general</div><h3>Construir con método, no por intuición</h3><p>Al terminar podrás reconocer las piezas, interpretar un patrón de radiado, preparar un montaje, entender los ajustes de centrado y saber qué mediciones deben verificarse antes de utilizar la rueda.</p></article>
+ </div>
+ <h2 style="margin-top:28px">Objetivos de aprendizaje</h2>
+ <div class="grid">
+  <div class="card"><strong>01 · Identificar</strong><p>Reconocer buje, bridas, radios, cabecillas, llanta y sus compatibilidades.</p></div>
+  <div class="card"><strong>02 · Interpretar</strong><p>Distinguir radiado radial y cruzado, y comprender los patrones 1X, 2X y 3X.</p></div>
+  <div class="card"><strong>03 · Montar</strong><p>Seguir una secuencia ordenada sin forzar radios ni confundir agujeros.</p></div>
+  <div class="card"><strong>04 · Ajustar</strong><p>Comprender tensado, centrado lateral, salto radial y aparaguado.</p></div>
+  <div class="card"><strong>05 · Verificar</strong><p>Evaluar tensiones, detectar errores y aplicar un control de calidad.</p></div>
+ </div>
+ <h2 style="margin-top:28px">Esquema conceptual</h2>
+ <figure class="diagram">
+  <svg viewBox="0 0 700 245" role="img" aria-label="Esquema conceptual de una rueda: buje central unido a llanta exterior mediante radios">
+   <circle cx="350" cy="120" r="103" fill="none" stroke="#DD6450" stroke-width="8"/>
+   <circle cx="350" cy="120" r="25" fill="#A74926" stroke="#F99490" stroke-width="3"/>
+   <g stroke="#F99490" stroke-width="3">
+    <path d="M350 95L350 17 M372 108L442 35 M375 120L453 120 M372 132L442 205 M350 145L350 223 M328 132L258 205 M325 120L247 120 M328 108L258 35"/>
+    <path d="M350 95L350 17 M350 145L350 223" opacity=".5"/>
+   </g>
+   <g fill="#FFF1F0" font-size="15" font-weight="700"><text x="475" y="46">LLANTA</text><text x="380" y="125">BUJE</text><text x="110" y="215">RADIOS</text></g>
+   <path d="M450 50L470 50" stroke="#FFF1F0" stroke-width="1.5"/><path d="M248 197L210 211" stroke="#FFF1F0" stroke-width="1.5"/>
+  </svg>
+  <figcaption>Esquema simplificado para visualizar la relación entre el aro exterior, el buje y los radios. No representa un patrón real de montaje.</figcaption>
+ </figure>
+ <h2>Mapa de contenidos</h2>
+ <ul class="index-list" id="homeIndex"></ul>
+ <div class="callout"><strong>Cómo utilizar este curso:</strong> avanza con las pestañas horizontales, abre el menú ☰ para consultar el índice completo y usa los botones «Anterior» y «Siguiente» al final de cada módulo. El glosario permite abrir varios términos simultáneamente.</div>
+</section>
+
+<section class="panel" id="p-que-es">
+ <div class="section-head"><div class="section-no">01</div><div><small>Fundamentos</small><h2>Qué significa radiar una rueda</h2></div></div>
+ <p class="lead">Radiar —o montar— una rueda consiste en conectar el buje con la llanta mediante radios distribuidos según una geometría concreta.</p>
+ <h3>1.1 La rueda como estructura mecánica</h3>
+ <p>En una rueda convencional, los radios están sometidos a una tensión inicial. La llanta queda sostenida por el equilibrio de las tracciones que ejercen los radios de ambos lados. Cuando la rueda soporta el peso de la bicicleta y del ciclista, la carga se transmite desde el suelo al neumático, de ahí a la llanta, y finalmente al conjunto de radios y buje.</p>
+ <p>Una idea importante: en una rueda correctamente tensada, la carga no se entiende como un único radio que «aguanta todo el peso». Al pasar la zona de contacto por el suelo, los radios próximos a ella experimentan una reducción de tensión; el conjunto distribuye la carga.</p>
+ <div class="callout"><strong>Analogía:</strong> imagina una carpa circular sostenida por muchos tensores. Su estabilidad no depende de un único tensor, sino de la tensión equilibrada y de la geometría del conjunto.</div>
+ <h3>1.2 Las cuatro condiciones de una rueda bien construida</h3>
+ <div class="grid">
+  <div class="card"><h3>Centro lateral</h3><p>La llanta no debe oscilar hacia izquierda y derecha al girar.</p></div>
+  <div class="card"><h3>Redondez</h3><p>La distancia de la llanta al eje de giro debe mantenerse lo más constante posible.</p></div>
+  <div class="card"><h3>Aparaguado correcto</h3><p>La llanta debe quedar centrada respecto al plano medio del buje.</p></div>
+  <div class="card"><h3>Tensión apropiada</h3><p>Los radios deben trabajar dentro del rango especificado para los componentes.</p></div>
+ </div>
+ <h3>1.3 Radiar no es lo mismo que centrar</h3>
+ <p>El radiado es la colocación geométrica de los radios y su conexión con la llanta. El centrado y el tensado son fases posteriores: se corrige la posición de la llanta y se ajusta la tensión hasta alcanzar los requisitos del fabricante.</p>
+ <div class="callout warning"><strong>Principio de seguridad:</strong> una rueda visualmente recta no es necesariamente segura. Puede tener tensiones excesivas, radios flojos, aparaguado incorrecto o una llanta dañada.</div>
+</section>
+
+<section class="panel" id="p-componentes">
+ <div class="section-head"><div class="section-no">02</div><div><small>Identificación</small><h2>Las piezas de una rueda radiada</h2></div></div>
+ <p class="lead">Antes de montar hay que saber qué hace cada pieza y qué interfaces deben ser compatibles.</p>
+ <h3>2.1 Buje</h3><p>Es el cuerpo central que contiene el eje y el sistema de rodamientos o apoyos. En los bujes convencionales, las bridas laterales tienen perforaciones donde se alojan los radios. La distancia entre bridas y su diámetro influyen en los ángulos y longitudes de los radios.</p>
+ <h3>2.2 Radio convencional</h3>
+ <figure class="diagram">
+  <svg viewBox="0 0 700 180" role="img" aria-label="Partes de un radio convencional">
+   <path d="M80 80 Q50 80 50 108 Q50 132 78 132 L98 132" fill="none" stroke="#F99490" stroke-width="9" stroke-linecap="round"/>
+   <path d="M98 132L570 132" stroke="#DD6450" stroke-width="6" stroke-linecap="round"/>
+   <path d="M570 132L630 132" stroke="#DD6450" stroke-width="6"/>
+   <g stroke="#F99490" stroke-width="2"><path d="M570 120v24M580 120v24M590 120v24M600 120v24M610 120v24M620 120v24"/></g>
+   <g fill="#FFF1F0" font-size="17" font-weight="700"><text x="25" y="35">Cabeza</text><text x="115" y="85">Codo</text><text x="310" y="105">Cuerpo</text><text x="565" y="75">Rosca</text></g>
+   <g stroke="#FFF1F0" stroke-width="1.5"><path d="M67 40L68 78M145 90L82 112M360 110L360 127M594 82L594 118"/></g>
+  </svg>
+  <figcaption>Partes esquemáticas de un radio acodado tradicional. Las proporciones no están a escala.</figcaption>
+ </figure>
+ <ul>
+  <li><strong>Cabeza:</strong> extremo ensanchado que impide que el radio atraviese el agujero de la brida.</li>
+  <li><strong>Codo:</strong> curva que apoya el radio en la brida y transmite la carga al buje.</li>
+  <li><strong>Cuerpo:</strong> tramo largo que trabaja principalmente a tracción.</li>
+  <li><strong>Rosca:</strong> extremo roscado que se acopla a la cabecilla.</li>
+ </ul>
+ <p>Los radios <em>straight-pull</em> no tienen el codo tradicional: su extremo recto encaja en un sistema de anclaje específico del buje. No se debe aplicarles sin más la técnica de montaje de radios acodados.</p>
+ <h3>2.3 Llanta</h3><p>Es el aro exterior. Sus perforaciones alojan las cabecillas; el taladrado puede alternar o desplazar los agujeros para orientar cada radio hacia su brida correspondiente. El ERD —diámetro efectivo de radiado— es una dimensión clave para calcular la longitud de los radios.</p>
+ <h3>2.4 Cabecillas</h3><p>Son piezas roscadas, habitualmente de latón o aluminio. Al girarlas con la llave adecuada, modifican la tensión del radio y desplazan localmente la llanta. Deben ser compatibles con la rosca del radio y con el diseño de la llanta.</p>
+ <div class="table-wrap"><table><thead><tr><th>Componente</th><th>Función</th><th>Qué revisar</th></tr></thead><tbody>
+ <tr><td>Buje</td><td>Centro estructural y anclaje de radios</td><td>Número de agujeros, bridas, anclajes y geometría</td></tr>
+ <tr><td>Radio</td><td>Conecta buje y llanta mediante tracción</td><td>Tipo, longitud, sección, rosca y estado</td></tr>
+ <tr><td>Llanta</td><td>Aro que soporta neumático y recibe cabecillas</td><td>Agujeros, ERD, perfil, asimetría y límite de tensión</td></tr>
+ <tr><td>Cabecilla</td><td>Ajusta la tensión</td><td>Material, longitud, rosca y asiento</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="panel" id="p-buje">
+ <div class="section-head"><div class="section-no">03</div><div><small>Geometría</small><h2>Cómo está construido un buje</h2></div></div>
+ <h3>3.1 Las dos bridas</h3><p>En un buje convencional hay una brida izquierda y otra derecha. Cada una tiene una serie de agujeros. Los radios de cada brida conectan con una parte de la llanta y, en un radiado cruzado, describen una trayectoria oblicua o tangencial.</p>
+ <figure class="diagram"><svg viewBox="0 0 700 220" role="img" aria-label="Buje esquemático con dos bridas laterales">
+  <rect x="260" y="82" width="180" height="55" rx="18" fill="#7D361C" stroke="#F99490" stroke-width="3"/>
+  <ellipse cx="260" cy="109" rx="20" ry="78" fill="#A74926" stroke="#F99490" stroke-width="3"/>
+  <ellipse cx="440" cy="109" rx="20" ry="78" fill="#A74926" stroke="#F99490" stroke-width="3"/>
+  <path d="M235 109H465" stroke="#FFF1F0" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#FFF1F0" font-size="17" font-weight="700"><text x="70" y="35">Brida izquierda</text><text x="475" y="35">Brida derecha</text><text x="300" y="180">Cuerpo del buje</text><text x="300" y="65">Eje</text></g>
+  <g stroke="#FFF1F0" stroke-width="1.5"><path d="M180 40L245 67M520 40L455 67M350 70L350 98"/></g>
+ </svg><figcaption>Esquema conceptual de un buje de dos bridas. La geometría real varía según modelo y aplicación.</figcaption></figure>
+ <h3>3.2 Diámetro del círculo de agujeros (PCD)</h3><p>El PCD es el diámetro del círculo que pasa por los centros de los agujeros de una brida. Junto con el ERD de la llanta y la distancia lateral de la brida al plano central, determina la geometría necesaria para calcular la longitud de los radios.</p>
+ <h3>3.3 Distancia lateral de las bridas</h3><p>Las bridas no siempre están a igual distancia del centro del buje. En una rueda trasera con cassette, el espacio ocupado por los piñones condiciona la posición de la brida del lado de transmisión. Esa asimetría influye en el ángulo de los radios y en las tensiones de cada lado.</p>
+ <div class="callout"><strong>Consecuencia práctica:</strong> no presupongas que los radios izquierdo y derecho tienen la misma longitud ni que deben tener la misma tensión. Calcula y verifica cada lado por separado.</div>
+ <h3>3.4 Bujes especiales</h3><p>Hay bujes con radios rectos, bridas de geometría propietaria, anclajes específicos, motores de buje y diseños que limitan los patrones permitidos. En esos casos manda la documentación del fabricante; una receta genérica puede no ser válida.</p>
+</section>
+
+<section class="panel" id="p-agujeros">
+ <div class="section-head"><div class="section-no">04</div><div><small>Recuento</small><h2>Distribución de los agujeros</h2></div></div>
+ <p>El número de radios debe corresponder al número de alojamientos de la llanta y del buje. En un buje convencional de dos bridas, los agujeros suelen repartirse por mitades.</p>
+ <div class="table-wrap"><table><thead><tr><th>Radios totales</th><th>Por brida (habitual)</th><th>Observación</th></tr></thead><tbody>
+ <tr><td>24</td><td>12 + 12</td><td>Configuración frecuente en ruedas modernas específicas</td></tr>
+ <tr><td>28</td><td>14 + 14</td><td>Usada en distintas categorías</td></tr>
+ <tr><td>32</td><td>16 + 16</td><td>Configuración convencional muy extendida</td></tr>
+ <tr><td>36</td><td>18 + 18</td><td>Más puntos de unión; depende del diseño y uso</td></tr>
+ </tbody></table></div>
+ <h3>4.1 Recuento metódico</h3><ol><li>Cuenta los agujeros de la llanta, sin saltarte ninguno.</li><li>Cuenta los agujeros de cada brida del buje.</li><li>Comprueba que el número total coincide.</li><li>Observa si la llanta tiene taladrado alternado, desplazado o asimétrico.</li><li>Confirma que el fabricante admite el patrón previsto.</li></ol>
+ <h3>4.2 Por qué importa la alternancia</h3><p>En muchas llantas los agujeros están inclinados o desplazados alternativamente hacia cada lado. Esa orientación facilita que el radio llegue a la brida correspondiente sin quedar forzado. El diseño no es universal: hay llantas simétricas, asimétricas y sistemas específicos.</p>
+ <div class="callout warning"><strong>No fuerces el montaje:</strong> si un radio necesita doblarse lateralmente para alcanzar un agujero, detente. Revisa orientación de llanta, lado de brida, secuencia y patrón.</div>
+</section>
+
+<section class="panel" id="p-patrones">
+ <div class="section-head"><div class="section-no">05</div><div><small>Diseño de radiado</small><h2>Patrones: radial y cruzados</h2></div></div>
+ <h3>5.1 Radiado radial (0 cruces)</h3><p>Los radios siguen una trayectoria aproximadamente directa desde la brida hasta la llanta, sin cruzarse con otros radios de la misma brida. Visualmente es sencillo y suele requerir radios más cortos, pero no es apropiado para cualquier buje o aplicación.</p>
+ <p>Al ser menos tangencial, transmite peor el par entre buje y llanta que un patrón cruzado. Por ello, no debe adoptarse sin confirmar que el fabricante del buje lo permite, especialmente en ruedas sometidas a par de frenado o transmisión.</p>
+ <h3>5.2 Radiado cruzado o semitangencial</h3><p>Los radios salen de la brida con una orientación más tangencial y se cruzan con otros radios de la misma brida. Este recorrido permite transmitir esfuerzos de par asociados a la aceleración y al frenado. Es habitual en ruedas convencionales.</p>
+ <figure class="diagram"><svg viewBox="0 0 700 250" role="img" aria-label="Comparación conceptual entre radiado radial y cruzado">
+  <g transform="translate(165 125)"><circle r="82" fill="none" stroke="#DD6450" stroke-width="6"/><circle r="18" fill="#A74926"/><g stroke="#F99490" stroke-width="3"><path d="M0 -18L0 -82M13 -13L58 -58M18 0L82 0M13 13L58 58M0 18L0 82M-13 13L-58 58M-18 0L-82 0M-13 -13L-58 -58"/></g></g>
+  <g transform="translate(520 125)"><circle r="82" fill="none" stroke="#DD6450" stroke-width="6"/><circle r="18" fill="#A74926"/><g stroke="#F99490" stroke-width="3" fill="none"><path d="M-9 -16L-58 -58M9 -16L58 -58M16 -9L82 -18M16 9L58 58M-16 9L-58 58M-16 -9L-82 -18M0 18L-18 82M0 -18L18 -82"/></g></g>
+  <g fill="#FFF1F0" font-size="18" font-weight="800" text-anchor="middle"><text x="165" y="235">RADIAL</text><text x="520" y="235">CRUZADO</text></g>
+ </svg><figcaption>Comparación esquemática; no representa un número real de radios ni un patrón de cruces calculado.</figcaption></figure>
+ <h3>5.3 Cómo elegir</h3><p>La elección depende del número de radios, el diámetro de las bridas, el diámetro de la llanta, el ángulo de los agujeros, la longitud disponible, la transmisión de par y las instrucciones del fabricante. No hay un patrón universalmente mejor.</p>
+ <div class="table-wrap"><table><thead><tr><th>Patrón</th><th>Ventajas generales</th><th>Limitaciones</th></tr></thead><tbody>
+ <tr><td>Radial</td><td>Trayectoria directa; aspecto limpio; radios normalmente más cortos</td><td>Menor capacidad para transmitir par tangencial; no permitido en todos los bujes</td></tr>
+ <tr><td>Cruzado</td><td>Mejor orientación tangencial para transmitir par</td><td>Más recorrido; exige compatibilidad de geometría y longitud</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="panel" id="p-cruces">
+ <div class="section-head"><div class="section-no">06</div><div><small>Patrones 1X–4X</small><h2>Qué significan 1X, 2X, 3X y 4X</h2></div></div>
+ <p>La letra X significa «cruce». En la convención habitual, el número indica cuántos radios de la misma brida cruza un radio en su recorrido hacia la llanta.</p>
+ <div class="grid">
+  <div class="card"><span class="pill">1X</span><h3>Un cruce</h3><p>Cada radio cruza uno de los radios de su misma brida.</p></div>
+  <div class="card"><span class="pill">2X</span><h3>Dos cruces</h3><p>El recorrido cruza dos radios de la misma brida.</p></div>
+  <div class="card"><span class="pill">3X</span><h3>Tres cruces</h3><p>Muy habitual en ruedas convencionales de 32 o 36 radios, si la geometría lo permite.</p></div>
+  <div class="card"><span class="pill">4X</span><h3>Cuatro cruces</h3><p>Necesita espacio y longitud suficientes; no debe forzarse en ruedas compactas.</p></div>
+ </div>
+ <h3>6.1 El cruce no significa unión</h3><p>Los radios se cruzan físicamente, pasando uno por encima o por debajo de otro. No quedan soldados ni unidos entre sí. En muchos patrones tradicionales, el cruce exterior se entrelaza para que los radios se apoyen entre sí, pero la secuencia depende del diseño.</p>
+ <h3>6.2 Relación entre cruces y número de radios</h3><p>Cuantos más radios hay, más posibilidades existen de utilizar un número mayor de cruces manteniendo ángulos razonables. Sin embargo, no basta con mirar el recuento: el diámetro de la brida y el de la llanta también son decisivos.</p>
+ <div class="callout warning"><strong>Regla profesional:</strong> no elijas 3X o 4X solo porque sea habitual. Comprueba el patrón permitido, la longitud calculada y que los radios no se doblen ni interfieran.</div>
+</section>
+
+<section class="panel" id="p-preparacion">
+ <div class="section-head"><div class="section-no">07</div><div><small>Antes del montaje</small><h2>Preparación y compatibilidad</h2></div></div>
+ <h3>7.1 Lista de compatibilidad</h3>
+ <ol><li>Número de agujeros del buje y de la llanta.</li><li>Tipo de anclaje: radio acodado o <em>straight-pull</em>.</li><li>Diámetro y geometría de los agujeros.</li><li>Longitud de los radios de cada lado.</li><li>Tipo de rosca y cabecillas compatibles.</li><li>Patrón de radiado admitido por el buje y la llanta.</li><li>Compatibilidad con cassette, disco de freno y componentes asociados.</li></ol>
+ <h3>7.2 Longitud de radios: qué medidas intervienen</h3>
+ <ul><li><strong>ERD:</strong> diámetro efectivo de radiado de la llanta, medido en la zona de apoyo de las cabecillas.</li><li><strong>PCD:</strong> diámetro del círculo de agujeros de cada brida.</li><li><strong>Distancia lateral:</strong> separación desde cada brida hasta el plano central del buje.</li><li><strong>Número de radios:</strong> condiciona la separación angular entre agujeros.</li><li><strong>Número de cruces:</strong> condiciona el ángulo del radio respecto al radio de la rueda.</li></ul>
+ <div class="callout"><strong>Importante:</strong> el ERD no es el diámetro exterior de la llanta ni el diámetro del asiento del neumático. Es una medida específica para calcular la longitud de los radios.</div>
+ <h3>7.3 Preparación física</h3><ul><li>Limpia el buje y la llanta.</li><li>Revisa grietas, deformaciones y agujeros dañados.</li><li>Comprueba que los radios estén rectos y las roscas intactas.</li><li>Separa los radios por longitud y lado antes de comenzar.</li><li>Verifica que las cabecillas giren correctamente.</li><li>Usa lubricante o preparación de rosca únicamente cuando sea compatible con las instrucciones de los componentes.</li></ul>
+ <h3>7.4 Herramientas recomendadas</h3><p>Como mínimo se necesita una llave de radios del tamaño correcto y un modo estable de sostener la rueda. Para un trabajo medible y repetible se recomienda un centrador, un aparaguador y un tensiómetro compatible con la sección del radio.</p>
+</section>
+
+<section class="panel" id="p-longitud">
+ <div class="section-head"><div class="section-no">08</div><div><small>Cálculo</small><h2>Cómo se calcula la longitud del radio</h2></div></div>
+ <p class="lead">La longitud no se determina a ojo. Se obtiene a partir de la geometría tridimensional del conjunto buje–llanta y del patrón de radiado.</p>
+ <h3>8.1 Geometría básica</h3>
+ <p>En una vista simplificada, cada radio forma un triángulo espacial. La distancia entre el centro de la brida y el punto efectivo de apoyo de la cabecilla depende de tres componentes: radio de la llanta, radio de la brida y separación lateral, además del ángulo entre los agujeros.</p>
+ <div class="formula">L = √(R² + r² + d² − 2·R·r·cos θ)</div>
+ <p><strong>Donde:</strong> L es la longitud del radio; R es la mitad del ERD; r es la mitad del PCD de la brida; d es la distancia lateral entre el plano central de la rueda y la brida; θ es el desfase angular entre el agujero de llanta y el agujero de brida correspondiente.</p>
+ <div class="callout warning">La fórmula muestra el principio geométrico, pero no sustituye una calculadora de radios bien configurada. El ángulo θ depende del recuento, del patrón, de la orientación de los agujeros y de la convención de montaje. Introducir un ángulo supuesto puede producir una longitud equivocada.</div>
+ <h3>8.2 Ejemplo de preparación de datos</h3>
+ <p>Supongamos una rueda de 32 radios. Antes de calcular, se deben registrar por separado los datos de la brida izquierda y de la derecha. Si el buje es asimétrico, las distancias laterales y posiblemente los PCD serán diferentes.</p>
+ <div class="table-wrap"><table><thead><tr><th>Dato</th><th>Lado izquierdo</th><th>Lado derecho</th></tr></thead><tbody>
+ <tr><td>ERD de la llanta</td><td colspan="2">Una medida común de la llanta (confirmada por medición o fabricante)</td></tr>
+ <tr><td>PCD de brida</td><td>Medir / consultar</td><td>Medir / consultar</td></tr>
+ <tr><td>Distancia lateral</td><td>Medir / consultar</td><td>Medir / consultar</td></tr>
+ <tr><td>Cruces</td><td>Patrón aprobado</td><td>Patrón aprobado</td></tr>
+ <tr><td>Resultado</td><td>Longitud calculada</td><td>Longitud calculada</td></tr>
+ </tbody></table></div>
+ <h3>8.3 Procedimiento correcto</h3><ol><li>Obtén el ERD exacto de la llanta o mídelo con un método fiable.</li><li>Obtén el PCD y las distancias laterales del buje.</li><li>Confirma número de radios y patrón admitido.</li><li>Introduce los datos en una calculadora reconocida, seleccionando cada lado.</li><li>Contrasta el resultado con la documentación del fabricante y la longitud comercial disponible.</li></ol>
+ <p>La calculadora oficial de DT Swiss permite seleccionar componentes y obtener una longitud adecuada cuando los datos y modelos están correctamente identificados. Consulta la pestaña Fuentes.</p>
+</section>
+
+<section class="panel" id="p-radiado">
+ <div class="section-head"><div class="section-no">09</div><div><small>Montaje práctico</small><h2>Radiado paso a paso</h2></div></div>
+ <p class="lead">La siguiente secuencia describe el principio general de un radiado cruzado convencional. No reemplaza el diagrama específico de la combinación de buje y llanta.</p>
+ <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Orienta el buje y la llanta</h3><p>Identifica derecha e izquierda, lado de transmisión y lado de disco. Decide la orientación de la válvula y deja libre el acceso para la bomba. Comprueba la orientación del taladrado de la llanta.</p></div></div>
+ <div class="step"><div class="step-num">2</div><div class="step-body"><h3>Introduce el primer grupo</h3><p>En un buje convencional, introduce los radios del primer grupo en la brida según la orientación de cabeza y codo definida por el patrón. Distribúyelos de forma regular. No aprietes las cabecillas.</p></div></div>
+ <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Conecta el primer grupo a la llanta</h3><p>Localiza los agujeros que corresponden a esa brida y a ese sentido de tracción. Enrosca las cabecillas unas vueltas, lo suficiente para retenerlas, dejando holgura.</p></div></div>
+ <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Completa el grupo opuesto de la misma brida</h3><p>Coloca los radios que trabajan en el sentido contrario. Respeta la alternancia y la secuencia; no llenes agujeros consecutivos sin verificar la orientación.</p></div></div>
+ <div class="step"><div class="step-num">5</div><div class="step-body"><h3>Instala los grupos de la otra brida</h3><p>Gira o invierte la rueda según convenga y repite el procedimiento. Comprueba que cada radio llegue a la zona de llanta prevista para su brida.</p></div></div>
+ <div class="step"><div class="step-num">6</div><div class="step-body"><h3>Realiza los cruces</h3><p>Guía cada radio por encima o por debajo de los radios con los que debe cruzarse. En un patrón 3X convencional cruza tres radios de la misma brida. El entrelazado del cruce exterior debe seguir el esquema de ese patrón.</p></div></div>
+ <div class="step"><div class="step-num">7</div><div class="step-body"><h3>Instala todas las cabecillas</h3><p>Enrosca de forma uniforme y conserva holgura suficiente para corregir cualquier error. Evita que una cabecilla quede mucho más avanzada que las demás.</p></div></div>
+ <div class="step"><div class="step-num">8</div><div class="step-body"><h3>Inspecciona antes de tensar</h3><p>Comprueba que no falten radios, que los grupos estén alternados, que los cruces sean correctos, que las cabezas estén asentadas y que la válvula tenga acceso. Corrige cualquier error ahora.</p></div></div>
+ <figure class="diagram"><svg viewBox="0 0 700 205" role="img" aria-label="Secuencia conceptual de cuatro grupos de radios">
+  <g transform="translate(100 95)"><circle r="63" fill="none" stroke="#DD6450" stroke-width="5"/><circle r="15" fill="#A74926"/><g stroke="#F99490" stroke-width="3"><path d="M0 -15L0 -63M15 0L63 0M0 15L0 63M-15 0L-63 0"/></g></g>
+  <g transform="translate(265 95)"><circle r="63" fill="none" stroke="#DD6450" stroke-width="5"/><circle r="15" fill="#A74926"/><g stroke="#F99490" stroke-width="3"><path d="M0 -15L0 -63M15 0L63 0M0 15L0 63M-15 0L-63 0M10 -10L45 -45M10 10L45 45"/></g></g>
+  <g transform="translate(430 95)"><circle r="63" fill="none" stroke="#DD6450" stroke-width="5"/><circle r="15" fill="#A74926"/><g stroke="#F99490" stroke-width="3"><path d="M0 -15L0 -63M15 0L63 0M0 15L0 63M-15 0L-63 0M10 -10L45 -45M10 10L45 45M-10 -10L-45 -45M-10 10L-45 45"/></g></g>
+  <g transform="translate(595 95)"><circle r="63" fill="none" stroke="#DD6450" stroke-width="5"/><circle r="15" fill="#A74926"/><g stroke="#F99490" stroke-width="3"><path d="M0 -15L0 -63M15 0L63 0M0 15L0 63M-15 0L-63 0M10 -10L45 -45M10 10L45 45M-10 -10L-45 -45M-10 10L-45 45"/></g></g>
+  <g fill="#FFF1F0" font-size="13" text-anchor="middle" font-weight="700"><text x="100" y="180">Grupo 1</text><text x="265" y="180">Grupo 2</text><text x="430" y="180">Grupo 3</text><text x="595" y="180">Grupo 4</text></g>
+ </svg><figcaption>Esquema didáctico de progresión. No indica el orden exacto de agujeros ni sustituye un plano de radiado.</figcaption></figure>
+ <div class="callout warning"><strong>Detente si algo no encaja:</strong> un radio que no alcanza su agujero sin forzarlo suele indicar error de secuencia, patrón, longitud o compatibilidad.</div>
+</section>
+
+<section class="panel" id="p-orientacion">
+ <div class="section-head"><div class="section-no">10</div><div><small>Orientación</small><h2>Cabezas, codos y agujeros de llanta</h2></div></div>
+ <h3>10.1 Cabeza hacia dentro o hacia fuera</h3><p>En una misma brida puede haber radios con la cabeza apoyada hacia el exterior y otros con la cabeza hacia el interior. Esa alternancia responde al patrón y al diseño del buje. No existe una regla universal válida para todos los modelos.</p>
+ <h3>10.2 Cómo reconocer el agujero de llanta</h3><p>Observa el desplazamiento lateral de los agujeros, su alternancia, la posición de la válvula y cualquier marca del fabricante. En muchas llantas el taladrado ayuda a identificar qué brida alimenta cada agujero. En otras, la orientación es menos evidente.</p>
+ <h3>10.3 Espacio para la válvula</h3><p>En muchos montajes convencionales se procura que los dos radios próximos al orificio de la válvula queden separados de manera que la boquilla de la bomba pueda introducirse con facilidad. La disposición concreta depende del patrón y del sentido de montaje.</p>
+ <h3>10.4 Radios rectos</h3><p>En bujes <em>straight-pull</em> el extremo del radio encaja en una ranura o anclaje diseñado para ese sistema. Debe respetarse la orientación y la longitud indicadas por el fabricante; no se debe doblar un radio recto para imitar el montaje de uno acodado.</p>
+</section>
+
+<section class="panel" id="p-tensado">
+ <div class="section-head"><div class="section-no">11</div><div><small>Ajuste inicial</small><h2>Tensado inicial y asentamiento</h2></div></div>
+ <p>Cuando todos los radios están colocados, empieza la fase de eliminar holguras y aproximar la rueda a una tensión de trabajo. No es todavía el ajuste final.</p>
+ <h3>11.1 Igualar el punto de partida</h3><p>Enrosca las cabecillas hasta una posición inicial semejante. Una referencia utilizada en el montaje es que la rosca deje de ser visible, siempre que la longitud del radio y la cabecilla lo permitan. No debe interpretarse como una regla absoluta: una rosca corta o una combinación especial puede requerir otro criterio.</p>
+ <h3>11.2 Incrementos pequeños y repetibles</h3><ol><li>Trabaja alrededor de la rueda con una secuencia constante.</li><li>Aplica incrementos pequeños y similares.</li><li>Evita tensar por completo un radio mientras los demás siguen flojos.</li><li>Observa continuamente el centrado y la posición de la llanta.</li><li>Comprueba que los radios no sobresalgan de forma peligrosa por el interior de la llanta.</li></ol>
+ <h3>11.3 Alivio de tensiones residuales</h3><p>Durante el montaje pueden quedar torsiones en los radios y apoyos que aún no se han asentado por completo. Los procedimientos de alivio o asentamiento indicados por el fabricante ayudan a estabilizar el conjunto. Park Tool describe técnicas de preasentamiento mediante compresión controlada de pares de radios; debe hacerse de forma progresiva y sin exceder la capacidad de los componentes.</p>
+ <div class="callout warning"><strong>Evita:</strong> giros bruscos, pinzas que dañen el radio, torsión excesiva y cualquier método que sobrecargue la llanta o las bridas.</div>
+</section>
+
+<section class="panel" id="p-lateral">
+ <div class="section-head"><div class="section-no">12</div><div><small>Corrección 1</small><h2>Centrado lateral</h2></div></div>
+ <p>El centrado lateral corrige el movimiento de la llanta hacia izquierda y derecha al girar. Se comprueba con un centrador o un indicador fijo colocado cerca del flanco de la llanta.</p>
+ <h3>12.1 Principio de corrección</h3><p>Los radios de la derecha tiran de la llanta hacia la derecha; los de la izquierda tiran hacia la izquierda. Para desplazar una zona de llanta hacia un lado, se modifica la tensión de un pequeño grupo de radios, teniendo en cuenta los de ambos lados y la tensión existente.</p>
+ <h3>12.2 Método de trabajo</h3><ol><li>Gira la rueda y localiza el punto de máxima desviación.</li><li>Identifica qué radios actúan sobre esa zona.</li><li>Determina hacia qué lado debe moverse la llanta.</li><li>Haz ajustes pequeños y distribuidos; evita cambios grandes en un único radio.</li><li>Gira de nuevo y comprueba el resultado.</li></ol>
+ <div class="callout">Un centrado lateral perfecto no compensa una llanta doblada estructuralmente. Si el aro está deformado por un impacto, puede no ser posible corregirlo de forma segura mediante tensión.</div>
+</section>
+
+<section class="panel" id="p-radial">
+ <div class="section-head"><div class="section-no">13</div><div><small>Corrección 2</small><h2>Centrado radial o salto</h2></div></div>
+ <p>El centrado radial corrige las variaciones de la distancia de la llanta al eje de giro. También se conoce como corrección del salto radial o de la redondez.</p>
+ <div class="grid">
+  <div class="card"><h3>Punto alto</h3><p>Una zona de la llanta sobresale hacia fuera respecto al círculo ideal. Se analiza el grupo de radios de esa zona y se corrige de manera distribuida.</p></div>
+  <div class="card"><h3>Punto bajo</h3><p>Una zona queda más cerca del centro. Se evalúa si puede corregirse aumentando tensión en el grupo correspondiente sin superar límites.</p></div>
+ </div>
+ <h3>13.1 Por qué se ajusta con cuidado</h3><p>El ajuste radial suele involucrar varios radios de una misma zona. Modificar tensión puede afectar también al centrado lateral. Por eso se alternan mediciones y pequeñas correcciones, vigilando la tensión global.</p>
+ <div class="callout warning"><strong>No persigas la perfección geométrica a cualquier precio:</strong> no elimines un salto creando tensiones extremas o dejando radios vecinos casi flojos. La llanta y el fabricante imponen límites.</div>
+</section>
+
+<section class="panel" id="p-aparaguado">
+ <div class="section-head"><div class="section-no">14</div><div><small>Geometría transversal</small><h2>Aparaguado: centrar la llanta respecto al buje</h2></div></div>
+ <p>El aparaguado describe la posición de la llanta respecto al plano central del buje. Una rueda puede parecer centrada en un soporte y, aun así, estar desplazada respecto al centro real del buje.</p>
+ <figure class="diagram"><svg viewBox="0 0 700 220" role="img" aria-label="Esquema de aparaguado simétrico y asimétrico">
+  <g transform="translate(170 110)"><path d="M-95 0H95" stroke="#F99490" stroke-width="8" stroke-linecap="round"/><path d="M0 -78V78" stroke="#DD6450" stroke-width="5"/><path d="M-70 -55L0 0L70 -55M-70 55L0 0L70 55" stroke="#FFF1F0" stroke-width="3" fill="none"/><circle r="13" fill="#A74926"/></g>
+  <g transform="translate(515 110)"><path d="M-95 0H95" stroke="#F99490" stroke-width="8" stroke-linecap="round"/><path d="M0 -78V78" stroke="#DD6450" stroke-width="5"/><path d="M-55 -55L18 0L70 -55M-55 55L18 0L70 55" stroke="#FFF1F0" stroke-width="3" fill="none"/><circle cx="18" cy="0" r="13" fill="#A74926"/></g>
+  <g fill="#FFF1F0" font-size="16" font-weight="700" text-anchor="middle"><text x="170" y="210">Simétrico</text><text x="515" y="210">Asimétrico</text></g>
+ </svg><figcaption>Esquema conceptual: el plano central del buje y el de la llanta deben coincidir, aunque las bridas no estén simétricas.</figcaption></figure>
+ <h3>14.1 Comprobación</h3><p>Se utiliza un aparaguador o comprobador de dish. La herramienta apoya en referencias del buje y permite comparar la posición de la llanta respecto al plano medio. Se comprueba por ambos lados para descartar errores de apoyo.</p>
+ <h3>14.2 Rueda trasera y tensiones diferentes</h3><p>En una rueda trasera con cassette, la brida del lado de transmisión suele estar más cerca del centro. Los radios de ese lado tienen un ángulo lateral más cerrado y, en muchos diseños, trabajan a mayor tensión que los del lado opuesto.</p>
+ <div class="callout warning"><strong>No igualar las tensiones de ambos lados a toda costa.</strong> El objetivo es que cada lado respete su tensión adecuada y que la llanta quede centrada respecto al buje.</div>
+</section>
+
+<section class="panel" id="p-tension">
+ <div class="section-head"><div class="section-no">15</div><div><small>Medición</small><h2>Tensión: medición e interpretación</h2></div></div>
+ <h3>15.1 Qué es la tensión de un radio</h3><p>Es la fuerza de tracción que actúa a lo largo del radio una vez montado. Se expresa habitualmente en newtons (N) o kilogramo-fuerza (kgf). El tensiómetro mide la deformación controlada del radio y, mediante una tabla adecuada al material y sección, permite estimar la tensión.</p>
+ <div class="formula">1 kgf = 9,80665 N</div>
+ <h3>15.2 Por qué importa la uniformidad</h3><p>Radios de un mismo lado con tensiones muy dispares pueden favorecer que la rueda pierda el centrado con el uso. Sin embargo, la tensión objetivo de un lado puede diferir de la del otro debido a la geometría del buje.</p>
+ <h3>15.3 Tensión baja y tensión excesiva</h3>
+ <div class="grid">
+  <div class="card"><h3>Tensión insuficiente</h3><ul><li>Mayor riesgo de que se aflojen cabecillas.</li><li>Menor estabilidad geométrica.</li><li>Más movimiento relativo y fatiga en ciertos puntos.</li><li>Descentrado recurrente.</li></ul></div>
+  <div class="card"><h3>Tensión excesiva</h3><ul><li>Puede dañar la llanta o sus alojamientos.</li><li>Puede sobrecargar bridas y cabecillas.</li><li>Aumenta el riesgo de fallo de componentes.</li><li>Puede superar la especificación del fabricante.</li></ul></div>
+ </div>
+ <h3>15.4 Cómo medir correctamente</h3><ol><li>Identifica el material y la sección del radio.</li><li>Usa un tensiómetro compatible y calibrado.</li><li>Consulta la tabla de conversión del instrumento.</li><li>Mide varios radios de cada lado, no uno solo.</li><li>Compara con el límite de la llanta, buje y radios.</li><li>Registra por separado los valores de izquierda y derecha.</li></ol>
+ <div class="callout warning"><strong>No existe un valor universal de tensión.</strong> El límite lo determina el componente más restrictivo y la especificación del fabricante. No se debe inventar un objetivo en kgf o N para una rueda sin conocer sus componentes.</div>
+ <p>El sonido al golpear suavemente los radios puede servir como comparación aproximada entre radios equivalentes del mismo lado, pero no sustituye una medición fiable con tensiómetro.</p>
+</section>
+
+<section class="panel" id="p-trasera">
+ <div class="section-head"><div class="section-no">16</div><div><small>Aplicación real</small><h2>Particularidades de la rueda trasera</h2></div></div>
+ <p>La rueda trasera suele ser más compleja por la presencia del cassette o piñones y, según el modelo, del disco de freno. Estos componentes condicionan la posición de las bridas.</p>
+ <h3>16.1 Asimetría del buje</h3><p>El espacio del cassette desplaza la brida derecha hacia el centro. Como resultado, los radios de ambos lados pueden tener diferentes longitudes, ángulos y tensiones. El aparaguado se vuelve especialmente importante.</p>
+ <h3>16.2 Lado de transmisión y lado opuesto</h3><p>El lado de transmisión es aquel donde se monta el cassette o rueda libre. El lado contrario no tiene la misma geometría. No intercambies longitudes ni supongas que las tensiones deben ser iguales.</p>
+ <h3>16.3 Rueda delantera con freno de disco</h3><p>Una rueda delantera con disco tampoco tiene por qué ser simétrica. La brida del lado del disco puede estar desplazada por la geometría del buje. Calcula cada lado según sus dimensiones reales.</p>
+ <div class="callout">En ruedas de motor eléctrico de buje, ruedas propietarias o conjuntos con radios de sección especial, sigue el manual del fabricante. La carga, el par y la geometría pueden diferir de una rueda convencional.</div>
+</section>
+
+<section class="panel" id="p-herramientas">
+ <div class="section-head"><div class="section-no">17</div><div><small>Equipamiento</small><h2>Herramientas del constructor de ruedas</h2></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Función</th><th>Importancia</th></tr></thead><tbody>
+ <tr><td>Llave de radios</td><td>Girar cabecillas con ajuste correcto</td><td>Imprescindible</td></tr>
+ <tr><td>Centrador</td><td>Detectar desviaciones laterales y radiales</td><td>Muy recomendable</td></tr>
+ <tr><td>Aparaguador</td><td>Verificar centro de llanta respecto al buje</td><td>Muy recomendable</td></tr>
+ <tr><td>Tensiómetro</td><td>Medir tensión de los radios</td><td>Recomendado para control riguroso</td></tr>
+ <tr><td>Calibre</td><td>Medir dimensiones de buje y componentes</td><td>Útil</td></tr>
+ <tr><td>Medidor de ERD</td><td>Obtener diámetro efectivo de radiado</td><td>Necesario si no hay dato fiable</td></tr>
+ <tr><td>Lubricante de montaje</td><td>Facilitar giro de roscas/contactos cuando corresponda</td><td>Según fabricante</td></tr>
+ <tr><td>Protección ocular y guantes</td><td>Reducir riesgos durante el trabajo</td><td>Recomendable</td></tr>
+ </tbody></table></div>
+ <h3>17.1 La llave correcta importa</h3><p>Una llave de radios mal dimensionada puede redondear las caras de la cabecilla. Debe apoyar correctamente y corresponder al tamaño y tipo de cabecilla. Algunas ruedas usan cabecillas internas o herramientas específicas.</p>
+ <h3>17.2 Radios planos</h3><p>Los radios planos pueden girar sobre su eje al apretar la cabecilla. Se utiliza un sujetador apropiado para evitar torsión y conservar su orientación. No los sujetes con herramientas que marquen o dañen la superficie.</p>
+</section>
+
+<section class="panel" id="p-errores">
+ <div class="section-head"><div class="section-no">18</div><div><small>Diagnóstico</small><h2>Errores frecuentes y cómo evitarlos</h2></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consecuencia posible</th><th>Prevención</th></tr></thead><tbody>
+ <tr><td>Longitud incorrecta</td><td>Rosca insuficiente, radio demasiado largo o montaje imposible</td><td>Medir y calcular cada lado con datos reales</td></tr>
+ <tr><td>Confundir bridas</td><td>Radios dirigidos a agujeros equivocados</td><td>Marcar izquierda, derecha y lado de transmisión</td></tr>
+ <tr><td>Saltarse un agujero</td><td>Distribución irregular</td><td>Contar y seguir una secuencia</td></tr>
+ <tr><td>Contar mal los cruces</td><td>Patrón incorrecto o interferencias</td><td>Definir el patrón antes de montar</td></tr>
+ <tr><td>Tensar demasiado pronto</td><td>Cuesta corregir el radiado y se puede deformar la llanta</td><td>Inspeccionar el patrón con holgura</td></tr>
+ <tr><td>Igualar ambos lados sin criterio</td><td>Aparaguado incorrecto o tensión fuera de rango</td><td>Respetar la geometría y especificaciones</td></tr>
+ <tr><td>Ignorar el salto radial</td><td>Rueda lateralmente recta pero irregular al girar</td><td>Medir lateral y radial por separado</td></tr>
+ <tr><td>No comprobar el dish</td><td>Llanta desplazada respecto al cuadro</td><td>Usar aparaguador</td></tr>
+ <tr><td>No medir tensión</td><td>Rueda inestable o sobrecargada</td><td>Usar tensiómetro y tabla correcta</td></tr>
+ </tbody></table></div>
+ <h3>18.1 Diagnóstico: el radio no llega</h3><p>Revisa primero si la cabecilla está correctamente asentada, si el radio pertenece a ese lado, si el patrón está bien contado y si la longitud corresponde a la geometría. No dobles el radio ni lo fuerces para alcanzar el agujero.</p>
+ <h3>18.2 Diagnóstico: la rueda queda recta pero descentrada</h3><p>Puede tener buen centrado lateral y radial, pero mal aparaguado. Comprueba el plano medio del buje con un aparaguador.</p>
+ <h3>18.3 Diagnóstico: se descentra después de ajustar</h3><p>Puede haber tensiones muy desiguales, radios que no se han asentado, torsión residual o componentes dañados. Revisa el alivio de tensiones, la medición de tensión y el estado de la llanta.</p>
+</section>
+
+<section class="panel" id="p-seguridad">
+ <div class="section-head"><div class="section-no">19</div><div><small>Control de calidad</small><h2>Seguridad e inspección final</h2></div></div>
+ <p>Una rueda mal construida puede fallar durante la marcha. La inspección debe comprobar tanto la geometría como la integridad de cada componente.</p>
+ <h3>19.1 Lista de control interactiva</h3>
+ <p>Marca cada punto después de comprobarlo físicamente. El porcentaje indica el avance de esta lista, no certifica por sí solo que la rueda sea segura.</p>
+ <div class="meter"><span id="checkProgress"></span></div><p id="checkCount" class="card-kicker">0 de 14 comprobaciones completadas</p>
+ <div class="card checklist" id="checklist">
+  <label><input type="checkbox"> El número de radios coincide con los agujeros de buje y llanta.</label>
+  <label><input type="checkbox"> La longitud de cada grupo de radios es correcta.</label>
+  <label><input type="checkbox"> El patrón está permitido por el fabricante.</label>
+  <label><input type="checkbox"> Las cabezas y codos están correctamente asentados.</label>
+  <label><input type="checkbox"> Cada radio llega al agujero correspondiente sin forzarlo.</label>
+  <label><input type="checkbox"> Las cabecillas están bien enroscadas y no dañadas.</label>
+  <label><input type="checkbox"> No hay radios flojos ni torsiones anómalas.</label>
+  <label><input type="checkbox"> La tensión está dentro de las especificaciones de los componentes.</label>
+  <label><input type="checkbox"> El centrado lateral es correcto.</label>
+  <label><input type="checkbox"> El centrado radial es correcto.</label>
+  <label><input type="checkbox"> El aparaguado es correcto.</label>
+  <label><input type="checkbox"> La llanta no presenta grietas ni deformaciones.</label>
+  <label><input type="checkbox"> La cinta de llanta protege correctamente las cabecillas.</label>
+  <label><input type="checkbox"> La rueda se ha instalado y revisado correctamente en la bicicleta.</label>
+ </div>
+ <div class="callout warning"><strong>Antes de circular:</strong> si no tienes experiencia o herramientas de medición, solicita la revisión del montaje por un mecánico cualificado. No uses una rueda con grietas, radios sueltos, cabecillas dañadas o tensión fuera de especificación.</div>
+</section>
+
+<section class="panel" id="p-resumen">
+ <div class="section-head"><div class="section-no">20</div><div><small>Síntesis</small><h2>Resumen del procedimiento</h2></div></div>
+ <ol>
+  <li>Identificar buje, llanta y sistema de anclaje.</li>
+  <li>Contar los agujeros y confirmar compatibilidad.</li>
+  <li>Medir ERD, PCD y distancias laterales.</li>
+  <li>Calcular longitudes de cada lado.</li>
+  <li>Elegir un patrón aprobado y adecuado.</li>
+  <li>Orientar buje y llanta teniendo en cuenta válvula y taladrado.</li>
+  <li>Colocar los grupos de radios siguiendo una secuencia.</li>
+  <li>Realizar los cruces previstos sin forzar los radios.</li>
+  <li>Instalar cabecillas y revisar el patrón completo.</li>
+  <li>Eliminar holguras mediante tensado inicial gradual.</li>
+  <li>Corregir centrado lateral y salto radial.</li>
+  <li>Comprobar el aparaguado.</li>
+  <li>Medir y ajustar tensiones dentro de los límites.</li>
+  <li>Asentar el conjunto según el procedimiento adecuado y volver a medir.</li>
+  <li>Realizar la inspección final antes de utilizar la rueda.</li>
+ </ol>
+ <h3>Ejercicio de comprensión</h3>
+ <div class="card">
+  <p><strong>Situación:</strong> montas una rueda trasera de 32 radios. La llanta tiene 32 agujeros y el buje 16 por brida. La rueda queda centrada lateralmente, pero el aparaguador indica que la llanta está desplazada respecto al centro del buje.</p>
+  <p><strong>Pregunta:</strong> ¿qué ajuste debes investigar antes de darla por terminada?</p>
+  <details class="glossary-item"><summary>Ver respuesta razonada</summary><div class="glossary-definition">Debes corregir el aparaguado, revisando las tensiones de ambos lados y la geometría asimétrica del buje. No debes igualar las tensiones de izquierda y derecha sin tener en cuenta el cassette, la posición de las bridas y los límites del fabricante. Después vuelve a comprobar centrado lateral, radial y tensión.</div></details>
+ </div>
+ <h3>Conclusión</h3><p>Construir una rueda exige orden, medición y paciencia. El patrón correcto es solo el comienzo: la calidad final depende de la compatibilidad de piezas, la tensión apropiada, el centrado en tres dimensiones y una inspección rigurosa.</p>
+</section>
+
+<section class="panel" id="p-glosario">
+ <div class="section-head"><div class="section-no">A–Z</div><div><small>Consulta interactiva</small><h2>Glosario técnico</h2></div></div>
+ <p class="lead">Pulsa cada término para desplegar su explicación. Puedes mantener abiertos varios términos a la vez.</p>
+ <div class="glossary-tools"><button id="openGlossary">Abrir todos</button><button id="closeGlossary">Cerrar todos</button></div>
+ <div id="glossaryList"></div>
+</section>
+
+<section class="panel" id="p-fuentes">
+ <div class="section-head"><div class="section-no">REF</div><div><small>Documentación</small><h2>Fuentes y ampliación</h2></div></div>
+ <p class="lead">Se distinguen el documento base aportado para este curso y las referencias técnicas externas consultadas para ampliar y contrastar el procedimiento.</p>
+ <div class="source"><h3>1. Documento base del curso</h3><p><strong>Autor:</strong> Rubén Sbarsky. <strong>Título:</strong> «Cómo radiar una rueda de bicicleta: montaje desde cero». Archivo Markdown proporcionado en esta conversación. Constituye la estructura y el contenido de partida del curso.</p></div>
+ <div class="source"><h3>2. Park Tool</h3><p><strong>Organización:</strong> Park Tool. <strong>Título:</strong> «How to Build a Wheel» (2021). Aporta una secuencia de montaje, observaciones sobre los grupos de radios, cruces, tensión inicial, centrado y asentamiento.</p><a class="external" href="https://www.parktool.com/en-us/blog/repair-help/how-to-build-a-wheel/" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>3. Park Tool</h3><p><strong>Organización:</strong> Park Tool. <strong>Título:</strong> «How Wheel Truing Works» (2021). Explica la rueda como estructura de radios tensados y diferencia centrado lateral, radial, aparaguado y tensión.</p><a class="external" href="https://www.parktool.com/en-int/blog/repair-help/how-wheel-truing-works" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>4. Park Tool</h3><p><strong>Organización:</strong> Park Tool. <strong>Título:</strong> «Wheel Truing (Lateral &amp; Radial)» (2021). Referencia para localizar desviaciones y corregir el centrado lateral y radial con incrementos controlados.</p><a class="external" href="https://www.parktool.com/en-us/blog/repair-help/wheel-and-rim-truing" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>5. Park Tool</h3><p><strong>Organización:</strong> Park Tool. <strong>Título:</strong> «Spoke Tension Measurement and Adjustment» (2021). Aporta criterios de medición de tensión, unidades y uso del tensiómetro.</p><a class="external" href="https://www.parktool.com/en-int/blog/repair-help/wheel-tension-measurement" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>6. DT Swiss</h3><p><strong>Organización:</strong> DT Swiss. <strong>Título:</strong> «Spoke Calculator». Herramienta oficial para calcular longitudes a partir de llanta, buje, radios y cabecillas seleccionados.</p><a class="external" href="https://spokes-calculator.dtswiss.com/en/" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>7. DT Swiss</h3><p><strong>Organización:</strong> DT Swiss. <strong>Título:</strong> «FAQ». Indica que la tensión exacta debe consultarse en la documentación técnica específica de cada rueda o producto.</p><a class="external" href="https://www.dtswiss.com/en/support/faq" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="source"><h3>8. Sheldon Brown / John Allen</h3><p><strong>Autores:</strong> Sheldon «Wheels» Brown; ampliaciones de John «Bespoke» Allen. <strong>Título:</strong> «Wheelbuilding». Referencia didáctica clásica para patrones semitangenciales, recuento de cruces, secuencia de radiado y montaje de ruedas.</p><a class="external" href="https://www.sheldonbrown.com/wheelbuild.html" target="_blank" rel="noopener noreferrer">ABRIR ENLACE EN NUEVA VENTANA</a></div>
+ <div class="callout warning"><strong>Alcance de las fuentes:</strong> los fabricantes pueden modificar sus manuales y límites técnicos. Las cifras de tensión, compatibilidades y patrones deben verificarse en la documentación vigente del modelo concreto. Este curso no asigna un valor universal de tensión.</div>
+</section>
+
+<section class="panel" id="p-creditos">
+ <div class="hero"><div class="eyebrow">Autoría · Edición didáctica</div><h1>CRÉDITOS</h1><p>Material de formación sobre construcción y ajuste de ruedas de bicicleta.</p><div class="byline">by Rubén Sbarsky</div></div>
+ <div class="card" style="margin-top:16px"><h2>CRÉDITOS: RUBÉN SBARSKY.</h2><p><strong>FECHA 📆 : 22/12/2026.</strong></p><p><strong>HORA 🕰: 06:59:32.</strong></p><p><strong>VALENCIA</strong></p></div>
+ <p class="lead" style="margin-top:20px">Fin del curso interactivo.</p>
+</section>
+</main>
+<footer>Curso técnico independiente · Utiliza siempre las especificaciones del fabricante de los componentes concretos.</footer>
+
+<script>
+(function(){
+"use strict";
+const modules=[
+ ["inicio","INICIO","Inicio"],
+ ["que-es","01 · Fundamentos","Qué significa radiar una rueda"],
+ ["componentes","02 · Componentes","Buje, radios, llanta y cabecillas"],
+ ["buje","03 · Buje","Construcción del buje y sus bridas"],
+ ["agujeros","04 · Agujeros","Distribución y recuento"],
+ ["patrones","05 · Patrones","Radiado radial y cruzado"],
+ ["cruces","06 · Cruces","Patrones 1X, 2X, 3X y 4X"],
+ ["preparacion","07 · Preparación","Compatibilidad y preparación"],
+ ["longitud","08 · Cálculo","Longitud de los radios"],
+ ["radiado","09 · Montaje","Radiado paso a paso"],
+ ["orientacion","10 · Orientación","Cabezas, codos y agujeros"],
+ ["tensado","11 · Tensado inicial","Tensado y asentamiento"],
+ ["lateral","12 · Centrado lateral","Corrección lateral"],
+ ["radial","13 · Centrado radial","Salto y redondez"],
+ ["aparaguado","14 · Aparaguado","Centro de llanta y buje"],
+ ["tension","15 · Tensión","Medición y control"],
+ ["trasera","16 · Rueda trasera","Asimetría y cassette"],
+ ["herramientas","17 · Herramientas","Equipo de trabajo"],
+ ["errores","18 · Errores","Diagnóstico y prevención"],
+ ["seguridad","19 · Seguridad","Inspección final"],
+ ["resumen","20 · Resumen","Procedimiento y ejercicio"],
+ ["glosario","GLOSARIO","Diccionario técnico interactivo"],
+ ["fuentes","FUENTES","Documentación consultada"],
+ ["creditos","CRÉDITOS","Autoría y fecha"]
+];
+const tabs=document.getElementById("tabs"),drawerNav=document.getElementById("drawerNav"),homeIndex=document.getElementById("homeIndex");
+let current=0;
+function addNav(){
+ modules.forEach((m,i)=>{
+  const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.id="tab-"+m[0];b.setAttribute("aria-controls","p-"+m[0]);b.setAttribute("aria-selected",i===0?"true":"false");b.textContent=m[1];b.addEventListener("click",()=>show(i));tabs.appendChild(b);
+  const d=document.createElement("button");d.className="nav-link";d.type="button";d.textContent=(i===0?"":String(i).padStart(2,"0")+" · ")+m[2];d.addEventListener("click",()=>{show(i);closeDrawer()});drawerNav.appendChild(d);
+  if(i>0&&i<21){const li=document.createElement("li");const x=document.createElement("button");x.type="button";x.innerHTML="<span>"+String(i).padStart(2,"0")+"</span>"+m[2]+"<small>"+m[1]+"</small>";x.addEventListener("click",()=>show(i));li.appendChild(x);homeIndex.appendChild(li)}
+ });
+}
+function show(i){
+ current=Math.max(0,Math.min(modules.length-1,i));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById("p-"+modules[current][0]).classList.add("active");
+ document.querySelectorAll(".tab").forEach((b,j)=>{b.setAttribute("aria-selected",j===current?"true":"false");if(j===current)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
+ document.querySelectorAll(".nav-link").forEach((b,j)=>b.classList.toggle("active",j===current));
+ document.getElementById("progress").style.width=(current/(modules.length-1)*100)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+addNav();
+const drawer=document.getElementById("drawer"),backdrop=document.getElementById("backdrop"),menuOpen=document.getElementById("menuOpen");
+function openDrawer(){drawer.classList.add("open");backdrop.classList.add("open");menuOpen.setAttribute("aria-expanded","true");document.getElementById("menuClose").focus()}
+function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("open");menuOpen.setAttribute("aria-expanded","false");menuOpen.focus()}
+menuOpen.addEventListener("click",openDrawer);document.getElementById("menuClose").addEventListener("click",closeDrawer);backdrop.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))closeDrawer()});
+document.getElementById("themeToggle").addEventListener("click",()=>{document.documentElement.classList.toggle("light");const light=document.documentElement.classList.contains("light");document.getElementById("themeToggle").textContent=light?"☾":"☀";document.querySelector('meta[name="theme-color"]').content=light?"#FFF8F7":"#1F1008"});
+// Navegación anterior/siguiente: se añade a cada pestaña salvo Inicio y Créditos.
+document.querySelectorAll(".panel").forEach((panel)=>{
+ const idx=modules.findIndex(m=>"p-"+m[0]===panel.id);
+ if(idx<0)return;
+ const nav=document.createElement("div");nav.className="bottom-nav";
+ const prev=document.createElement("button");prev.type="button";prev.textContent=idx===0?"Comenzar curso":"← Anterior";prev.disabled=idx===0;prev.addEventListener("click",()=>show(Math.max(0,idx-1)));
+ const next=document.createElement("button");next.type="button";next.className="primary";next.textContent=idx===modules.length-1?"Volver al inicio":"Siguiente →";next.addEventListener("click",()=>show(idx===modules.length-1?0:idx+1));
+ nav.append(prev,next);panel.appendChild(nav);
+ const credit=document.createElement("div");credit.className="credit";credit.innerHTML="CRÉDITOS: RUBÉN SBARSKY.<br>FECHA 📆 : 22/12/2026.<br>HORA 🕰: 06:59:32.<br>VALENCIA";panel.appendChild(credit);
+});
+// Glosario ordenado alfabéticamente; cada <details> puede permanecer abierto.
+const terms=[
+["Aparaguado","Posición de la llanta respecto al plano central del buje. En castellano sencillo: indica si el aro está centrado sobre el buje o desplazado hacia un lado."],
+["Brida","Ala lateral del buje donde se sujetan los radios. Cada brida tiene agujeros para alojar los extremos de los radios."],
+["Cabecilla","Pequeña pieza roscada que conecta el radio con la llanta. Al girarla se modifica la tensión del radio."],
+["Cassette","Conjunto de piñones montado en el núcleo de la rueda trasera. Su espacio condiciona la geometría de la brida del lado de transmisión."],
+["Centrado lateral","Ajuste que elimina la oscilación de la llanta hacia izquierda o derecha al girar."],
+["Centrado radial","Ajuste de la redondez de la rueda para reducir los puntos altos y bajos durante el giro."],
+["Codo","Curva del extremo de un radio convencional que se apoya en el agujero de la brida."],
+["Dish","Término inglés usado para el aparaguado o centrado de la llanta respecto al buje."],
+["ERD","Del inglés Effective Rim Diameter. Diámetro efectivo de radiado: medida de la llanta utilizada para calcular la longitud de los radios."],
+["kgf","Kilogramo-fuerza. Unidad de fuerza; 1 kgf equivale aproximadamente a 9,80665 newtons."],
+["Llanta","Aro exterior de la rueda que recibe el neumático y los anclajes de las cabecillas."],
+["N","Newton. Unidad del Sistema Internacional para medir fuerza."],
+["PCD","Del inglés Pitch Circle Diameter. Diámetro del círculo que pasa por los centros de los agujeros de una brida."],
+["Patrón de radiado","Disposición geométrica de los radios entre el buje y la llanta: radial o cruzada, con un número determinado de cruces."],
+["Radio","Varilla metálica que conecta una brida del buje con la llanta. En una rueda convencional trabaja principalmente a tracción."],
+["Radiado cruzado","Patrón en el que los radios se cruzan con otros radios de la misma brida antes de llegar a la llanta."],
+["Radiado radial","Patrón en el que los radios siguen una trayectoria aproximadamente directa y no se cruzan."],
+["Salto radial","Variación de la distancia de la llanta al eje de giro; se percibe como una rueda que sube y baja."],
+["Straight-pull","Tipo de radio recto, sin el codo tradicional. Requiere un anclaje de buje diseñado para ese radio."],
+["Tensión","Fuerza de tracción que actúa a lo largo de un radio una vez montado."],
+["Tensiómetro","Instrumento que mide la deformación de un radio para estimar su tensión mediante una tabla de conversión adecuada."],
+["3X","Patrón de tres cruces: cada radio cruza tres radios de la misma brida según la convención habitual."],
+["1X / 2X / 4X","Patrones de uno, dos o cuatro cruces respectivamente. La X indica el número de cruces que realiza cada radio."]
+].sort((a,b)=>a[0].localeCompare(b[0],"es",{sensitivity:"base"}));
+const glossary=document.getElementById("glossaryList");
+terms.forEach(([term,definition])=>{const d=document.createElement("details");d.className="glossary-item";const s=document.createElement("summary");s.textContent=term;const body=document.createElement("div");body.className="glossary-definition";body.textContent=definition;d.append(s,body);glossary.appendChild(d)});
+document.getElementById("openGlossary").addEventListener("click",()=>glossary.querySelectorAll("details").forEach(d=>d.open=true));
+document.getElementById("closeGlossary").addEventListener("click",()=>glossary.querySelectorAll("details").forEach(d=>d.open=false));
+// Lista final de control.
+const checks=[...document.querySelectorAll("#checklist input")];
+function updateChecks(){const n=checks.filter(c=>c.checked).length;document.getElementById("checkProgress").style.width=(n/checks.length*100)+"%";document.getElementById("checkCount").textContent=n+" de "+checks.length+" comprobaciones completadas"}
+checks.forEach(c=>c.addEventListener("change",updateChecks));updateChecks();
+})();
+</script>
+</body>
+</html>
