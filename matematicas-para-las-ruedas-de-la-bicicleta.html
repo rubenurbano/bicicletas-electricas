@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Matemáticas para las Ruedas de la Bicicleta by Rubén Sbarsky</title>
+  <style>
+    /* =====================================================================
+       PALETA OFICIAL: TERRACOTA Y EXPRESO (Default: Dark Mode)
+       Optimizado para Samsung Galaxy A02s (360px) y escritorio
+       ===================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+
+      /* Light Mode */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --shadow-card: 0 8px 24px rgba(96, 50, 24, 0.08);
+      --font-scale: 1;
+    }
+
+    html.dark {
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1A0D06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Barra de progreso de lectura */
+    #readingProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--color-sienna) 0%, var(--color-terracotta) 50%, var(--color-salmon) 100%);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Barra superior fija */
+    .topbar {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      z-index: 40;
+    }
+
+    .nav-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      padding: 4px 0;
+    }
+    .nav-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .chip:hover {
+      border-color: var(--color-terracotta);
+      background: var(--bg-subtle);
+    }
+    .chip.active {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border-color: var(--color-terracotta);
+      box-shadow: 0 4px 12px rgba(167, 73, 38, 0.35);
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0b1426 0%, #1e3a5f 100%);
+      border: 1px solid var(--color-salmon);
+      padding: 2px;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--color-terracotta);
+      color: var(--text-accent);
+    }
+
+    /* Panel lateral Índice (#dr) */
+    #dr {
+      position: fixed;
+      top: 61px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.5);
+    }
+    #dr.o { transform: translateX(0); }
+    #dr .dr-header {
+      color: #FFD7D9;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 10px 12px;
+      border-bottom: 1px solid #1e3a5f;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-radius: 10px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #dr a:hover { background: rgba(255, 255, 255, 0.07); }
+    #dr a.on {
+      background: rgba(221, 100, 80, 0.22);
+      color: #FFD7D9;
+      border-left: 3px solid #DD6450;
+      font-weight: 700;
+    }
+
+    /* Buscador desplegable */
+    #searchBar {
+      position: fixed;
+      top: 61px;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-default);
+      padding: 10px 14px;
+      z-index: 38;
+      display: none;
+      box-shadow: var(--shadow-card);
+    }
+    #searchBar.open { display: block; }
+    .search-input-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #searchInput {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    #searchResults {
+      max-width: 900px;
+      margin: 8px auto 0;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .search-result-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .search-result-item:hover { border-color: var(--color-terracotta); }
+
+    /* Contenedor principal */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 76px 14px 100px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjetas y tipografía */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFF1F0;
+      border: 1px solid #F99490;
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 36px rgba(96, 50, 24, 0.45);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 5vw, 2.2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    h2 {
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      color: var(--text-accent);
+      margin-bottom: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    h3 {
+      font-size: 1.08rem;
+      color: var(--color-pastel);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+    html:not(.dark) h3 { color: var(--color-espresso); }
+
+    p { margin-bottom: 10px; color: var(--text-secondary); }
+    ul, ol { margin: 8px 0 12px 20px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 215, 217, 0.16);
+      color: #FFD7D9;
+      border: 1px solid rgba(249, 148, 144, 0.45);
+      margin-bottom: 8px;
+    }
+    html:not(.dark) .badge {
+      background: #FFECEE;
+      color: #603218;
+      border-color: #F99490;
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--color-terracotta);
+      border-left: 4px solid var(--color-terracotta);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .callout {
+      background: rgba(167, 73, 38, 0.14);
+      border: 1px solid var(--color-salmon);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      color: var(--text-primary);
+    }
+
+    /* Grid responsive */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border-color: var(--color-terracotta);
+    }
+    .btn-primary:hover { background: var(--color-espresso); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+    .btn-secondary:hover {
+      border-color: var(--color-terracotta);
+      background: rgba(221, 100, 80, 0.2);
+    }
+
+    .btn-copy {
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: var(--color-sienna);
+      color: #FFF;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-copy:hover { background: var(--color-terracotta); }
+
+    /* Tablas */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-default);
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-accent);
+      font-weight: 700;
+    }
+
+    /* Acordeón Preguntas (Q&A) */
+    details.qa-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.qa-item summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+    }
+    details.qa-item summary::-webkit-details-marker { display: none; }
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--color-terracotta);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.qa-item[open] summary::after { content: "−"; }
+    details.qa-item .qa-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border-default);
+      padding-top: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Contenedor SVG Hero y Créditos */
+    .svg-stage {
+      width: 100%;
+      max-width: 460px;
+      margin: 14px auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #3d1d0f 0%, #1a0d06 75%);
+      border: 1px solid rgba(249, 148, 144, 0.45);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.55);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Animaciones SVG multicapa */
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes dashFlow { to { stroke-dashoffset: -120; } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+
+    .anim-spin { transform-origin: 200px 250px; animation: spinSlow 24s linear infinite; }
+    .anim-spin-rev { transform-origin: 200px 250px; animation: spinReverse 36s linear infinite; }
+    .anim-pulse { transform-origin: 200px 250px; animation: pulseGlow 3.2s ease-in-out infinite; }
+    .anim-dash { stroke-dasharray: 12 8; animation: dashFlow 4s linear infinite; }
+    .anim-float { animation: floatSoft 4.5s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-spin, .anim-spin-rev, .anim-pulse, .anim-dash, .anim-float {
+        animation: none !important;
+      }
+    }
+
+    /* Calculadora interactiva */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .calc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-accent);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Navegación inferior fija por pestaña + firma */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .signature {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-default);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-accent);
+      font-size: 0.92rem;
+    }
+    .signature span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.18em;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Botones flotantes arrastrables */
+    .fab-drag {
+      position: fixed;
+      z-index: 50;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+      color: #FFFFFF;
+      border: 1px solid #F99490;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .fab-drag:active { cursor: grabbing; }
+    #fabHome { right: 14px; bottom: 72px; }
+    #fabTop { right: 14px; bottom: 18px; }
+
+    /* Toast de notificación */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #FFD7D9;
+      border: 1px solid #DD6450;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 70;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Impresión A4 */
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, #dr, #searchBar, #readingProgress, .fab-drag, #toast, .tab-footer-nav, .topbar-tools { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .tab-section { display: block !important; page-break-after: auto; }
+      .card, .hero-card, .formula-box, .callout, details.qa-item {
+        background: #fff !important;
+        color: #000 !important;
+        border-color: #999 !important;
+        box-shadow: none !important;
+      }
+      h1, h2, h3, p, li, td, th, summary { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="readingProgress"></div>
+
+  <!-- PLANTILLA SVG ÚNICA OCULTA (se clona con IDs únicos en INICIO y CRÉDITOS) -->
+  <template id="heroSvgTemplate">
+    <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de rueda de bicicleta con geometría matemática, radios cruzados, cotas ERD, PCD y ángulos">
+      <defs>
+        <radialGradient id="__PREFIX__glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#DD6450" stop-opacity="0.45"/>
+          <stop offset="60%" stop-color="#7D361C" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#1F1008" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="__PREFIX__rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFD7D9"/>
+          <stop offset="50%" stop-color="#DD6450"/>
+          <stop offset="100%" stop-color="#A74926"/>
+        </linearGradient>
+        <linearGradient id="__PREFIX__spokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFF1F0" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#F99490" stop-opacity="0.45"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Fondo técnico con cuadrícula sutil -->
+      <g opacity="0.18" stroke="#F99490" stroke-width="0.6">
+        <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/>
+        <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="400" x2="400" y2="400"/>
+        <line x1="100" y1="0" x2="100" y2="500"/><line x1="200" y1="0" x2="200" y2="500"/>
+        <line x1="300" y1="0" x2="300" y2="500"/>
+      </g>
+
+      <!-- Aura pulsante -->
+      <circle cx="200" cy="250" r="175" fill="url(#__PREFIX__glow)" class="anim-pulse"/>
+
+      <!-- Órbita matemática exterior (ERD) -->
+      <circle cx="200" cy="250" r="168" fill="none" stroke="#F99490" stroke-width="1.2" opacity="0.65" class="anim-dash anim-spin-rev"/>
+
+      <!-- Rueda principal giratoria -->
+      <g class="anim-spin">
+        <!-- Llanta -->
+        <circle cx="200" cy="250" r="142" fill="none" stroke="url(#__PREFIX__rimGrad)" stroke-width="10"/>
+        <circle cx="200" cy="250" r="134" fill="none" stroke="#FFD7D9" stroke-width="1.2" opacity="0.6"/>
+
+        <!-- 16 radios tangenciales (representación 3x) -->
+        <g stroke="url(#__PREFIX__spokeGrad)" stroke-width="1.4" stroke-linecap="round">
+          <line x1="200" y1="216" x2="296" y2="148"/><line x1="200" y1="216" x2="104" y2="148"/>
+          <line x1="234" y1="250" x2="302" y2="346"/><line x1="234" y1="250" x2="302" y2="154"/>
+          <line x1="200" y1="284" x2="104" y2="352"/><line x1="200" y1="284" x2="296" y2="352"/>
+          <line x1="166" y1="250" x2="98" y2="154"/><line x1="166" y1="250" x2="98" y2="346"/>
+          <line x1="224" y1="226" x2="334" y2="250"/><line x1="224" y1="274" x2="200" y2="384"/>
+          <line x1="176" y1="274" x2="66" y2="250"/><line x1="176" y1="226" x2="200" y2="116"/>
+          <line x1="214" y1="218" x2="252" y2="372"/><line x1="232" y1="264" x2="78" y2="302"/>
+          <line x1="186" y1="282" x2="148" y2="128"/><line x1="168" y1="236" x2="322" y2="198"/>
+        </g>
+
+        <!-- Cabecillas en la llanta -->
+        <g fill="#FFD7D9">
+          <circle cx="200" cy="116" r="3"/><circle cx="200" cy="384" r="3"/>
+          <circle cx="66" cy="250" r="3"/><circle cx="334" cy="250" r="3"/>
+          <circle cx="296" cy="148" r="3"/><circle cx="104" cy="148" r="3"/>
+          <circle cx="296" cy="352" r="3"/><circle cx="104" cy="352" r="3"/>
+        </g>
+
+        <!-- Ala del buje (PCD) -->
+        <circle cx="200" cy="250" r="34" fill="#2D170C" stroke="#FFD7D9" stroke-width="2.5"/>
+        <circle cx="200" cy="250" r="24" fill="none" stroke="#DD6450" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="200" cy="250" r="10" fill="#A74926" stroke="#FFF1F0" stroke-width="2"/>
+      </g>
+
+      <!-- Triángulo geométrico superpuesto (Pitágoras / Coseno) -->
+      <g class="anim-float">
+        <polygon points="200,250 200,116 296,148" fill="rgba(221, 100, 80, 0.14)" stroke="#FFD7D9" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <path d="M 200 212 A 38 38 0 0 1 226 222" fill="none" stroke="#F99490" stroke-width="2"/>
+        <text x="218" y="206" fill="#FFD7D9" font-size="14" font-weight="800">α</text>
+        <text x="180" y="182" fill="#FFF1F0" font-size="12" font-weight="700">R</text>
+        <text x="248" y="128" fill="#FFD7D9" font-size="12" font-weight="700">L</text>
+      </g>
+
+      <!-- Etiquetas técnicas flotantes -->
+      <g font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FFD7D9">
+        <rect x="20" y="24" width="128" height="28" rx="8" fill="#2D170C" stroke="#DD6450" opacity="0.92"/>
+        <text x="34" y="42">ERD = 600 mm</text>
+
+        <rect x="252" y="24" width="128" height="28" rx="8" fill="#2D170C" stroke="#DD6450" opacity="0.92"/>
+        <text x="268" y="42">PCD = 60 mm</text>
+
+        <rect x="26" y="440" width="348" height="36" rx="10" fill="#2D170C" stroke="#F99490" opacity="0.95"/>
+        <text x="48" y="463" font-size="11.5">L = √(R² + H² + F² − 2RH·cos α) − S/2</text>
+      </g>
+    </svg>
+  </template>
+
+  <!-- Barra de navegación superior fija -->
+  <nav class="topbar" aria-label="Navegación principal">
+    <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+    <div class="brand-logo-wrap" aria-hidden="true">
+      <!-- Logo integrado en SVG compacto -->
+      <svg viewBox="0 0 40 40" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 3 L35 9 V20 C35 29 28 35 20 38 C12 35 5 29 5 20 V9 Z" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        <path d="M18 12 C12 12 11 26 18 27" fill="none" stroke="#60a5fa" stroke-width="2"/>
+        <polygon points="18,16 26,20 18,24" fill="#38bdf8"/>
+      </svg>
+    </div>
+    <div class="nav-chips" id="navChips"></div>
+    <div class="topbar-tools">
+      <button class="icon-btn" id="btnSearch" title="Buscar" aria-label="Buscar en el tutorial">🔍</button>
+      <button class="icon-btn" id="btnFontDec" title="Reducir letra" aria-label="Reducir tamaño de letra">A−</button>
+      <button class="icon-btn" id="btnFontInc" title="Aumentar letra" aria-label="Aumentar tamaño de letra">A+</button>
+      <button class="icon-btn" id="btnTheme" title="Cambiar tema" aria-label="Cambiar entre modo oscuro y claro">☀️</button>
+      <button class="icon-btn" id="btnPrint" title="Imprimir o guardar PDF" aria-label="Imprimir tutorial">🖨️</button>
+    </div>
+  </nav>
+
+  <!-- Panel lateral Índice -->
+  <aside id="dr" aria-label="Índice del tutorial">
+    <div class="dr-header">
+      <span>Índice Completo</span>
+      <button id="drClose" style="background:none;border:none;color:#FFD7D9;font-size:1.1rem;cursor:pointer;" aria-label="Cerrar índice">✕</button>
+    </div>
+    <div id="drLinks"></div>
+  </aside>
+
+  <!-- Buscador interno -->
+  <div id="searchBar">
+    <div class="search-input-wrap">
+      <input type="search" id="searchInput" placeholder="Buscar conceptos, fórmulas, ERD, PCD, preguntas..." aria-label="Término de búsqueda">
+      <button class="btn btn-secondary" id="searchClose" style="min-height:40px;padding:0 12px;">Cerrar</button>
+    </div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL SPA -->
+  <main id="mainContent">
+
+    <!-- 1. INICIO -->
+    <section class="tab-section active" data-t="Inicio">
+      <div class="hero-card">
+        <div class="hero-title-row">
+          <div class="brand-logo-wrap" style="width:48px;height:48px;border-radius:14px;">
+            <svg viewBox="0 0 40 40" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+              <path d="M20 3 L35 9 V20 C35 29 28 35 20 38 C12 35 5 29 5 20 V9 Z" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+              <path d="M18 12 C12 12 11 26 18 27" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+              <polygon points="18,16 26,20 18,24" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge">Edición Premium • V001</span>
+            <h1>Matemáticas para las Ruedas de la Bicicleta by Rubén Sbarsky</h1>
+          </div>
+        </div>
+        <p style="color:#FFE7E8;">Desde cero hasta nivel intermedio de taller. Aprende a medir, calcular, comprender la geometría y montar ruedas de bicicleta sin memorizar fórmulas a ciegas.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-primary" onclick="goTab(1)">Empezar el recorrido →</button>
+          <button class="btn btn-secondary" id="ix">☰ Ver índice</button>
+        </div>
+        <div class="svg-stage" id="svgHome"></div>
+      </div>
+
+      <div class="card">
+        <h2>Presentación del Curso</h2>
+        <p>Este tutorial enseña las matemáticas que se utilizan para comprender, medir, calcular y montar ruedas de bicicleta. Está escrito para personas que no tienen conocimientos previos de matemáticas: no hace falta saber álgebra, trigonometría ni geometría.</p>
+        <p>La finalidad no es memorizar fórmulas, sino comprender qué representa cada medida, por qué se utiliza y cómo comprobar si un resultado tiene sentido.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="callout">
+            <h3>¿Qué serás capaz de hacer?</h3>
+            <ul>
+              <li>Entender diámetro, radio, circunferencia y ángulo.</li>
+              <li>Medir el diámetro efectivo de una llanta (ERD).</li>
+              <li>Identificar las medidas clave del buje (PCD, F, S).</li>
+              <li>Entender qué significa radiar a 0x, 1x, 2x, 3x o 4x.</li>
+              <li>Comprender la fórmula completa de longitud de radios.</li>
+              <li>Resolver un ejemplo completo paso a paso.</li>
+              <li>Entender diferencias entre lado izquierdo y derecho.</li>
+              <li>Interpretar aparaguado, centrado y tensión.</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <h3>Nota fundamental de taller</h3>
+            <p>Calcular la longitud de los radios es solo una parte de la construcción de una rueda. También hay que comprobar la compatibilidad de llanta, buje, radios y patrón de radiado; montar correctamente; centrar; ajustar el aparaguado; y conseguir una tensión uniforme dentro de los límites del fabricante.</p>
+            <p><strong>Nivel:</strong> Desde cero hasta intermedio de taller.<br><strong>Idioma:</strong> Español.<br><strong>Fecha:</strong> 23/12/2026 — 06:25:15.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GEOMETRÍA BÁSICA -->
+    <section class="tab-section" data-t="Geometría Básica">
+      <div class="card">
+        <h2>Geometría básica desde cero</h2>
+        <p>Antes de calcular radios necesitamos unas pocas ideas geométricas explicadas de forma clara y aplicada a la bicicleta.</p>
+        <div class="grid-2">
+          <div class="callout"><h3>El punto</h3><p>Indica una posición sin longitud, anchura ni altura. En la rueda imaginamos un punto en el centro exacto del eje del buje.</p></div>
+          <div class="callout"><h3>Línea y segmento</h3><p>Una línea es una sucesión de puntos. Un segmento es una parte limitada con principio y final. Un radio de bicicleta se representa mediante un segmento.</p></div>
+          <div class="callout"><h3>La distancia</h3><p>Indica cuánto separa dos puntos. En taller se mide normalmente en milímetros (mm). Ejemplo: 35 mm entre dos superficies.</p></div>
+          <div class="callout"><h3>El círculo</h3><p>Figura redonda cuyo centro está a la misma distancia de todos los puntos de su contorno. El eje del buje pasa por esa zona.</p></div>
+        </div>
+        <h3>Radio y diámetro</h3>
+        <div class="formula-box">Diámetro = 2 × radio
+Radio = diámetro ÷ 2
+Ejemplo: 600 ÷ 2 = 300 mm</div>
+        <p><strong>Ojo:</strong> No confundas el radio geométrico del círculo con el radio metálico de la bicicleta.</p>
+        <h3>Circunferencia y Pi (π)</h3>
+        <div class="formula-box">Circunferencia = π × diámetro   (π ≈ 3,1416)
+Ejemplo: 3,1416 × 600 = 1.884,96 mm</div>
+        <h3>Cuadrado y raíz cuadrada</h3>
+        <div class="formula-box">2² = 2 × 2 = 4   |   5² = 5 × 5 = 25   |   10² = 10 × 10 = 100
+√25 = 5   (operación inversa del cuadrado)</div>
+        <h3>Ángulos y grados</h3>
+        <p>Un ángulo mide cuánto gira una línea respecto de otra. Una vuelta completa tiene <strong>360°</strong>, media vuelta <strong>180°</strong> y un cuarto de vuelta <strong>90°</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 3. UNIDADES Y CONVERSIONES -->
+    <section class="tab-section" data-t="Unidades y Conversiones">
+      <div class="card">
+        <h2>Unidades y conversiones</h2>
+        <p>En mecánica de bicicletas, una diferencia de 1 o 2 milímetros puede ser determinante. Por eso trabajaremos siempre en <strong>milímetros (mm)</strong>.</p>
+        <div class="formula-box">10 mm = 1 cm   |   100 mm = 10 cm   |   1.000 mm = 1 m
+cm → mm: multiplicar por 10 (Ej: 35 cm × 10 = 350 mm)
+mm → cm: dividir por 10 (Ej: 450 mm ÷ 10 = 45 cm)
+pulgadas → mm: multiplicar por 25,4 (Ej: 2 in × 25,4 = 50,8 mm)</div>
+        <div class="callout">
+          <strong>Precaución importante:</strong> Nunca mezcles milímetros y pulgadas dentro de una misma fórmula. Convierte todas las medidas a milímetros antes de calcular.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARTES DE LA RUEDA -->
+    <section class="tab-section" data-t="Partes de la Rueda">
+      <div class="card">
+        <h2>Partes de la rueda y vocabulario</h2>
+        <div class="grid-2">
+          <div class="callout"><h3>Llanta</h3><p>Aro rígido exterior de la rueda donde se sujetan los extremos de los radios mediante las cabecillas o niples.</p></div>
+          <div class="callout"><h3>Buje</h3><p>Pieza central de la rueda. Contiene el eje y permite que la rueda gire.</p></div>
+          <div class="callout"><h3>Alas o bridas del buje</h3><p>Las dos piezas circulares laterales del buje (izquierda y derecha) donde se alojan las cabezas de los radios.</p></div>
+          <div class="callout"><h3>Radio</h3><p>Varilla metálica que une el buje con la llanta trabajando principalmente a tracción.</p></div>
+          <div class="callout"><h3>Cabecilla o niple</h3><p>Pieza roscada que conecta el radio con la llanta. Al girarla se ajusta la tensión.</p></div>
+          <div class="callout"><h3>Agujeros y línea central</h3><p>Los agujeros alojan niples (en llanta) o cabezas/codos (en buje). La línea central es el plano imaginario que divide la anchura del buje en dos mitades.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ERD Y LLANTA -->
+    <section class="tab-section" data-t="Medir la Llanta (ERD)">
+      <div class="card">
+        <h2>Medir correctamente la llanta: ERD</h2>
+        <p><strong>ERD</strong> significa <em>Effective Rim Diameter</em> (diámetro efectivo de la llanta). Representa el diámetro entre los puntos donde se apoyan los extremos de los radios (asiento de las cabecillas). No es el diámetro exterior ni la medida comercial del neumático.</p>
+        <div class="formula-box">R = ERD ÷ 2
+Ejemplo: si ERD = 600 mm → R = 600 ÷ 2 = 300 mm</div>
+        <h3>Procedimiento general de medición</h3>
+        <ol>
+          <li>Colocar dos radios de medición enfrentados en agujeros opuestos.</li>
+          <li>Enroscar las cabecillas hasta la posición de referencia indicada por el método.</li>
+          <li>Medir la distancia entre los extremos de los radios.</li>
+          <li>Aplicar la corrección que corresponda al útil y al método empleado.</li>
+          <li>Repetir la medición para comprobar que el resultado es consistente.</li>
+        </ol>
+        <div class="callout"><strong>Atención:</strong> No existe una corrección universal para cualquier método casero. Sigue las instrucciones del instrumento o confirma con el ERD publicado por el fabricante para la versión exacta de tu llanta.</div>
+      </div>
+    </section>
+
+    <!-- 6. BUJE (PCD, F, S) -->
+    <section class="tab-section" data-t="Medir el Buje">
+      <div class="card">
+        <h2>Medir correctamente el buje</h2>
+        <p>Para calcular radios necesitamos tres dimensiones principales del buje, medidas con calibre (pie de rey), regla metálica o medidor de bujes:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variable</th><th>Nombre</th><th>Definición</th><th>Uso en fórmula</th></tr></thead>
+            <tbody>
+              <tr><td><strong>PCD</strong></td><td>Pitch Circle Diameter</td><td>Diámetro del círculo que pasa por los centros de los agujeros de una misma ala.</td><td>H = PCD ÷ 2</td></tr>
+              <tr><td><strong>F</strong></td><td>Distancia lateral</td><td>Distancia desde el plano central del buje hasta el centro del ala izquierda (F izq) o derecha (F der).</td><td>F²</td></tr>
+              <tr><td><strong>S</strong></td><td>Diámetro del agujero</td><td>Diámetro del orificio por donde pasa el radio en el ala del buje.</td><td>Corrección − S/2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula-box">Ejemplo: si PCD = 60 mm → H = 60 ÷ 2 = 30 mm</div>
+        <p>No supongas que F izquierda y F derecha son iguales: en ruedas traseras con cassette casi siempre son diferentes.</p>
+      </div>
+    </section>
+
+    <!-- 7. NÚMERO DE RADIOS Y CRUCES -->
+    <section class="tab-section" data-t="Radios y Cruces">
+      <div class="card">
+        <h2>Número de radios y distribución</h2>
+        <p>En una rueda convencional de dos alas, los radios se reparten por igual entre ambos lados:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Total (N)</th><th>Ala izquierda</th><th>Ala derecha</th></tr></thead>
+            <tbody>
+              <tr><td>24 radios</td><td>12</td><td>12</td></tr>
+              <tr><td>28 radios</td><td>14</td><td>14</td></tr>
+              <tr><td>32 radios</td><td>16</td><td>16</td></tr>
+              <tr><td>36 radios</td><td>18</td><td>18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Radiado radial y radiado cruzado</h2>
+        <ul>
+          <li><strong>Radiado radial (0x):</strong> Los radios van rectos sin cruzarse. Requiere radios más cortos, pero no transmite igual el par de frenado/propulsión y no todos los bujes lo admiten.</li>
+          <li><strong>Radiado cruzado (1x, 2x, 3x, 4x):</strong> Los radios salen oblicuos y se cruzan antes de llegar a la llanta, trabajando más tangencialmente para transmitir aceleración y frenado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. ÁNGULOS, PITÁGORAS Y COSENO -->
+    <section class="tab-section" data-t="Ángulos y Teoremas">
+      <div class="card">
+        <h2>Ángulos y número de cruces</h2>
+        <div class="formula-box">α = (720 × C) ÷ N
+32 radios y 3 cruces: α = (720 × 3) ÷ 32 = 2.160 ÷ 32 = 67,5°
+36 radios y 3 cruces: α = (720 × 3) ÷ 36 = 2.160 ÷ 36 = 60°
+Radiado radial (C = 0): α = 0°</div>
+        <h2>Teorema de Pitágoras</h2>
+        <p>En un triángulo rectángulo (ángulo de 90°), la hipotenusa <strong>c</strong> se calcula a partir de los dos catetos:</p>
+        <div class="formula-box">a² + b² = c²   →   c = √(a² + b²)
+Ejemplo: c = √(3² + 4²) = √(9 + 16) = √25 = 5 cm</div>
+        <h2>Teorema del coseno</h2>
+        <p>Permite hallar la distancia frontal <strong>A</strong> entre el agujero de la llanta y el agujero del ala del buje proyectados sobre el plano de la rueda:</p>
+        <div class="formula-box">A² = R² + H² − 2 × R × H × cos(α)
+A = √(R² + H² − 2 × R × H × cos(α))</div>
+        <p><strong>Importante:</strong> Configura siempre la calculadora científica en grados (<strong>DEG</strong>), no en radianes (RAD). Si usas Excel o código: <code>radianes = grados × π ÷ 180</code>.</p>
+      </div>
+    </section>
+
+    <!-- 9. FÓRMULA Y CALCULADORA INTERACTIVA -->
+    <section class="tab-section" data-t="Fórmula y Calculadora">
+      <div class="card">
+        <h2>Fórmula completa de longitud de radios</h2>
+        <div class="formula-box">L geométrica = √(R² + H² + F² − 2 × R × H × cos(α))
+L = √(R² + H² + F² − 2 × R × H × cos(α)) − S/2</div>
+        <h3>Ejemplo completo resuelto (rueda ficticia)</h3>
+        <p>Datos: ERD = 600 mm, PCD = 60 mm, F = 35 mm, N = 32, C = 3, S = 2 mm.</p>
+        <div class="formula-box">1. R = 600 ÷ 2 = 300 mm
+2. H = 60 ÷ 2 = 30 mm
+3. α = (720 × 3) ÷ 32 = 67,5°
+4. cos(67,5°) ≈ 0,382683
+5. √(300² + 30² + 35² − 2×300×30×0,382683) − 2/2
+   = √(90.000 + 900 + 1.225 − 6.888,294) − 1
+   = √85.236,706 − 1 = 291,955 − 1 = 290,96 mm</div>
+      </div>
+
+      <div class="card">
+        <h2>Calculadora Interactiva de Longitud de Radios</h2>
+        <p>Prueba tus propias medidas en milímetros. Los valores iniciales reproducen el ejemplo del tutorial.</p>
+        <div class="calc-grid">
+          <div class="field"><label for="cErd">ERD de la llanta (mm)</label><input id="cErd" type="number" step="0.1" value="600"></div>
+          <div class="field"><label for="cPcd">PCD del ala (mm)</label><input id="cPcd" type="number" step="0.1" value="60"></div>
+          <div class="field"><label for="cF">Distancia lateral F (mm)</label><input id="cF" type="number" step="0.1" value="35"></div>
+          <div class="field"><label for="cS">Diámetro agujero S (mm)</label><input id="cS" type="number" step="0.1" value="2"></div>
+          <div class="field"><label for="cN">Número total de radios (N)</label><input id="cN" type="number" step="2" value="32"></div>
+          <div class="field"><label for="cC">Número de cruces (C)</label>
+            <select id="cC">
+              <option value="0">0x (Radial)</option>
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="3" selected>3x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="calculateSpoke()">Calcular longitud exacta</button>
+        </div>
+        <div class="formula-box" id="calcOutput" style="margin-top:14px;">Resultado: 290,96 mm (α = 67,50°)</div>
+      </div>
+    </section>
+
+    <!-- 10. APARAGUADO, ELECCIÓN Y TENSIÓN -->
+    <section class="tab-section" data-t="Aparaguado y Tensión">
+      <div class="card">
+        <h2>Diferencias entre lado izquierdo y derecho</h2>
+        <p>En ruedas traseras con cassette, las alas están a distinta distancia del centro (ej. izquierda 35 mm, derecha 20 mm). Se aplica la misma fórmula dos veces, una para cada lado.</p>
+        <h2>Aparaguado o Dish</h2>
+        <p>Es la posición lateral de la llanta respecto del centro del buje. Se comprueba con un aparaguador. Si está mal aparaguada, la rueda roza o desalinea frenos y cuadro.</p>
+        <h2>Tensión, centrado y comprobaciones</h2>
+        <ul>
+          <li><strong>Tensión baja:</strong> Los radios pueden aflojarse, perder centrado y aumentar la fatiga.</li>
+          <li><strong>Tensión excesiva:</strong> Puede deformar la llanta o dañar ojales, cabecillas y buje.</li>
+          <li><strong>Centrado lateral:</strong> Corrige movimientos de lado a lado.</li>
+          <li><strong>Centrado radial:</strong> Corrige saltos hacia arriba y abajo (redondez).</li>
+          <li><strong>Tensiómetro:</strong> Permite medir la tensión de forma objetiva, nunca solo «a oído».</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. 10 CASOS PRÁCTICOS (Pestaña propia) -->
+    <section class="tab-section" data-t="10 Casos Prácticos">
+      <div class="card">
+        <h2>10 Casos Prácticos de Taller</h2>
+        <ol>
+          <li><strong>Rueda delantera simétrica 32h a 3x:</strong> Misma distancia lateral F en ambos lados → una sola longitud de radio.</li>
+          <li><strong>Rueda trasera con cassette 32h a 3x:</strong> F derecha menor que F izquierda → radios derechos ligeramente más cortos.</li>
+          <li><strong>Conversión de medida en pulgadas a mm:</strong> Multiplicar por 25,4 antes de introducir cualquier dato.</li>
+          <li><strong>Cambio de radiado 0x a 3x:</strong> El aumento del ángulo α incrementa notablemente la longitud necesaria.</li>
+          <li><strong>Detección de calculadora en RAD:</strong> Si el resultado es incoherente respecto a R, comprobar que esté en DEG.</li>
+          <li><strong>Comprobación de ERD real vs comercial:</strong> Una llanta 700c comercial puede tener un ERD real de 598–605 mm.</li>
+          <li><strong>Rueda con freno de disco delantero:</strong> El soporte de disco desplaza el ala izquierda y hace el buje asimétrico.</li>
+          <li><strong>Elección de longitud comercial:</strong> Comparar 290,96 mm con el asentamiento real de la rosca en la cabecilla.</li>
+          <li><strong>Diagnóstico de rueda descentrada:</strong> Utilizar aparaguador para distinguir falta de tensión de mal aparaguado.</li>
+          <li><strong>Auditoría de doble corrección S/2:</strong> Verificar si el calculador online ya resta el diámetro del agujero.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 13. 10 PROYECTOS (Pestaña propia) -->
+    <section class="tab-section" data-t="10 Proyectos">
+      <div class="card">
+        <h2>10 Proyectos Recomendados</h2>
+        <ol>
+          <li>Medir el ERD de una rueda propia con dos radios de referencia y documentar la repetición.</li>
+          <li>Crear una ficha de taller en papel para anotar PCD, F izquierda, F derecha y S.</li>
+          <li>Calcular a mano un montaje de 32 radios a 3 cruces y compararlo con la calculadora integrada.</li>
+          <li>Calcular el mismo buje y llanta en 0x, 1x, 2x y 3x para observar la variación de longitud.</li>
+          <li>Construir una tabla comparativa entre una rueda simétrica y una trasera asimétrica.</li>
+          <li>Comprobar el aparaguado de una rueda trasera instalada en su cuadro.</li>
+          <li>Revisar el centrado lateral y radial de una rueda girándola junto a una referencia fija.</li>
+          <li>Identificar en una rueda real dónde se cruzan 3 veces cada radio tangencial.</li>
+          <li>Comparar el resultado de esta calculadora con Sapim Spoke Calculator y Spocalc.</li>
+          <li>Elaborar una lista de verificación previa a la compra de radios y cabecillas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 14. 33 PREGUNTAS (Q&A) - ANTES QUE ERRORES -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)">
+      <div class="card">
+        <h2>33 Preguntas y Respuestas (Q&amp;A)</h2>
+        <p>Ordenadas por nivel de dificultad (Nivel 1, Nivel 2 y Nivel 3). Por defecto todas las respuestas permanecen plegadas.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;">
+          <button class="btn btn-primary" onclick="toggleAllQA(true)">+ Desplegar todas respuestas</button>
+          <button class="btn btn-secondary" onclick="toggleAllQA(false)">- Plegar todas las respuestas</button>
+        </div>
+        <div id="qaContainer"></div>
+      </div>
+    </section>
+
+    <!-- 15. ERRORES -->
+    <section class="tab-section" data-t="Errores">
+      <div class="card">
+        <h2>10 Errores Habituales</h2>
+        <ol>
+          <li><strong>Utilizar el diámetro comercial de la rueda como ERD:</strong> El diámetro del neumático no es el ERD.</li>
+          <li><strong>Confundir PCD con diámetro exterior del ala:</strong> El PCD pasa por los centros de los agujeros.</li>
+          <li><strong>Medir solo un lado del buje:</strong> Las distancias laterales pueden ser distintas.</li>
+          <li><strong>Olvidar el número de cruces:</strong> El patrón modifica el ángulo y la longitud.</li>
+          <li><strong>Confundir número total de radios con radios por ala:</strong> La fórmula α = (720×C)÷N usa el total N.</li>
+          <li><strong>Mezclar unidades:</strong> No introduzcas pulgadas y milímetros juntos.</li>
+          <li><strong>Utilizar calculadora en radianes (RAD):</strong> Configura siempre en DEG.</li>
+          <li><strong>Redondear demasiado pronto:</strong> Conserva decimales hasta el resultado final.</li>
+          <li><strong>Pensar que la fórmula garantiza una rueda correcta:</strong> Hacen falta compatibilidad, montaje, centrado, aparaguado y tensión.</li>
+          <li><strong>Aplicar dos veces una corrección:</strong> Evita restar dos veces S/2 en calculadoras que ya lo incluyen.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 16. GLOSARIO (Pestaña propia) -->
+    <section class="tab-section" data-t="Glosario">
+      <div class="card">
+        <h2>Glosario Técnico</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ángulo</strong></td><td>Abertura entre dos líneas, medida en grados.</td></tr>
+              <tr><td><strong>Ala o brida</strong></td><td>Parte lateral del buje donde se fijan los radios.</td></tr>
+              <tr><td><strong>Aparaguado (Dish)</strong></td><td>Posición centrada de la llanta respecto del buje.</td></tr>
+              <tr><td><strong>Cabecilla o niple</strong></td><td>Pieza roscada que une el radio con la llanta.</td></tr>
+              <tr><td><strong>Coseno</strong></td><td>Función matemática que relaciona lados y ángulos de un triángulo.</td></tr>
+              <tr><td><strong>Cruce</strong></td><td>Intersección de un radio con otros en un patrón de radiado.</td></tr>
+              <tr><td><strong>Diámetro</strong></td><td>Distancia que atraviesa un círculo pasando por su centro.</td></tr>
+              <tr><td><strong>ERD</strong></td><td>Diámetro efectivo de la llanta en el asiento de las cabecillas.</td></tr>
+              <tr><td><strong>F</strong></td><td>Distancia lateral entre el centro del buje y el ala correspondiente.</td></tr>
+              <tr><td><strong>Hipotenusa</strong></td><td>Lado más largo de un triángulo rectángulo.</td></tr>
+              <tr><td><strong>Llanta</strong></td><td>Aro rígido exterior de la rueda.</td></tr>
+              <tr><td><strong>PCD</strong></td><td>Diámetro del círculo de centros de agujeros del ala del buje.</td></tr>
+              <tr><td><strong>Pi (π)</strong></td><td>Constante aproximada a 3,1416 para círculos.</td></tr>
+              <tr><td><strong>Pitágoras</strong></td><td>Teorema a² + b² = c² para triángulos rectángulos.</td></tr>
+              <tr><td><strong>Radio (geométrico)</strong></td><td>Distancia desde el centro del círculo hasta su borde.</td></tr>
+              <tr><td><strong>Radio (bicicleta)</strong></td><td>Varilla metálica que une el buje con la llanta.</td></tr>
+              <tr><td><strong>Raíz cuadrada</strong></td><td>Operación inversa de elevar al cuadrado.</td></tr>
+              <tr><td><strong>R</strong></td><td>Mitad del ERD de la llanta.</td></tr>
+              <tr><td><strong>S</strong></td><td>Diámetro del agujero del ala del buje.</td></tr>
+              <tr><td><strong>Tensión</strong></td><td>Fuerza de tracción que soporta un radio.</td></tr>
+              <tr><td><strong>Theta (θ) / Alfa (α)</strong></td><td>Letras griegas para representar ángulos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. FUENTES (Pestaña propia) -->
+    <section class="tab-section" data-t="FUENTES">
+      <div class="card">
+        <h2>Fuentes y Bibliografía</h2>
+        <p>Cada enlace incluye su botón <strong>«Abrir enlace en nueva ventana»</strong> para consultarlo de forma segura sin salir del tutorial.</p>
+        <div id="sourcesList"></div>
+      </div>
+    </section>
+
+    <!-- 18. CRÉDITOS -->
+    <section class="tab-section" data-t="Créditos">
+      <div class="hero-card" style="text-align:center;">
+        <span class="badge">Autoría y Versión</span>
+        <h2 style="color:#FFFFFF;margin-top:6px;">CRÉDITOS</h2>
+        <div class="svg-stage" id="svgCredits"></div>
+        <p style="font-size:0.88rem;color:#FFD7D9;">Ilustración SVG vectorial compartida con INICIO desde una única plantilla animada multicapa.</p>
+        <div style="margin:18px 0;">
+          <div style="font-size:clamp(1.6rem, 6vw, 2.5rem);font-weight:900;color:#FFFFFF;letter-spacing:0.06em;">Rubén Sbarsky</div>
+          <div style="font-size:1rem;color:#FFD7D9;font-weight:600;margin-top:4px;">Autor del tutorial</div>
+        </div>
+        <p style="color:#FFE7E8;">Aprender a calcular una rueda no consiste en memorizar números: consiste en comprender la geometría que relaciona cada una de sus piezas.</p>
+        <p style="font-size:0.88rem;color:#F8DDDC;margin-top:12px;">
+          <strong>Versión:</strong> V001 &nbsp;|&nbsp; <strong>Archivo:</strong> matematicas_ruedas_bicicleta_V001.html<br>
+          <strong>Fecha y hora de creación:</strong> 23/12/2026 — 06:25:15
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botones flotantes arrastrables -->
+  <button class="fab-drag" id="fabHome" aria-label="Ir a Inicio" title="Arrastrar o pulsar para ir a INICIO">🏠 Inicio</button>
+  <button class="fab-drag" id="fabTop" aria-label="Subir al comienzo de la pestaña actual" title="Arrastrar o pulsar para subir ARRIBA">↑ Arriba</button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         DATOS DEL TUTORIAL (33 Q&A agrupadas en Nivel 1, 2 y 3 + 11 Fuentes)
+         ===================================================================== */
+      const QA_DATA = [
+        { lvl: 'Nivel 1 — Principiante', items: [
+          ['1. ¿Qué es el diámetro de una rueda?', 'Es la distancia de un extremo al otro de un círculo, pasando por su centro. Si tiene 600 mm de diámetro, su radio es 300 mm.'],
+          ['2. ¿Qué es el radio de un círculo?', 'Es la distancia desde el centro hasta el borde. Siempre mide la mitad del diámetro.'],
+          ['3. ¿Cómo calculo el radio si conozco el diámetro?', 'Dividiendo el diámetro entre dos. Por ejemplo: 500 ÷ 2 = 250 mm.'],
+          ['4. ¿Qué significa elevar un número al cuadrado?', 'Significa multiplicarlo por sí mismo. Por ejemplo: 6² = 6 × 6 = 36.'],
+          ['5. ¿Qué es una raíz cuadrada?', 'Es la operación inversa del cuadrado. La raíz cuadrada de 49 es 7 porque 7 × 7 = 49.'],
+          ['6. ¿Qué es un ángulo?', 'Es la abertura entre dos líneas que se encuentran, medida en grados. Una vuelta completa tiene 360°.'],
+          ['7. ¿Qué es pi?', 'Pi (π) relaciona la circunferencia con su diámetro. Su valor aproximado es 3,1416.'],
+          ['8. ¿Por qué utilizamos milímetros?', 'Porque las piezas de una bicicleta requieren precisión: 1 mm puede marcar la diferencia en un radio.'],
+          ['9. ¿Qué es el ERD?', 'Es el diámetro efectivo de la llanta entre los asientos de las cabecillas. No es el diámetro exterior.'],
+          ['10. ¿Qué es el buje?', 'Es la pieza central de la rueda. Contiene el eje y las alas donde se sujetan los radios.'],
+          ['11. ¿Qué es el PCD?', 'Es el diámetro del círculo imaginario que pasa por los centros de los agujeros de una misma ala del buje.']
+        ]},
+        { lvl: 'Nivel 2 — Intermedio', items: [
+          ['12. ¿Qué es la distancia lateral del ala?', 'Es la distancia desde el plano central del buje hasta el ala izquierda o derecha.'],
+          ['13. ¿Por qué los radios pueden tener longitudes distintas?', 'Porque pueden cambiar el ERD, el PCD, la distancia lateral F o el patrón de radiado.'],
+          ['14. ¿Qué significa una rueda de 32 radios?', 'Que tiene 32 radios en total (normalmente 16 en cada ala).'],
+          ['15. ¿Qué es el radiado radial?', 'Patrón de cero cruces (0x) donde los radios van rectos hacia la llanta sin cruzarse.'],
+          ['16. ¿Qué significa radiado a tres cruces?', 'Cada radio cruza tres radios antes de llegar a la llanta (3x).'],
+          ['17. ¿Por qué el número de cruces modifica la longitud?', 'Porque cambia el ángulo y la trayectoria: más cruces implican radios más largos.'],
+          ['18. ¿Qué es el teorema de Pitágoras?', 'Relaciona los lados de un triángulo rectángulo: a² + b² = c².'],
+          ['19. ¿Qué es la hipotenusa?', 'El lado más largo de un triángulo rectángulo, opuesto al ángulo de 90°.'],
+          ['20. ¿Para qué sirve el teorema del coseno?', 'Permite hallar un lado conociendo dos lados y el ángulo que forman; da la distancia frontal.'],
+          ['21. ¿Qué representa el coseno en la fórmula de radios?', 'Una función trigonométrica del ángulo de radiado que relaciona la posición angular con la longitud.'],
+          ['22. ¿Cómo se calcula el ángulo de referencia?', 'α = (720 × C) ÷ N. Con 32 radios y 3 cruces da 67,5°.']
+        ]},
+        { lvl: 'Nivel 3 — Avanzado', items: [
+          ['23. ¿Por qué se divide el ERD entre dos?', 'Porque la fórmula utiliza el radio efectivo de la llanta (R), no su diámetro.'],
+          ['24. ¿Por qué se divide el PCD entre dos?', 'Porque necesitamos el radio del círculo de agujeros del ala (H).'],
+          ['25. ¿Por qué se calcula cada lado por separado?', 'Porque F izquierda y F derecha pueden ser distintas (especialmente en ruedas traseras).'],
+          ['26. ¿Qué significa que una calculadora esté en DEG?', 'Que interpreta los ángulos en grados, indispensable para introducir 67,5°.'],
+          ['27. ¿Cuál es la fórmula completa de longitud de radios?', 'L = √(R² + H² + F² − 2 × R × H × cos(α)) − S/2.'],
+          ['28. ¿Qué diferencia hay entre cálculo geométrico y longitud comercial?', 'El cálculo da una longitud teórica; luego se elige la comercial revisando el roscado en la cabecilla.'],
+          ['29. ¿Qué es el aparaguado?', 'La posición centrada lateralmente de la llanta respecto del buje.'],
+          ['30. ¿Por qué una rueda trasera suele ser asimétrica?', 'Por el espacio que ocupa el cassette o piñones en el lado derecho.'],
+          ['31. ¿Qué ocurre si la tensión es demasiado alta?', 'Puede deformar la llanta o dañar ojales, cabecillas y buje.'],
+          ['32. ¿Qué ocurre si la tensión es demasiado baja?', 'Los radios pueden aflojarse, perder centrado y aumentar la fatiga.'],
+          ['33. ¿Por qué una fórmula correcta no garantiza sola una buena rueda?', 'También importan la compatibilidad, montaje, centrado lateral/radial, aparaguado y tensión uniforme.']
+        ]}
+      ];
+
+      const SOURCES = [
+        ['1. Sheldon Brown — Measurements for Spoke-Length Calculations', 'https://www.sheldonbrown.com/spoke-length.html'],
+        ['2. Sheldon Brown — Wheelbuilding', 'https://www.sheldonbrown.com/wheelbuilding/index.html'],
+        ['3. Sheldon Brown / Damon Rinard — Spocalc', 'https://sheldonbrown.com/rinard/spocalc.htm'],
+        ['4. Sapim — Spoke Calculator', 'https://sapim.eu/calculator/calculator.html'],
+        ['5. United Bicycle Institute — Spoke Calculator', 'https://bikeschool.com/resources/spoke-calculator/'],
+        ['6. Park Tool — Determining Spoke Length', 'https://www.parktool.com/en-us/blog/repair-help/determining-spoke-length-for-wheel-building'],
+        ['7. Roger Musson — Professional Guide to Wheel Building', 'https://www.wheelpro.co.uk/'],
+        ['8. Park Tool — How to Build a Wheel', 'https://www.parktool.com/en-us/blog/repair-help/how-to-build-a-wheel/'],
+        ['9. Park Tool — How Wheel Truing Works', 'https://www.parktool.com/en-us/blog/repair-help/how-wheel-truing-works'],
+        ['10. Park Tool — Wheel Dishing (Centering)', 'https://www.parktool.com/en-int/blog/repair-help/wheel-dishing-centering'],
+        ['11. Park Tool — Spoke Tension Measurement', 'https://www.parktool.com/en-int/blog/repair-help/wheel-tension-measurement']
+      ];
+
+      const sections = Array.from(document.querySelectorAll('.tab-section'));
+      const navChips = document.getElementById('navChips');
+      const dr = document.getElementById('dr');
+      const drLinks = document.getElementById('drLinks');
+      const mb = document.getElementById('mb');
+      let currentTab = 0;
+
+      /* Render Q&A (plegadas por defecto) */
+      const qaContainer = document.getElementById('qaContainer');
+      QA_DATA.forEach(group => {
+        const h3 = document.createElement('h3');
+        h3.textContent = group.lvl;
+        h3.style.marginTop = '18px';
+        qaContainer.appendChild(h3);
+        group.items.forEach(([q, a]) => {
+          const det = document.createElement('details');
+          det.className = 'qa-item';
+          const sum = document.createElement('summary');
+          sum.textContent = q;
+          const body = document.createElement('div');
+          body.className = 'qa-body';
+          body.textContent = a;
+          det.appendChild(sum);
+          det.appendChild(body);
+          qaContainer.appendChild(det);
+        });
+      });
+
+      /* Render Fuentes con botón "Abrir enlace en nueva ventana" */
+      const sourcesList = document.getElementById('sourcesList');
+      SOURCES.forEach(([title, url]) => {
+        const box = document.createElement('div');
+        box.className = 'callout';
+        box.style.display = 'flex';
+        box.style.flexDirection = 'column';
+        box.style.gap = '8px';
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        const small = document.createElement('div');
+        small.style.fontSize = '0.8rem';
+        small.style.wordBreak = 'break-all';
+        small.textContent = url;
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.style.alignSelf = 'flex-start';
+        btn.style.minHeight = '38px';
+        btn.textContent = 'Abrir enlace en nueva ventana ↗';
+        btn.onclick = () => window.open(url, '_blank', 'noopener,noreferrer');
+        box.appendChild(strong);
+        box.appendChild(small);
+        box.appendChild(btn);
+        sourcesList.appendChild(box);
+      });
+
+      /* Montar navegación, índice y botones Anterior/Siguiente + firma fija */
+      sections.forEach((sec, i) => {
+        const title = sec.dataset.t || (sec.querySelector('h2') ? sec.querySelector('h2').textContent : 'Sección ' + (i + 1));
+
+        const chip = document.createElement('button');
+        chip.className = 'chip' + (i === 0 ? ' active' : '');
+        chip.textContent = title;
+        chip.onclick = () => goTab(i);
+        navChips.appendChild(chip);
+
+        const link = document.createElement('a');
+        link.textContent = (i ? i + '. ' : '') + title;
+        link.onclick = () => { goTab(i); toggleDrawer(false); };
+        drLinks.appendChild(link);
+
+        const footerNav = document.createElement('div');
+        footerNav.className = 'tab-footer-nav';
+        if (i > 0) {
+          const prevBtn = document.createElement('button');
+          prevBtn.className = 'btn btn-secondary';
+          prevBtn.textContent = '← ' + sections[i - 1].dataset.t;
+          prevBtn.onclick = () => goTab(i - 1);
+          footerNav.appendChild(prevBtn);
+        } else {
+          footerNav.appendChild(document.createElement('span'));
+        }
+        if (i < sections.length - 1) {
+          const nextBtn = document.createElement('button');
+          nextBtn.className = 'btn btn-primary';
+          nextBtn.textContent = sections[i + 1].dataset.t + ' →';
+          nextBtn.onclick = () => goTab(i + 1);
+          footerNav.appendChild(nextBtn);
+        }
+        sec.appendChild(footerNav);
+
+        const sig = document.createElement('div');
+        sig.className = 'signature';
+        sig.innerHTML = 'RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span>';
+        sec.appendChild(sig);
+      });
+
+      /* Plantilla SVG única con IDs únicos */
+      const tpl = document.getElementById('heroSvgTemplate');
+      const svgMarkup = tpl.innerHTML;
+      tpl.remove();
+
+      function mountSharedSvg(targetId, prefix) {
+        const el = document.getElementById(targetId);
+        if (el && el.innerHTML.trim() === '') {
+          el.innerHTML = svgMarkup.replace(/__PREFIX__/g, prefix);
+        }
+      }
+      mountSharedSvg('svgHome', 'home_');
+      mountSharedSvg('svgCredits', 'cred_');
+
+      /* Navegación SPA */
+      window.goTab = function (index) {
+        if (index < 0 || index >= sections.length) return;
+        currentTab = index;
+        sections.forEach((s, idx) => s.classList.toggle('active', idx === index));
+        Array.from(navChips.children).forEach((c, idx) => c.classList.toggle('active', idx === index));
+        Array.from(drLinks.children).forEach((a, idx) => a.classList.toggle('on', idx === index));
+        const activeChip = navChips.children[index];
+        if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (index === 0) mountSharedSvg('svgHome', 'home_');
+        if (index === sections.length - 1) mountSharedSvg('svgCredits', 'cred_');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      /* Panel Índice */
+      function toggleDrawer(force) {
+        const open = typeof force === 'boolean' ? force : !dr.classList.contains('o');
+        dr.classList.toggle('o', open);
+        mb.setAttribute('aria-expanded', String(open));
+      }
+      mb.onclick = () => toggleDrawer();
+      document.getElementById('drClose').onclick = () => toggleDrawer(false);
+      document.getElementById('ix').onclick = () => toggleDrawer(true);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDrawer(false); });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#dr,#mb,#ix')) toggleDrawer(false);
+      });
+
+      /* Desplegar / plegar Q&A */
+      window.toggleAllQA = function (open) {
+        document.querySelectorAll('#qaContainer details.qa-item').forEach(d => { d.open = open; });
+      };
+
+      /* Calculadora de radios */
+      window.calculateSpoke = function () {
+        const erd = parseFloat(document.getElementById('cErd').value) || 0;
+        const pcd = parseFloat(document.getElementById('cPcd').value) || 0;
+        const f = parseFloat(document.getElementById('cF').value) || 0;
+        const s = parseFloat(document.getElementById('cS').value) || 0;
+        const n = parseFloat(document.getElementById('cN').value) || 32;
+        const c = parseFloat(document.getElementById('cC').value) || 0;
+        const r = erd / 2;
+        const h = pcd / 2;
+        const alphaDeg = (720 * c) / n;
+        const alphaRad = alphaDeg * Math.PI / 180;
+        const inner = r * r + h * h + f * f - 2 * r * h * Math.cos(alphaRad);
+        const l = Math.sqrt(Math.max(0, inner)) - s / 2;
+        document.getElementById('calcOutput').textContent =
+          'Resultado: ' + l.toFixed(2).replace('.', ',') + ' mm (α = ' + alphaDeg.toFixed(2).replace('.', ',') + '° | R=' + r + ' | H=' + h + ')';
+      };
+
+      /* Copiar texto */
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
+      }
+      window.copyText = function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const txt = el.textContent;
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Prompt copiado al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        ta.remove();
+      };
+
+      /* Buscador interno */
+      const searchBar = document.getElementById('searchBar');
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+      document.getElementById('btnSearch').onclick = () => {
+        searchBar.classList.toggle('open');
+        if (searchBar.classList.contains('open')) searchInput.focus();
+      };
+      document.getElementById('searchClose').onclick = () => searchBar.classList.remove('open');
+      searchInput.oninput = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        searchResults.innerHTML = '';
+        if (q.length < 2) return;
+        sections.forEach((sec, idx) => {
+          if (sec.textContent.toLowerCase().includes(q)) {
+            const item = document.createElement('div');
+            item.className = 'search-result-item';
+            item.textContent = 'Ir a: ' + sec.dataset.t;
+            item.onclick = () => { goTab(idx); searchBar.classList.remove('open'); };
+            searchResults.appendChild(item);
+          }
+        });
+      };
+
+      /* Tamaño de letra y tema */
+      let fontScale = 1;
+      document.getElementById('btnFontInc').onclick = () => {
+        fontScale = Math.min(1.3, +(fontScale + 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      };
+      document.getElementById('btnFontDec').onclick = () => {
+        fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      };
+      const btnTheme = document.getElementById('btnTheme');
+      btnTheme.onclick = () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        btnTheme.textContent = isDark ? '☀️' : '🌙';
+      };
+
+      /* Impresión */
+      document.getElementById('btnPrint').onclick = () => {
+        const closed = Array.from(document.querySelectorAll('details:not([open])'));
+        closed.forEach(d => { d.open = true; });
+        mountSharedSvg('svgHome', 'home_');
+        mountSharedSvg('svgCredits', 'cred_');
+        try {
+          window.print();
+        } catch (err) {
+          showToast('Abre el archivo en el navegador y usa Ctrl+P o Cmd+P');
+        }
+        closed.forEach(d => { d.open = false; });
+      };
+
+      /* Barra de progreso */
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        document.getElementById('readingProgress').style.width = pct + '%';
+      });
+
+      /* Botones flotantes arrastrables (Inicio y Arriba) */
+      function makeDraggable(el, onClickAction) {
+        let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+        const down = e => {
+          const pt = e.touches ? e.touches[0] : e;
+          dragging = true;
+          moved = false;
+          startX = pt.clientX;
+          startY = pt.clientY;
+          const rect = el.getBoundingClientRect();
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.style.right = 'auto';
+          el.style.bottom = 'auto';
+          el.style.left = origLeft + 'px';
+          el.style.top = origTop + 'px';
+        };
+        const move = e => {
+          if (!dragging) return;
+          const pt = e.touches ? e.touches[0] : e;
+          const dx = pt.clientX - startX;
+          const dy = pt.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          const maxL = window.innerWidth - el.offsetWidth - 4;
+          const maxT = window.innerHeight - el.offsetHeight - 4;
+          el.style.left = Math.max(4, Math.min(maxL, origLeft + dx)) + 'px';
+          el.style.top = Math.max(64, Math.min(maxT, origTop + dy)) + 'px';
+        };
+        const up = () => {
+          if (dragging && !moved) onClickAction();
+          dragging = false;
+        };
+        el.addEventListener('mousedown', down);
+        window.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', up);
+        el.addEventListener('touchstart', down, { passive: true });
+        window.addEventListener('touchmove', move, { passive: true });
+        el.addEventListener('touchend', up);
+      }
+
+      makeDraggable(document.getElementById('fabHome'), () => goTab(0));
+      makeDraggable(document.getElementById('fabTop'), () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
