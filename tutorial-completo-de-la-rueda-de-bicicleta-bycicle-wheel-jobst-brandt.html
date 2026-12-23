@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>La Rueda de Bicicleta (Jobst Brandt) — Tutorial Completo by Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       PALETA OFICIAL: TERRACOTA Y EXPRESO (Default: Modo Oscuro)
+       ========================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+
+      /* Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --chip-bg: #FFECEE;
+      --chip-text: #603218;
+      --drawer-bg: #FFF8F7;
+      --drawer-border: #FFD7D9;
+      --shadow-card: 0 10px 30px rgba(96, 50, 24, 0.08);
+      --fs-base: 16px;
+    }
+
+    html.dark {
+      /* Modo Oscuro */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1A0C06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --chip-bg: #2D170C;
+      --chip-text: #FFD7D9;
+      --drawer-bg: #0f172a;
+      --drawer-border: #1e3a5f;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: var(--fs-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de progreso de lectura */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Barra superior fija */
+    #topbar {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-default);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo-svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    .brand-title-mini {
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-primary);
+    }
+
+    .controls-mini {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .ctrl-btn:hover, .ctrl-btn:focus-visible {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    /* Navegación por chips */
+    #nav-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #nav-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    .chip.on {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border-color: var(--color-terracotta);
+      box-shadow: 0 4px 12px rgba(167, 73, 38, 0.35);
+    }
+
+    #mb {
+      background: linear-gradient(135deg, var(--color-sienna), var(--color-espresso));
+      color: #FFFFFF;
+      border-color: var(--color-salmon);
+    }
+
+    /* Panel lateral Índice (#dr) según especificación */
+    #dr {
+      position: fixed;
+      top: 94px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 60;
+      overflow-y: auto;
+      padding: 12px 10px 80px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
+    }
+
+    #dr.o {
+      transform: none;
+    }
+
+    #dr .dr-header {
+      padding: 4px 10px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1e3a5f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-bottom: 3px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #dr a:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    #dr a.on {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      font-weight: 700;
+      border-left: 3px solid #38bdf8;
+    }
+
+    /* Buscador desplegable */
+    #search-bar {
+      display: none;
+      position: fixed;
+      top: 94px;
+      left: 8px;
+      right: 8px;
+      z-index: 55;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    #search-bar.open { display: block; }
+
+    #search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    #search-results {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sr-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.84rem;
+      border: 1px solid transparent;
+    }
+
+    .sr-item:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 108px 12px 96px;
+    }
+
+    section.tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    section.tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjetas y tipografía */
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #FFF1F0;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 215, 217, 0.25);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-logo-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: clamp(1.28rem, 4.5vw, 2.05rem);
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 14px;
+      font-size: 0.94rem;
+      color: #FFE7E8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #FFD7D9;
+      color: #603218;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(31, 16, 8, 0.55);
+      color: #FFD7D9;
+      border: 1px solid rgba(255, 215, 217, 0.45);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #603218;
+    }
+
+    /* Contenedor SVG Hero compartido */
+    .svg-stage {
+      width: 100%;
+      max-width: 440px;
+      margin: 14px auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0d0704;
+      border: 1px solid rgba(249, 148, 144, 0.35);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      position: relative;
+      aspect-ratio: 4 / 5;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .svg-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 6px 0 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.18rem, 3.8vw, 1.55rem);
+      color: var(--text-accent);
+      line-height: 1.25;
+      border-bottom: 2px solid var(--border-default);
+      padding-bottom: 6px;
+    }
+
+    .card h3 {
+      margin: 16px 0 8px;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(221, 100, 80, 0.16);
+      color: var(--text-accent);
+      border: 1px solid var(--color-terracotta);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .callout {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--color-terracotta);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .callout strong {
+      color: var(--text-accent);
+    }
+
+    /* Tablas responsivas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-accent);
+      font-weight: 800;
+    }
+
+    /* Bloques de fórmula */
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--color-pastel);
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    html:not(.dark) .formula-box {
+      color: var(--color-espresso);
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .copy-btn:hover { background: var(--color-terracotta); }
+
+    /* Listas de comprobación */
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .checklist label:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--color-terracotta);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Acordeón Q&A (33 preguntas) */
+    .qa-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    details.qa-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    details.qa-item summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    details.qa-item summary::-webkit-details-marker { display: none; }
+
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-accent);
+      flex-shrink: 0;
+    }
+
+    details.qa-item[open] summary::after {
+      content: "−";
+    }
+
+    details.qa-item .qa-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-default);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding-top: 10px;
+    }
+
+    /* Navegación inferior fija por pestaña */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-default);
+      flex-wrap: wrap;
+    }
+
+    .nav-step-btn {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: 1px solid var(--color-salmon);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .nav-step-btn.prev {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Firma obligatoria al final de cada pestaña */
+    .signature-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 16px 10px 8px;
+      border-top: 1px solid var(--border-default);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      color: var(--text-accent);
+      text-transform: uppercase;
+    }
+
+    .signature-footer span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      letter-spacing: 0.14em;
+    }
+
+    /* Botones flotantes movibles (INICIO y ARRIBA) */
+    .fab-movable {
+      position: fixed;
+      z-index: 70;
+      min-width: 52px;
+      height: 52px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 2px solid var(--color-pastel);
+      background: linear-gradient(135deg, var(--color-sienna), var(--color-espresso));
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .fab-movable:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+
+    #fab-home {
+      right: 14px;
+      bottom: 84px;
+    }
+
+    #fab-top {
+      right: 14px;
+      bottom: 20px;
+    }
+
+    /* Créditos */
+    .credits-author {
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #FFD7D9, #F99490, #DD6450);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 14px 0 4px;
+      letter-spacing: 0.03em;
+    }
+
+    html:not(.dark) .credits-author {
+      background: linear-gradient(90deg, #603218, #A74926, #DD6450);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .credits-meta {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 4px 0;
+    }
+
+    /* Toast de notificación */
+    #toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--color-espresso);
+      color: #FFD7D9;
+      border: 1px solid var(--color-salmon);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animaciones SVG multicapa */
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.45; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
+    @keyframes flowDash { to { stroke-dashoffset: -120; } }
+    @keyframes loadWave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    .anim-spin { transform-origin: 200px 235px; animation: spinSlow 24s linear infinite; }
+    .anim-spin-rev { transform-origin: 200px 235px; animation: spinReverse 38s linear infinite; }
+    .anim-pulse { transform-origin: 200px 235px; animation: pulseGlow 3.2s ease-in-out infinite; }
+    .anim-dash { stroke-dasharray: 8 10; animation: flowDash 3.5s linear infinite; }
+    .anim-wave { animation: loadWave 2.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-spin, .anim-spin-rev, .anim-pulse, .anim-dash, .anim-wave {
+        animation: none !important;
+      }
+    }
+
+    /* Hoja de estilos de impresión / PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      #topbar, #dr, #search-bar, .fab-movable, .tab-footer-nav, #progress-bar, #toast, .copy-btn {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      section.tab-panel {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .card, .hero-card {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+      }
+      .hero-card h1, .card h2, .credits-author {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+      }
+      details.qa-item {
+        border: 1px solid #ccc !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Barra superior fija con logo integrado en SVG, controles y chips -->
+  <header id="topbar">
+    <div class="topbar-row">
+      <div class="brand-mini">
+        <!-- Logo Tutoriales IA vectorizado integrado en SVG -->
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" role="img" aria-label="Logo IA Tutoriales">
+          <defs>
+            <linearGradient id="logoGradTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#071226"/>
+          <path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z" fill="none" stroke="url(#logoGradTop)" stroke-width="3.2"/>
+          <path d="M30 19 C22 19 18 24 18 30 C18 36 22 41 30 41" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="40" cy="24" r="2.2" fill="#a855f7"/>
+          <circle cx="44" cy="31" r="2.2" fill="#38bdf8"/>
+          <circle cx="40" cy="38" r="2.2" fill="#6366f1"/>
+          <path d="M34 24 L40 24 M34 31 L44 31 M34 38 L40 38" stroke="#38bdf8" stroke-width="1.8"/>
+          <polygon points="28,25 36,30 28,35" fill="#38bdf8"/>
+        </svg>
+        <div class="brand-title-mini">La Rueda de Bicicleta — Jobst Brandt</div>
+      </div>
+
+      <div class="controls-mini">
+        <button class="ctrl-btn" id="btn-search" aria-label="Buscar en el tutorial" title="Buscar">🔍</button>
+        <button class="ctrl-btn" id="btn-font-dec" aria-label="Reducir texto" title="A-">A-</button>
+        <button class="ctrl-btn" id="btn-font-inc" aria-label="Aumentar texto" title="A+">A+</button>
+        <button class="ctrl-btn" id="btn-theme" aria-label="Cambiar tema claro/oscuro" title="Tema">☀️</button>
+        <button class="ctrl-btn" id="btn-print" aria-label="Imprimir o guardar PDF" title="Imprimir PDF">🖨️</button>
+      </div>
+    </div>
+
+    <nav id="nav-chips" aria-label="Navegación principal del tutorial">
+      <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+      <!-- Los chips se sincronizan dinámicamente con las secciones -->
+    </nav>
+  </header>
+
+  <!-- Panel lateral Índice (#dr) -->
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div class="dr-header">
+      <span>Índice Maestro</span>
+      <button class="ctrl-btn" id="dr-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <div id="dr-links"></div>
+  </aside>
+
+  <!-- Buscador interno -->
+  <div id="search-bar" role="search">
+    <input type="search" id="search-input" placeholder="Buscar términos, fórmulas, pasos o preguntas..." aria-label="Buscar en el tutorial" />
+    <div id="search-results"></div>
+  </div>
+
+  <!-- Plantilla SVG única oculta (se extrae, se clona en INICIO y CRÉDITOS con IDs únicos y se elimina del DOM) -->
+  <template id="hero-svg-template">
+    <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de la rueda de bicicleta pretensada según Jobst Brandt">
+      <defs>
+        <radialGradient id="bgGlow-__ID__" cx="50%" cy="47%" r="60%">
+          <stop offset="0%" stop-color="#A74926" stop-opacity="0.55"/>
+          <stop offset="55%" stop-color="#2D170C" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#0d0704" stop-opacity="1"/>
+        </radialGradient>
+        <linearGradient id="rimGrad-__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFD7D9"/>
+          <stop offset="50%" stop-color="#F99490"/>
+          <stop offset="100%" stop-color="#DD6450"/>
+        </linearGradient>
+        <linearGradient id="loadGrad-__ID__" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#DD6450" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#FFD7D9" stop-opacity="0.25"/>
+        </linearGradient>
+        <filter id="glow-__ID__" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo cinematográfico -->
+      <rect width="400" height="500" fill="url(#bgGlow-__ID__)"/>
+
+      <!-- Rejilla de ingeniería FEM -->
+      <g opacity="0.16" stroke="#F99490" stroke-width="0.7">
+        <circle cx="200" cy="235" r="176" fill="none" stroke-dasharray="4 6"/>
+        <circle cx="200" cy="235" r="110" fill="none" stroke-dasharray="3 8"/>
+        <line x1="20" y1="235" x2="380" y2="235"/>
+        <line x1="200" y1="30" x2="200" y2="440"/>
+      </g>
+
+      <!-- Capa de órbita exterior animada -->
+      <g class="anim-spin-rev" opacity="0.45">
+        <circle cx="200" cy="235" r="168" fill="none" stroke="#FFD7D9" stroke-width="1" stroke-dasharray="18 14 4 14"/>
+      </g>
+
+      <!-- Rueda principal: 36 radios tangenciales rotando -->
+      <g class="anim-spin" filter="url(#glow-__ID__)">
+        <!-- Llanta hueca exterior -->
+        <circle cx="200" cy="235" r="142" fill="none" stroke="url(#rimGrad-__ID__)" stroke-width="10"/>
+        <circle cx="200" cy="235" r="133" fill="none" stroke="#603218" stroke-width="3"/>
+        <circle cx="200" cy="235" r="129" fill="none" stroke="#FFD7D9" stroke-width="1.2" opacity="0.8"/>
+
+        <!-- 18 pares de radios cruzados tangenciales (36 radios simulados) -->
+        <g stroke="#FFD7D9" stroke-width="1.35" opacity="0.88">
+          <line x1="200" y1="209" x2="200" y2="106"/><line x1="200" y1="261" x2="200" y2="364"/>
+          <line x1="226" y1="235" x2="329" y2="235"/><line x1="174" y1="235" x2="71" y2="235"/>
+          <line x1="213" y1="212" x2="265" y2="123"/><line x1="187" y1="258" x2="135" y2="347"/>
+          <line x1="222" y1="222" x2="311" y2="170"/><line x1="178" y1="248" x2="89" y2="300"/>
+          <line x1="222" y1="248" x2="311" y2="300"/><line x1="178" y1="222" x2="89" y2="170"/>
+          <line x1="213" y1="258" x2="265" y2="347"/><line x1="187" y1="212" x2="135" y2="123"/>
+          <!-- Cruces opuestos -->
+          <line x1="208" y1="210" x2="145" y2="117" stroke="#F99490"/>
+          <line x1="192" y1="260" x2="255" y2="353" stroke="#F99490"/>
+          <line x1="224" y1="228" x2="290" y2="142" stroke="#F99490"/>
+          <line x1="176" y1="242" x2="110" y2="328" stroke="#F99490"/>
+          <line x1="224" y1="242" x2="325" y2="200" stroke="#F99490"/>
+          <line x1="176" y1="228" x2="75" y2="270" stroke="#F99490"/>
+          <line x1="208" y1="260" x2="145" y2="353" stroke="#F99490"/>
+          <line x1="192" y1="210" x2="255" y2="117" stroke="#F99490"/>
+        </g>
+
+        <!-- Flujo de tensión (líneas animadas) -->
+        <circle cx="200" cy="235" r="102" fill="none" stroke="#DD6450" stroke-width="1.6" class="anim-dash" opacity="0.65"/>
+
+        <!-- Buje central con ala perforada -->
+        <circle cx="200" cy="235" r="28" fill="#603218" stroke="#FFD7D9" stroke-width="3"/>
+        <circle cx="200" cy="235" r="15" fill="#1F1008" stroke="#F99490" stroke-width="2"/>
+        <circle cx="200" cy="235" r="6" fill="#FFD7D9"/>
+      </g>
+
+      <!-- Zona afectada por la carga (Load-Affected Zone) en la base -->
+      <g class="anim-wave">
+        <path d="M136 376 Q200 350 264 376" fill="none" stroke="url(#loadGrad-__ID__)" stroke-width="6" stroke-linecap="round"/>
+        <line x1="158" y1="398" x2="242" y2="398" stroke="#DD6450" stroke-width="3" stroke-linecap="round"/>
+        <path d="M200 388 L200 416 M192 408 L200 418 L208 408" fill="none" stroke="#FFD7D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Etiqueta técnica HUD -->
+      <rect x="34" y="428" width="332" height="50" rx="12" fill="rgba(31,16,8,0.86)" stroke="#4D2815" stroke-width="1.4"/>
+      <text x="200" y="449" text-anchor="middle" fill="#FFD7D9" font-size="11.5" font-weight="800" letter-spacing="1.4">ESTRUCTURA PRETENSADA • 36 RADIOS</text>
+      <text x="200" y="467" text-anchor="middle" fill="#F99490" font-size="10.2" font-weight="600">ZONA DE CARGA INFERIOR • ~0,5 TON COMPRESIÓN</text>
+
+      <!-- Etiqueta superior -->
+      <rect x="92" y="22" width="216" height="28" rx="14" fill="rgba(167,73,38,0.85)" stroke="#FFD7D9" stroke-width="1"/>
+      <text x="200" y="40" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="1.2">THE BICYCLE WHEEL • FEM 72E/37N</text>
+    </svg>
+  </template>
+
+  <main id="app-main">
+    <!-- ==================== PESTAÑA 1: INICIO ==================== -->
+    <section class="tab-panel active" id="tab-inicio" data-t="INICIO">
+      <div class="hero-card">
+        <div class="hero-title-row">
+          <svg class="hero-logo-svg" viewBox="0 0 64 64" role="img" aria-label="Logo IA Tutoriales">
+            <defs>
+              <linearGradient id="logoGradHero" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="#071226"/>
+            <path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z" fill="none" stroke="url(#logoGradHero)" stroke-width="3.2"/>
+            <path d="M30 19 C22 19 18 24 18 30 C18 36 22 41 30 41" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="40" cy="24" r="2.2" fill="#a855f7"/>
+            <circle cx="44" cy="31" r="2.2" fill="#38bdf8"/>
+            <circle cx="40" cy="38" r="2.2" fill="#6366f1"/>
+            <path d="M34 24 L40 24 M34 31 L44 31 M34 38 L40 38" stroke="#38bdf8" stroke-width="1.8"/>
+            <polygon points="28,25 36,30 28,35" fill="#38bdf8"/>
+          </svg>
+          <h1>Tutorial Completo de La Rueda de Bicicleta by Rubén Sbarsky</h1>
+        </div>
+        <p class="hero-subtitle">Basado en <em>The Bicycle Wheel</em> (3.ª edición) de Jobst Brandt. De principiante absoluto a nivel profesional: física real, selección de componentes, montaje paso a paso, centrado de precisión, reparación y cálculo FEM.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="btn-start">Empezar ahora →</button>
+          <button class="btn-secondary" id="ix">☰ Ver índice</button>
+        </div>
+      </div>
+
+      <div class="svg-stage" id="svg-home-slot" aria-label="Animación de la rueda de bicicleta pretensada"></div>
+      <p class="svg-caption">Ilustración SVG vectorial animada multicapa: rueda tangencial de 36 radios con zona inferior afectada por la carga.</p>
+
+      <div class="card">
+        <h2>Índice Maestro Jerárquico (De Cero a Nivel Profesional)</h2>
+        <p>La rueda de bicicleta con radios de alambre es una de las estructuras de ingeniería más eficientes jamás diseñadas, capaz de soportar cargas enormes con un peso mínimo. Todo el contenido técnico, las cifras, las ecuaciones y los procedimientos proceden estrictamente de <em>The Bicycle Wheel</em> de Jobst Brandt.</p>
+        <p>El tutorial se organiza en pestañas temáticas progresivas para abordar el aprendizaje de forma ordenada y sin lagunas, desde la física básica hasta el análisis por elementos finitos (FEM), los 10 casos prácticos, los 10 proyectos integradores, el glosario técnico y las 33 preguntas de evaluación.</p>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: FUNDAMENTOS FÍSICOS ==================== -->
+    <section class="tab-panel" id="tab-fisica" data-t="Fundamentos Físicos">
+      <div class="card">
+        <span class="badge">Nivel Cero • Física Estructural</span>
+        <h2>Fundamentos Físicos y Mecánica de la Rueda</h2>
+
+        <h3>2.1. La paradoja de la rueda de radios de alambre</h3>
+        <p>La mayoría de las personas observa una rueda de bicicleta y da por sentado que el buje central "cuelga" de los radios superiores, como si fuera un columpio, y que al subir a la bicicleta los radios de arriba se tensan más para sostener el peso. Jobst Brandt explica que esta intuición es tan engañosa como pensar que el Sol gira alrededor de la Tierra. Un alambre fino de acero no puede empujar nada por sí solo porque se doblaría al instante si intentara soportar compresión, igual que ocurre con una cuerda. Sin embargo, al estirar todos los radios entre el buje y la llanta mediante cabecillas roscadas, la rueda se convierte en una <strong>estructura pretensada</strong>: tiene una tensión interna incorporada de fábrica antes de soportar ningún peso externo.</p>
+
+        <h3>2.2. Tensión y compresión: la rueda de madera y el hormigón pretensado</h3>
+        <p>En una rueda de carro tradicional, los radios son listones gruesos de madera. Cuando la rueda apoya en el suelo, el peso del carro empuja el buje hacia abajo y el suelo empuja la llanta hacia arriba; el radio inferior de madera se acorta ligeramente y soporta el peso aumentando su <strong>compresión</strong>.</p>
+        <p>En la rueda de bicicleta, los radios inferiores también se acortan ligeramente cuando el ciclista se sienta en el sillín. La diferencia es que, al estar previamente estirados (en <strong>tensión</strong>), al acortarse no entran en compresión, sino que <strong>pierden parte de su tensión previa</strong>. Como ocurre en álgebra al sumar números positivos y negativos, la variación neta de fuerza es idéntica: mientras el radio siga conservando algo de tensión positiva, se comporta estructuralmente como una columna rígida. Esto es exactamente igual a una viga de hormigón pretensado en un puente.</p>
+
+        <h3>2.3. La rueda se apoya sobre sus radios inferiores</h3>
+        <p>En una rueda cargada, la región de la llanta situada justo encima del punto de contacto con el suelo se aplana ligeramente hacia el buje; Brandt denomina a esta región la <strong>zona afectada por la carga</strong> (<em>load-affected zone</em>). Solo los pocos radios situados en esta zona inferior cambian significativamente su tensión bajo el peso del ciclista. El resto de la llanta provoca un incremento de tensión inferior al cuatro por ciento del cambio que sufren los radios inferiores, sin generar ninguna fuerza neta hacia arriba que "cuelgue" el buje desde arriba.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto físico</th>
+                <th>Rueda de carro de madera</th>
+                <th>Rueda de bicicleta pretensada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Estado sin carga externa</strong></td>
+                <td>Radios sin esfuerzo interno</td>
+                <td>Radios en alta tensión; llanta en compresión</td>
+              </tr>
+              <tr>
+                <td><strong>Qué ocurre en los radios inferiores bajo peso</strong></td>
+                <td>Se acortan y aumentan su compresión</td>
+                <td>Se acortan y reducen su tensión previa</td>
+              </tr>
+              <tr>
+                <td><strong>Qué ocurre en los radios superiores bajo peso</strong></td>
+                <td>Prácticamente sin cambio</td>
+                <td>Aumento uniforme despreciable (&lt;4% del cambio inferior)</td>
+              </tr>
+              <tr>
+                <td><strong>Límite de fallo del radio inferior</strong></td>
+                <td>Rotura o pandeo por exceso de compresión</td>
+                <td>Pérdida total de tensión (radio flojo / <em>slack</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.4. Cargas estáticas y dinámicas</h3>
+        <p>Incluso en reposo, en una rueda de 36 radios la suma de las tensiones comprime la llanta con una fuerza aproximada de <strong>media tonelada</strong>. A esto se suma la presión de los neumáticos tubulares: un tubular de competición inflado a <strong>0,86 MPa</strong> ejerce una fuerza de contracción de unos <strong>300 N</strong> sobre la llanta, un efecto lo bastante real como para detectarse con un tensiómetro.</p>
+        <p>En marcha aparecen cuatro <strong>cargas dinámicas</strong>:</p>
+        <ol>
+          <li><strong>Cargas radiales:</strong> Provienen del peso del ciclista y de los baches, empujando la llanta hacia el buje en la zona de contacto con el suelo. Son la causa principal del envejecimiento y la fatiga.</li>
+          <li><strong>Cargas de frenado:</strong> En frenos de zapata sobre la llanta, la fuerza actúa en la periferia y apenas modifica la fatiga de los radios porque no coincide con la zona inferior afectada por la carga radial.</li>
+          <li><strong>Cargas laterales:</strong> Empujan la llanta hacia los lados al tomar curvas o recibir golpes laterales. Son la causa principal del colapso repentino cuando superan su límite.</li>
+          <li><strong>Cargas torsionales:</strong> Se producen al pedalear o usar frenos de buje. La mitad de los radios cruzados aumentan su tensión (<strong>radios de tracción</strong> / <em>pulling spokes</em>) y la otra mitad la reducen (<strong>radios de empuje</strong> / <em>pushing spokes</em>). El par de pedaleo aumenta la tensión del radio como máximo en un cinco por ciento.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>Idea clave para recordar:</strong> La rueda no cuelga de arriba; se sostiene sobre los radios de abajo mientras mantengan tensión. Nunca intentes "ablandar" una rueda dejando los radios flojos, porque perderá resistencia y se descentrará.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 3: COMPONENTES Y HERRAMIENTAS ==================== -->
+    <section class="tab-panel" id="tab-componentes" data-t="Componentes y Herramientas">
+      <div class="card">
+        <h2>Requisitos, Componentes y Configuración de la Rueda</h2>
+
+        <h3>3.1. Selección del buje (<em>Hub</em>)</h3>
+        <p>Necesita alas (<em>flanges</em>) de aluminio bien diseñadas con orificios del tamaño adecuado (habitualmente de 2,4 mm). El espacio entre orificios debe ser aproximadamente <strong>una vez y media el diámetro del orificio</strong>. Un orificio liso en el que el propio radio forma su asiento ofrece mejor soporte que los orificios acampanados preformados (<em>trumpet-shaped</em>).</p>
+        <p>Una mayor <strong>separación entre las alas</strong> amplía el ángulo de apoyo lateral y aumenta la rigidez lateral. En los bujes traseros con múltiples piñones, el espacio del casete obliga a desplazar el ala derecha hacia el centro, creando una rueda asimétrica (con <strong>aparaguado</strong> o <em>dish</em>). Brandt demuestra que los bujes de <strong>ala grande</strong> no aportan ventajas prácticas frente a los de <strong>ala pequeña</strong> y los bujes traseros <strong><em>high-low</em></strong> no mejoran la fatiga en radiados tangenciales.</p>
+
+        <h3>3.2. Selección de la llanta (<em>Rim</em>)</h3>
+        <ol>
+          <li><strong>Material y sección:</strong> El <strong>aluminio extruido</strong> ofrece ligereza, resistencia, ductilidad, conductividad térmica y bajo coste. Se prefieren llantas de <strong>sección hueca</strong> (doble pared o caja rectangular).</li>
+          <li><strong>Refuerzo de los orificios:</strong> Las mejores llantas huecas incorporan <strong>casquillos de acero</strong> (<em>sockets</em>) sujetos con ojales remachados (<em>eyelets</em>) que reparten la carga entre ambas paredes.</li>
+          <li><strong>Junta de la llanta:</strong> La mayoría se unen mediante pasador interior ajustado (<em>plug joint</em>); como la llanta siempre está bajo compresión (~media tonelada en 36 radios), la junta nunca trabaja a tracción.</li>
+          <li><strong>Compatibilidad:</strong> Debe coincidir en número de orificios con el buje, tipo de neumático (cubierta o tubular) y tipo de válvula (Schrader o Presta).</li>
+        </ol>
+
+        <h3>3.3. Selección de los radios y cabecillas</h3>
+        <p>Un radio estándar tiene cabeza y codo en un extremo y unos <strong>8 mm de rosca</strong> en el otro; su longitud se mide desde el interior del codo hasta la punta roscada.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Opción recomendada por Brandt</th>
+                <th>Razón técnica documentada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Perfil</strong></td>
+                <td><strong>Conificados (<em>swaged</em>)</strong> (ej. 2,0/1,6/2,0 mm o 1,8/1,5/1,8 mm)</td>
+                <td>Su sección central delgada (1,6 mm es ~1,5× más elástica que 2,0 mm) absorbe el estiramiento y alarga la vida a fatiga.</td>
+              </tr>
+              <tr>
+                <td><strong>Material</strong></td>
+                <td><strong>Acero inoxidable</strong></td>
+                <td>No se oxida ni queda soldado a la cabecilla; permite re-centrar años después y reutilizarse.</td>
+              </tr>
+              <tr>
+                <td><strong>Evitar</strong></td>
+                <td>Aluminio o titanio</td>
+                <td>El aluminio tiene peor fatiga; el titanio sufre gripado (<em>galling</em>) en las roscas.</td>
+              </tr>
+              <tr>
+                <td><strong>Cabecillas</strong></td>
+                <td><strong>Latón</strong> (solo 4 mm de rosca interna)</td>
+                <td>El latón desliza mejor y no se gripa con facilidad frente al aluminio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.4. Herramientas necesarias y opcionales</h3>
+        <p>Imprescindible: una <strong>llave de radios</strong> de acero endurecido con <strong>dos mordazas</strong> y aceite de motor o máquina ligera. Opcionales y muy recomendables: <strong>centrador</strong> (<em>truing stand</em>), <strong>herramienta de aparaguado</strong> (<em>centering tool</em>), <strong>destornillador con pasador piloto</strong> (<em>nipple driver</em>) y <strong>tensiómetro</strong> (<em>tensiometer</em>).</p>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 4: DISEÑO Y RADIADO ==================== -->
+    <section class="tab-panel" id="tab-radiado" data-t="Diseño y Radiado">
+      <div class="card">
+        <h2>Diseño Estructural y Radiado Paso a Paso</h2>
+        <h3>4.1. Número de radios y patrón tangencial frente a radial</h3>
+        <p>Una rueda de <strong>36 radios</strong> tensados a <strong>1000 N</strong> soporta aproximadamente <strong>400 kg</strong> antes de que sus radios inferiores pierdan tensión. El <strong>radiado radial</strong> está desaconsejado incluso en ruedas delanteras porque concentra esfuerzos que pueden agrietar los orificios del buje y no permite entrelazado. El <strong>radiado cruzado tangencial</strong> es el estándar recomendado.</p>
+
+        <h3>4.2. Cálculo de cruces máximos (regla de dividir por 9) y mitos</h3>
+        <p>Divide el número total de radios entre 9 y toma el entero (36 radios → máximo 4 cruces; 32 radios → 3 cruces). Los radios se <strong>entrelazan</strong> (<em>interlacing</em>) en su último cruce antes de la llanta. Brandt desmonta dos mitos: el <strong>radiado idéntico frente a imagen especular</strong> no tiene importancia práctica, y el <strong>atado y soldado</strong> (<em>tying and soldering</em>) apenas varió un <strong>2%</strong> en pruebas a 300 N.</p>
+
+        <h3>5.1. Preparación y lubricación previa</h3>
+        <div class="checklist">
+          <label><input type="checkbox" data-check="prep-1" /> <span>Verificar recuentos: orificios de llanta, buje, radios y cabecillas coinciden exactamente.</span></label>
+          <label><input type="checkbox" data-check="prep-2" /> <span>Verificar longitudes sobre mesa plana: tolerancia máxima de <strong>1 mm</strong>.</span></label>
+          <label><input type="checkbox" data-check="prep-3" /> <span>Lubricar las roscas con aceite de motor/máquina de viscosidad media y limpiar el exceso.</span></label>
+          <label><input type="checkbox" data-check="prep-4" /> <span>Lubricar cada asiento de cabecilla en la llanta con un hisopo empapado en aceite.</span></label>
+        </div>
+
+        <h3>5.2. Inserción de los cuatro juegos de radios (36 radios)</h3>
+        <ol>
+          <li><strong>Primer juego (interiores, primera cara):</strong> Buje vertical, 9 radios en orificios alternos del ala superior. El primer radio va en el orificio de la llanta <strong>inmediatamente a la izquierda de la válvula</strong> desplazado hacia arriba (cabecilla 4 vueltas). Los 8 restantes en <strong>cada cuarto orificio</strong>.</li>
+          <li><strong>Segundo juego (interiores, cara opuesta):</strong> Voltea la rueda. Localiza el orificio junto al primer radio, pero <strong>un orificio más alejado de la válvula</strong>. Usa un radio de prueba paralelo al eje para confirmar el desfase de medio espacio en el ala superior. Repite cada cuarto orificio.</li>
+          <li><strong>Tercer juego (exteriores, cara actual):</strong> Sin voltear, mete los 9 radios desde dentro hacia fuera. Gira el buje para dar inclinación tangencial. Cruza pasando por encima de los primeros cruces y <strong>entrelaza por debajo</strong> del último radio interior.</li>
+          <li><strong>Cuarto juego (exteriores, última cara):</strong> Voltea por última vez, introduce los últimos 9 radios desde dentro hacia fuera, cruza en sentido opuesto, entrelaza por debajo del último cruce y asegura que la válvula quede enmarcada entre dos radios casi paralelos.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 5: TENSADO Y CENTRADO ==================== -->
+    <section class="tab-panel" id="tab-tensado" data-t="Tensado y Centrado">
+      <div class="card">
+        <h2>Tensado, Centrado, Aparaguado y Alivio de Tensiones</h2>
+
+        <h3>6.1. Eliminación de holgura y torsión del radio (<em>spoke twist</em>)</h3>
+        <p>Empieza siempre cada ronda de apriete en el <strong>orificio de la válvula</strong>. En ruedas traseras asimétricas con radios de igual longitud, empieza apretando solo los radios del lado derecho <strong>tres vueltas</strong> (una por ronda). Para evitar la <strong>torsión del radio</strong>, en cada ajuste <strong>sobrepasa el giro unos cuartos de vuelta y retrocede</strong> esa misma cantidad hasta sentir igual resistencia en ambos sentidos.</p>
+
+        <h3>6.2. Corrección de la línea del radio</h3>
+        <p>Con tensión moderada, presiona firmemente con los pulgares los radios exteriores contra el ala del buje junto al codo para que sigan una línea recta. Si en la llanta forman una curva al entrar en la cabecilla, aprieta pares de radios que se cruzan cerca de la llanta.</p>
+
+        <h3>6.3. Centrado radial, centrado lateral y aparaguado</h3>
+        <ol>
+          <li><strong>Centrado radial (redondez):</strong> En puntos altos aprieta radios de ambos lados; en puntos bajos aflójalos. Antes de tocar varios, puntea para detectar un único radio flojo.</li>
+          <li><strong>Centrado lateral (planitud):</strong> Si la llanta oscila hacia la derecha, afloja el lado derecho y aprieta en la misma proporción el lado izquierdo.</li>
+          <li><strong>Aparaguado (<em>dishing</em>):</strong> La llanta debe quedar centrada entre las contratuercas del eje, no entre las alas. Verifica volteando la rueda o usando herramienta de aparaguado.</li>
+          <li><strong>Junta de la llanta:</strong> Puede requerir dejar los radios adyacentes algo más flojos para mantener la redondez sin crear un punto de tensión excesiva.</li>
+        </ol>
+
+        <h3>6.4. Tensado final y alivio de tensiones (<em>Stress relieving</em>)</h3>
+        <p>Iguala el tono de todos los radios de cada cara. El paso final indispensable es agarrar con ambas manos pares de radios paralelos a media altura alrededor de toda la rueda y <strong>apretarlos con fuerza uno contra otro</strong>. Esto sobrecarga momentáneamente cuatro radios en torno a un 50%, asienta codos y roscas, y comprueba que la llanta no supere su límite de pandeo (silla de montar).</p>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 6: HERRAMIENTAS E INGENIERÍA FEM ==================== -->
+    <section class="tab-panel" id="tab-ingenieria" data-t="Ingeniería y FEM">
+      <div class="card">
+        <h2>Herramientas Avanzadas, Ecuaciones y Análisis FEM</h2>
+
+        <h3>8.2. Ecuación del Tensiómetro</h3>
+        <p>El centrador mide saltos y oscilaciones; la herramienta de aparaguado <strong>multiplica por cuatro</strong> el error real al invertirse; el destornillador con pasador piloto unifica la profundidad inicial. El tensiómetro relaciona la deflexión $D$ bajo una fuerza lateral sobre un tramo fijo $L$:</p>
+        <div class="formula-box">
+          <code>T = Force / (2 · sin θ) ≈ (Force · L) / (4 · D)</code>
+          <button class="copy-btn" data-copy="T = Force / (2 * sin(theta)) ≈ (Force * L) / (4 * D)">COPIAR</button>
+        </div>
+
+        <h3>9.1. Ecuación 1: Cálculo exacto de la longitud del radio</h3>
+        <p>Se calcula a partir del Diámetro Efectivo de Llanta ($D$, <em>ERD</em>), diámetro del círculo de orificios ($d$), separación entre alas ($W$), diámetro del orificio ($S$), cruces ($X$) y total de radios ($N$). El resultado debe <strong>redondearse siempre hacia abajo</strong>:</p>
+        <div class="formula-box">
+          <code>T = (360 · X) / (N / 2) | A = (d/2)·sin(T) | B = (D/2)-(d/2)·cos(T) | C = W/2 | L = √(A²+B²+C²) - S/2</code>
+          <button class="copy-btn" data-copy="T = (360 * X) / (N / 2); A = (d/2)*sin(T); B = (D/2)-(d/2)*cos(T); C = W/2; L = sqrt(A^2+B^2+C^2) - S/2">COPIAR</button>
+        </div>
+        <p>Ejemplo de Brandt ($D=618$, $d=39$, $W=71$, $S=2,4$, $X=3$, $N=36$): $T=60^\circ$, $A=16,89$, $B=299,25$, $C=35,5$ → <strong>L = 300,6 mm</strong>.</p>
+
+        <h3>9.2. Ecuaciones 2 y 3: Elasticidad y elongación</h3>
+        <div class="formula-box">
+          <code>K = (A · E) / L  |  dL = P / K   (E = 193 GPa; 1,6 mm, L=290 mm → K=1,34×10⁶ N/mm; P=1000 N → dL=0,75 mm)</code>
+          <button class="copy-btn" data-copy="K = (A * E) / L; dL = P / K">COPIAR</button>
+        </div>
+
+        <h3>9.3. Rigidez torsional y Análisis FEM (72 elementos, 37 nodos)</h3>
+        <p>Los radios cruzados alcanzan unos <strong>195,4 Nm/deg</strong> frente a los <strong>30 Nm/deg</strong> del cuerpo del buje de aluminio (solo ~<strong>13%</strong> del par pasa al ala izquierda en ala pequeña y ~<strong>7%</strong> en ala grande). El modelo FEM 2D de Brandt divide la rueda en <strong>72 elementos</strong> (36 segmentos de llanta + 36 radios) y <strong>37 nodos</strong> (36 activos con 3 grados de libertad + 1 fijo en el buje).</p>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 7: 10 CASOS PRÁCTICOS ==================== -->
+    <section class="tab-panel" id="tab-casos" data-t="10 Casos Prácticos">
+      <div class="card">
+        <h2>10 Casos Prácticos Paso a Paso</h2>
+        <ol>
+          <li><strong>Ejemplo 1 (Verificación auditiva):</strong> Puntea el mismo radio arriba (el tono apenas cambia con peso centrado) y abajo (el tono baja claramente, confirmando la zona afectada por la carga).</li>
+          <li><strong>Ejemplo 2 (Cálculo de longitud):</strong> Con $D=618$, $d=39$, $W=71$, $S=2,4$, $N=36$, $X=3$, obtienes 300,6 mm y redondeas a <strong>300 mm</strong>.</li>
+          <li><strong>Ejemplo 3 (Regla de dividir por 9):</strong> 32 radios → $32/9=3,55$ → máximo 3 cruces. 36 radios → $36/9=4$ → máximo 4 cruces.</li>
+          <li><strong>Ejemplo 4 (Primer radio y válvula):</strong> Orificio inmediatamente a la izquierda de la válvula desplazado hacia arriba, y cada cuarto orificio.</li>
+          <li><strong>Ejemplo 5 (Eliminar torsión):</strong> Para apretar 1/4 de vuelta en radios conificados de 1,6 mm, gira 1/2 vuelta y retrocede 1/4.</li>
+          <li><strong>Ejemplo 6 (Salto radial local):</strong> Antes de apretar cuatro radios en un punto alto, puntéalos: si solo el central suena grave, aprieta únicamente ese radio.</li>
+          <li><strong>Ejemplo 7 (Oscilación lateral derecha):</strong> Afloja 1/2 vuelta dos radios derechos en el centro y aprieta 1/2 vuelta dos izquierdos, reduciendo a 1/4 en los extremos.</li>
+          <li><strong>Ejemplo 8 (Aparaguado inicial trasero):</strong> Con radios iguales, aprieta 3 rondas solo el lado derecho antes de centrar ambos lados.</li>
+          <li><strong>Ejemplo 9 (Diagnóstico de radio roto):</strong> Superficies que encajan limpiamente = <strong>rotura por fatiga</strong>.</li>
+          <li><strong>Ejemplo 10 (Rescate de fallo blando de 15 mm):</strong> Si supera 10 mm, desenrosca <strong>todas</strong> las cabecillas 2 vueltas antes de enderezar sobre el suelo.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 8: 10 PROYECTOS ==================== -->
+    <section class="tab-panel" id="tab-proyectos" data-t="10 Proyectos">
+      <div class="card">
+        <h2>10 Proyectos Integradores Progresivos</h2>
+        <div class="checklist">
+          <label><input type="checkbox" data-check="proj-1" /> <span><strong>Proyecto 1:</strong> Laboratorio casero de pretensión y tono con hoja de registro.</span></label>
+          <label><input type="checkbox" data-check="proj-2" /> <span><strong>Proyecto 2:</strong> Auditoría completa de componentes de una rueda existente.</span></label>
+          <label><input type="checkbox" data-check="proj-3" /> <span><strong>Proyecto 3:</strong> Medición de ERD y cálculo de longitud con la Ecuación 1.</span></label>
+          <label><input type="checkbox" data-check="proj-4" /> <span><strong>Proyecto 4:</strong> Kit de preparación y lubricación de taller (tolerancia 1 mm).</span></label>
+          <label><input type="checkbox" data-check="proj-5" /> <span><strong>Proyecto 5:</strong> Radiado completo sin tensar (práctica de los 4 juegos).</span></label>
+          <label><input type="checkbox" data-check="proj-6" /> <span><strong>Proyecto 6:</strong> Puesta en tensión, eliminación de torsión y corrección de línea.</span></label>
+          <label><input type="checkbox" data-check="proj-7" /> <span><strong>Proyecto 7:</strong> Centrado integral y aparaguado de rueda trasera asimétrica.</span></label>
+          <label><input type="checkbox" data-check="proj-8" /> <span><strong>Proyecto 8:</strong> Protocolo de alivio de tensiones y validación con tensiómetro.</span></label>
+          <label><input type="checkbox" data-check="proj-9" /> <span><strong>Proyecto 9:</strong> Simulacro de reparación en fallo blando (&gt;10 mm) y cambio de llanta.</span></label>
+          <label><input type="checkbox" data-check="proj-10" /> <span><strong>Proyecto 10:</strong> Memoria técnica de cálculo estructural (Ecuaciones 2, 3 y 4).</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 9: GLOSARIO ==================== -->
+    <section class="tab-panel" id="tab-glosario" data-t="Glosario">
+      <div class="card">
+        <h2>Glosario Técnico para Principiantes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Término</th><th>Definición clara</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ala del buje (<em>Flange</em>)</strong></td><td>Cada disco perforado en los extremos del buje donde se enganchan las cabezas de los radios.</td></tr>
+              <tr><td><strong>Alivio de tensiones</strong></td><td>Apretar pares de radios paralelos (~50% sobrecarga momentánea) para asentar codos y probar el límite de pandeo.</td></tr>
+              <tr><td><strong>Aparaguado (<em>Dish</em>)</strong></td><td>Asimetría en ruedas traseras para centrar la llanta entre las contratuercas del eje.</td></tr>
+              <tr><td><strong>Cabecilla (<em>Nipple</em>)</strong></td><td>Tuerca alargada en la llanta con ~4 mm de rosca interna para ajustar la tensión del radio.</td></tr>
+              <tr><td><strong>Casquillo (<em>Socket</em>)</strong></td><td>Inserto de acero remachado en llantas huecas que reparte la carga entre ambas paredes.</td></tr>
+              <tr><td><strong>ERD</strong></td><td>Diámetro Efectivo de Llanta hasta donde llegan las puntas de los radios.</td></tr>
+              <tr><td><strong>Entrelazado (<em>Interlacing</em>)</strong></td><td>Pasar el radio exterior por debajo del último radio interior antes de llegar a la llanta.</td></tr>
+              <tr><td><strong>Fatiga metálica</strong></td><td>Deterioro progresivo por ciclos repetidos de carga hasta partir el radio en codo o rosca.</td></tr>
+              <tr><td><strong>Pandeo de columna</strong></td><td>Deformación brusca lateral de la llanta en onda "M" o forma de silla de montar.</td></tr>
+              <tr><td><strong>Radio conificado (<em>Swaged</em>)</strong></td><td>Radio más grueso en extremos y delgado en el centro para mayor elasticidad y vida útil.</td></tr>
+              <tr><td><strong>Tensiómetro</strong></td><td>Instrumento que mide deflexión lateral para determinar de forma repetible la tensión.</td></tr>
+              <tr><td><strong>Torsión (<em>Spoke twist</em>)</strong></td><td>Retorcimiento elástico del radio al girar la cabecilla; se elimina sobrepasando y retrocediendo.</td></tr>
+              <tr><td><strong>Zona afectada por la carga</strong></td><td>Tramo inferior de la llanta justo sobre el suelo donde los radios pierden tensión bajo peso.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 10: PROMPTS ==================== -->
+    <section class="tab-panel" id="tab-prompts" data-t="PROMPTS">
+      <div class="card">
+        <h2>Prompts Mencionados en el Tutorial</h2>
+        <div class="callout">
+          <strong>Transparencia documental:</strong> En cumplimiento estricto del material fuente, se hace constar que la obra original (<em>The Bicycle Wheel</em>, 3.ª edición, de Jobst Brandt) es un manual técnico de ingeniería estructural y construcción mecánica de ruedas de bicicleta, por lo que <strong>no contiene prompts de software ni de inteligencia artificial</strong>. En consecuencia, no se incluyen ni se inventan prompts en este tutorial.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 11: 33 PREGUNTAS (Q&A) (ANTES DE ERRORES) ==================== -->
+    <section class="tab-panel" id="tab-qa" data-t="33 Preguntas (Q&A)">
+      <div class="card">
+        <h2>33 Preguntas y Respuestas (Niveles 1, 2 y 3)</h2>
+        <p>Las 33 preguntas cubren la totalidad del tutorial en tres niveles de dificultad creciente. Usa los botones para desplegar o plegar todas las respuestas:</p>
+        <div class="qa-controls">
+          <button class="btn-primary" id="btn-qa-expand">+ Desplegar todas respuestas</button>
+          <button class="btn-secondary" id="btn-qa-collapse">- Plegar todas las respuestas</button>
+        </div>
+
+        <div id="qa-container">
+          <!-- Generado limpiamente por JS desde el array oficial sin omisiones -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 12: ERRORES ==================== -->
+    <section class="tab-panel" id="tab-errores" data-t="ERRORES">
+      <div class="card">
+        <h2>Seguridad, Errores Comunes, Reparación y Solución de Problemas</h2>
+        <h3>7.1. Colapso en forma de silla de montar y fatiga</h3>
+        <p>El fallo repentino casi siempre se debe a <strong>cargas laterales excesivas</strong> o sobrepresión de radios que provocan <strong>pandeo de columna</strong> (onda en "M" o <em>saddle shape</em>). En una <strong>rotura por fatiga</strong>, las dos mitades encajan como puzle; en una <strong>rotura dúctil forzada</strong>, el metal se estira y estrecha.</p>
+
+        <h3>7.3. Reglas rápidas de reparación</h3>
+        <ul>
+          <li><strong>Radio roto:</strong> Sustituye, iguala el tono, corrige línea y haz alivio de tensiones.</li>
+          <li><strong>Fallo blando (&gt;10 mm):</strong> Desenrosca <strong>todas las cabecillas 2 vueltas</strong> antes de enderezar en el suelo.</li>
+          <li><strong>Abolladuras:</strong> Llave inglesa grande gradual en el labio; bloque de madera y martillo suave para ondas radiales.</li>
+          <li><strong>Cambio de llanta:</strong> Reutiliza radios de <strong>acero inoxidable</strong> transfiriéndolos con la llanta nueva superpuesta.</li>
+        </ul>
+
+        <h3>12. Guía de Solución de Problemas (<em>Troubleshooting</em>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Problema / Síntoma</th><th>Causa raíz</th><th>Solución paso a paso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Descentrado con chasquidos en primeras salidas</td><td>Torsión residual (<em>spoke twist</em>)</td><td>Re-centrar sobrepasando 1/4 de vuelta y retrocediendo + alivio de tensiones.</td></tr>
+              <tr><td>Roturas repetidas en codo o rosca</td><td>Fatiga por baja tensión o mala línea</td><td>Sustituir radios, corregir línea en buje, subir tensión y aliviar tensiones.</td></tr>
+              <tr><td>Silla de montar al apretar</td><td>Exceso de tensión (pandeo)</td><td>Aflojar 2 vueltas todas las cabecillas, enderezar y retensar por debajo del límite.</td></tr>
+              <tr><td>Cabecillas bloqueadas</td><td>Corrosión o falta de lubricación</td><td>Lubricar asientos y roscas; sustituir radios oxidados por acero inoxidable.</td></tr>
+              <tr><td>Grietas en orificios de llanta</td><td>Sin casquillos o exceso de tensión</td><td>Sustituir por llanta hueca con casquillos de acero.</td></tr>
+              <tr><td>Válvula entre radios cruzados</td><td>Fallo en primer radio o segundo juego</td><td>Aflojar y reinsertar desde el orificio izquierdo de la válvula.</td></tr>
+              <tr><td>Pliegues al enderezar golpe</td><td>No aflojar 2 vueltas en daño &gt;10 mm</td><td>Aflojar 2 vueltas de inmediato; si es permanente, reemplazar llanta.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 13: FUENTES ==================== -->
+    <section class="tab-panel" id="tab-fuentes" data-t="FUENTES">
+      <div class="card">
+        <h2>Fuentes Fiables y Documentación Oficial</h2>
+        <p>Toda la información técnica, procedimientos, cifras experimentales y ecuaciones proceden exclusivamente de la obra principal de referencia:</p>
+        <ul>
+          <li><strong>Fuente principal:</strong> Brandt, Jobst. <em>The Bicycle Wheel</em> (Third Edition). Ilustrado por Sherry Sheffield. Avocet, Inc., Palo Alto, California (<code>Bicycle_Wheel_-_Jobst_Brandt.pdf</code>).</li>
+          <li><strong>Bibliografía citada en la fuente:</strong>
+            <ul>
+              <li>Roark, Raymond J. <em>Formulas for Stress and Strain</em>. McGraw-Hill Book Company.</li>
+              <li>Wiedemer, K. "Kraftverteilung am Speichenrad", <em>Konstruktion</em>, Vol. 2, pp. 64–66, 1962.</li>
+            </ul>
+          </li>
+        </ul>
+        <p>La fuente documental no incluye direcciones URL externas, por lo que no se añaden enlaces no verificados.</p>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 14: CRÉDITOS ==================== -->
+    <section class="tab-panel" id="tab-creditos" data-t="CRÉDITOS">
+      <div class="card">
+        <h2>CRÉDITOS</h2>
+        <div class="svg-stage" id="svg-credits-slot" aria-label="Animación compartida de la rueda de bicicleta"></div>
+        <p class="svg-caption">Ilustración SVG vectorial animada compartida desde la misma plantilla única que INICIO.</p>
+
+        <div class="credits-author">Rubén Sbarsky</div>
+        <p class="credits-meta"><strong>Autor del tutorial</strong></p>
+        <p class="credits-meta">Tutorial interactivo premium autónomo • Sin dependencias externas</p>
+        <p class="credits-meta">Fecha y hora de creación: <strong>23/12/2026 — 06:15:15</strong></p>
+        <p class="credits-meta">Versión del archivo: <strong>V001</strong> (<code>tutorial_rueda_bicicleta_jobst_brandt_V001.html</code>)</p>
+      </div>
+    </section>
+
+    <!-- Navegación anterior / siguiente y firma al pie de cada pestaña -->
+    <div id="shared-footer-nav" class="tab-footer-nav">
+      <button class="nav-step-btn prev" id="btn-prev-tab">← Pestaña anterior</button>
+      <button class="nav-step-btn" id="btn-next-tab">Próxima pestaña →</button>
+    </div>
+    <footer class="signature-footer">
+      RUBÉN SBARSKY
+      <span>VENI, VIDI, COGITAVI.</span>
+    </footer>
+  </main>
+
+  <!-- Botones flotantes movibles: INICIO y ARRIBA -->
+  <button class="fab-movable" id="fab-home" aria-label="Ir a INICIO (arrastrable)" title="Ir a INICIO">🏠<br>INICIO</button>
+  <button class="fab-movable" id="fab-top" aria-label="Ir arriba de la pestaña actual (arrastrable)" title="Ir arriba">↑<br>ARRIBA</button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= DATOS: 33 PREGUNTAS (Q&A) ================= */
+      const QA_DATA = [
+        { lvl: 'Nivel 1 — Básico', q: '1. ¿Los radios superiores sostienen el buje colgando de ellos cuando te subes a la bicicleta?', a: 'No. La rueda es una estructura pretensada que se apoya sobre sus radios inferiores: al cargar peso, los radios de la zona de contacto con el suelo se acortan y reducen su tensión, mientras que los superiores apenas sufren un aumento uniforme despreciable (<4% del cambio inferior).' },
+        { lvl: 'Nivel 1 — Básico', q: '2. ¿Por qué un radio de alambre fino puede soportar cargas de compresión sin doblarse?', a: 'Porque está previamente estirado en alta tensión; mientras la pérdida de tensión provocada por la carga sea menor que su tensión inicial, el radio sigue en tensión positiva y actúa estructuralmente como una columna rígida.' },
+        { lvl: 'Nivel 1 — Básico', q: '3. ¿Cuánta fuerza de compresión total soporta aproximadamente una llanta de 36 radios?', a: 'Alrededor de media tonelada debido a la suma de las tensiones de todos los radios.' },
+        { lvl: 'Nivel 1 — Básico', q: '4. ¿Qué ventaja tiene dejar los radios más flojos para que la rueda "amortigüe" mejor en baches?', a: 'Ninguna. La elasticidad del acero no cambia con la tensión; el radiado blando (soft spoking) no mejora la comodidad y solo reduce la resistencia y durabilidad de la rueda.' },
+        { lvl: 'Nivel 1 — Básico', q: '5. ¿Por qué se recomienda el aluminio extruido con sección hueca y casquillos de acero para la llanta?', a: 'Porque combina ligereza, ductilidad, buena disipación de calor al frenar y alta resistencia al pandeo, mientras que los casquillos reparten la carga de las cabecillas entre ambas paredes y evitan grietas y gripados.' },
+        { lvl: 'Nivel 1 — Básico', q: '6. ¿Qué material de radio y de cabecilla recomienda Brandt para una rueda duradera?', a: 'Radios de acero inoxidable (preferiblemente conificados) y cabecillas de latón.' },
+        { lvl: 'Nivel 1 — Básico', q: '7. ¿Por qué hay que lubricar las roscas de los radios y los asientos de la llanta antes de montar?', a: 'Porque la mayor parte del esfuerzo al girar la llave vence la fricción entre cabecilla y llanta; lubricar reduce el retorcimiento del radio y evita daños por torsión combinada con tensión.' },
+        { lvl: 'Nivel 1 — Básico', q: '8. ¿En qué posición debe quedar la válvula respecto a los radios al terminar el radiado?', a: 'Enmarcada entre dos radios prácticamente paralelos para facilitar el acceso de la bomba de aire.' },
+        { lvl: 'Nivel 1 — Básico', q: '9. ¿Qué tipo de llave de radios es preferible para construir una rueda?', a: 'Una llave de acero endurecido con dos mordazas que ajusten con precisión sobre la cabecilla, evitando redondear sus caras.' },
+        { lvl: 'Nivel 1 — Básico', q: '10. ¿Por qué hay que empezar cada ronda de tensado en el orificio de la válvula?', a: 'Para tener una referencia fija y saber exactamente dónde empieza y termina cada vuelta completa, evitando apretar unos radios más veces que otros.' },
+        { lvl: 'Nivel 1 — Básico', q: '11. ¿Sirve el tono al puntear un radio para saber su tensión exacta en kilogramos?', a: 'No. El tono depende también de la longitud, el grosor y el patrón de cruce, por lo que solo sirve para comparar radios iguales entre sí dentro de la misma rueda.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '12. ¿Cómo se calcula el número máximo de cruces recomendado para una rueda?', a: 'Aplicando la regla de dividir el número total de radios entre 9 y tomar el número entero resultante (36 / 9 = 4 cruces; 32 / 9 = 3 cruces).' },
+        { lvl: 'Nivel 2 — Avanzado', q: '13. ¿Por qué los radios conificados (swaged) duran más que los rectos si ambos rompen a más del triple de la tensión de uso?', a: 'Porque su tramo central más delgado es más elástico (~1,5 veces más en 1,6 mm frente a 2,0 mm), absorbe mejor las variaciones de carga y reduce la concentración de tensiones en codo y rosca.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '14. ¿Qué es el spoke twist y cuál es la técnica exacta para eliminarlo durante el centrado?', a: 'Es la torsión elástica acumulada en el radio al girar la cabecilla. Se elimina sobrepasando el giro deseado (un cuarto de vuelta más) y retrocediendo esa misma cantidad hasta sentir igual par en ambos sentidos.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '15. ¿Para qué sirve el entrelazado (interlacing) en el último cruce de los radios?', a: 'Permite que los radios cruzados absorban mutuamente la holgura durante impactos radiales fuertes, evitando que las cabecillas se desenrosquen.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '16. ¿Por qué el radiado radial está desaconsejado incluso en ruedas delanteras que no transmiten par?', a: 'Porque concentra esfuerzos radiales elevados en los orificios de las alas de aluminio del buje, pudiendo provocar grietas por fatiga y colapso.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '17. ¿Por qué las ruedas traseras con múltiples piñones rompen muchos más radios que las delanteras?', a: 'Porque soportan más peso, reciben golpes más directos y son asimétricas: el lado derecho lleva al menos el doble de tensión que el izquierdo, por lo que una rueda de 36 radios trabaja casi como una de 18.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '18. ¿Qué función cumple exactamente la corrección de la línea del radio?', a: 'Asentar los codos exteriores contra el ala del buje y alinear la entrada en la cabecilla para que el tramo libre sea una línea recta sin arcos que flexionen en cada giro.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '19. ¿Cómo se distingue visualmente una rotura de radio por fatiga de una rotura dúctil forzada?', a: 'En una rotura por fatiga las dos mitades encajan limpiamente; en una rotura forzada el metal se estira y estrecha (necking) y no encajan.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '20. ¿Por qué una llanta con junta por pasador (plug joint) no se separa al rodar aunque no esté soldada?', a: 'Porque toda la llanta trabaja permanentemente bajo compresión (~media tonelada) debido a la tensión de los radios.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '21. ¿Qué ocurre si intentas enderezar contra el suelo una rueda con deformación >10 mm sin aflojar las cabecillas?', a: 'La tensión de los radios actúa al mismo tiempo que la fuerza de enderezado, generando pliegues o codos permanentes en cada orificio.' },
+        { lvl: 'Nivel 2 — Avanzado', q: '22. ¿Aporta el atado y soldado de cruces (tying and soldering) una mejora real de rigidez?', a: 'No. Las pruebas de Brandt con 300 N mostraron variaciones de apenas el 2%, equivalentes a la propia varianza de medición.' },
+        { lvl: 'Nivel 3 — PRO', q: '23. ¿Cómo explica la Ecuación 1 por qué la longitud calculada del radio debe redondearse hacia abajo?', a: 'Porque bajo tensión (~1000 N) un radio de 1,6 mm se estira ~0,75–1 mm y la llanta puede encogerse hasta 2 mm en diámetro.' },
+        { lvl: 'Nivel 3 — PRO', q: '24. ¿Por qué los bujes traseros high-low no mejoran la vida a fatiga en un radiado cruzado tangencial?', a: 'Porque en radiado tangencial los radios siguen saliendo prácticamente desde la misma posición lateral y con la misma longitud efectiva.' },
+        { lvl: 'Nivel 3 — PRO', q: '25. ¿Cómo afecta el diámetro efectivo del ala y el diámetro del radio a la rigidez torsional?', a: 'Ambos tienen un efecto cuadrático: duplicar el diámetro del radio o el diámetro efectivo del ala multiplica por cuatro la rigidez torsional.' },
+        { lvl: 'Nivel 3 — PRO', q: '26. ¿Qué proporción del par motor transmite aproximadamente el cuerpo del buje trasero hacia el ala izquierda?', a: 'Alrededor del 13% en un buje tangencial de ala pequeña y solo el 7% en uno de ala grande.' },
+        { lvl: 'Nivel 3 — PRO', q: '27. ¿Por qué una rueda de 26" (559 mm) es lateralmente un 10% más rígida que una de 27" (622 mm)?', a: 'Por la relación entre sus diámetros efectivos (622/559), que otorga mayor ángulo de apoyo lateral.' },
+        { lvl: 'Nivel 3 — PRO', q: '28. ¿Qué mide exactamente la herramienta de aparaguado y por qué multiplica por 4 el error?', a: 'Mide la diferencia de distancia entre el plano de la llanta y las contratuercas de ambos extremos; al sumar dos mediciones diferenciales opuestas, amplifica 4 veces el error real.' },
+        { lvl: 'Nivel 3 — PRO', q: '29. ¿Cuál es la fórmula física que relaciona la deflexión D del tensiómetro con la tensión T?', a: 'T = Force / (2 · sin θ) ≈ (Force · L) / (4 · D).' },
+        { lvl: 'Nivel 3 — PRO', q: '30. ¿Qué efecto tiene inflar un neumático tubular a 0,86 MPa sobre la rueda?', a: 'Se ensancha y encoge en circunferencia con ~300 N de fuerza, reduciendo ligeramente la tensión de los radios de forma medible.' },
+        { lvl: 'Nivel 3 — PRO', q: '31. ¿Cómo modela el Análisis por Elementos Finitos (FEM) de Brandt una rueda de 36 radios?', a: 'Como una estructura 2D con 72 elementos (36 segmentos de llanta + 36 radios) y 37 nodos (36 activos con 3 grados de libertad + 1 fijo en el buje).' },
+        { lvl: 'Nivel 3 — PRO', q: '32. ¿Por qué la rigidez torsional del radio depende de la cuarta potencia de su diámetro?', a: 'Depende de la cuarta potencia del mayor círculo inscrito en su sección transversal; por ello los radios finos se retuercen mucho más.' },
+        { lvl: 'Nivel 3 — PRO', q: '33. ¿Cómo actúa el alivio de tensiones manual como prueba experimental del límite máximo de tensión?', a: 'Incrementa momentáneamente la tensión un ~50%; si la rueda está demasiado tensa, la llanta pandeará en silla de montar durante la prueba.' }
+      ];
+
+      /* ================= UTILIDADES Y TOAST ================= */
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      /* ================= PLANTILLA SVG ÚNICA COMPARTIDA ================= */
+      let svgTemplateString = '';
+      function initSharedSvgTemplate() {
+        const tpl = document.getElementById('hero-svg-template');
+        if (tpl) {
+          svgTemplateString = tpl.innerHTML;
+          tpl.remove();
+        }
+      }
+
+      function mountSvgInstance(slotId, instanceSuffix) {
+        const slot = document.getElementById(slotId);
+        if (!slot || !svgTemplateString) return;
+        if (!slot.firstElementChild) {
+          slot.innerHTML = svgTemplateString.replaceAll('__ID__', instanceSuffix);
+        }
+      }
+
+      /* ================= RENDERIZADO 33 Q&A ================= */
+      function renderQaItems() {
+        const container = document.getElementById('qa-container');
+        let lastLevel = '';
+        QA_DATA.forEach(item => {
+          if (item.lvl !== lastLevel) {
+            const h3 = document.createElement('h3');
+            h3.textContent = item.lvl;
+            container.appendChild(h3);
+            lastLevel = item.lvl;
+          }
+          const details = document.createElement('details');
+          details.className = 'qa-item';
+          const summary = document.createElement('summary');
+          summary.textContent = item.q;
+          const body = document.createElement('div');
+          body.className = 'qa-body';
+          body.textContent = item.a;
+          details.append(summary, body);
+          container.appendChild(details);
+        });
+      }
+
+      /* ================= NAVEGACIÓN SPA + ÍNDICE (#dr) ================= */
+      const secs = [...document.querySelectorAll('section.tab-panel')];
+      const navChips = document.getElementById('nav-chips');
+      const dr = document.getElementById('dr');
+      const drLinks = document.getElementById('dr-links');
+      const mb = document.getElementById('mb');
+      const btnPrev = document.getElementById('btn-prev-tab');
+      const btnNext = document.getElementById('btn-next-tab');
+      let currentTab = 0;
+
+      function toggleDrawer(forceState) {
+        const isOpen = dr.classList.toggle('o', forceState);
+        mb.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      function go(index) {
+        if (index < 0 || index >= secs.length) return;
+        currentTab = index;
+        secs.forEach((s, i) => s.classList.toggle('active', i === index));
+        [...navChips.querySelectorAll('.chip[data-idx]')].forEach(c => {
+          c.classList.toggle('on', Number(c.dataset.idx) === index);
+        });
+        [...drLinks.children].forEach((a, i) => a.classList.toggle('on', i === index));
+        btnPrev.disabled = index === 0;
+        btnNext.disabled = index === secs.length - 1;
+        if (secs[index].id === 'tab-inicio') mountSvgInstance('svg-home-slot', 'home');
+        if (secs[index].id === 'tab-creditos') mountSvgInstance('svg-credits-slot', 'credits');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildNavigation() {
+        secs.forEach((s, i) => {
+          const title = s.dataset.t || s.querySelector('h2')?.textContent || `Sección ${i + 1}`;
+          const chip = document.createElement('button');
+          chip.className = 'chip' + (i === 0 ? ' on' : '');
+          chip.dataset.idx = String(i);
+          chip.textContent = title;
+          chip.addEventListener('click', () => go(i));
+          navChips.appendChild(chip);
+
+          const link = document.createElement('a');
+          link.textContent = (i ? `${i}. ` : '') + title;
+          link.addEventListener('click', () => { go(i); toggleDrawer(false); });
+          drLinks.appendChild(link);
+        });
+      }
+
+      /* ================= BOTONES FLOTANTES MOVIBLES ================= */
+      function makeDraggable(el, onClickAction) {
+        let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        el.addEventListener('pointerdown', e => {
+          dragging = true;
+          moved = false;
+          const rect = el.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          if (moved) {
+            const x = Math.max(6, Math.min(window.innerWidth - el.offsetWidth - 6, origLeft + dx));
+            const y = Math.max(60, Math.min(window.innerHeight - el.offsetHeight - 6, origTop + dy));
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.right = 'auto';
+            el.style.bottom = 'auto';
+          }
+        });
+
+        el.addEventListener('pointerup', () => {
+          dragging = false;
+          if (!moved) onClickAction();
+        });
+      }
+
+      /* ================= BUSCADOR, TEMA, COPIA Y PERSISTENCIA ================= */
+      function setupControls() {
+        mb.addEventListener('click', () => toggleDrawer());
+        document.getElementById('dr-close').addEventListener('click', () => toggleDrawer(false));
+        document.getElementById('ix').addEventListener('click', () => toggleDrawer(true));
+        document.getElementById('btn-start').addEventListener('click', () => go(1));
+        btnPrev.addEventListener('click', () => go(currentTab - 1));
+        btnNext.addEventListener('click', () => go(currentTab + 1));
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') toggleDrawer(false);
+        });
+        document.addEventListener('click', e => {
+          if (!e.target.closest('#dr, #mb, #ix')) toggleDrawer(false);
+        });
+
+        document.getElementById('btn-qa-expand').addEventListener('click', () => {
+          document.querySelectorAll('details.qa-item').forEach(d => d.open = true);
+        });
+        document.getElementById('btn-qa-collapse').addEventListener('click', () => {
+          document.querySelectorAll('details.qa-item').forEach(d => d.open = false);
+        });
+
+        // Tema oscuro/claro
+        const btnTheme = document.getElementById('btn-theme');
+        btnTheme.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          btnTheme.textContent = isDark ? '☀️' : '🌙';
+          showToast(isDark ? 'Modo oscuro activado' : 'Modo claro activado');
+        });
+
+        // Tamaño de letra
+        let fs = 16;
+        document.getElementById('btn-font-inc').addEventListener('click', () => {
+          fs = Math.min(20, fs + 1);
+          document.documentElement.style.setProperty('--fs-base', `${fs}px`);
+        });
+        document.getElementById('btn-font-dec').addEventListener('click', () => {
+          fs = Math.max(13, fs - 1);
+          document.documentElement.style.setProperty('--fs-base', `${fs}px`);
+        });
+
+        // Imprimir PDF
+        document.getElementById('btn-print').addEventListener('click', () => {
+          try {
+            mountSvgInstance('svg-home-slot', 'home');
+            mountSvgInstance('svg-credits-slot', 'credits');
+            window.print();
+          } catch (err) {
+            showToast('Abre este archivo en el navegador y usa Ctrl+P o Cmd+P');
+          }
+        });
+
+        // Copiar fórmulas
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const text = btn.dataset.copy || '';
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Fórmula copiada al portapapeles');
+            } catch (e) {
+              showToast('No se pudo copiar automáticamente');
+            }
+            ta.remove();
+          });
+        });
+
+        // Buscador
+        const searchBar = document.getElementById('search-bar');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        document.getElementById('btn-search').addEventListener('click', () => {
+          searchBar.classList.toggle('open');
+          if (searchBar.classList.contains('open')) searchInput.focus();
+        });
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          searchResults.innerHTML = '';
+          if (q.length < 2) return;
+          secs.forEach((sec, idx) => {
+            const txt = sec.textContent.toLowerCase();
+            if (txt.includes(q)) {
+              const item = document.createElement('div');
+              item.className = 'sr-item';
+              item.textContent = `${sec.dataset.t} — coincidencia encontrada`;
+              item.addEventListener('click', () => {
+                go(idx);
+                searchBar.classList.remove('open');
+              });
+              searchResults.appendChild(item);
+            }
+          });
+        });
+
+        // Barra de progreso
+        window.addEventListener('scroll', () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+          document.getElementById('progress-bar').style.width = `${pct}%`;
+        });
+
+        // Botones flotantes arrastrables
+        makeDraggable(document.getElementById('fab-home'), () => go(0));
+        makeDraggable(document.getElementById('fab-top'), () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Persistencia de checklists en localStorage
+        document.querySelectorAll('input[data-check]').forEach(cb => {
+          const key = `bw_chk_${cb.dataset.check}`;
+          try {
+            if (localStorage.getItem(key) === '1') cb.checked = true;
+            cb.addEventListener('change', () => {
+              localStorage.setItem(key, cb.checked ? '1' : '0');
+            });
+          } catch (e) { /* localStorage restringido */ }
+        });
+      }
+
+      /* ================= ARRANQUE ================= */
+      initSharedSvgTemplate();
+      renderQaItems();
+      buildNavigation();
+      setupControls();
+      go(0);
+    })();
+  </script>
+</body>
+</html>
