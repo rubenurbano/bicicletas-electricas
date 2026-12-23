@@ -1,0 +1,1135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Bicicletas DH - by Rubén Sbarsky</title>
+
+<style>
+:root{--bg:#FFF8F7;--card:#FFF;--soft:#FFECEE;--line:#FFD7D9;--text:#603218;--acc:#A74926;--tab:#FFD7D9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1008;--card:#2D170C;--soft:#1F1008;--line:#4D2815;--text:#FFF1F0;--acc:#F99490;--tab:#4D2815;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;gap:20px;align-items:center;justify-content:center;padding:26px 16px;background:linear-gradient(135deg,#603218,#7D361C 50%,#A74926);color:#FFF}
+header img{width:92px;height:92px;border-radius:20px;border:2px solid #FFD7D9;flex:none}
+header h1{margin:0;font:700 clamp(1.3rem,4.5vw,2.4rem)/1.15 Georgia,serif}
+header p{margin:6px 0 0;color:#FFD7D9;line-height:1.4}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:6px;background:var(--bg);padding:10px 8px 0;border-bottom:3px solid #A74926}
+.tabs{display:flex;gap:4px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.nav{flex:none;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--tab);color:var(--text);font:600 .92rem system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.nav:hover{filter:brightness(.95)}
+.nav.active{background:#A74926;border-color:#A74926;color:#FFF;min-height:56px}
+.arrow{flex:none;width:40px;height:44px;margin-bottom:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--acc);font-size:1.4rem;cursor:pointer}
+button:focus-visible{outline:3px solid #DD6450;outline-offset:-3px}
+.main{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+.tab{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0 clamp(16px,4vw,44px) 30px;box-shadow:0 18px 40px -28px #603218}
+.tab.active{display:block}
+.tab>h2{margin:0 calc(-1*clamp(16px,4vw,44px)) 22px;padding:22px clamp(16px,4vw,44px);background:var(--soft);border-bottom:4px solid #DD6450;color:var(--text);font:700 clamp(1.3rem,4.5vw,1.9rem)/1.25 Georgia,serif}
+h3{color:var(--acc);margin-top:32px;font:700 1.25rem/1.35 Georgia,serif}
+h4{color:var(--acc);margin-bottom:5px}
+ul,ol{padding-left:22px}li{margin-bottom:6px}li::marker{color:#DD6450}
+.card,.note,.warning,.success{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:18px 0}
+.note{border-left:5px solid #A74926}.warning{border-left:5px solid #DD6450}.success{border-left:5px solid #F99490}
+.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#603218;color:#FFF}tr:nth-child(even) td{background:var(--soft)}
+.diagram{background:var(--soft);border:1px dashed #DD6450;border-radius:12px;padding:15px;margin:16px 0;overflow-x:auto;font-family:monospace;white-space:pre-wrap}
+.term{color:var(--acc);font-weight:700}
+footer{text-align:center;padding:28px 16px;background:#603218;color:#FFD7D9}
+@media(max-width:600px){header{justify-content:flex-start;gap:14px;padding:18px 14px}header img{width:66px;height:66px}header p:not(.author){display:none}.arrow{width:30px}.main{padding:14px 8px 30px}}
+@media print{.bar{display:none}.tab{display:block;box-shadow:none;margin-bottom:20px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="data:image/jpeg;base64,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" alt="IA Tutoriales">
+<div>
+  <h1>BICICLETAS DE DESCENSO (DH)</h1>
+  <p>Guía técnica completa de componentes, funcionamiento, características y mantenimiento.</p>
+  <p class="author">BY RUBÉN SBARSKY</p>
+</div>
+</header>
+<nav class="bar" aria-label="Índice del curso"><button class="arrow" data-d="-1" aria-label="Pestaña anterior">‹</button><div class="tabs" role="tablist"><button class="nav active" role="tab" id="b-t1" aria-controls="t1" data-tab="t1">01. Introducción al DH</button><button class="nav" role="tab" id="b-t2" aria-controls="t2" data-tab="t2">02. Cuadro y geometría</button><button class="nav" role="tab" id="b-t3" aria-controls="t3" data-tab="t3">03. Suspensiones</button><button class="nav" role="tab" id="b-t4" aria-controls="t4" data-tab="t4">04. Dirección y puesto de mando</button><button class="nav" role="tab" id="b-t5" aria-controls="t5" data-tab="t5">05. Ruedas y neumáticos</button><button class="nav" role="tab" id="b-t6" aria-controls="t6" data-tab="t6">06. Buje delantero DH</button><button class="nav" role="tab" id="b-t7" aria-controls="t7" data-tab="t7">07. Buje trasero DH</button><button class="nav" role="tab" id="b-t8" aria-controls="t8" data-tab="t8">08. Sistema de frenos</button><button class="nav" role="tab" id="b-t9" aria-controls="t9" data-tab="t9">09. Transmisión</button><button class="nav" role="tab" id="b-t10" aria-controls="t10" data-tab="t10">10. Sillín y tija</button><button class="nav" role="tab" id="b-t11" aria-controls="t11" data-tab="t11">11. Protecciones y mantenimiento</button></div><button class="arrow" data-d="1" aria-label="Pestaña siguiente">›</button></nav>
+
+
+<div class="layout">
+
+
+
+<main class="main">
+
+
+
+<!-- 01 -->
+
+<section class="tab active" id="t1" role="tabpanel" aria-labelledby="b-t1">
+<h2>01. Introducción al DH</h2>
+
+<h3>¿Qué significa DH?</h3>
+
+<p>DH significa <strong>Downhill</strong>, palabra inglesa que significa descenso. Es una modalidad del ciclismo de montaña que consiste en bajar por recorridos especialmente diseñados o acondicionados para descender por terrenos técnicos.</p>
+
+<p>Una bicicleta DH está diseñada para soportar impactos importantes, mantener estabilidad a velocidades elevadas y permitir al ciclista superar obstáculos como rocas, raíces, escalones, saltos y curvas pronunciadas.</p>
+
+<h3>Características principales</h3>
+
+<ul>
+<li>Cuadro reforzado y geometría específica para descenso.</li>
+<li>Doble suspensión de largo recorrido.</li>
+<li>Horquilla delantera generalmente de 180 a 200 mm.</li>
+<li>Suspensión trasera generalmente de 180 a 220 mm.</li>
+<li>Frenos hidráulicos de disco de gran potencia.</li>
+<li>Neumáticos anchos y con tacos pronunciados.</li>
+<li>Transmisión normalmente de un solo plato.</li>
+<li>Manillar ancho y potencia corta.</li>
+<li>Ruedas de 29 pulgadas, 27,5 pulgadas o configuración mixta.</li>
+<li>Componentes preparados para soportar esfuerzos elevados.</li>
+</ul>
+
+<h3>¿Para qué se utiliza?</h3>
+
+<p>Su finalidad principal es descender por circuitos técnicos. No está concebida para realizar largos recorridos de pedaleo, subir montañas con facilidad o circular cómodamente por ciudad.</p>
+
+<h3>DH, Enduro y XC: diferencias</h3>
+
+<div class="scroll"><table>
+<tr>
+<th>Característica</th>
+<th>DH</th>
+<th>Enduro</th>
+<th>XC</th>
+</tr>
+<tr>
+<td>Objetivo</td>
+<td>Descenso</td>
+<td>Subidas y bajadas técnicas</td>
+<td>Velocidad y eficiencia</td>
+</tr>
+<tr>
+<td>Suspensión delantera</td>
+<td>180-200 mm aprox.</td>
+<td>150-180 mm aprox.</td>
+<td>100-120 mm aprox.</td>
+</tr>
+<tr>
+<td>Suspensión trasera</td>
+<td>180-220 mm aprox.</td>
+<td>140-170 mm aprox.</td>
+<td>100-120 mm aprox.</td>
+</tr>
+<tr>
+<td>Peso orientativo</td>
+<td>15-19 kg</td>
+<td>14-17 kg</td>
+<td>10-14 kg</td>
+</tr>
+<tr>
+<td>Pedaleo en subida</td>
+<td>Poco eficiente</td>
+<td>Intermedio</td>
+<td>Muy eficiente</td>
+</tr>
+</table></div>
+
+<div class="note">
+Los recorridos y pesos son orientativos. Cambian según fabricante, talla, año y montaje.
+</div>
+
+<h3>Partes principales de una DH</h3>
+
+<ol>
+<li>Cuadro y estructura.</li>
+<li>Suspensión delantera.</li>
+<li>Suspensión trasera.</li>
+<li>Dirección y puesto de mando.</li>
+<li>Rueda delantera.</li>
+<li>Rueda trasera.</li>
+<li>Buje delantero.</li>
+<li>Buje trasero.</li>
+<li>Frenos.</li>
+<li>Transmisión.</li>
+<li>Sillín y tija.</li>
+<li>Protecciones y accesorios.</li>
+</ol>
+</section>
+
+<!-- 02 -->
+
+<section class="tab" id="t2" role="tabpanel" aria-labelledby="b-t2">
+<h2>02. Cuadro y geometría</h2>
+
+<h3>¿Qué es el cuadro?</h3>
+
+<p>El cuadro es la estructura principal de la bicicleta. Sobre él se montan la horquilla, el amortiguador, las ruedas, la transmisión y el resto de componentes.</p>
+
+<p>En una bicicleta DH debe soportar grandes fuerzas procedentes de los aterrizajes, las irregularidades del terreno, las frenadas y los cambios bruscos de dirección.</p>
+
+<h3>Materiales de fabricación</h3>
+
+<div class="card">
+<h4>Aluminio</h4>
+<p>Es uno de los materiales más utilizados. Ofrece una buena relación entre resistencia, peso y coste. Se emplean habitualmente aleaciones de aluminio específicas para cuadros.</p>
+</div>
+
+<div class="card">
+<h4>Fibra de carbono</h4>
+<p>Permite diseñar estructuras de gran rigidez y controlar la distribución del material. Su precio suele ser superior y requiere inspecciones cuidadosas después de impactos importantes.</p>
+</div>
+
+<h3>Partes del cuadro</h3>
+
+<ul>
+<li><strong>Tubo de dirección:</strong> zona donde se instala el conjunto de dirección.</li>
+<li><strong>Tubo superior:</strong> conecta la zona delantera con la parte central del cuadro.</li>
+<li><strong>Tubo diagonal:</strong> estructura principal que une dirección y pedalier.</li>
+<li><strong>Tubo de sillín:</strong> aloja la tija.</li>
+<li><strong>Caja de pedalier:</strong> alojamiento del eje de pedalier.</li>
+<li><strong>Vainas:</strong> conectan la zona del pedalier con la rueda trasera.</li>
+<li><strong>Tirantes:</strong> elementos de la estructura trasera.</li>
+<li><strong>Anclaje del amortiguador:</strong> soportes que permiten instalar la suspensión trasera.</li>
+<li><strong>Pivotes:</strong> articulaciones del sistema de suspensión.</li>
+</ul>
+
+<h3>Geometría</h3>
+
+<p>La geometría determina cómo se comporta la bicicleta. Sus medidas influyen en la estabilidad, la maniobrabilidad y la posición del ciclista.</p>
+
+<div class="scroll"><table>
+<tr><th>Medida</th><th>Qué representa</th></tr>
+<tr><td>Ángulo de dirección</td><td>Inclinación del eje de dirección respecto al suelo.</td></tr>
+<tr><td>Ángulo de sillín</td><td>Inclinación del tubo o posición efectiva del sillín.</td></tr>
+<tr><td>Reach</td><td>Distancia horizontal entre pedalier y parte superior del tubo de dirección.</td></tr>
+<tr><td>Stack</td><td>Altura vertical entre pedalier y parte superior del tubo de dirección.</td></tr>
+<tr><td>Distancia entre ejes</td><td>Distancia entre los centros de ambas ruedas.</td></tr>
+<tr><td>Altura de pedalier</td><td>Altura del centro del pedalier respecto al suelo.</td></tr>
+<tr><td>Longitud de vainas</td><td>Distancia entre pedalier y eje trasero.</td></tr>
+</table></div>
+
+<h3>¿Por qué las DH tienen geometría lanzada?</h3>
+
+<p>Un ángulo de dirección relativamente abierto ayuda a mantener la estabilidad en descensos pronunciados y terrenos accidentados. También influye en la capacidad de absorber impactos y en el comportamiento de la rueda delantera.</p>
+
+<div class="warning">
+No existe una geometría universal. Antes de modificar horquilla, ruedas o amortiguador hay que comprobar las recomendaciones del fabricante del cuadro.
+</div>
+</section>
+
+<!-- 03 -->
+
+<section class="tab" id="t3" role="tabpanel" aria-labelledby="b-t3">
+<h2>03. Suspensiones</h2>
+
+<h3>¿Por qué una DH tiene doble suspensión?</h3>
+
+<p>La doble suspensión permite mantener las ruedas en contacto con el terreno y absorber impactos. Esto mejora el control, la estabilidad y la capacidad de superar obstáculos.</p>
+
+<h3>Suspensión delantera: horquilla</h3>
+
+<p>La horquilla está instalada en la parte delantera y conecta la rueda con el cuadro a través de la dirección.</p>
+
+<h4>Partes principales</h4>
+
+<ul>
+<li><strong>Corona:</strong> pieza que une las barras de la horquilla.</li>
+<li><strong>Tubo de dirección:</strong> conecta la horquilla con la dirección de la bicicleta.</li>
+<li><strong>Barras:</strong> tubos superiores que se desplazan durante la compresión.</li>
+<li><strong>Botellas:</strong> alojan parte de los mecanismos internos.</li>
+<li><strong>Retenes:</strong> ayudan a impedir la entrada de suciedad y la salida de lubricante.</li>
+<li><strong>Guardapolvos:</strong> protegen las zonas de deslizamiento.</li>
+<li><strong>Eje:</strong> fija la rueda delantera.</li>
+<li><strong>Cartucho hidráulico:</strong> controla el movimiento de compresión y extensión.</li>
+<li><strong>Resorte:</strong> puede ser neumático o de muelle metálico.</li>
+</ul>
+
+<h3>Tipos de resorte</h3>
+
+<div class="card">
+<h4>Resorte de aire</h4>
+<p>Utiliza aire comprimido dentro de una cámara. Permite ajustar la dureza mediante la presión y modificar el comportamiento con espaciadores de volumen cuando el fabricante lo permite.</p>
+</div>
+
+<div class="card">
+<h4>Resorte helicoidal</h4>
+<p>Utiliza un muelle metálico. Ofrece una respuesta lineal y suele ser apreciado por su sensibilidad y consistencia.</p>
+</div>
+
+<h3>Suspensión trasera: amortiguador</h3>
+
+<p>El amortiguador trasero está unido al cuadro y al sistema de bieletas o basculante. Controla el movimiento de la rueda trasera.</p>
+
+<h4>Partes principales</h4>
+
+<ul>
+<li>Cuerpo del amortiguador.</li>
+<li>Vástago.</li>
+<li>Muelles o cámara de aire.</li>
+<li>Depósito de aceite, cuando corresponde.</li>
+<li>Reguladores de compresión.</li>
+<li>Regulador de rebote.</li>
+<li>Retenes y juntas.</li>
+<li>Anclajes y casquillos.</li>
+</ul>
+
+<h3>Conceptos fundamentales</h3>
+
+<div class="scroll"><table>
+<tr><th>Concepto</th><th>Explicación</th></tr>
+<tr><td>Sag</td><td>Hundimiento inicial de la suspensión bajo el peso del ciclista y su equipamiento.</td></tr>
+<tr><td>Compresión</td><td>Resistencia que ofrece la suspensión cuando se comprime.</td></tr>
+<tr><td>Rebote</td><td>Velocidad con la que la suspensión recupera su posición.</td></tr>
+<tr><td>Recorrido</td><td>Distancia máxima de desplazamiento de la suspensión.</td></tr>
+<tr><td>Progresividad</td><td>Aumento de resistencia a medida que se comprime la suspensión.</td></tr>
+<tr><td>Bottom out</td><td>Agotamiento del recorrido de suspensión.</td></tr>
+</table></div>
+
+<div class="note">
+La presión, el sag y los ajustes hidráulicos deben configurarse siguiendo las instrucciones del fabricante y teniendo en cuenta el peso del ciclista, el terreno y el estilo de conducción.
+</div>
+</section>
+
+<!-- 04 -->
+
+<section class="tab" id="t4" role="tabpanel" aria-labelledby="b-t4">
+<h2>04. Dirección y puesto de mando</h2>
+
+<h3>Conjunto de dirección</h3>
+
+<p>El sistema de dirección permite girar la horquilla y controlar la trayectoria de la bicicleta.</p>
+
+<h4>Componentes</h4>
+
+<ul>
+<li>Rodamiento superior.</li>
+<li>Rodamiento inferior.</li>
+<li>Cazoletas, si el sistema las utiliza.</li>
+<li>Espaciadores.</li>
+<li>Tapa superior.</li>
+<li>Tornillo de precarga.</li>
+<li>Tubo de dirección de la horquilla.</li>
+</ul>
+
+<p>Existen direcciones integradas, semiintegradas y externas. La compatibilidad depende de las dimensiones del cuadro y de la dirección.</p>
+
+<h3>Manillar</h3>
+
+<p>En DH se utilizan manillares anchos para proporcionar control y estabilidad. Pueden ser de aluminio o carbono.</p>
+
+<p>Características que deben conocerse:</p>
+
+<ul>
+<li>Anchura.</li>
+<li>Diámetro de abrazadera.</li>
+<li>Elevación o rise.</li>
+<li>Retroceso o backsweep.</li>
+<li>Elevación hacia atrás o upsweep.</li>
+</ul>
+
+<h3>Potencia</h3>
+
+<p>La potencia conecta el manillar con el tubo de dirección. En bicicletas DH suele ser corta y robusta.</p>
+
+<p>Puede ser de tipo Direct Mount, fijada a la zona de la corona de la horquilla, o de otro diseño compatible con el conjunto de dirección.</p>
+
+<h3>Puños y mandos</h3>
+
+<ul>
+<li><strong>Puños:</strong> permiten sujetar el manillar y controlar la bicicleta.</li>
+<li><strong>Maneta de freno:</strong> acciona el sistema hidráulico.</li>
+<li><strong>Mando de cambio:</strong> selecciona las relaciones de transmisión.</li>
+<li><strong>Abrazaderas:</strong> fijan los mandos al manillar.</li>
+</ul>
+
+<div class="warning">
+El diámetro de abrazadera de la potencia y el manillar debe coincidir. No se debe forzar una combinación incompatible.
+</div>
+</section>
+
+<!-- 05 -->
+
+<section class="tab" id="t5" role="tabpanel" aria-labelledby="b-t5">
+<h2>05. Ruedas y neumáticos</h2>
+
+<h3>Componentes de una rueda</h3>
+
+<p>Una rueda de bicicleta DH está formada por diferentes elementos que trabajan conjuntamente para soportar el peso, absorber impactos y transmitir las fuerzas de frenado y tracción.</p>
+
+<ul>
+<li>Llanta.</li>
+<li>Radios.</li>
+<li>Niples o cabecillas.</li>
+<li>Buje.</li>
+<li>Eje.</li>
+<li>Neumático.</li>
+<li>Cámara o sistema tubeless.</li>
+</ul>
+
+<h3>Llanta</h3>
+
+<p>Es el aro exterior sobre el que se monta el neumático. En DH se utilizan llantas reforzadas y relativamente anchas para soportar impactos y esfuerzos laterales.</p>
+
+<p>Características importantes:</p>
+
+<ul>
+<li>Diámetro de rueda.</li>
+<li>Anchura interna.</li>
+<li>Anchura externa.</li>
+<li>Perfil y resistencia.</li>
+<li>Compatibilidad con neumáticos tubeless.</li>
+<li>Número de agujeros para radios.</li>
+</ul>
+
+<h3>Diámetros habituales</h3>
+
+<div class="scroll"><table>
+<tr><th>Denominación</th><th>Diámetro nominal</th></tr>
+<tr><td>26 pulgadas</td><td>Histórico en muchas bicicletas DH antiguas.</td></tr>
+<tr><td>27,5 pulgadas</td><td>ETRTO 584 mm.</td></tr>
+<tr><td>29 pulgadas</td><td>ETRTO 622 mm.</td></tr>
+</table></div>
+
+<p>También existen bicicletas Mullet: rueda delantera de 29 pulgadas y trasera de 27,5 pulgadas.</p>
+
+<h3>Radios</h3>
+
+<p>Los radios conectan el buje con la llanta. Mantienen la estructura de la rueda y transmiten las cargas entre ambos elementos.</p>
+
+<p>Una rueda de descenso puede utilizar 32 o 36 radios, según el diseño de la llanta, el buje y las especificaciones del fabricante.</p>
+
+<h4>Partes del radio</h4>
+
+<ul>
+<li>Cabeza.</li>
+<li>Codo.</li>
+<li>Cuerpo.</li>
+<li>Rosca.</li>
+<li>Niple o cabecilla.</li>
+</ul>
+
+<h3>Neumáticos</h3>
+
+<p>Los neumáticos DH tienen tacos pronunciados para proporcionar agarre en tierra, barro, roca y superficies irregulares.</p>
+
+<p>Características:</p>
+
+<ul>
+<li>Carcasa reforzada.</li>
+<li>Tacos centrales y laterales.</li>
+<li>Anchura habitual aproximada de 2,3 a 2,6 pulgadas.</li>
+<li>Compuestos de goma adaptados al terreno.</li>
+<li>Compatibilidad con llanta y sistema tubeless.</li>
+</ul>
+
+<h3>¿Qué significa ETRTO?</h3>
+
+<p>ETRTO es el sistema de medidas que identifica el diámetro de asiento del neumático y su anchura nominal en milímetros.</p>
+
+<p>Por ejemplo, una cubierta marcada 60-584 tiene una anchura nominal de 60 mm y un diámetro de asiento de 584 mm.</p>
+
+<div class="note">
+No basta con que dos neumáticos indiquen el mismo número de pulgadas. Hay que comprobar el diámetro ETRTO para asegurar la compatibilidad con la llanta.
+</div>
+</section>
+
+<!-- 06 -->
+
+<section class="tab" id="t6" role="tabpanel" aria-labelledby="b-t6">
+<h2>06. Buje delantero DH</h2>
+
+<h3>¿Qué es el buje delantero?</h3>
+
+<p>El buje delantero es la pieza central de la rueda delantera. Se encuentra entre los radios y permite que la rueda gire alrededor de su eje.</p>
+
+<p>Su función es proporcionar una unión resistente entre la rueda y la horquilla, permitiendo una rotación suave y soportando cargas verticales, laterales y esfuerzos de frenado.</p>
+
+<h3>Partes del buje delantero</h3>
+
+<div class="card">
+<h4>1. Cuerpo del buje</h4>
+<p>Es la estructura central del buje. Normalmente está fabricada en aluminio. Contiene los alojamientos de los rodamientos y las bridas donde se fijan los radios.</p>
+</div>
+
+<div class="card">
+<h4>2. Eje</h4>
+<p>Es el elemento que permite fijar la rueda a la horquilla. En DH se utilizan habitualmente ejes pasantes de gran diámetro.</p>
+<p>El eje debe coincidir con el estándar de la horquilla.</p>
+</div>
+
+<div class="card">
+<h4>3. Rodamientos</h4>
+<p>Permiten que el cuerpo del buje gire alrededor del eje con poca fricción.</p>
+<p>En los bujes modernos son habituales los rodamientos sellados de cartucho.</p>
+</div>
+
+<div class="card">
+<h4>4. Tapas laterales</h4>
+<p>Se encuentran en los extremos del buje. Protegen los rodamientos y permiten adaptar el conjunto al sistema de fijación de la horquilla.</p>
+</div>
+
+<div class="card">
+<h4>5. Bridas</h4>
+<p>Son las partes laterales del cuerpo del buje donde se alojan los radios.</p>
+<p>Su diámetro, separación y posición influyen en la geometría y resistencia de la rueda.</p>
+</div>
+
+<div class="card">
+<h4>6. Agujeros para radios</h4>
+<p>Son los orificios de las bridas donde se introducen las cabezas de los radios.</p>
+<p>Los bujes de descenso suelen tener 32 o 36 agujeros, dependiendo del modelo.</p>
+</div>
+
+<div class="card">
+<h4>7. Sistema de anclaje del disco</h4>
+<p>Permite fijar el rotor de freno al buje.</p>
+<p>Los sistemas más conocidos son:</p>
+<ul>
+<li>6 tornillos: el disco se fija mediante seis tornillos.</li>
+<li>Center Lock: el disco se instala mediante un sistema estriado y un anillo de cierre compatible.</li>
+</ul>
+</div>
+
+<h3>Esquema simplificado</h3>
+
+<div class="diagram">
+                 BUJE DELANTERO
+
+        Tapa                         Tapa
+         |                            |
+         v                            v
+   [ Rodamiento ]-- CUERPO --[ Rodamiento ]
+                      |
+              Bridas laterales
+                 /       \
+              Radios     Radios
+                 \       /
+                   LLANTA
+
+       El eje atraviesa el conjunto central.
+</div>
+
+<h3>Medidas del eje delantero DH</h3>
+
+<p>Las medidas se expresan indicando primero el diámetro del eje y después la anchura de montaje entre las superficies de apoyo de la horquilla.</p>
+
+<div class="scroll"><table>
+<tr><th>Estándar</th><th>Descripción</th></tr>
+<tr><td>20 × 110 mm</td><td>Estándar clásico y muy habitual en horquillas DH.</td></tr>
+<tr><td>20 × 100 mm</td><td>Configuración existente en determinadas bicicletas y sistemas antiguos o específicos.</td></tr>
+<tr><td>15 × 110 mm</td><td>Estándar Boost utilizado en determinadas horquillas y configuraciones de MTB; no debe asumirse como equivalente directo al estándar DH de 20 mm.</td></tr>
+</table></div>
+
+<div class="warning">
+La medida 20 × 110 mm no significa que cualquier buje de 20 mm sirva para cualquier horquilla. Deben coincidir la anchura, el sistema de eje, las tapas y el diseño de montaje.
+</div>
+
+<h3>Rodamientos sellados</h3>
+
+<p>Los rodamientos sellados contienen bolas, pistas y elementos de protección contra el polvo y la humedad.</p>
+
+<p>Sus ventajas son:</p>
+<ul>
+<li>Funcionamiento suave.</li>
+<li>Protección frente a la suciedad.</li>
+<li>Mantenimiento relativamente sencillo.</li>
+<li>Posibilidad de sustitución cuando se desgastan.</li>
+</ul>
+
+<h3>Cómo comprobar un buje delantero</h3>
+
+<ol>
+<li>Retirar la rueda de la horquilla.</li>
+<li>Girar el buje con la mano.</li>
+<li>Comprobar que gira suavemente.</li>
+<li>Detectar ruidos, asperezas o puntos duros.</li>
+<li>Comprobar si existe juego lateral.</li>
+<li>Inspeccionar las tapas y los rodamientos.</li>
+<li>Revisar las bridas y los agujeros de los radios.</li>
+<li>Comprobar que el anclaje del disco no presenta daños.</li>
+</ol>
+
+<h3>Averías frecuentes</h3>
+
+<div class="scroll"><table>
+<tr><th>Problema</th><th>Posible causa</th></tr>
+<tr><td>Giro áspero</td><td>Rodamientos desgastados o contaminados.</td></tr>
+<tr><td>Juego lateral</td><td>Rodamientos dañados o ajuste incorrecto.</td></tr>
+<tr><td>Ruido</td><td>Rodamientos, tapas o fijaciones flojas.</td></tr>
+<tr><td>Grietas en las bridas</td><td>Fatiga o impactos importantes.</td></tr>
+<tr><td>Disco desalineado</td><td>Montaje incorrecto o problema en el buje o rotor.</td></tr>
+</table></div>
+
+<div class="success">
+<strong>Idea fundamental:</strong> el buje delantero no necesita núcleo, cassette ni mecanismo de rueda libre. Su función es permitir el giro de la rueda y sujetarla a la horquilla.
+</div>
+</section>
+
+<!-- 07 -->
+
+<section class="tab" id="t7" role="tabpanel" aria-labelledby="b-t7">
+<h2>07. Buje trasero DH</h2>
+
+<h3>¿Qué es el buje trasero?</h3>
+
+<p>El buje trasero es la pieza central de la rueda posterior. Permite que la rueda gire y, además, incorpora el mecanismo que transmite la fuerza de la transmisión a la rueda.</p>
+
+<p>Es más complejo que el buje delantero porque debe alojar el núcleo o mecanismo de rueda libre, sobre el que se instala el cassette.</p>
+
+<h3>Partes del buje trasero</h3>
+
+<div class="card">
+<h4>1. Cuerpo del buje</h4>
+<p>Es la estructura principal. Contiene los alojamientos de los rodamientos, las bridas para los radios y los elementos de unión con el núcleo.</p>
+</div>
+
+<div class="card">
+<h4>2. Eje</h4>
+<p>Es el elemento que fija la rueda al cuadro. En bicicletas DH se utilizan ejes pasantes robustos.</p>
+</div>
+
+<div class="card">
+<h4>3. Rodamientos</h4>
+<p>Permiten el giro del cuerpo del buje y del sistema de rueda libre. Pueden existir varios rodamientos distribuidos en el conjunto.</p>
+</div>
+
+<div class="card">
+<h4>4. Tapas laterales</h4>
+<p>Protegen y cierran los extremos del conjunto. También pueden servir para adaptar el buje al ancho y sistema de fijación del cuadro.</p>
+</div>
+
+<div class="card">
+<h4>5. Bridas</h4>
+<p>Son las zonas laterales del cuerpo donde se fijan los radios. Su geometría influye en la resistencia de la rueda y en el reparto de cargas.</p>
+</div>
+
+<div class="card">
+<h4>6. Núcleo o freehub</h4>
+<p>Es el componente estriado sobre el que se monta el cassette. Contiene o trabaja con el mecanismo que permite transmitir fuerza al buje y dejar que la rueda gire libremente cuando dejamos de pedalear.</p>
+</div>
+
+<div class="card">
+<h4>7. Mecanismo de rueda libre</h4>
+<p>Puede utilizar trinquetes y una corona dentada o un sistema de engranaje por caras dentadas, conocido como ratchet.</p>
+</div>
+
+<div class="card">
+<h4>8. Sistema de anclaje del disco</h4>
+<p>Permite fijar el rotor del freno trasero. Puede ser de seis tornillos o Center Lock, según el diseño del buje.</p>
+</div>
+
+<h3>¿Cómo funciona el núcleo?</h3>
+
+<p>El núcleo permite que la rueda reciba fuerza de la transmisión cuando pedaleamos y que siga girando cuando dejamos de hacerlo.</p>
+
+<h4>Cuando pedaleamos</h4>
+
+<ol>
+<li>La cadena mueve el cassette.</li>
+<li>El cassette hace girar el núcleo.</li>
+<li>El mecanismo de rueda libre transmite el movimiento al cuerpo del buje.</li>
+<li>El cuerpo del buje mueve los radios.</li>
+<li>Los radios transmiten el movimiento a la llanta.</li>
+<li>La rueda gira e impulsa la bicicleta.</li>
+</ol>
+
+<h4>Cuando dejamos de pedalear</h4>
+
+<p>El mecanismo permite que la rueda continúe girando sin obligar a los pedales y a la transmisión a girar con ella.</p>
+
+<h3>Trinquetes y ratchet</h3>
+
+<div class="card">
+<h4>Sistema de trinquetes</h4>
+<p>Utiliza pequeñas piezas móviles, generalmente accionadas por muelles, que engranan con una corona dentada.</p>
+<p>Cuando pedaleamos, los trinquetes transmiten el esfuerzo. Cuando dejamos de pedalear, permiten el movimiento libre.</p>
+</div>
+
+<div class="card">
+<h4>Sistema ratchet</h4>
+<p>Utiliza dos anillos dentados enfrentados que engranan entre sí. El diseño, el número de dientes y la geometría determinan el funcionamiento del mecanismo.</p>
+</div>
+
+<div class="diagram">
+              BUJE TRASERO
+
+       Cassette
+          |
+          v
+       [ NÚCLEO ]
+          |
+     Mecanismo de
+     rueda libre
+          |
+          v
+    [ CUERPO DEL BUJE ]
+       /          \
+   Brida          Brida
+     |              |
+   Radios         Radios
+       \          /
+          LLANTA
+
+ El eje atraviesa el conjunto.
+</div>
+
+<h3>Medidas del eje trasero DH</h3>
+
+<div class="scroll"><table>
+<tr><th>Estándar</th><th>Descripción</th></tr>
+<tr><td>12 × 150 mm</td><td>Estándar clásico de descenso.</td></tr>
+<tr><td>12 × 157 mm</td><td>Estándar DH de 157 mm, utilizado en numerosas bicicletas modernas.</td></tr>
+</table></div>
+
+<p>El primer número indica el diámetro del eje. El segundo indica la anchura de montaje correspondiente.</p>
+
+<div class="warning">
+No confundas 12 × 150 mm con 12 × 157 mm. Aunque ambos utilizan un eje de 12 mm, la anchura es diferente y los bujes no son directamente intercambiables.
+</div>
+
+<h3>Tipos de núcleo</h3>
+
+<p>El núcleo debe ser compatible con el cassette que se va a instalar.</p>
+
+<div class="scroll"><table>
+<tr><th>Tipo</th><th>Características</th></tr>
+<tr><td>Shimano HG</td><td>Estriado tradicional utilizado por numerosos cassettes.</td></tr>
+<tr><td>Shimano Micro Spline</td><td>Diseñado para determinados cassettes Shimano modernos.</td></tr>
+<tr><td>SRAM XD</td><td>Sistema de núcleo utilizado en determinados cassettes SRAM.</td></tr>
+<tr><td>SRAM XDR</td><td>Variante relacionada con XD, principalmente para aplicaciones de carretera y gravel; la compatibilidad depende del conjunto.</td></tr>
+</table></div>
+
+<h3>Cómo comprobar un buje trasero</h3>
+
+<ol>
+<li>Retirar la rueda del cuadro.</li>
+<li>Comprobar el giro del cuerpo del buje.</li>
+<li>Detectar holguras laterales.</li>
+<li>Comprobar el giro del núcleo.</li>
+<li>Verificar que los trinquetes o el ratchet engranan correctamente.</li>
+<li>Escuchar si existen ruidos anormales.</li>
+<li>Revisar las tapas y los rodamientos.</li>
+<li>Inspeccionar las bridas y los agujeros de los radios.</li>
+<li>Comprobar el anclaje del disco.</li>
+<li>Verificar el estado del estriado del núcleo.</li>
+</ol>
+
+<h3>Averías frecuentes</h3>
+
+<div class="scroll"><table>
+<tr><th>Problema</th><th>Posible causa</th></tr>
+<tr><td>La rueda gira pero no transmite fuerza</td><td>Trinquetes o mecanismo de rueda libre defectuosos.</td></tr>
+<tr><td>El núcleo patina</td><td>Engranaje desgastado, muelles dañados o contaminación.</td></tr>
+<tr><td>Ruido excesivo</td><td>Desgaste, lubricación incorrecta o componentes flojos.</td></tr>
+<tr><td>Juego lateral</td><td>Rodamientos desgastados o montaje incorrecto.</td></tr>
+<tr><td>Giro irregular</td><td>Rodamientos dañados o contaminación.</td></tr>
+<tr><td>Cassette con holgura</td><td>Fijación incorrecta o desgaste del núcleo.</td></tr>
+</table></div>
+
+<h3>Diferencias entre buje delantero y trasero</h3>
+
+<div class="scroll"><table>
+<tr><th>Característica</th><th>Delantero</th><th>Trasero</th></tr>
+<tr><td>Función</td><td>Permitir giro y fijar rueda</td><td>Permitir giro y transmitir tracción</td></tr>
+<tr><td>Núcleo</td><td>No</td><td>Sí</td></tr>
+<tr><td>Cassette</td><td>No</td><td>Sí</td></tr>
+<tr><td>Rueda libre</td><td>No</td><td>Sí</td></tr>
+<tr><td>Rodamientos</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Bridas</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Anclaje de disco</td><td>Puede tenerlo</td><td>Puede tenerlo</td></tr>
+<tr><td>Eje habitual DH</td><td>20 × 110 mm</td><td>12 × 150 o 12 × 157 mm</td></tr>
+</table></div>
+
+<div class="success">
+<strong>Idea fundamental:</strong> el buje trasero no solo permite girar a la rueda. También contiene el mecanismo que transmite la fuerza del cassette a la rueda.
+</div>
+
+<h3>Precauciones de mantenimiento</h3>
+
+<ul>
+<li>No utilizar lubricantes indiscriminadamente en los trinquetes.</li>
+<li>Respetar el lubricante recomendado por el fabricante.</li>
+<li>No apretar los rodamientos sin seguir el procedimiento correcto.</li>
+<li>Comprobar periódicamente el estado de los sellos.</li>
+<li>No utilizar piezas de núcleo incompatibles.</li>
+<li>Consultar el despiece técnico antes de desmontar mecanismos internos.</li>
+</ul>
+</section>
+
+<!-- 08 -->
+
+<section class="tab" id="t8" role="tabpanel" aria-labelledby="b-t8">
+<h2>08. Sistema de frenos</h2>
+
+<h3>¿Por qué son tan importantes?</h3>
+
+<p>Una bicicleta DH necesita frenos capaces de controlar grandes velocidades y disipar mucho calor durante descensos prolongados.</p>
+
+<p>Los sistemas más utilizados son los frenos hidráulicos de disco.</p>
+
+<h3>Componentes principales</h3>
+
+<ul>
+<li>Maneta de freno.</li>
+<li>Depósito de líquido o sistema de compensación.</li>
+<li>Latiguillo hidráulico.</li>
+<li>Pinza de freno.</li>
+<li>Pistones.</li>
+<li>Pastillas.</li>
+<li>Disco o rotor.</li>
+<li>Tornillos o anillo de fijación.</li>
+</ul>
+
+<h3>Funcionamiento</h3>
+
+<ol>
+<li>El ciclista acciona la maneta.</li>
+<li>La maneta desplaza un pistón hidráulico.</li>
+<li>La presión se transmite por el líquido del circuito.</li>
+<li>Los pistones de la pinza empujan las pastillas.</li>
+<li>Las pastillas presionan el disco.</li>
+<li>La fricción reduce la velocidad de la rueda.</li>
+</ol>
+
+<h3>Discos de freno</h3>
+
+<p>Los discos de DH suelen ser de gran diámetro para mejorar la capacidad de frenado y la disipación térmica.</p>
+
+<p>Diámetros habituales en MTB de descenso: 200, 203 y 220 mm, dependiendo de la horquilla, el cuadro y el sistema de freno.</p>
+
+<h3>Pastillas</h3>
+
+<div class="card">
+<h4>Orgánicas</h4>
+<p>Suelen ofrecer buen tacto y menor ruido, pero su resistencia al calor y duración pueden ser inferiores en determinadas condiciones.</p>
+</div>
+
+<div class="card">
+<h4>Metálicas o sinterizadas</h4>
+<p>Ofrecen buena resistencia al calor y durabilidad en condiciones exigentes. Su comportamiento depende de la pinza y del disco.</p>
+</div>
+
+<h3>Líquido de frenos</h3>
+
+<p>Hay sistemas que utilizan aceite mineral y otros que utilizan líquido DOT. No son intercambiables.</p>
+
+<div class="warning">
+Nunca mezclar aceite mineral y líquido DOT. Utiliza exclusivamente el fluido especificado por el fabricante del freno.
+</div>
+
+<h3>Mantenimiento</h3>
+
+<ul>
+<li>Revisar el grosor de las pastillas.</li>
+<li>Comprobar el estado del disco.</li>
+<li>Verificar que no existan fugas.</li>
+<li>Comprobar el tacto de la maneta.</li>
+<li>Purgar el circuito cuando corresponda.</li>
+<li>Limpiar el disco con productos adecuados.</li>
+<li>Comprobar que la pinza esté correctamente fijada.</li>
+</ul>
+</section>
+
+<!-- 09 -->
+
+<section class="tab" id="t9" role="tabpanel" aria-labelledby="b-t9">
+<h2>09. Transmisión</h2>
+
+<h3>¿Qué es la transmisión?</h3>
+
+<p>Es el conjunto de componentes que transmite la fuerza de los pedales a la rueda trasera.</p>
+
+<h3>Componentes principales</h3>
+
+<ul>
+<li>Bielas.</li>
+<li>Plato.</li>
+<li>Pedalier.</li>
+<li>Cadena.</li>
+<li>Cassette.</li>
+<li>Cambio trasero.</li>
+<li>Mando de cambio.</li>
+<li>Cable o sistema electrónico, según configuración.</li>
+<li>Guía de cadena.</li>
+</ul>
+
+<h3>Plato</h3>
+
+<p>Es la corona dentada situada en las bielas. En DH se suele utilizar una transmisión de un solo plato.</p>
+
+<h3>Bielas</h3>
+
+<p>Son los brazos que conectan los pedales con el eje de pedalier y transmiten la fuerza del ciclista.</p>
+
+<h3>Pedalier</h3>
+
+<p>Permite que las bielas giren sobre rodamientos. Puede utilizar diferentes estándares de alojamiento y montaje.</p>
+
+<h3>Cadena</h3>
+
+<p>Transmite el movimiento del plato al cassette. Debe ser compatible con el número de velocidades de la transmisión.</p>
+
+<h3>Cassette</h3>
+
+<p>Es el conjunto de coronas dentadas instalado en el núcleo del buje trasero.</p>
+
+<p>Permite seleccionar diferentes desarrollos.</p>
+
+<h3>Cambio trasero</h3>
+
+<p>Desplaza la cadena entre las coronas del cassette.</p>
+
+<h3>Guía de cadena</h3>
+
+<p>En DH es habitual utilizar sistemas de guía de cadena para reducir el riesgo de que se salga durante los impactos.</p>
+
+<h3>Transmisión de un solo plato</h3>
+
+<p>Ventajas:</p>
+
+<ul>
+<li>Menor complejidad.</li>
+<li>Menos componentes.</li>
+<li>Menor riesgo de salida de cadena.</li>
+<li>Facilidad de mantenimiento.</li>
+<li>Menor peso en comparación con sistemas de varios platos.</li>
+</ul>
+
+<h3>Desarrollos</h3>
+
+<p>El desarrollo depende del número de dientes del plato y de la corona seleccionada.</p>
+
+<p>La relación de transmisión se calcula así:</p>
+
+<div class="diagram">
+Relación de transmisión =
+
+Número de dientes del plato
+---------------------------
+Número de dientes del piñón
+</div>
+
+<p>Ejemplo: un plato de 36 dientes y una corona de 18 dientes producen una relación de 2:1.</p>
+
+<h3>Mantenimiento</h3>
+
+<ul>
+<li>Limpiar y lubricar la cadena.</li>
+<li>Comprobar el desgaste de la cadena.</li>
+<li>Revisar los dientes del plato y cassette.</li>
+<li>Comprobar la alineación del cambio.</li>
+<li>Verificar la tensión de la cadena.</li>
+<li>Revisar la guía de cadena.</li>
+</ul>
+</section>
+
+<!-- 10 -->
+
+<section class="tab" id="t10" role="tabpanel" aria-labelledby="b-t10">
+<h2>10. Sillín y tija</h2>
+
+<h3>El sillín</h3>
+
+<p>El sillín proporciona apoyo al ciclista. En descenso su importancia está relacionada con el control de la bicicleta y la posibilidad de adoptar diferentes posiciones corporales.</p>
+
+<p>En una DH no se busca principalmente una posición eficiente de pedaleo durante largas distancias, sino permitir libertad de movimiento durante el descenso.</p>
+
+<h3>Partes del sillín</h3>
+
+<ul>
+<li>Carcasa.</li>
+<li>Espuma o acolchado.</li>
+<li>Cubierta exterior.</li>
+<li>Raíles.</li>
+</ul>
+
+<h3>Tija de sillín</h3>
+
+<p>Es el tubo que conecta el sillín con el cuadro.</p>
+
+<p>Sus características principales son:</p>
+
+<ul>
+<li>Diámetro.</li>
+<li>Longitud.</li>
+<li>Material.</li>
+<li>Tipo de abrazadera.</li>
+<li>Compatibilidad con el cuadro.</li>
+</ul>
+
+<h3>Tija telescópica</h3>
+
+<p>Permite modificar la altura del sillín mediante un mando. Es habitual en bicicletas de montaña modernas y también puede encontrarse en determinadas bicicletas de descenso.</p>
+
+<p>Permite bajar el sillín para disponer de mayor libertad de movimiento durante el descenso.</p>
+
+<h3>Abrazadera de sillín</h3>
+
+<p>Es el mecanismo que fija la tija al cuadro. Debe tener el diámetro adecuado y respetar el par de apriete indicado por el fabricante.</p>
+
+<div class="warning">
+No utilizar una tija de diámetro diferente al especificado por el cuadro. Tampoco introducirla por debajo de la profundidad mínima de inserción indicada.
+</div>
+</section>
+
+<!-- 11 -->
+
+<section class="tab" id="t11" role="tabpanel" aria-labelledby="b-t11">
+<h2>11. Protecciones y mantenimiento</h2>
+
+<h3>Protecciones de la bicicleta</h3>
+
+<p>Las bicicletas DH reciben impactos y están expuestas a golpes de piedras, ramas y otros elementos del terreno.</p>
+
+<p>Por eso suelen incorporar protecciones específicas.</p>
+
+<ul>
+<li>Protector de vaina.</li>
+<li>Protector de tirantes.</li>
+<li>Protector de tubo diagonal.</li>
+<li>Protector de plato.</li>
+<li>Protector de bielas.</li>
+<li>Protección de cables y latiguillos.</li>
+<li>Protector de motor o componentes, si se trata de una bicicleta eléctrica de descenso.</li>
+</ul>
+
+<h3>Equipamiento de protección del ciclista</h3>
+
+<ul>
+<li>Casco integral.</li>
+<li>Gafas o máscara.</li>
+<li>Guantes.</li>
+<li>Protección cervical cuando corresponda.</li>
+<li>Rodilleras.</li>
+<li>Coderas.</li>
+<li>Protección de espalda y pecho.</li>
+<li>Calzado adecuado.</li>
+</ul>
+
+<h3>Inspección antes de utilizar la bicicleta</h3>
+
+<div class="scroll"><table>
+<tr><th>Elemento</th><th>Qué comprobar</th></tr>
+<tr><td>Cuadro</td><td>Grietas, golpes y fisuras.</td></tr>
+<tr><td>Horquilla</td><td>Funcionamiento, fugas y daños.</td></tr>
+<tr><td>Amortiguador</td><td>Fugas, holguras y funcionamiento.</td></tr>
+<tr><td>Dirección</td><td>Holguras y giro suave.</td></tr>
+<tr><td>Ruedas</td><td>Estado de llantas y centrado.</td></tr>
+<tr><td>Radios</td><td>Tensión y posibles roturas.</td></tr>
+<tr><td>Bujes</td><td>Holguras y giro correcto.</td></tr>
+<tr><td>Neumáticos</td><td>Cortes, presión y desgaste.</td></tr>
+<tr><td>Frenos</td><td>Pastillas, discos y funcionamiento.</td></tr>
+<tr><td>Transmisión</td><td>Cadena, cassette y cambio.</td></tr>
+<tr><td>Tija</td><td>Fijación y funcionamiento.</td></tr>
+</table></div>
+
+<h3>Mantenimiento periódico</h3>
+
+<h4>Después de cada salida</h4>
+
+<ul>
+<li>Limpiar la bicicleta.</li>
+<li>Inspeccionar neumáticos y llantas.</li>
+<li>Comprobar los frenos.</li>
+<li>Revisar la transmisión.</li>
+<li>Buscar golpes o daños visibles.</li>
+</ul>
+
+<h4>Periódicamente</h4>
+
+<ul>
+<li>Revisar rodamientos de bujes.</li>
+<li>Revisar dirección.</li>
+<li>Comprobar pivotes y articulaciones.</li>
+<li>Revisar tensión de radios.</li>
+<li>Comprobar el desgaste de la cadena.</li>
+<li>Realizar mantenimiento de horquilla y amortiguador según fabricante.</li>
+<li>Revisar el estado de los discos y pastillas.</li>
+</ul>
+
+<h3>Herramientas habituales</h3>
+
+<ul>
+<li>Juego de llaves Allen.</li>
+<li>Llaves Torx.</li>
+<li>Llave dinamométrica.</li>
+<li>Tronchacadenas.</li>
+<li>Medidor de desgaste de cadena.</li>
+<li>Llave de radios.</li>
+<li>Desmontables de neumáticos.</li>
+<li>Bomba de taller.</li>
+<li>Bomba específica de suspensiones.</li>
+<li>Herramientas específicas para cassette y núcleo.</li>
+<li>Herramientas de purgado de frenos.</li>
+<li>Grasas y lubricantes adecuados.</li>
+</ul>
+
+<h3>Glosario técnico</h3>
+
+<div class="scroll"><table>
+<tr><th>Término</th><th>Significado</th></tr>
+<tr><td>DH</td><td>Downhill o descenso.</td></tr>
+<tr><td>ETRTO</td><td>Sistema europeo de medidas de neumáticos y llantas.</td></tr>
+<tr><td>Hub</td><td>Buje.</td></tr>
+<tr><td>Freehub</td><td>Núcleo de rueda libre.</td></tr>
+<tr><td>Ratchet</td><td>Sistema de engranaje mediante caras dentadas.</td></tr>
+<tr><td>Spokes</td><td>Radios.</td></tr>
+<tr><td>Nipples</td><td>Niples o cabecillas de radios.</td></tr>
+<tr><td>Rim</td><td>Llanta.</td></tr>
+<tr><td>Rotor</td><td>Disco de freno.</td></tr>
+<tr><td>Caliper</td><td>Pinza de freno.</td></tr>
+<tr><td>Fork</td><td>Horquilla.</td></tr>
+<tr><td>Shock</td><td>Amortiguador.</td></tr>
+<tr><td>Dropout</td><td>Zona de anclaje de la rueda al cuadro o a la horquilla.</td></tr>
+<tr><td>Boost</td><td>Estándar de anchura de buje, con sus medidas específicas.</td></tr>
+<tr><td>Thru axle</td><td>Eje pasante.</td></tr>
+<tr><td>Sag</td><td>Hundimiento inicial de la suspensión.</td></tr>
+<tr><td>Freewheel</td><td>Mecanismo de rueda libre.</td></tr>
+<tr><td>Bottom out</td><td>Agotamiento del recorrido de suspensión.</td></tr>
+<tr><td>Center Lock</td><td>Sistema estriado de anclaje del disco.</td></tr>
+<tr><td>HG</td><td>Estándar de núcleo Shimano Hyperglide.</td></tr>
+</table></div>
+
+<h3>Conclusión</h3>
+
+<p>Una bicicleta DH es una máquina especializada en descenso. Cada componente está diseñado para trabajar bajo grandes esfuerzos mecánicos.</p>
+
+<p>Comprender el funcionamiento del cuadro, las suspensiones, las ruedas, los bujes, los frenos y la transmisión permite realizar un mantenimiento más preciso, identificar averías y elegir componentes compatibles.</p>
+
+<div class="success">
+<strong>Principio fundamental:</strong> antes de sustituir cualquier componente, hay que identificar su estándar, sus dimensiones y su compatibilidad con el resto de la bicicleta.
+</div>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+<p><strong>CRÉDITOS: RUBÉN SBARSKY</strong></p>
+<p>Material didáctico sobre bicicletas de descenso (DH).</p>
+<p>VENI, VIDI, COGITAVI.</p>
+</footer>
+
+<script>
+const btns=[...document.querySelectorAll(".nav")],panels=document.querySelectorAll(".tab"),bar=document.querySelector(".bar"),list=bar.querySelector(".tabs");
+let cur=0;
+function show(n,scroll=true){
+  cur=(n+btns.length)%btns.length;
+  btns.forEach((b,i)=>{const on=i===cur;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  panels.forEach(p=>p.classList.toggle("active",p.id===btns[cur].dataset.tab));
+  const b=btns[cur];
+  list.scrollLeft+=b.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-b.offsetWidth)/2;
+  if(scroll){const top=document.querySelector("header").offsetHeight;if(scrollY>top)scrollTo(0,top)}
+}
+btns.forEach((b,i)=>b.onclick=()=>show(i));
+bar.querySelectorAll(".arrow").forEach(a=>a.onclick=()=>show(cur+Number(a.dataset.d)));
+list.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(cur+d);btns[cur].focus()}};
+show(0,false);
+</script>
+
+</body>
+</html>
