@@ -1,0 +1,1722 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>El Valor y Depreciación de las Bicicletas by Rubén Sbarsky</title>
+  <meta name="description" content="Tutorial interactivo completo sobre cómo se forma el valor de una bicicleta, por qué se deprecia, cómo calcular su valor de mercado y cómo detectar oportunidades en el mercado de segunda mano." />
+  <style>
+    /* =====================================================================
+       PALETA OFICIAL: TERRACOTA Y EXPRESO (DARK MODE DEFAULT)
+       ===================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+      --color-cocoa-muted: #7C462A;
+      --color-green: #10B981;
+
+      /* Light Mode */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --drawer-bg: #1F1008;
+      --drawer-border: #4D2815;
+      --font-size-base: 16px;
+      --nav-height: 58px;
+    }
+
+    html.dark {
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1A0D06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --drawer-bg: #1F1008;
+      --drawer-border: #4D2815;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: var(--font-size-base); }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: calc(var(--nav-height) + 6px);
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection { background: #FFD7D9; color: #603218; }
+
+    /* =====================================================================
+       BARRA SUPERIOR FIJA + PROGRESO
+       ===================================================================== */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      z-index: 60;
+      transition: width 0.15s ease;
+    }
+
+    #top-nav {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-default);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+    }
+
+    .nav-logo-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .chip:hover, .chip:focus-visible {
+      border-color: var(--color-terracotta);
+      outline: 2px solid var(--color-salmon);
+      outline-offset: 1px;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #A74926 0%, #DD6450 100%);
+      color: #FFFFFF;
+      border-color: #DD6450;
+      box-shadow: 0 4px 12px rgba(221, 100, 80, 0.35);
+    }
+
+    #tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      padding: 4px 0;
+    }
+    #tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: var(--color-sienna); color: #fff; }
+
+    /* =====================================================================
+       PANEL LATERAL ÍNDICE (#dr)
+       ===================================================================== */
+    #dr-backdrop {
+      position: fixed;
+      inset: 0;
+      top: calc(var(--nav-height) + 3px);
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 44;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #dr-backdrop.o { opacity: 1; pointer-events: auto; }
+
+    #dr {
+      position: fixed;
+      top: calc(var(--nav-height) + 3px);
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #1F1008;
+      border-right: 1px solid #4D2815;
+      transform: translateX(-105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px 10px 80px;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45);
+    }
+    #dr.o { transform: translateX(0); }
+
+    #dr .dr-header {
+      padding: 8px 12px 12px;
+      border-bottom: 1px solid #4D2815;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFD7D9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: #FFF1F0;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-bottom: 3px;
+      transition: background 0.15s ease;
+    }
+    #dr a:hover { background: rgba(255, 215, 217, 0.08); }
+    #dr a.on {
+      background: rgba(221, 100, 80, 0.22);
+      color: #FFD7D9;
+      border-left: 3px solid #DD6450;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       CONTENEDOR PRINCIPAL Y PESTAÑAS
+       ===================================================================== */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    #search-input {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 0 14px;
+      font-size: 0.95rem;
+    }
+    #search-input::placeholder { color: var(--text-secondary); opacity: 0.7; }
+    #search-results {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    #search-results.open { display: block; }
+    .search-hit {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .search-hit:last-child { border-bottom: none; }
+    .search-hit:hover { background: rgba(221, 100, 80, 0.14); }
+    .search-hit small { color: var(--text-accent); font-weight: 700; display: block; }
+
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       HERO & TARJETAS EDITORIALES
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      border: 1px solid #DD6450;
+      border-radius: 20px;
+      padding: 20px 18px;
+      color: #FFF1F0;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.35rem, 4.8vw, 2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: #FFE7E8;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-pill {
+      background: rgba(31, 16, 8, 0.45);
+      border: 1px solid rgba(255, 215, 217, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: #FFD7D9;
+    }
+    .meta-pill strong { display: block; color: #FFFFFF; font-size: 0.85rem; }
+
+    .svg-stage {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1A0D06;
+      border: 1px solid #4D2815;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .svg-stage svg { display: block; width: 100%; height: auto; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    h2.section-title {
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      font-weight: 800;
+      color: var(--text-accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-default);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 14px 0 6px;
+    }
+
+    p { margin-bottom: 10px; color: var(--text-secondary); }
+    html:not(.dark) p { color: #603218; }
+
+    ul, ol { margin: 8px 0 12px 20px; color: var(--text-secondary); }
+    html:not(.dark) ul, html:not(.dark) ol { color: #603218; }
+    li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(221, 100, 80, 0.18);
+      color: #FFD7D9;
+      border: 1px solid rgba(249, 148, 144, 0.35);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    html:not(.dark) .badge { background: #FFD7D9; color: #603218; border-color: #DD6450; }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(167, 73, 38, 0.18), rgba(221, 100, 80, 0.1));
+      border-left: 4px solid #DD6450;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .callout-warn {
+      background: rgba(221, 100, 80, 0.14);
+      border: 1px solid #DD6450;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    /* TABLAS RESPONSIVAS */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 300px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+    }
+    th {
+      background: rgba(167, 73, 38, 0.22);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* BOTONES */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #A74926; color: #FFFFFF; border-color: #DD6450; }
+    .btn-primary:hover { background: #603218; }
+    .btn-secondary { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-default); }
+    .btn-secondary:hover { border-color: #F99490; }
+
+    /* BLOQUES DE PROMPTS / CÓDIGO + COPIAR */
+    .prompt-box {
+      background: #1A0D06;
+      border: 1px solid #4D2815;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      color: #FFF1F0;
+    }
+    .prompt-box pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 8px 0 10px;
+      color: #FFE7E8;
+    }
+
+    /* ACORDEONES (Q&A 33 PREGUNTAS) */
+    details.qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.qa-item summary {
+      padding: 13px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      min-height: 48px;
+    }
+    details.qa-item summary::-webkit-details-marker { display: none; }
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--text-accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.qa-item[open] summary::after { content: "−"; }
+    details.qa-item .qa-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-default);
+      padding-top: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* ENLACES DE FUENTES */
+    .source-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .source-url {
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      color: var(--text-accent);
+      word-break: break-all;
+      margin: 6px 0 10px;
+      display: block;
+    }
+
+    /* NAVEGACIÓN ANTERIOR / SIGUIENTE + FIRMA OBLIGATORIA */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-default);
+    }
+    .tab-footer-nav .btn { flex: 1; max-width: 240px; }
+
+    .author-signature {
+      margin-top: 24px;
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-accent);
+      font-size: 0.9rem;
+    }
+    .author-signature span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      letter-spacing: 0.12em;
+    }
+
+    /* BOTONES FLOTANTES ARRASTRABLES */
+    .fab-drag {
+      position: fixed;
+      z-index: 50;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1.5px solid #FFD7D9;
+      background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      user-select: none;
+    }
+    .fab-drag:active { cursor: grabbing; }
+    #fab-home { right: 14px; bottom: 72px; }
+    #fab-top { right: 14px; bottom: 18px; }
+
+    /* TOAST DE NOTIFICACIONES */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: #10B981;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 70;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* CALCULADORA INTERACTIVA */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    .calc-field input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 0 12px;
+      font-size: 1rem;
+    }
+
+    /* CHECKLIST */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #DD6450;
+      flex-shrink: 0;
+    }
+
+    /* ANIMACIONES SVG */
+    @keyframes wheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes dashFlow { to { stroke-dashoffset: -120; } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    .svg-wheel-front { transform-origin: 120px 260px; animation: wheelSpin 9s linear infinite; }
+    .svg-wheel-rear { transform-origin: 310px 260px; animation: wheelSpin 9s linear infinite; }
+    .svg-curve-flow { stroke-dasharray: 12 8; animation: dashFlow 3.5s linear infinite; }
+    .svg-glow-node { animation: pulseGlow 2.8s ease-in-out infinite; transform-origin: center; }
+    .svg-float-card { animation: floatSoft 4.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-wheel-front, .svg-wheel-rear, .svg-curve-flow, .svg-glow-node, .svg-float-card {
+        animation: none !important;
+      }
+    }
+
+    /* IMPRESIÓN / PDF A4 */
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
+      #top-nav, #dr, #dr-backdrop, #progress-bar, .fab-drag, .search-bar-wrap, #search-results, .tab-footer-nav, .btn, #toast { display: none !important; }
+      .tab-section { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+      .hero-card, .card, .prompt-box, .source-card, details.qa-item {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+      }
+      p, li, td, th, h1, h2, h3, summary { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav id="top-nav" aria-label="Navegación principal del tutorial">
+    <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+    <div class="nav-logo-wrap" onclick="goTab(0)" title="Ir a Inicio">
+      <!-- LOGO INTEGRADO EN SVG -->
+      <svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Logo Tutoriales IA">
+        <defs>
+          <linearGradient id="logoNavGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00E5FF"/>
+            <stop offset="50%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L54 13 V31 C54 46 44 55 32 60 C20 55 10 46 10 31 V13 Z" fill="#0B132B" stroke="url(#logoNavGrad)" stroke-width="3"/>
+        <circle cx="24" cy="28" r="7" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+        <circle cx="40" cy="28" r="7" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+        <polygon points="29,23 39,28 29,33" fill="url(#logoNavGrad)"/>
+        <text x="32" y="49" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="800" font-family="sans-serif">IA</text>
+      </svg>
+    </div>
+
+    <div id="tabs-scroll" role="tablist"></div>
+
+    <div class="nav-controls">
+      <button class="icon-btn" id="btn-font-dec" aria-label="Reducir letra" title="Reducir tamaño de letra">A−</button>
+      <button class="icon-btn" id="btn-font-inc" aria-label="Aumentar letra" title="Aumentar tamaño de letra">A+</button>
+      <button class="icon-btn" id="btn-theme" aria-label="Cambiar tema" title="Cambiar modo oscuro / claro">☀️</button>
+      <button class="icon-btn" id="btn-print" aria-label="Imprimir o guardar PDF" title="Imprimir / PDF">🖨️</button>
+    </div>
+  </nav>
+
+  <!-- PANEL LATERAL ÍNDICE -->
+  <div id="dr-backdrop"></div>
+  <aside id="dr" aria-label="Índice del tutorial">
+    <div class="dr-header">
+      <span>📑 Índice de Contenidos</span>
+      <button class="icon-btn" id="dr-close" aria-label="Cerrar índice" style="min-width:32px;min-height:32px;">✕</button>
+    </div>
+    <div id="dr-list"></div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <!-- BUSCADOR INTERNO -->
+    <div class="search-bar-wrap">
+      <input type="search" id="search-input" placeholder="🔍 Buscar en todo el tutorial (ej. batería, catálogo, talla, E-bike...)" aria-label="Buscar en el tutorial" />
+    </div>
+    <div id="search-results" aria-live="polite"></div>
+
+    <!-- PLANTILLA ÚNICA SVG HERO / CRÉDITOS (Se clona e inyecta en INICIO y CRÉDITOS) -->
+    <template id="hero-svg-template">
+      <svg viewBox="0 0 430 420" role="img" aria-label="Ilustración animada sobre el valor y depreciación de las bicicletas mostrando una bicicleta con curvas de mercado, nodos de diagnóstico y sensores de batería">
+        <defs>
+          <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1F1008"/>
+            <stop offset="55%" stop-color="#3B1A0D"/>
+            <stop offset="100%" stop-color="#603218"/>
+          </linearGradient>
+          <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFD7D9"/>
+            <stop offset="50%" stop-color="#DD6450"/>
+            <stop offset="100%" stop-color="#F99490"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DD6450" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#FFD7D9" stop-opacity="0.02"/>
+          </linearGradient>
+          <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Fondo -->
+        <rect width="430" height="420" fill="url(#bgSky)" rx="16"/>
+        <!-- Cuadrícula analítica -->
+        <g stroke="#FFD7D9" stroke-opacity="0.08" stroke-width="1">
+          <line x1="30" y1="80" x2="400" y2="80"/>
+          <line x1="30" y1="140" x2="400" y2="140"/>
+          <line x1="30" y1="200" x2="400" y2="200"/>
+          <line x1="30" y1="260" x2="400" y2="260"/>
+          <line x1="30" y1="320" x2="400" y2="320"/>
+          <line x1="100" y1="50" x2="100" y2="340"/>
+          <line x1="215" y1="50" x2="215" y2="340"/>
+          <line x1="330" y1="50" x2="330" y2="340"/>
+        </g>
+        <!-- Área y curva de depreciación económica -->
+        <path d="M30,90 C100,115 150,175 230,195 C300,212 350,205 400,170 L400,320 L30,320 Z" fill="url(#areaGrad)"/>
+        <path class="svg-curve-flow" d="M30,90 C100,115 150,175 230,195 C300,212 350,205 400,170" fill="none" stroke="url(#curveGrad)" stroke-width="3.5" filter="url(#glowSoft)"/>
+        <!-- Nodos de valor -->
+        <circle class="svg-glow-node" cx="100" cy="118" r="6" fill="#FFD7D9"/>
+        <circle class="svg-glow-node" cx="230" cy="195" r="7" fill="#DD6450"/>
+        <circle class="svg-glow-node" cx="350" cy="196" r="6" fill="#10B981"/>
+        <!-- Bicicleta estilizada -->
+        <g class="svg-wheel-front">
+          <circle cx="120" cy="260" r="48" fill="none" stroke="#FFD7D9" stroke-width="5"/>
+          <circle cx="120" cy="260" r="40" fill="none" stroke="#F99490" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="120" y1="212" x2="120" y2="308" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="72" y1="260" x2="168" y2="260" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="86" y1="226" x2="154" y2="294" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="154" y1="226" x2="86" y2="294" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+        </g>
+        <g class="svg-wheel-rear">
+          <circle cx="310" cy="260" r="48" fill="none" stroke="#FFD7D9" stroke-width="5"/>
+          <circle cx="310" cy="260" r="40" fill="none" stroke="#F99490" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="310" y1="212" x2="310" y2="308" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="262" y1="260" x2="358" y2="260" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="276" y1="226" x2="344" y2="294" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+          <line x1="344" y1="226" x2="276" y2="294" stroke="#FFD7D9" stroke-opacity="0.5" stroke-width="1.5"/>
+        </g>
+        <!-- Cuadro -->
+        <g stroke="#DD6450" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glowSoft)">
+          <path d="M120,260 L195,260 L275,185 L168,185 Z"/>
+          <path d="M195,260 L168,185"/>
+          <path d="M275,185 L310,260"/>
+          <path d="M275,185 L268,162"/>
+          <path d="M168,185 L162,165"/>
+        </g>
+        <!-- Sillín y manillar -->
+        <path d="M148,165 L178,165" stroke="#FFD7D9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M254,162 L286,162" stroke="#FFD7D9" stroke-width="5" stroke-linecap="round"/>
+        <!-- Tarjeta flotante de diagnóstico -->
+        <g class="svg-float-card">
+          <rect x="24" y="34" width="150" height="46" rx="10" fill="#2D170C" stroke="#F99490" stroke-width="1.2"/>
+          <text x="38" y="54" fill="#FFD7D9" font-size="11" font-weight="700" font-family="sans-serif">PRECIO ≠ VALOR</text>
+          <text x="38" y="70" fill="#10B981" font-size="10" font-weight="600" font-family="sans-serif">● Estado funcional alto</text>
+        </g>
+        <!-- Tarjeta flotante E-Bike -->
+        <g class="svg-float-card" style="animation-delay:1.2s">
+          <rect x="256" y="34" width="150" height="46" rx="10" fill="#2D170C" stroke="#10B981" stroke-width="1.2"/>
+          <text x="270" y="54" fill="#FFD7D9" font-size="11" font-weight="700" font-family="sans-serif">DIAGNÓSTICO E-BIKE</text>
+          <text x="270" y="70" fill="#F99490" font-size="10" font-weight="600" font-family="sans-serif">SoH · Ciclos · Errores</text>
+        </g>
+        <!-- Pie del gráfico -->
+        <text x="215" y="362" text-anchor="middle" fill="#FFD7D9" font-size="12" font-weight="700" font-family="sans-serif">ANÁLISIS ECONÓMICO + INSPECCIÓN MECÁNICA</text>
+        <text x="215" y="382" text-anchor="middle" fill="#F99490" font-size="10" font-family="sans-serif">Mercado · Desgaste · Batería · Obsolescencia</text>
+      </svg>
+    </template>
+
+    <!-- ===================================================================
+         PESTAÑA 0: INICIO
+         =================================================================== -->
+    <section class="tab-section active" data-t="Inicio">
+      <div class="hero-card">
+        <div class="hero-title-row">
+          <svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="Logo Tutoriales IA" style="flex-shrink:0;">
+            <defs>
+              <linearGradient id="logoHeroGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="50%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L54 13 V31 C54 46 44 55 32 60 C20 55 10 46 10 31 V13 Z" fill="#0B132B" stroke="url(#logoHeroGrad)" stroke-width="3"/>
+            <circle cx="24" cy="28" r="7" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+            <circle cx="40" cy="28" r="7" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+            <polygon points="29,23 39,28 29,33" fill="url(#logoHeroGrad)"/>
+            <text x="32" y="49" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="800" font-family="sans-serif">IA</text>
+          </svg>
+          <h1>El Valor y Depreciación de las Bicicletas by Rubén Sbarsky</h1>
+        </div>
+        <p class="hero-subtitle">Guía de aprendizaje autónomo y autodidacta para comprender cómo se forma el valor de una bicicleta, por qué se deprecia, cómo calcular su valor de mercado y cómo detectar oportunidades en el mercado de segunda mano.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goTab(1)">🚀 Comenzar Tutorial</button>
+          <button class="btn btn-secondary" id="ix" onclick="toggleDrawer(true)">☰ Ver índice</button>
+        </div>
+        <div class="hero-meta-grid">
+          <div class="meta-pill"><strong>Autor</strong>Rubén Sbarsky</div>
+          <div class="meta-pill"><strong>Fecha</strong>24/12/2026 — 11:07:15</div>
+          <div class="meta-pill"><strong>Versión</strong>V001 (Edición Premium)</div>
+          <div class="meta-pill"><strong>Preguntas (Q&A)</strong>33 organizadas por nivel</div>
+        </div>
+      </div>
+
+      <div class="svg-stage" id="svg-home-slot"></div>
+
+      <div class="card">
+        <h2 class="section-title">1. Introducción</h2>
+        <p>Una bicicleta puede perder una parte importante de su precio comercial en poco tiempo sin que haya perdido en la misma proporción su capacidad para circular, transportar a una persona o cumplir su función.</p>
+        <div class="formula-box">💡 Idea central: La depreciación económica no equivale necesariamente al deterioro mecánico.</div>
+        <p>Una bicicleta nueva de determinada gama puede venderse con descuento poco después de su lanzamiento. Una bicicleta usada, aunque esté muy bien cuidada, suele competir con unidades nuevas rebajadas. Al mismo tiempo, una bicicleta antigua puede seguir siendo perfectamente útil si sus componentes están en buen estado y existen repuestos compatibles.</p>
+        <h3>Comprender estas diferencias ayuda a:</h3>
+        <ul>
+          <li>Comprar sin pagar de más.</li>
+          <li>Vender sin confundir el precio original con el valor actual.</li>
+          <li>Detectar oportunidades en el mercado de segunda mano.</li>
+          <li>Calcular el coste real de una bicicleta, incluyendo reparaciones.</li>
+          <li>Decidir si conviene reparar, actualizar o sustituir.</li>
+          <li>Evitar compras impulsivas motivadas por publicidad o novedades.</li>
+          <li>Evaluar bicicletas eléctricas con especial atención a su batería y sistema de asistencia.</li>
+        </ul>
+        <p>El objetivo no es encontrar una fórmula mágica que determine el precio exacto. El precio real depende del mercado local, del momento, de la demanda, del estado y de la negociación. El objetivo es aprender un método razonado, transparente y repetible.</p>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 1: CONCEPTOS Y PRECIO
+         =================================================================== -->
+    <section class="tab-section" data-t="Conceptos y Precio">
+      <div class="card">
+        <h2 class="section-title">2. Conceptos fundamentales: precio, valor y depreciación</h2>
+        <p>Antes de calcular nada, hay que distinguir conceptos que suelen confundirse.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Definición clave</th></tr></thead>
+            <tbody>
+              <tr><td><strong>2.1. Precio de catálogo</strong></td><td>Precio recomendado o publicado por el fabricante. No demuestra cuánto paga realmente el público.</td></tr>
+              <tr><td><strong>2.2. Precio de compra</strong></td><td>Lo que una persona pagó realmente. Sirve como coste histórico, no determina la reventa.</td></tr>
+              <tr><td><strong>2.3. Precio de mercado</strong></td><td>Importe que compradores y vendedores acuerdan en operaciones comparables concretas.</td></tr>
+              <tr><td><strong>2.4. Valor comercial</strong></td><td>Cantidad razonable en una venta normal según estado, antigüedad, demanda y reparaciones.</td></tr>
+              <tr><td><strong>2.5. Valor funcional</strong></td><td>Utilidad que la bicicleta conserva para cumplir su cometido diario.</td></tr>
+              <tr><td><strong>2.6. Valor de reposición</strong></td><td>Coste de adquirir hoy una bicicleta nueva o equivalente que cumpla función parecida.</td></tr>
+              <tr><td><strong>2.7. Depreciación</strong></td><td>Disminución del valor económico con el tiempo, uso, obsolescencia o cambios del mercado.</td></tr>
+              <tr><td><strong>2.8. Deterioro físico</strong></td><td>Pérdida real de estado por uso, golpes, corrosión, fatiga o falta de mantenimiento.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">3. Cómo se forma el precio de una bicicleta nueva</h2>
+        <p>El precio de una bicicleta nueva no es simplemente la suma del coste de sus piezas. Intervienen:</p>
+        <ul>
+          <li>Diseño, ingeniería y desarrollo.</li>
+          <li>Materiales y fabricación del cuadro.</li>
+          <li>Componentes y montaje.</li>
+          <li>Transporte, aranceles y almacenamiento.</li>
+          <li>Distribución y margen comercial.</li>
+          <li>Garantía y servicio posventa.</li>
+          <li>Marketing, patrocinios y posicionamiento de marca.</li>
+          <li>Impuestos, disponibilidad, demanda y competencia.</li>
+          <li>Descuentos, promociones y liquidaciones.</li>
+        </ul>
+        <h3>3.1. Precio recomendado frente a precio efectivo</h3>
+        <p>Si una bicicleta aparece en catálogo por 2.500 € pero varias tiendas la ofrecen nueva por 1.900 €, la referencia más útil para valorar una usada es <strong>1.900 €</strong>, no 2.500 €. Si una usada cuesta 1.800 €, el comprador preferirá la nueva por 100 € más.</p>
+        <h3>3.2. La liquidación de modelos anteriores</h3>
+        <p>Cuando llega una nueva temporada, las tiendas rebajan unidades anteriores para liberar espacio y capital. Eso reduce el precio de referencia contra el que compite tu bicicleta usada.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">4. Por qué una bicicleta pierde valor al convertirse en usada</h2>
+        <ol>
+          <li>Ya no se ofrece como producto nuevo.</li>
+          <li>El comprador puede perder ventajas de compra en tienda y garantía.</li>
+          <li>No siempre conoce el historial de uso.</li>
+          <li>Puede existir desgaste, aunque no sea visible.</li>
+          <li>Debe competir con bicicletas nuevas rebajadas.</li>
+          <li>Puede anticipar gastos de revisión, transporte o reparación.</li>
+        </ol>
+        <div class="formula-box">📌 REGLA PRÁCTICA: No valorar una bicicleta usada aplicando automáticamente un porcentaje al precio de catálogo. Primero investiga cuánto cuesta realmente una bicicleta nueva comparable.</div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 2: CAUSAS Y E-BIKES
+         =================================================================== -->
+    <section class="tab-section" data-t="Causas y E-Bikes">
+      <div class="card">
+        <h2 class="section-title">5. Las principales causas de depreciación</h2>
+        <ul>
+          <li><strong>5.1. Antigüedad:</strong> evolución de modelos, disponibilidad de repuestos y percepción de compradores.</li>
+          <li><strong>5.2. Kilometraje y horas de uso:</strong> no es igual 2.000 km en asfalto llano que en barro y montaña.</li>
+          <li><strong>5.3. Desgaste de componentes:</strong> cadena, cassette, platos, neumáticos, pastillas, discos, rodamientos, cables, fundas y suspensiones.</li>
+          <li><strong>5.4. Golpes, accidentes y reparaciones:</strong> en carbono, aluminio o acero cualquier sospecha estructural requiere evaluación.</li>
+          <li><strong>5.5. Estado estético:</strong> arañazos y corrosión afectan la percepción, pero no sustituyen la inspección mecánica.</li>
+          <li><strong>5.6. Marca, gama y reputación:</strong> servicio técnico y facilidad de repuestos influyen en la demanda.</li>
+          <li><strong>5.7. Talla y adecuación:</strong> una talla poco habitual tarda más en venderse.</li>
+          <li><strong>5.8. Oferta, demanda y economía:</strong> abundancia de oferta, tipos de interés y promociones.</li>
+          <li><strong>5.9. Costes de propiedad:</strong> herramientas especiales o recambios caros restan atractivo.</li>
+          <li><strong>5.10. Incertidumbre:</strong> factura, número de serie e historial de revisiones reducen el descuento exigido.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">6. Diferencias entre bicicletas convencionales y eléctricas</h2>
+        <h3>6.1. Bicicletas convencionales</h3>
+        <p>Elementos decisivos: integridad del cuadro y horquilla, ruedas y rodamientos, transmisión, frenos, suspensión, compatibilidad de componentes y talla.</p>
+        <h3>6.2. Bicicletas eléctricas (E-Bikes)</h3>
+        <p>Incorporan batería, motor, controlador, sensores, pantalla, cableado y software. Hay que evaluar marca/modelo de motor, compatibilidad de cargador, capacidad nominal, estado de salud (SoH), ciclos de carga, errores y servicio técnico.</p>
+        <h3>6.3. La batería no se valora solo por su edad</h3>
+        <p>Las baterías de ion-litio envejecen por tiempo y uso. Temperatura, almacenamiento y hábitos de carga influyen. La autonomía depende también de peso, terreno, desnivel, presión, temperatura, asistencia y viento.</p>
+        <h3>6.4. Cómo evaluar una batería usada</h3>
+        <ol>
+          <li>Identificar fabricante, modelo, tensión y capacidad nominal.</li>
+          <li>Comprobar que el cargador es el correcto y compatible.</li>
+          <li>Revisar carcasa, anclajes y conectores sin abrir la batería.</li>
+          <li>Buscar golpes, deformaciones, corrosión, humedad o calentamiento anormal.</li>
+          <li>Solicitar diagnóstico del sistema o informe de capacidad.</li>
+          <li>Comprobar errores y funcionamiento de la asistencia.</li>
+          <li>Preguntar por el historial de almacenamiento y uso.</li>
+          <li>No abrir, perforar ni cortocircuitar la batería.</li>
+        </ol>
+        <div class="callout-warn"><strong>⚠️ Seguridad:</strong> Una batería deformada, dañada, con olor extraño, humo o calentamiento anormal no debe cargarse ni utilizarse.</div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 3: CÁLCULO E INSPECCIÓN
+         =================================================================== -->
+    <section class="tab-section" data-t="Cálculo e Inspección">
+      <div class="card">
+        <h2 class="section-title">7. Cómo calcular el valor de una bicicleta usada</h2>
+        <div class="formula-box">VALOR ESTIMADO = REFERENCIA DE MERCADO COMPARABLE − REPARACIONES PENDIENTES − AJUSTE POR RIESGOS E INCERTIDUMBRE</div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="c-ref">Referencia de mercado (€)</label>
+            <input type="number" id="c-ref" value="1350" min="0" />
+          </div>
+          <div class="calc-field">
+            <label for="c-rep">Reparaciones pendientes (€)</label>
+            <input type="number" id="c-rep" value="225" min="0" />
+          </div>
+          <div class="calc-field">
+            <label for="c-risk">Ajuste por riesgo / incertidumbre (€)</label>
+            <input type="number" id="c-risk" value="75" min="0" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcValue()">🧮 Calcular Intervalo Estimado</button>
+        <p id="calc-output" style="margin-top:12px;font-weight:800;color:var(--text-accent);"></p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">8. Inspección mecánica y documental (Checklist)</h2>
+        <p>Marca los puntos verificados. El progreso se guarda automáticamente en tu dispositivo.</p>
+        <div id="inspection-checklist">
+          <label class="check-row"><input type="checkbox" data-chk="c1" /> <span><strong>Documentación:</strong> Marca, modelo, talla, factura y número de serie intacto.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c2" /> <span><strong>Cuadro y horquilla:</strong> Sin grietas, abolladuras, corrosión ni marcas sospechosas en carbono.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c3" /> <span><strong>Ruedas y neumáticos:</strong> Giro recto, radios firmes, bujes y flancos en buen estado.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c4" /> <span><strong>Transmisión:</strong> Desgaste de cadena medido, cambios precisos sin saltos.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c5" /> <span><strong>Frenos:</strong> Pastillas/discos con espesor, tacto firme sin fugas hidráulicas.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c6" /> <span><strong>Dirección y suspensión:</strong> Sin holguras, retenes sin fugas y bloqueos funcionales.</span></label>
+          <label class="check-row"><input type="checkbox" data-chk="c7" /> <span><strong>Prueba segura:</strong> Solo si no hay defectos críticos previos.</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">9, 10 y 11. Mantenimiento, Desgaste y Obsolescencia</h2>
+        <p>El mantenimiento preventivo conserva funcionalidad y confianza. Antes de invertir en piezas para vender, compara coste frente al aumento real de precio esperado.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Componente</th><th>Qué revisar</th><th>Consecuencia económica</th></tr></thead>
+            <tbody>
+              <tr><td>Cadena</td><td>Desgaste medido</td><td>Sustitución y desgaste asociado</td></tr>
+              <tr><td>Cassette y platos</td><td>Dientes y saltos</td><td>Cambio de transmisión</td></tr>
+              <tr><td>Neumáticos</td><td>Banda, flancos, grietas</td><td>Sustitución</td></tr>
+              <tr><td>Pastillas y discos</td><td>Espesor, contaminación</td><td>Reparación de freno</td></tr>
+              <tr><td>Ruedas</td><td>Radios, llantas, bujes</td><td>Centrado o sustitución</td></tr>
+              <tr><td>Batería / Motor</td><td>Capacidad, errores, ruidos</td><td>Diagnóstico o sustitución</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Obsolescencia tecnológica:</strong> comprueba diámetros de rueda, anchos de buje, dirección, anclajes de freno, núcleos, pedalier y sistemas electrónicos antes de comprar.</p>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 4: MERCADO, COMPRA Y VENTA
+         =================================================================== -->
+    <section class="tab-section" data-t="Mercado, Compra y Venta">
+      <div class="card">
+        <h2 class="section-title">12. El mercado de segunda mano</h2>
+        <p>Un anuncio es una petición de precio; una venta cerrada es una transacción. Analiza varios comparables, observa la antigüedad de los anuncios y distingue oferta real de deseos inflados. Considera también estacionalidad, transporte y seguridad contra fraudes.</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title">13. Cómo comprar inteligentemente una bicicleta depreciada</h2>
+        <div class="formula-box">COSTE REAL DE COMPRA = COMPRA + REVISIÓN + REPARACIONES + ACCESORIOS + TRANSPORTE</div>
+        <p>Ejemplo hipotético: 650 € + 50 € revisión + 100 € transmisión + 70 € neumáticos = <strong>870 €</strong>. Compara esos 870 € con una nueva o usada equivalente.</p>
+        <h3>Señales para desistir</h3>
+        <ul>
+          <li>Sospecha de daño estructural o número de serie manipulado.</li>
+          <li>Vendedor que impide inspección razonable.</li>
+          <li>Batería dañada o imposible de verificar.</li>
+          <li>Frenos/dirección inseguros o incompatibilidades graves.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="section-title">14 y 15. Vender y Recuperar Valor (Reacondicionamiento)</h2>
+        <p>Para defender el precio: limpia sin ocultar defectos, documenta factura y revisiones, redacta un anuncio honesto con marca, modelo, año, talla y defectos reales.</p>
+        <p><strong>Recuperación de valor:</strong> compara siempre <em>COSTE DE REACONDICIONAMIENTO = COMPRA + PIEZAS + MANO DE OBRA + TRANSPORTE</em> con el precio de venta probable y el valor de uso.</p>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 5: PROMPTS
+         =================================================================== -->
+    <section class="tab-section" data-t="PROMPTS">
+      <div class="card">
+        <h2 class="section-title">Prompts Reutilizables del Tutorial</h2>
+        <p>Todos los prompts prácticos listos para copiar y utilizar con modelos de IA en tu proceso de valoración, compra, venta y auditoría de bicicletas.</p>
+
+        <div class="prompt-box">
+          <span class="badge">Se emplea en: Valoración de Mercado</span>
+          <pre id="p1">Actúa como analista del mercado ciclista. Quiero valorar una bicicleta usada: [MARCA, MODELO, AÑO, TALLA, ESTADO]. Precio efectivo de una nueva comparable: [€]. Reparaciones pendientes estimadas: [LISTA Y €]. Calcula un intervalo razonado de valor comercial, indica riesgos e incertidumbre y sugiere una oferta de compra prudente.</pre>
+          <button class="btn btn-primary" onclick="copyText('p1')">📋 COPIAR</button>
+        </div>
+
+        <div class="prompt-box">
+          <span class="badge">Se emplea en: Anuncio de Venta Honesto</span>
+          <pre id="p2">Redacta un anuncio de venta honesto y persuasivo para mi bicicleta [MARCA, MODELO, AÑO, TALLA]. Componentes: [LISTA]. Mantenimiento documentado: [DETALLE]. Defectos estéticos/mecánicos reales: [DETALLE]. Precio solicitado: [€]. Incluye un tono transparente que genere confianza en el comprador.</pre>
+          <button class="btn btn-primary" onclick="copyText('p2')">📋 COPIAR</button>
+        </div>
+
+        <div class="prompt-box">
+          <span class="badge">Se emplea en: Auditoría de E-Bike</span>
+          <pre id="p3">Ayúdame a preparar una lista de preguntas y verificaciones previas para comprar una bicicleta eléctrica usada con motor [MARCA/MODELO] y batería de [Wh]. Necesito confirmar estado de salud (SoH), ciclos de carga, compatibilidad de cargador, posibles errores y disponibilidad de repuestos.</pre>
+          <button class="btn btn-primary" onclick="copyText('p3')">📋 COPIAR</button>
+        </div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 6: 10 CASOS PRÁCTICOS
+         =================================================================== -->
+    <section class="tab-section" data-t="10 Casos Prácticos">
+      <div class="card">
+        <h2 class="section-title">10 Casos Prácticos de Valoración</h2>
+        <ol>
+          <li><strong>Caso 1 — Convencional con poco uso (Ejemplo A del tutorial):</strong> Comprada por 1.800 €, 3 años, pero nueva comparable en oferta a 1.450 €. Debe valorarse por debajo de 1.450 €.</li>
+          <li><strong>Caso 2 — Gama alta con desgaste (Ejemplo B):</strong> Ofrecida a 900 € + 240 € en transmisión/neumáticos/pastillas = 1.140 €. Si hay equivalentes a 1.100 €, no compensa.</li>
+          <li><strong>Caso 3 — E-Bike con batería incierta (Ejemplo C):</strong> Sin diagnóstico de batería; exigir informe SoH o desistir.</li>
+          <li><strong>Caso 4 — Liquidación de fin de temporada:</strong> Nuevo modelo rebajado un 25 % obliga a recalcular el precio de todas las usadas de esa gama.</li>
+          <li><strong>Caso 5 — Talla extrema (XS o XXL):</strong> Menor liquidez; exige precio más competitivo o mayor paciencia.</li>
+          <li><strong>Caso 6 — Cuadro de carbono con marca sospechosa:</strong> No probar circulando; exigir evaluación estructural profesional.</li>
+          <li><strong>Caso 7 — Bicicleta urbana antigua mantenida:</strong> Valor comercial bajo pero valor funcional altísimo para desplazamientos diarios.</li>
+          <li><strong>Caso 8 — Venta con accesorios caros:</strong> Vender luces, alforjas o potenciómetro por separado suele maximizar el retorno.</li>
+          <li><strong>Caso 9 — Reparación previa a la venta:</strong> Cambiar una cadena de 20 € ayuda a vender; gastar 300 € en ruedas nuevas quizá no se recupere.</li>
+          <li><strong>Caso 10 — Procedencia dudosa:</strong> Número de serie borrado o urgencia sospechosa = descartar inmediatamente.</li>
+        </ol>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 7: 10 PROYECTOS
+         =================================================================== -->
+    <section class="tab-section" data-t="10 Proyectos">
+      <div class="card">
+        <h2 class="section-title">10 Proyectos y Ejercicios Guiados</h2>
+        <ol>
+          <li><strong>Proyecto 1 — Comparar 3 anuncios (Ejercicio 1):</strong> Analiza precio, año, talla, estado y tiempo publicado del mismo modelo.</li>
+          <li><strong>Proyecto 2 — Calcular el coste real (Ejercicio 2):</strong> Suma compra + revisión + transmisión + frenos + neumáticos y compáralo con una nueva.</li>
+          <li><strong>Proyecto 3 — Separar valor funcional y comercial (Ejercicio 3):</strong> Evalúa una bicicleta antigua de tu entorno.</li>
+          <li><strong>Proyecto 4 — Redactar un anuncio honesto (Ejercicio 4):</strong> Prepara ficha completa con defectos y comparables.</li>
+          <li><strong>Proyecto 5 — Hoja de historial mecánico:</strong> Crea registro con fecha, km, pieza, taller y factura.</li>
+          <li><strong>Proyecto 6 — Auditoría de E-Bike usada:</strong> Completa checklist de batería, cargador, errores y repuestos.</li>
+          <li><strong>Proyecto 7 — Matriz de estándares y compatibilidad:</strong> Documenta ejes, pedalier, buje y frenos antes de actualizar piezas.</li>
+          <li><strong>Proyecto 8 — Plan de reacondicionamiento rentable:</strong> Calcula margen neto cubriendo compra, piezas, mano de obra y logística.</li>
+          <li><strong>Proyecto 9 — Panel de indicadores de negocio:</strong> Registra días en inventario, precio anunciado, final e incidencias.</li>
+          <li><strong>Proyecto 10 — Guía local de compraventa segura:</strong> Define puntos de encuentro, contrato y verificación de número de serie.</li>
+        </ol>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 8: 33 Preguntas (Q&A) — ANTES DE ERRORES
+         =================================================================== -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)">
+      <div class="card">
+        <h2 class="section-title">33 Preguntas y Respuestas (Q&A) por Nivel de Dificultad</h2>
+        <p>Pulsa en cualquier pregunta para ver su respuesta o utiliza los botones de control.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-qa-open">+ Desplegar todas respuestas</button>
+          <button class="btn btn-secondary" id="btn-qa-close">- Plegar todas las respuestas</button>
+        </div>
+        <div id="qa-container"></div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 9: ERRORES
+         =================================================================== -->
+    <section class="tab-section" data-t="Errores">
+      <div class="card">
+        <h2 class="section-title">17. Errores frecuentes al valorar bicicletas</h2>
+        <ol>
+          <li>Usar el precio de catálogo como si fuera el precio real de mercado.</li>
+          <li>Creer que una bicicleta vale lo que costó.</li>
+          <li>Aplicar un porcentaje fijo de depreciación a todos los modelos.</li>
+          <li>Confundir antigüedad con mal estado.</li>
+          <li>Confundir buen aspecto con seguridad mecánica.</li>
+          <li>Valorar una eléctrica sin diagnosticar la batería.</li>
+          <li>Considerar que un anuncio equivale a una venta.</li>
+          <li>No calcular las reparaciones pendientes.</li>
+          <li>Ignorar la talla y el uso previsto.</li>
+          <li>Pagar más por accesorios que quizá no tengan valor equivalente en la reventa.</li>
+          <li>Invertir en mejoras sin comprobar si el mercado las reconoce.</li>
+          <li>No comprobar procedencia y número de serie.</li>
+          <li>Comprar componentes sin verificar estándares y compatibilidad.</li>
+          <li>Pensar que una bicicleta descatalogada es necesariamente inútil.</li>
+          <li>Pensar que una bicicleta de gama alta siempre es una buena compra usada.</li>
+        </ol>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 10: Glosario
+         =================================================================== -->
+    <section class="tab-section" data-t="Glosario">
+      <div class="card">
+        <h2 class="section-title">18. Glosario</h2>
+        <div id="glossary-list"></div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 11: FUENTES
+         =================================================================== -->
+    <section class="tab-section" data-t="FUENTES">
+      <div class="card">
+        <h2 class="section-title">20. Fuentes y Bibliografía (27 Enlaces Oficiales)</h2>
+        <p>Cada fuente incluye su botón <strong>«Abrir enlace en nueva ventana»</strong> para acceder de forma segura sin perder tu posición en el tutorial.</p>
+        <div id="sources-container"></div>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+
+    <!-- ===================================================================
+         PESTAÑA 12: CRÉDITOS
+         =================================================================== -->
+    <section class="tab-section" data-t="Créditos">
+      <div class="card">
+        <h2 class="section-title">Créditos y Nota Metodológica</h2>
+        <div class="svg-stage" id="svg-credits-slot"></div>
+        <p style="text-align:center;font-size:0.9rem;">Ilustración SVG animada compartida con Inicio: representa la curva de depreciación económica frente al estado funcional y diagnóstico de bicicletas convencionales y eléctricas.</p>
+        <div style="text-align:center;padding:18px 12px;margin:16px 0;border-radius:16px;background:linear-gradient(135deg,#603218 0%,#7D361C 50%,#A74926 100%);color:#FFFFFF;">
+          <div style="font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;letter-spacing:0.04em;">Rubén Sbarsky</div>
+          <div style="font-size:1rem;color:#FFD7D9;margin-top:4px;font-weight:600;">Autor del tutorial</div>
+          <div style="font-size:0.85rem;color:#FFE7E8;margin-top:10px;">Fecha y hora de creación: <strong>24/12/2026 — 11:07:15</strong></div>
+          <div style="font-size:0.85rem;color:#FFD7D9;margin-top:4px;">Versión: <strong>V001</strong> · tutorial_depreciacion_bicicletas_V001.html</div>
+        </div>
+        <h3>Principio Final</h3>
+        <div class="formula-box">No se compra ni se vende una bicicleta por lo que costó en el pasado, sino por lo que ofrece hoy, por el estado en que se encuentra y por lo que cuesta conseguir una alternativa equivalente.</div>
+        <h3>Nota Metodológica y Advertencia</h3>
+        <p>Este tutorial es material educativo general. No constituye tasación profesional, inspección mecánica certificada ni asesoramiento jurídico, fiscal o financiero. Los ejemplos numéricos son hipotéticos.</p>
+      </div>
+      <div class="tab-footer-nav"></div>
+      <div class="author-signature">RUBÉN SBARSKY<span>VENI, VIDI, COGITAVI.</span></div>
+    </section>
+  </main>
+
+  <!-- BOTONES FLOTANTES ARRASTRABLES -->
+  <button class="fab-drag" id="fab-home" aria-label="Ir a Inicio" title="Arrastra para mover o pulsa para ir a Inicio">🏠 Inicio</button>
+  <button class="fab-drag" id="fab-top" aria-label="Subir arriba" title="Arrastra para mover o pulsa para volver arriba">↑ Arriba</button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         DATOS COMPLETOS: 33 PREGUNTAS (NIVEL 1, NIVEL 2, NIVEL 3)
+         ------------------------------------------------------------------- */
+      const QA_DATA = [
+        { level: "Nivel 1 — Fundamental", q: "1. ¿Qué significa que una bicicleta se deprecia?", a: "Significa que su valor económico disminuye con el tiempo o por circunstancias como el uso, el desgaste, la aparición de modelos nuevos y los cambios en la demanda. No significa necesariamente que deje de funcionar." },
+        { level: "Nivel 1 — Fundamental", q: "2. ¿Una bicicleta pierde valor nada más salir de la tienda?", a: "Puede perder valor comercial inmediatamente porque deja de ser nueva y pasa a competir en el mercado de segunda mano. No existe un porcentaje fijo: depende de descuentos, demanda y modelo." },
+        { level: "Nivel 1 — Fundamental", q: "3. ¿Precio y valor significan lo mismo?", a: "No. El precio es una cantidad solicitada o pagada en una operación. El valor es una estimación que depende de la utilidad, el estado, el mercado y las condiciones de venta." },
+        { level: "Nivel 1 — Fundamental", q: "4. ¿Por qué el precio que pagué no determina lo que vale hoy?", a: "Porque el mercado cambia. Pueden aparecer modelos nuevos, descuentos, competidores y cambios en la demanda. El comprador actual no está obligado a reconocer el coste histórico del vendedor." },
+        { level: "Nivel 1 — Fundamental", q: "5. ¿Una bicicleta antigua es necesariamente mala?", a: "No. La antigüedad no demuestra por sí sola un mal estado. Una bicicleta antigua bien mantenida puede seguir siendo útil y segura." },
+        { level: "Nivel 1 — Fundamental", q: "6. ¿Una bicicleta con arañazos siempre vale mucho menos?", a: "No necesariamente. Los arañazos reducen el atractivo estético, pero hay que distinguirlos de daños estructurales como una fisura en el cuadro." },
+        { level: "Nivel 1 — Fundamental", q: "7. ¿Qué diferencia hay entre valor comercial y valor funcional?", a: "El valor comercial es lo que probablemente se obtiene al venderla. El funcional es la utilidad que todavía ofrece." },
+        { level: "Nivel 1 — Fundamental", q: "8. ¿Por qué una bicicleta usada debe costar menos que una nueva equivalente?", a: "Porque el comprador asume uso previo, historial quizá incompleto, posibles reparaciones y condiciones de garantía diferentes." },
+
+        { level: "Nivel 2 — Intermedio", q: "9. ¿Por qué no debo utilizar el precio de catálogo para valorar una bicicleta usada?", a: "Porque puede no ser el precio real al que se vende una unidad nueva. Si una tienda ofrece descuento, ese precio efectivo es una referencia más realista." },
+        { level: "Nivel 2 — Intermedio", q: "10. ¿Cómo influye el kilometraje?", a: "Orienta sobre el uso, pero el terreno, la limpieza, el mantenimiento, el peso y el clima pueden producir desgastes muy distintos con el mismo kilometraje." },
+        { level: "Nivel 2 — Intermedio", q: "11. ¿Qué componentes pueden reducir más el atractivo de una bicicleta usada?", a: "Los costosos o ligados a la seguridad: cuadro, horquilla, ruedas, frenos, transmisión y suspensión. En eléctricas: batería, motor y electrónica." },
+        { level: "Nivel 2 — Intermedio", q: "12. ¿Por qué los descuentos de bicicletas nuevas afectan al mercado de segunda mano?", a: "Porque el comprador compara ambas opciones. Si una nueva con garantía cuesta poco más, exigirá mayor rebaja en la usada." },
+        { level: "Nivel 2 — Intermedio", q: "13. ¿Cómo sé si un precio anunciado es razonable?", a: "Comparando varias bicicletas del mismo modelo o equivalentes según año, talla, estado, componentes, reparaciones y precio de nueva comparable." },
+        { level: "Nivel 2 — Intermedio", q: "14. ¿Los accesorios aumentan el valor de reventa?", a: "Pueden hacerlo, pero normalmente no recuperan todo lo que costaron. Conviene valorar bicicleta y accesorios por separado." },
+        { level: "Nivel 2 — Intermedio", q: "15. ¿El mantenimiento permite recuperar el dinero invertido?", a: "No necesariamente. Conserva la funcionalidad y aporta confianza, facilitando la venta y evitando descuentos por defectos." },
+        { level: "Nivel 2 — Intermedio", q: "16. ¿Por qué una bicicleta de gama alta antigua puede ser mejor compra que una nueva económica?", a: "Puede conservar un cuadro y componentes de mayor calidad, siempre verificando desgaste, compatibilidad y repuestos." },
+        { level: "Nivel 2 — Intermedio", q: "17. ¿Qué significa obsolescencia tecnológica?", a: "Es la pérdida de atractivo o facilidad de uso porque aparecen tecnologías o estándares nuevos. No implica que deje de funcionar." },
+
+        { level: "Nivel 3 — Avanzado y Análisis", q: "18. ¿Cómo calculo el coste real de una bicicleta usada?", a: "Sumando precio de compra, revisión, reparaciones, accesorios necesarios y transporte, comparando el total con alternativas equivalentes." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "19. ¿Cómo debo descontar las reparaciones pendientes?", a: "Identificando cada trabajo, obteniendo presupuesto realista y restándolo de la referencia de mercado sin duplicar descuentos." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "20. ¿Por qué los precios anunciados no son suficientes para conocer el valor de mercado?", a: "Porque pueden ser precios de deseo y no de transacción cerrada." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "21. ¿Cómo influye la talla en la depreciación?", a: "Una talla poco común reduce la demanda y alarga el tiempo de venta. Una talla incorrecta no es buena compra aunque sea barata." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "22. ¿Qué documentación ayuda a defender el precio de una bicicleta?", a: "Factura, historial de mantenimiento, facturas de reparaciones, fotos actuales y diagnóstico eléctrico cuando corresponda." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "23. ¿Por qué las bicicletas eléctricas pueden depreciarse de forma diferente?", a: "Porque incorporan batería, motor y electrónica; la compatibilidad, diagnóstico y repuestos tienen gran peso económico." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "24. ¿Se puede conocer el estado de una batería solo por su autonomía?", a: "No con fiabilidad. La autonomía depende de temperatura, desnivel, peso, neumáticos, asistencia y estilo de conducción." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "25. ¿Qué debo revisar antes de comprar una bicicleta eléctrica usada?", a: "Motor, batería, cargador, conectores, diagnóstico, errores, prueba segura y disponibilidad de repuestos." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "26. ¿Cuándo deja de ser rentable reacondicionar una bicicleta?", a: "Cuando compra, piezas, mano de obra y riesgos igualan o superan una alternativa equivalente, o hay daños estructurales." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "27. ¿Por qué la depreciación no es necesariamente lineal?", a: "Porque cambian las causas: al inicio por dejar de ser nueva; luego por liquidaciones; más adelante por desgaste y falta de repuestos." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "28. ¿Cómo puedo construir una estimación de precio sin inventar porcentajes?", a: "Identificar modelo, precio efectivo de nueva comparable, comparables usados, estado, reparaciones e incertidumbre, dando un intervalo razonado." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "29. ¿Qué diferencia hay entre depreciación y coste de mantenimiento?", a: "Depreciación es pérdida de valor económico; mantenimiento es gasto para conservar o reparar el bien." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "30. ¿Cómo se determina si conviene comprar una usada o una nueva rebajada?", a: "Comparando el coste total de la usada frente al precio efectivo de la nueva, valorando garantía, estado y utilidad." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "31. ¿Cómo puede un negocio crear valor reacondicionando bicicletas?", a: "Mediante selección rigurosa, diagnóstico, reparación profesional, control de calidad y documentación transparente." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "32. ¿Qué indicadores debería registrar un negocio de bicicletas usadas?", a: "Precio de compra, piezas, horas de trabajo, transporte, días en inventario, precio anunciado, final, incidencias y margen neto." },
+        { level: "Nivel 3 — Avanzado y Análisis", q: "33. ¿Cuál es la enseñanza más importante de todo el tutorial?", a: "El precio original no determina el valor actual y la depreciación comercial no equivale al deterioro funcional." }
+      ];
+
+      const GLOSSARY_DATA = [
+        ["Depreciación", "Reducción del valor económico de un bien."],
+        ["Precio de catálogo", "Precio recomendado o publicado por el fabricante."],
+        ["Precio efectivo", "Importe real al que se ofrece o compra un producto."],
+        ["Precio de mercado", "Precio formado por oferta y demanda en operaciones comparables."],
+        ["Valor funcional", "Utilidad que conserva el bien."],
+        ["Valor de reposición", "Coste actual de adquirir un bien equivalente."],
+        ["Obsolescencia", "Pérdida de atractivo por cambios tecnológicos, comerciales o de compatibilidad."],
+        ["Desgaste", "Deterioro producido por uso y envejecimiento."],
+        ["Reacondicionamiento", "Trabajos para devolver un producto a condiciones funcionales y presentables."],
+        ["Coste total de propiedad", "Suma de compra, mantenimiento, reparaciones y otros costes."],
+        ["Ciclo de carga", "Proceso de carga y descarga de una batería."],
+        ["Estado de salud (SoH)", "Estimación de la capacidad actual de una batería respecto a una referencia."],
+        ["Comparables", "Productos similares utilizados como referencia de valoración."],
+        ["Liquidez", "Facilidad para vender un bien sin una gran rebaja."],
+        ["Coste de oportunidad", "Valor de la mejor alternativa a la que se renuncia."],
+        ["Trazabilidad", "Posibilidad de reconstruir el historial de propiedad y mantenimiento."]
+      ];
+
+      const SOURCES_DATA = [
+        ["1. Bicycle Blue Book — Bicycle Values", "Referencia de valoración en EE. UU.", "https://www.bicyclebluebook.com/"],
+        ["2. Pinkbike — Buy/Sell", "Anuncios de bicicletas y componentes.", "https://www.pinkbike.com/buysell/"],
+        ["3. Buycycle", "Plataforma europea de compraventa de bicicletas.", "https://buycycle.com/"],
+        ["4. Tuvalum", "Plataforma española de bicicletas reacondicionadas.", "https://tuvalum.com/"],
+        ["5. Wallapop", "Oferta local de bicicletas usadas en España.", "https://es.wallapop.com/"],
+        ["6. Bosch eBike Systems", "Baterías, cuidado y uso de sistemas Bosch.", "https://www.bosch-ebike.com/"],
+        ["7. Bosch eBike Systems — FAQ", "Preguntas técnicas sobre baterías Bosch.", "https://www.bosch-ebike.com/en/service/faq/"],
+        ["8. Shimano STEPS", "Sistemas de asistencia eléctrica y soporte.", "https://bike.shimano.com/"],
+        ["9. Specialized — Support", "Manuales y soporte técnico.", "https://www.specialized.com/"],
+        ["10. Trek — Manuals and Support", "Manuales y documentación de mantenimiento.", "https://www.trekbikes.com/"],
+        ["11. Bafang", "Motores y sistemas eléctricos.", "https://www.bafang-e.com/"],
+        ["12. Park Tool — Repair Help", "Guías de reparación y diagnóstico.", "https://www.parktool.com/blog/repair-help"],
+        ["13. Park Tool — Bicycle Maintenance", "Recursos técnicos de mantenimiento.", "https://www.parktool.com/"],
+        ["14. Sheldon Brown", "Archivo técnico sobre compatibilidad y estándares.", "https://www.sheldonbrown.com/"],
+        ["15. Cycling UK — Advice", "Consejos de mantenimiento y seguridad.", "https://www.cyclinguk.org/"],
+        ["16. BikeRadar — Maintenance", "Guías de taller y tecnología.", "https://www.bikeradar.com/advice/workshop"],
+        ["17. REI Expert Advice — Cycling", "Guías de compra y uso.", "https://www.rei.com/learn/expert-advice/cycling.html"],
+        ["18. U.S. Department of Energy", "Eficiencia energética y baterías.", "https://www.energy.gov/energysaver"],
+        ["19. U.S. CPSC — Micromobility", "Seguridad de baterías de ion-litio.", "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Micromobility-Products"],
+        ["20. UL Standards & Engagement", "Estándares de seguridad eléctrica.", "https://ulse.org/"],
+        ["21. European Commission — Batteries", "Regulación europea de baterías.", "https://environment.ec.europa.eu/topics/waste-and-recycling/batteries_en"],
+        ["22. Centro Europeo del Consumidor", "Derechos en compras transfronterizas UE.", "https://cec.consumo.gob.es/"],
+        ["23. Ministerio de Derechos Sociales, Consumo", "Información institucional de consumo.", "https://www.dsca.gob.es/"],
+        ["24. Your Europe — Guarantees", "Garantías legales y devoluciones UE.", "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_es.htm"],
+        ["25. BOE — RDL 1/2007", "Ley General para la Defensa de Consumidores.", "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"],
+        ["26. Corporate Finance Institute", "Concepto financiero de depreciación.", "https://corporatefinanceinstitute.com/resources/accounting/depreciation/"],
+        ["27. Investopedia — Depreciation", "Introducción a métodos de depreciación.", "https://www.investopedia.com/terms/d/depreciation.asp"]
+      ];
+
+      /* -------------------------------------------------------------------
+         RENDERIZADO DE CONTENIDO DINÁMICO
+         ------------------------------------------------------------------- */
+      const secs = Array.from(document.querySelectorAll(".tab-section"));
+      const tabsScroll = document.getElementById("tabs-scroll");
+      const drList = document.getElementById("dr-list");
+      const dr = document.getElementById("dr");
+      const drBackdrop = document.getElementById("dr-backdrop");
+      const mb = document.getElementById("mb");
+      let currentTab = 0;
+
+      // Chips e índice lateral generados dinámicamente
+      secs.forEach((sec, idx) => {
+        const title = sec.dataset.t || (sec.querySelector("h2") ? sec.querySelector("h2").textContent : `Sección ${idx}`);
+        const chip = document.createElement("button");
+        chip.className = "chip" + (idx === 0 ? " active" : "");
+        chip.textContent = title;
+        chip.setAttribute("role", "tab");
+        chip.onclick = () => goTab(idx);
+        tabsScroll.appendChild(chip);
+
+        const a = document.createElement("a");
+        a.textContent = (idx ? idx + ". " : "") + title;
+        a.onclick = () => { goTab(idx); toggleDrawer(false); };
+        drList.appendChild(a);
+      });
+
+      // Botones Anterior / Siguiente al final de cada pestaña
+      secs.forEach((sec, idx) => {
+        const nav = sec.querySelector(".tab-footer-nav");
+        if (!nav) return;
+        const prevBtn = document.createElement("button");
+        prevBtn.className = "btn btn-secondary";
+        prevBtn.textContent = idx > 0 ? "← " + (secs[idx - 1].dataset.t || "Anterior") : "← Inicio";
+        prevBtn.style.visibility = idx === 0 ? "hidden" : "visible";
+        prevBtn.onclick = () => goTab(Math.max(0, idx - 1));
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = idx < secs.length - 1 ? (secs[idx + 1].dataset.t || "Siguiente") + " →" : "Volver a Inicio ↺";
+        nextBtn.onclick = () => goTab(idx < secs.length - 1 ? idx + 1 : 0);
+
+        nav.appendChild(prevBtn);
+        nav.appendChild(nextBtn);
+      });
+
+      // Render 33 Q&A (por defecto plegadas)
+      const qaContainer = document.getElementById("qa-container");
+      let lastLevel = "";
+      QA_DATA.forEach((item) => {
+        if (item.level !== lastLevel) {
+          lastLevel = item.level;
+          const h3 = document.createElement("h3");
+          h3.textContent = item.level;
+          h3.style.color = "var(--text-accent)";
+          qaContainer.appendChild(h3);
+        }
+        const det = document.createElement("details");
+        det.className = "qa-item";
+        const sum = document.createElement("summary");
+        sum.textContent = item.q;
+        const body = document.createElement("div");
+        body.className = "qa-body";
+        body.textContent = item.a;
+        det.appendChild(sum);
+        det.appendChild(body);
+        qaContainer.appendChild(det);
+      });
+
+      document.getElementById("btn-qa-open").onclick = () => {
+        qaContainer.querySelectorAll("details.qa-item").forEach((d) => { d.open = true; });
+      };
+      document.getElementById("btn-qa-close").onclick = () => {
+        qaContainer.querySelectorAll("details.qa-item").forEach((d) => { d.open = false; });
+      };
+
+      // Render Glosario
+      const glossList = document.getElementById("glossary-list");
+      GLOSSARY_DATA.forEach(([term, def]) => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding:10px 0;border-bottom:1px solid var(--border-default);";
+        div.innerHTML = `<strong style="color:var(--text-accent);">${term}:</strong> ${def}`;
+        glossList.appendChild(div);
+      });
+
+      // Render 27 Fuentes con botón "Abrir enlace en nueva ventana"
+      const sourcesContainer = document.getElementById("sources-container");
+      SOURCES_DATA.forEach(([title, desc, url]) => {
+        const card = document.createElement("div");
+        card.className = "source-card";
+        card.innerHTML = `<strong>${title}</strong><p style="margin:4px 0;">${desc}</p><span class="source-url">${url}</span>`;
+        const row = document.createElement("div");
+        row.className = "btn-row";
+        row.style.marginBottom = "0";
+
+        const openBtn = document.createElement("a");
+        openBtn.className = "btn btn-primary";
+        openBtn.href = url;
+        openBtn.target = "_blank";
+        openBtn.rel = "noopener noreferrer";
+        openBtn.textContent = "Abrir enlace en nueva ventana";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn btn-secondary";
+        copyBtn.textContent = "📋 Copiar URL";
+        copyBtn.onclick = () => copyRaw(url);
+
+        row.appendChild(openBtn);
+        row.appendChild(copyBtn);
+        card.appendChild(row);
+        sourcesContainer.appendChild(card);
+      });
+
+      /* -------------------------------------------------------------------
+         PLANTILLA ÚNICA SVG (INICIO Y CRÉDITOS)
+         ------------------------------------------------------------------- */
+      const tpl = document.getElementById("hero-svg-template");
+      const rawSvgTpl = tpl ? tpl.innerHTML : "";
+      if (tpl) tpl.remove();
+
+      function mountSvg(containerId, suffix) {
+        const el = document.getElementById(containerId);
+        if (!el || el.querySelector("svg")) return;
+        const uniqueSvg = rawSvgTpl
+          .replace(/bgSky/g, "bgSky_" + suffix)
+          .replace(/curveGrad/g, "curveGrad_" + suffix)
+          .replace(/areaGrad/g, "areaGrad_" + suffix)
+          .replace(/glowSoft/g, "glowSoft_" + suffix);
+        el.innerHTML = uniqueSvg;
+      }
+
+      mountSvg("svg-home-slot", "home");
+      mountSvg("svg-credits-slot", "credits");
+
+      /* -------------------------------------------------------------------
+         NAVEGACIÓN SPA + ÍNDICE
+         ------------------------------------------------------------------- */
+      window.goTab = function (i) {
+        if (i < 0 || i >= secs.length) return;
+        currentTab = i;
+        secs.forEach((s, idx) => s.classList.toggle("active", idx === i));
+        Array.from(tabsScroll.children).forEach((c, idx) => {
+          c.classList.toggle("active", idx === i);
+          if (idx === i) c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+        Array.from(drList.children).forEach((a, idx) => a.classList.toggle("on", idx === i));
+        if (i === 0) mountSvg("svg-home-slot", "home");
+        if (i === secs.length - 1) mountSvg("svg-credits-slot", "credits");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateProgress();
+      };
+
+      window.toggleDrawer = function (force) {
+        const willOpen = typeof force === "boolean" ? force : !dr.classList.contains("o");
+        dr.classList.toggle("o", willOpen);
+        drBackdrop.classList.toggle("o", willOpen);
+        mb.setAttribute("aria-expanded", String(willOpen));
+      };
+
+      mb.onclick = () => toggleDrawer();
+      document.getElementById("dr-close").onclick = () => toggleDrawer(false);
+      drBackdrop.onclick = () => toggleDrawer(false);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleDrawer(false);
+      });
+
+      /* -------------------------------------------------------------------
+         PROGRESO, TEMA, FUENTE, IMPRESIÓN
+         ------------------------------------------------------------------- */
+      function updateProgress() {
+        const scrolled = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.round((scrolled / max) * 100));
+        document.getElementById("progress-bar").style.width = pct + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+
+      let fontScale = 16;
+      document.getElementById("btn-font-inc").onclick = () => {
+        fontScale = Math.min(22, fontScale + 1);
+        document.documentElement.style.setProperty("--font-size-base", fontScale + "px");
+      };
+      document.getElementById("btn-font-dec").onclick = () => {
+        fontScale = Math.max(13, fontScale - 1);
+        document.documentElement.style.setProperty("--font-size-base", fontScale + "px");
+      };
+
+      const themeBtn = document.getElementById("btn-theme");
+      themeBtn.onclick = () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        themeBtn.textContent = isDark ? "☀️" : "🌙";
+      };
+
+      document.getElementById("btn-print").onclick = () => {
+        try {
+          mountSvg("svg-home-slot", "home");
+          mountSvg("svg-credits-slot", "credits");
+          window.print();
+        } catch (err) {
+          showToast("Abre en el navegador y pulsa Ctrl+P o Cmd+P");
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         BUSCADOR INTERNO
+         ------------------------------------------------------------------- */
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        searchResults.innerHTML = "";
+        if (q.length < 2) { searchResults.classList.remove("open"); return; }
+        const hits = [];
+        secs.forEach((sec, idx) => {
+          const text = sec.textContent.toLowerCase();
+          if (text.includes(q)) {
+            hits.push({ idx, title: sec.dataset.t || "Sección" });
+          }
+        });
+        if (!hits.length) {
+          searchResults.innerHTML = `<div style="padding:10px;color:var(--text-secondary);">Sin resultados para «${q}».</div>`;
+        } else {
+          hits.forEach((h) => {
+            const btn = document.createElement("button");
+            btn.className = "search-hit";
+            btn.innerHTML = `<small>Ir a pestaña</small>${h.title}`;
+            btn.onclick = () => {
+              goTab(h.idx);
+              searchResults.classList.remove("open");
+            };
+            searchResults.appendChild(btn);
+          });
+        }
+        searchResults.classList.add("open");
+      });
+
+      /* -------------------------------------------------------------------
+         COPIAR AL PORTAPAPELES + TOAST
+         ------------------------------------------------------------------- */
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function copyRaw(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("✅ Copiado al portapapeles");
+        } catch (e) {
+          showToast("No se pudo copiar automáticamente");
+        }
+      }
+      window.copyText = function (id) {
+        const el = document.getElementById(id);
+        if (el) copyRaw(el.textContent);
+      };
+
+      /* -------------------------------------------------------------------
+         CALCULADORA DE VALOR
+         ------------------------------------------------------------------- */
+      window.calcValue = function () {
+        const ref = parseFloat(document.getElementById("c-ref").value) || 0;
+        const rep = parseFloat(document.getElementById("c-rep").value) || 0;
+        const risk = parseFloat(document.getElementById("c-risk").value) || 0;
+        const base = Math.max(0, ref - rep - risk);
+        const low = Math.round(base * 0.94);
+        const high = Math.round(base * 1.05);
+        document.getElementById("calc-output").textContent =
+          `Intervalo estimado razonado: ${low} € – ${high} € (base: ${base} €)`;
+      };
+      calcValue();
+
+      /* -------------------------------------------------------------------
+         PERSISTENCIA CHECKLIST
+         ------------------------------------------------------------------- */
+      document.querySelectorAll("#inspection-checklist input[type='checkbox']").forEach((cb) => {
+        const key = "bici_chk_" + cb.dataset.chk;
+        try { cb.checked = localStorage.getItem(key) === "1"; } catch (e) {}
+        cb.addEventListener("change", () => {
+          try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch (e) {}
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ------------------------------------------------------------------- */
+      function makeDraggable(el, onClickAction) {
+        let dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
+
+        const onStart = (cx, cy) => {
+          dragging = true;
+          moved = false;
+          const rect = el.getBoundingClientRect();
+          startX = cx;
+          startY = cy;
+          origX = rect.left;
+          origY = rect.top;
+          el.style.right = "auto";
+          el.style.bottom = "auto";
+          el.style.left = origX + "px";
+          el.style.top = origY + "px";
+        };
+
+        const onMove = (cx, cy) => {
+          if (!dragging) return;
+          const dx = cx - startX;
+          const dy = cy - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          const maxX = window.innerWidth - el.offsetWidth - 6;
+          const maxY = window.innerHeight - el.offsetHeight - 6;
+          el.style.left = Math.max(6, Math.min(maxX, origX + dx)) + "px";
+          el.style.top = Math.max(66, Math.min(maxY, origY + dy)) + "px";
+        };
+
+        const onEnd = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved) onClickAction();
+        };
+
+        el.addEventListener("mousedown", (e) => { onStart(e.clientX, e.clientY); });
+        window.addEventListener("mousemove", (e) => { onMove(e.clientX, e.clientY); });
+        window.addEventListener("mouseup", onEnd);
+
+        el.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          onStart(t.clientX, t.clientY);
+        }, { passive: true });
+        el.addEventListener("touchmove", (e) => {
+          if (!dragging) return;
+          const t = e.touches[0];
+          onMove(t.clientX, t.clientY);
+        }, { passive: true });
+        el.addEventListener("touchend", onEnd);
+      }
+
+      makaggable(document.getElementById("fab-home"), () => goTab(0));
+     makeDraggable(document.getElementById("fab-top"), () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>
+
