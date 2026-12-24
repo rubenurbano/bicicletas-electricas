@@ -1,0 +1,2025 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Guía de Taller de Reparación de Bicicletas — V001</title>
+<style>
+  :root {
+    --pastel: #FFD7D9;
+    --salmon: #F99490;
+    --terracotta: #DD6450;
+    --sienna: #A74926;
+    --espresso: #603218;
+    --mahogany: #7D361C;
+    --clay: #C4553B;
+    --rust: #843B1F;
+    --cocoa: #7C462A;
+    --bg-app: #FFF8F7;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #FFECEE;
+    --border-def: #FFD7D9;
+    --text-main: #603218;
+    --text-muted: #7C462A;
+    --text-accent: #A74926;
+    --topbar-bg: rgba(255, 255, 255, 0.94);
+    --drawer-bg: #FFF8F7;
+    --drawer-border: #FFD7D9;
+    --chip-bg: #FFECEE;
+    --chip-text: #603218;
+    --chip-active-bg: #A74926;
+    --chip-active-text: #FFFFFF;
+    --code-bg: #FFECEE;
+    --badge-danger-bg: #A74926;
+    --badge-danger-text: #FFFFFF;
+    --badge-warn-bg: #FFD7D9;
+    --badge-warn-text: #603218;
+    --shadow: 0 4px 18px rgba(96, 50, 24, 0.12);
+    --font-size: 16px;
+  }
+
+  html.dark {
+    --bg-app: #1F1008;
+    --bg-card: #2D170C;
+    --bg-subtle: #241209;
+    --border-def: #4D2815;
+    --text-main: #FFF1F0;
+    --text-muted: #F8DDDC;
+    --text-accent: #F99490;
+    --topbar-bg: rgba(31, 16, 8, 0.94);
+    --drawer-bg: #2D170C;
+    --drawer-border: #4D2815;
+    --chip-bg: #2D170C;
+    --chip-text: #FFD7D9;
+    --chip-active-bg: #A74926;
+    --chip-active-text: #FFFFFF;
+    --code-bg: #180C06;
+    --badge-danger-bg: #DD6450;
+    --badge-danger-text: #1F1008;
+    --badge-warn-bg: #4D2815;
+    --badge-warn-text: #FFD7D9;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.58;
+    overflow-x: hidden;
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  /* Progress Bar */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+    z-index: 60;
+    transition: width 0.15s ease;
+  }
+
+  /* Fixed Top Navigation Bar */
+  nav.topbar {
+    position: fixed;
+    top: 3px;
+    left: 0;
+    right: 0;
+    height: 58px;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--border-def);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  nav.topbar::-webkit-scrollbar { display: none; }
+
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border-def);
+    background: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+  }
+  .brand-mini svg { width: 100%; height: 100%; display: block; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-def);
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.12s;
+  }
+  .chip:hover { border-color: var(--terracotta); }
+  .chip:focus-visible { outline: 2px solid var(--salmon); outline-offset: 2px; }
+  .chip.active {
+    background: var(--chip-active-bg);
+    color: var(--chip-active-text);
+    border-color: var(--sienna);
+  }
+  .chip-icon { min-width: 40px; padding: 0 10px; }
+
+  /* Drawer Index */
+  #dr {
+    position: fixed;
+    top: 61px;
+    left: 0;
+    bottom: 0;
+    width: min(330px, 88vw);
+    background: var(--drawer-bg);
+    border-right: 1px solid var(--drawer-border);
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 12px 10px 80px;
+    box-shadow: var(--shadow);
+  }
+  #dr.o { transform: translateX(0); }
+  #dr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px 10px;
+    border-bottom: 1px solid var(--border-def);
+    margin-bottom: 8px;
+  }
+  #dr-header strong { color: var(--text-accent); font-size: 0.95rem; }
+  #dr a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 3px;
+    transition: background 0.15s, color 0.15s;
+  }
+  #dr a:hover { background: rgba(221, 100, 80, 0.15); }
+  #dr a.on {
+    background: rgba(167, 73, 38, 0.28);
+    color: var(--text-accent);
+    font-weight: 700;
+    border-left: 3px solid var(--terracotta);
+  }
+  #dr-backdrop {
+    position: fixed;
+    inset: 61px 0 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 45;
+    display: none;
+  }
+  #dr-backdrop.o { display: block; }
+
+  /* Utility Search Bar */
+  .search-wrap {
+    max-width: 980px;
+    margin: 10px auto 0;
+    padding: 0 12px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-def);
+    border-radius: 14px;
+    padding: 6px 10px;
+    box-shadow: var(--shadow);
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    padding: 8px 4px;
+    outline: none;
+  }
+  .search-box input::placeholder { color: var(--text-muted); opacity: 0.7; }
+  #search-results {
+    margin-top: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-def);
+    border-radius: 12px;
+    padding: 8px;
+    display: none;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  #search-results.open { display: block; }
+  .sr-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-def);
+    color: var(--text-main);
+    padding: 10px 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+  .sr-item:last-child { border-bottom: none; }
+  .sr-item:hover { background: rgba(221, 100, 80, 0.14); }
+  .sr-item small { color: var(--text-accent); display: block; font-weight: 700; }
+
+  /* Main Content Container */
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  section.tab-panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  section.tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+    color: #FFF1F0;
+    border-radius: 20px;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 215, 217, 0.28);
+    box-shadow: var(--shadow);
+  }
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .hero-logo-wrap {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 215, 217, 0.5);
+    background: #1F1008;
+  }
+  .hero-logo-wrap svg { width: 100%; height: 100%; display: block; }
+  .hero-card h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 4.5vw, 1.85rem);
+    line-height: 1.22;
+    color: #FFFFFF;
+  }
+  .hero-card p {
+    margin: 8px 0 0;
+    color: #FFE7E8;
+    font-size: 0.95rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* Shared Animated SVG Container */
+  .svg-hero-box {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 4 / 3;
+    margin: 12px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #160A04;
+    border: 1px solid var(--border-def);
+    box-shadow: var(--shadow);
+  }
+  .svg-hero-box svg { width: 100%; height: 100%; display: block; }
+
+  /* Cards & Typography */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--sienna);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 4vw, 1.55rem);
+    color: var(--text-accent);
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-def);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--text-accent);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card p, .card li {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .card p { margin: 6px 0; }
+  .card ul, .card ol { margin: 6px 0 6px 20px; padding: 0; }
+  .card li { margin-bottom: 5px; }
+
+  .code-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--sienna);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .badge-danger {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--badge-danger-bg);
+    color: var(--badge-danger-text);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .badge-warn {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--badge-warn-bg);
+    color: var(--badge-warn-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-def);
+    margin: 10px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 280px;
+  }
+  th, td {
+    padding: 10px 11px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-def);
+  }
+  th {
+    background: var(--sienna);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--bg-subtle); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.1s, opacity 0.2s, background 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--sienna);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--espresso); }
+  .btn-secondary {
+    background: rgba(255, 215, 217, 0.18);
+    color: var(--pastel);
+    border-color: rgba(255, 215, 217, 0.45);
+  }
+  html:not(.dark) .btn-secondary {
+    background: #FFD7D9;
+    color: #603218;
+    border-color: #F99490;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-accent);
+    border-color: var(--border-def);
+  }
+  .btn-outline:hover { background: rgba(221, 100, 80, 0.14); }
+  .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+  /* Copyable Prompt / Code Boxes */
+  .prompt-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border-def);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .prompt-box pre {
+    margin: 0 0 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    line-height: 1.48;
+  }
+
+  /* Accordions (33 Q&A) */
+  .qa-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  details.qa-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-def);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  details.qa-item summary {
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--text-main);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+  }
+  details.qa-item summary::-webkit-details-marker { display: none; }
+  details.qa-item summary::after {
+    content: "+";
+    font-size: 1.2rem;
+    color: var(--text-accent);
+    flex-shrink: 0;
+  }
+  details.qa-item[open] summary::after { content: "−"; }
+  details.qa-item[open] summary {
+    border-bottom: 1px solid var(--border-def);
+    color: var(--text-accent);
+  }
+  .qa-body {
+    padding: 12px 14px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    margin-bottom: 6px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  /* Sources Link Cards */
+  .source-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-def);
+  }
+  .source-row:last-child { border-bottom: none; }
+  .source-url {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+  .source-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Tab Footer Navigation & Mandatory Signature */
+  .tab-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-def);
+    flex-wrap: wrap;
+  }
+  .author-signature {
+    text-align: center;
+    margin-top: 22px;
+    padding: 16px 12px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-def);
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: var(--text-accent);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Draggable Floating Buttons */
+  .fab-float {
+    position: fixed;
+    z-index: 55;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pastel);
+    background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .fab-float:active { cursor: grabbing; }
+  #fab-home { bottom: 72px; right: 12px; }
+  #fab-top { bottom: 18px; right: 12px; }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--espresso);
+    color: #FFFFFF;
+    border: 1px solid var(--salmon);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    z-index: 100;
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Credits Highlight */
+  .credits-author {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: 900;
+    color: #FFD7D9;
+    text-align: center;
+    margin: 12px 0 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Grid helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* SVG Animations */
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes pulseGlow { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+  @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+  .anim-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 14s linear infinite; }
+  .anim-spin-fast { transform-box: fill-box; transform-origin: center; animation: spinRev 7s linear infinite; }
+  .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseGlow 2.8s ease-in-out infinite; }
+  .anim-dash { stroke-dasharray: 8 8; animation: dashFlow 1.8s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-spin, .anim-spin-fast, .anim-pulse, .anim-dash { animation: none !important; }
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Print Styles (A4 Vertical) */
+  @media print {
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      font-size: 10pt !important;
+    }
+    #progress-bar, nav.topbar, #dr, #dr-backdrop, .search-wrap, .fab-float, .tab-nav-footer, #toast, .qa-controls { display: none !important; }
+    section.tab-panel { display: block !important; page-break-inside: auto; margin-bottom: 14pt; }
+    .hero-card, .card, details.qa-item, .author-signature {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: 1px solid #999999 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .hero-card h1, .hero-card p, .card h3, .card p, .card li, th, td, .credits-author { color: #000000 !important; }
+    th { background: #EEEEEE !important; }
+    .svg-hero-box { max-width: 260px; background: #FFFFFF !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar" aria-hidden="true"></div>
+
+<!-- Hidden Single Source SVG Template (Removed from DOM on load) -->
+<template id="hero-svg-template">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de taller de reparación de bicicletas con rueda, piñones, freno de disco y nodos de diagnóstico">
+    <defs>
+      <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#7D361C" stop-opacity="0.75"/>
+        <stop offset="65%" stop-color="#2D170C" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#140904" stop-opacity="1"/>
+      </radialGradient>
+      <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFD7D9"/>
+        <stop offset="50%" stop-color="#DD6450"/>
+        <stop offset="100%" stop-color="#603218"/>
+      </linearGradient>
+      <linearGradient id="discGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F99490"/>
+        <stop offset="100%" stop-color="#A74926"/>
+      </linearGradient>
+      <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background -->
+    <rect width="400" height="300" fill="url(#bgGlow)"/>
+    <g opacity="0.18" stroke="#F99490" stroke-width="0.7">
+      <line x1="0" y1="60" x2="400" y2="60"/>
+      <line x1="0" y1="150" x2="400" y2="150"/>
+      <line x1="0" y1="240" x2="400" y2="240"/>
+      <line x1="80" y1="0" x2="80" y2="300"/>
+      <line x1="200" y1="0" x2="200" y2="300"/>
+      <line x1="320" y1="0" x2="320" y2="300"/>
+    </g>
+
+    <!-- Rotating Outer Wheel -->
+    <g class="anim-spin">
+      <circle cx="200" cy="150" r="102" fill="none" stroke="url(#metalGrad)" stroke-width="6"/>
+      <circle cx="200" cy="150" r="90" fill="none" stroke="#FFD7D9" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.65"/>
+      <g stroke="#F99490" stroke-width="1.3" opacity="0.7">
+        <line x1="200" y1="48" x2="200" y2="252"/>
+        <line x1="98" y1="150" x2="302" y2="150"/>
+        <line x1="128" y1="78" x2="272" y2="222"/>
+        <line x1="272" y1="78" x2="128" y2="222"/>
+        <line x1="151" y1="60" x2="249" y2="240"/>
+        <line x1="249" y1="60" x2="151" y2="240"/>
+        <line x1="110" y1="101" x2="290" y2="199"/>
+        <line x1="290" y1="101" x2="110" y2="199"/>
+      </g>
+    </g>
+
+    <!-- Brake Disc Rotor -->
+    <g class="anim-spin-fast">
+      <circle cx="200" cy="150" r="56" fill="none" stroke="url(#discGrad)" stroke-width="10" stroke-dasharray="14 8" filter="url(#softGlow)"/>
+      <circle cx="200" cy="150" r="42" fill="#2D170C" stroke="#FFD7D9" stroke-width="2"/>
+      <circle cx="200" cy="150" r="16" fill="#A74926" stroke="#FFD7D9" stroke-width="2.5"/>
+      <circle cx="200" cy="150" r="6" fill="#FFF1F0"/>
+    </g>
+
+    <!-- Diagnostic Chain / Torque Arc -->
+    <path d="M 65 215 Q 200 280 335 215" fill="none" stroke="#DD6450" stroke-width="3" class="anim-dash"/>
+    <path d="M 65 85 Q 200 20 335 85" fill="none" stroke="#F99490" stroke-width="2" class="anim-dash" opacity="0.8"/>
+
+    <!-- Diagnostic Pulses / Nodes -->
+    <g class="anim-pulse" filter="url(#softGlow)">
+      <circle cx="70" cy="85" r="7" fill="#FFD7D9"/>
+      <circle cx="330" cy="85" r="7" fill="#F99490"/>
+      <circle cx="70" cy="215" r="7" fill="#DD6450"/>
+      <circle cx="330" cy="215" r="7" fill="#FFD7D9"/>
+    </g>
+
+    <!-- Workshop Wrench Silhouette -->
+    <g transform="translate(295, 32) rotate(32)" opacity="0.9">
+      <rect x="-4" y="0" width="8" height="44" rx="4" fill="#FFD7D9"/>
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#FFD7D9" stroke-width="4"/>
+    </g>
+
+    <text x="200" y="286" text-anchor="middle" fill="#FFD7D9" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">MECÁNICA &amp; DIAGNÓSTICO CICLISTA</text>
+  </svg>
+</template>
+
+<!-- Fixed Top Navigation Bar -->
+<nav class="topbar" aria-label="Navegación principal del tutorial">
+  <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+  <span class="brand-mini" aria-hidden="true" id="brand-topbar"></span>
+  <div id="nav-chips" style="display:flex;align-items:center;gap:6px;"></div>
+  <button class="chip chip-icon" id="btn-font-dec" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+  <button class="chip chip-icon" id="btn-font-inc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+  <button class="chip chip-icon" id="btn-theme" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">☀️</button>
+  <button class="chip chip-icon" id="btn-print" aria-label="Imprimir o guardar como PDF" title="Imprimir / PDF">🖨️</button>
+</nav>
+
+<!-- Slide-out Drawer Index -->
+<div id="dr-backdrop" aria-hidden="true"></div>
+<aside id="dr" aria-label="Índice de pestañas del tutorial">
+  <div id="dr-header">
+    <strong>☰ Índice del Tutorial</strong>
+    <button class="btn btn-outline btn-sm" id="dr-close" aria-label="Cerrar índice">Cerrar ✕</button>
+  </div>
+  <div id="dr-list"></div>
+</aside>
+
+<!-- Global Quick Search -->
+<div class="search-wrap">
+  <div class="search-box">
+    <span aria-hidden="true">🔍</span>
+    <input type="search" id="global-search" placeholder="Buscar avería (ej. CAD-02, FRD-06, crujido, Bosch 503...)" aria-label="Buscar en todo el tutorial">
+    <button class="btn btn-outline btn-sm" id="search-clear" style="display:none;">Limpiar</button>
+  </div>
+  <div id="search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
+</div>
+
+<!-- Main Content -->
+<main id="app-main">
+
+  <!-- 1. INICIO -->
+  <section class="tab-panel active" id="tab-inicio" data-t="INICIO">
+    <div class="hero-card">
+      <div class="hero-title-row">
+        <div class="hero-logo-wrap" id="brand-hero"></div>
+        <h1>Guía de Taller de Reparación de Bicicletas by Rubén Sbarsky</h1>
+      </div>
+      <p>Carretera, montaña, gravel, urbana y eléctrica. Cada apartado corresponde a una parte de la bicicleta con código de avería, <strong>Síntomas</strong>, <strong>Diagnóstico</strong> y <strong>Solución</strong>. Si no sabes qué parte falla, empieza por «Buscador por síntoma».</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-goto="tab-sintoma">🔎 Buscador por síntoma</button>
+        <button class="btn btn-secondary" id="ix">☰ Ver índice</button>
+        <button class="btn btn-secondary" data-goto="tab-qa">❓ 33 Preguntas (Q&amp;A)</button>
+      </div>
+    </div>
+
+    <div class="svg-hero-box" id="svg-inicio-mount"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Cómo usar esta guía</h3>
+        <ul>
+          <li>Cada avería tiene un código único (por ejemplo, <span class="code-tag">CAD-03</span>) y tres campos claros: <strong>Síntomas</strong>, <strong>Diagnóstico</strong> y <strong>Solución</strong>.</li>
+          <li>La marca <span class="badge-danger">NO CIRCULAR</span> indica riesgo de accidente grave.</li>
+          <li>La marca <span class="badge-warn">TALLER ESPECIALIZADO</span> señala reparaciones que requieren formación y utillaje propios.</li>
+          <li>Cada marca y modelo tiene particularidades: ante cualquier diferencia, manda siempre el manual del fabricante.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Progreso y acceso rápido</h3>
+        <p>Tu tema, tamaño de letra y listas de comprobación se guardan automáticamente en este dispositivo cuando <code>localStorage</code> está disponible.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button class="btn btn-outline btn-sm" data-goto="tab-recepcion">Recepción</button>
+          <button class="btn btn-outline btn-sm" data-goto="tab-herramientas">Herramientas</button>
+          <button class="btn btn-outline btn-sm" data-goto="tab-ebike">Bicicleta eléctrica</button>
+          <button class="btn btn-outline btn-sm" data-goto="tab-prompts">PROMPTS</button>
+          <button class="btn btn-outline btn-sm" data-goto="tab-fuentes">FUENTES</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RECEPCIÓN Y DIAGNÓSTICO -->
+  <section class="tab-panel" id="tab-recepcion" data-t="Recepción y diagnóstico">
+    <div class="section-head"><h2>Recepción y diagnóstico</h2></div>
+    <div class="card">
+      <h3>Antes de tocar nada</h3>
+      <ol>
+        <li>Pregunta qué pasa, desde cuándo, en qué situación y si hubo caída, lavado a presión, transporte o una reparación reciente.</li>
+        <li>Anota número de cuadro, estado general y golpes que ya traiga.</li>
+        <li>En una eléctrica, apaga el sistema y retira la batería antes de trabajar en transmisión o cableado.</li>
+        <li>Lava antes de diagnosticar: la suciedad tapa grietas y fugas.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Revisión en M (de rueda a rueda)</h3>
+      <p>Recorre la bici siguiendo una M: <strong>buje delantero → potencia y manillar → pedalier → sillín → buje trasero</strong>. En cada punto busca holguras, grietas, tornillos flojos y roces.</p>
+    </div>
+    <div class="card">
+      <h3>Pruebas rápidas</h3>
+      <ul>
+        <li><strong>Caída:</strong> levanta la bici 5 cm y déjala caer. Lo que suene suelto está suelto.</li>
+        <li><strong>Holgura de dirección:</strong> aprieta el freno delantero y balancea adelante y atrás.</li>
+        <li><strong>Holgura de ruedas:</strong> mueve la llanta de lado a lado.</li>
+        <li><strong>Holgura de pedalier:</strong> mueve las bielas hacia el cuadro y hacia fuera.</li>
+        <li><strong>Giro:</strong> cada rueda debe girar libre, sin roces ni puntos duros.</li>
+        <li><strong>Frenos:</strong> con el freno apretado, la maneta no debe tocar el manillar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cómo localizar un ruido</h3>
+      <ul>
+        <li>Cambia una sola cosa cada vez: pedalea sentado, de pie, sin pedalear, frenando.</li>
+        <li>Si suena una vez por vuelta de biela, mira pedales, bielas y pedalier. Si suena cada varias vueltas, sospecha de la cadena.</li>
+        <li>Si suena una vez por vuelta de rueda, mira radios, llanta, disco o cubierta.</li>
+        <li>Apoya el mango de un destornillador junto a la oreja y la punta en la pieza sospechosa, con cuidado de las partes móviles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. HERRAMIENTAS Y CONSUMIBLES -->
+  <section class="tab-panel" id="tab-herramientas" data-t="Herramientas y consumibles">
+    <div class="section-head"><h2>Herramientas y consumibles</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Básico</h3>
+        <p>Soporte de taller, llaves Allen 1,5–10 mm, Torx T10–T30, llave dinamométrica (2–15 Nm y 10–60 Nm), llave de pedales 15 mm, desmontables, bomba con manómetro, tronchacadenas, alicate para eslabón rápido, medidor de cadena, cortacables.</p>
+      </div>
+      <div class="card">
+        <h3>Transmisión y ejes</h3>
+        <p>Extractor de casete y llave de cadena, extractor de bielas, llaves de pedalier según estándar, llaves de conos.</p>
+      </div>
+      <div class="card">
+        <h3>Ruedas y frenos</h3>
+        <p>Llave de radios de la medida correcta, centrador, alineador de patilla, horquilla para enderezar discos, separador de pistones, kit de purga de la marca.</p>
+      </div>
+      <div class="card">
+        <h3>Consumibles</h3>
+        <p>Lubricante de cadena, grasa, pasta antigripante, pasta de fricción para carbono, fijador de roscas medio, alcohol isopropílico, desengrasante, líquido de frenos correcto, sellante tubeless, parches, cables, fundas y terminales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BUSCADOR POR SÍNTOMA -->
+  <section class="tab-panel" id="tab-sintoma" data-t="Buscador por síntoma">
+    <div class="section-head"><h2>Buscador por síntoma</h2></div>
+    <div class="card">
+      <p>Identifica rápidamente el problema según lo que notas o escuchas al rodar:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Síntoma</th><th>Mira en</th></tr></thead>
+          <tbody>
+            <tr><td>Crujido al pedalear</td><td>BIE-01, BIE-03, PED-02, SIL-03, CAD-05, CUA-01</td></tr>
+            <tr><td>Golpeteo al frenar</td><td>DIR-01, FRD-08, HOR-04, BUJ-01</td></tr>
+            <tr><td>Chirrido al frenar</td><td>FRD-02, FRL-03</td></tr>
+            <tr><td>Roce continuo</td><td>FRD-01, FRL-01, RUE-01, ACC-03</td></tr>
+            <tr><td>La cadena salta</td><td>CAD-02, PIN-01, CAM-05, BUJ-06</td></tr>
+            <tr><td>La cadena se sale</td><td>CAM-03, DES-02, PIN-04, CAD-06</td></tr>
+            <tr><td>No cambia bien</td><td>CAM-01, CAM-02, CAM-04, ELE-01</td></tr>
+            <tr><td>Pedalea en vacío</td><td>BUJ-06, CAD-04</td></tr>
+            <tr><td>Dirección dura</td><td>DIR-02, DIR-03</td></tr>
+            <tr><td>Vibración o bamboleo</td><td>RUE-01, BUJ-01, NEU-07, CUA-04</td></tr>
+            <tr><td>Pierde aire</td><td>NEU-01 a NEU-06, NEU-09</td></tr>
+            <tr><td>El motor no asiste</td><td>EBI-01 a EBI-07</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CUADRO -->
+  <section class="tab-panel" id="tab-cuadro" data-t="Cuadro">
+    <div class="section-head"><h2>Cuadro</h2></div>
+    <div class="card"><h3><span class="code-tag">CUA-01</span> Grieta en cuadro metálico <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> crujidos, línea en la pintura, óxido que sale de una raya, la bici «se mueve».</p><p><strong>Diagnóstico:</strong> limpia y revisa con linterna soldaduras, tubo de dirección, pedalier, tubo de sillín y punteras.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Garantía, soldador especializado o cambio de cuadro. El aluminio soldado necesita tratamiento térmico.</p></div>
+    <div class="card"><h3><span class="code-tag">CUA-02</span> Daño en carbono <span class="badge-danger">NO CIRCULAR</span> <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> astillas, fibra a la vista, zona blanda, pintura cuarteada tras un golpe, crujidos.</p><p><strong>Diagnóstico:</strong> inspección visual y golpecitos con una moneda comparando zonas. La prueba del sonido orienta, no descarta.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Inspección profesional (ultrasonidos u otra técnica) y reparación en taller de carbono. <strong>TALLER ESPECIALIZADO.</strong></p></div>
+    <div class="card"><h3><span class="code-tag">CUA-03</span> Patilla de cambio doblada</h3><p><strong>Síntomas:</strong> cambios imprecisos que no se arreglan con el tensor; ruido en piñones extremos; suele aparecer tras una caída del lado derecho.</p><p><strong>Diagnóstico:</strong> mira desde atrás si las roldanas quedan verticales; confirma con alineador de patilla.</p><p><strong>Solución:</strong> enderezar con el alineador. Si está fisurada o muy doblada, sustituir por la patilla exacta del cuadro.</p></div>
+    <div class="card"><h3><span class="code-tag">CUA-04</span> Cuadro u horquilla desalineados</h3><p><strong>Síntomas:</strong> la bici tira hacia un lado, rueda descentrada entre vainas, bamboleo.</p><p><strong>Diagnóstico:</strong> comprueba primero que la rueda está bien montada y centrada; después mide alineación de punteras y tubos.</p><p><strong>Solución:</strong> el acero admite enderezado en taller. En aluminio y carbono, sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">CUA-05</span> Rosca dañada (portabidón, patilla, pedalier)</h3><p><strong>Síntomas:</strong> tornillo que gira sin apretar o entra torcido.</p><p><strong>Diagnóstico:</strong> saca el tornillo y mira los filetes.</p><p><strong>Solución:</strong> repasar con macho; si no basta, inserto o remache roscado. En pedalier, refrentado y roscado en taller.</p></div>
+    <div class="card"><h3><span class="code-tag">CUA-06</span> Óxido interior o exterior</h3><p><strong>Síntomas:</strong> ampollas en la pintura, agua o polvo naranja al sacar la tija.</p><p><strong>Diagnóstico:</strong> revisa drenajes y bajos del pedalier; presiona las zonas sospechosas.</p><p><strong>Solución:</strong> lijar, imprimar y pintar lo superficial; secar y proteger el interior. Si hay perforación, <strong>NO CIRCULAR.</strong></p></div>
+  </section>
+
+  <!-- 6. HORQUILLA Y SUSPENSIÓN -->
+  <section class="tab-panel" id="tab-horquilla" data-t="Horquilla y suspensión">
+    <div class="section-head"><h2>Horquilla y suspensión delantera</h2></div>
+    <div class="card"><h3><span class="code-tag">HOR-01</span> Horquilla doblada o fisurada <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> rueda retrasada, pedal o puntera que ahora toca la rueda, marcas en la pintura.</p><p><strong>Diagnóstico:</strong> compara los dos brazos de perfil y de frente.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">HOR-02</span> Fuga de aceite en las barras</h3><p><strong>Síntomas:</strong> anillo de aceite, barras pringosas, pérdida de control hidráulico.</p><p><strong>Diagnóstico:</strong> limpia, comprime diez veces y observa. Mira también las tapas inferiores.</p><p><strong>Solución:</strong> cambio de retenes y aceite. Vigila que el aceite no llegue al disco ni a las pastillas.</p></div>
+    <div class="card"><h3><span class="code-tag">HOR-03</span> Pierde aire o se hunde <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> baja sola, hace tope con facilidad.</p><p><strong>Diagnóstico:</strong> infla con bomba de suspensión, anota la presión y revísala a las 24 h; agua jabonosa en la válvula.</p><p><strong>Solución:</strong> apretar o cambiar obús; juntas del cartucho de aire. <strong>TALLER ESPECIALIZADO</strong> si persiste.</p></div>
+    <div class="card"><h3><span class="code-tag">HOR-04</span> Holgura en casquillos <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> golpeteo al frenar, barras que se mueven dentro de las botellas.</p><p><strong>Diagnóstico:</strong> freno delantero apretado y dedos en la unión barra-retén. Descarta antes la dirección.</p><p><strong>Solución:</strong> sustituir casquillos o conjunto. <strong>TALLER ESPECIALIZADO.</strong></p></div>
+    <div class="card"><h3><span class="code-tag">HOR-05</span> Dura, pegajosa o no recupera</h3><p><strong>Síntomas:</strong> no usa el recorrido, va a tirones, vuelve muy lenta.</p><p><strong>Diagnóstico:</strong> comprueba sag (orientativo: 15–25 % del recorrido delante), rebote y bloqueo.</p><p><strong>Solución:</strong> ajustar aire y rebote; servicio de botellas. Como referencia, unas 30–50 h según marca y revisión completa cada 100–200 h.</p></div>
+    <div class="card"><h3><span class="code-tag">HOR-06</span> Bloqueo o mando remoto no funciona</h3><p><strong>Síntomas:</strong> no bloquea o no desbloquea.</p><p><strong>Diagnóstico:</strong> revisa cable, funda y recorrido del mando.</p><p><strong>Solución:</strong> tensar o cambiar cable. Si el mando va bien, revisar el hidráulico.</p></div>
+  </section>
+
+  <!-- 7. SUSPENSIÓN TRASERA -->
+  <section class="tab-panel" id="tab-amortiguador" data-t="Suspensión trasera">
+    <div class="section-head"><h2>Suspensión trasera</h2></div>
+    <div class="card"><h3><span class="code-tag">AMO-01</span> Fuga de aire o aceite en el amortiguador <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> pierde sag, aceite en el vástago, burbujeo, el rebote no hace efecto.</p><p><strong>Diagnóstico:</strong> control de presión a 24 h; limpiar y ciclar.</p><p><strong>Solución:</strong> servicio de cámara de aire; si el fallo es hidráulico, <strong>TALLER ESPECIALIZADO.</strong></p></div>
+    <div class="card"><h3><span class="code-tag">AMO-02</span> Sag y rebote mal ajustados</h3><p><strong>Síntomas:</strong> topes frecuentes, rebotes o poca tracción.</p><p><strong>Diagnóstico:</strong> mide el sag con el equipo puesto (orientativo: 20–30 %).</p><p><strong>Solución:</strong> ajustar presión o muelle y después el rebote.</p></div>
+    <div class="card"><h3><span class="code-tag">AMO-03</span> Rodamientos o casquillos de basculante</h3><p><strong>Síntomas:</strong> crujidos, juego lateral en la rueda trasera.</p><p><strong>Diagnóstico:</strong> levanta del sillín y mueve la rueda; suelta el amortiguador y gira el basculante buscando puntos ásperos.</p><p><strong>Solución:</strong> apretar ejes al par; cambiar rodamientos con extractor y prensa.</p></div>
+    <div class="card"><h3><span class="code-tag">AMO-04</span> Golpe metálico en el amortiguador <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> «clonc» al comprimir o extender.</p><p><strong>Diagnóstico:</strong> descarta tornillería y casquillos de anclaje.</p><p><strong>Solución:</strong> si el ruido es interno, no lo abras sin formación: <strong>TALLER ESPECIALIZADO.</strong></p></div>
+  </section>
+
+  <!-- 8. DIRECCIÓN -->
+  <section class="tab-panel" id="tab-direccion" data-t="Dirección">
+    <div class="section-head"><h2>Dirección</h2></div>
+    <div class="card"><h3><span class="code-tag">DIR-01</span> Holgura</h3><p><strong>Síntomas:</strong> golpeteo al frenar o en baches.</p><p><strong>Diagnóstico:</strong> freno delantero apretado, balanceo y dedos en el juego de dirección.</p><p><strong>Solución (ahead):</strong> afloja los tornillos laterales de la potencia, aprieta suave el tapón superior, alinea y reaprieta la potencia. El tapón solo precarga. <strong>Solución (roscada):</strong> afloja la contratuerca, ajusta la pista y bloquea.</p></div>
+    <div class="card"><h3><span class="code-tag">DIR-02</span> Dirección dura</h3><p><strong>Síntomas:</strong> cuesta girar, la bici va torpe.</p><p><strong>Diagnóstico:</strong> levanta la rueda y gira; descarta cables cortos.</p><p><strong>Solución:</strong> reducir precarga; si sigue, desmontar, limpiar y engrasar.</p></div>
+    <div class="card"><h3><span class="code-tag">DIR-03</span> Se queda marcada en el centro (indexada)</h3><p><strong>Síntomas:</strong> «muescas» al girar.</p><p><strong>Diagnóstico:</strong> rueda en el aire, giro lento.</p><p><strong>Solución:</strong> cambiar rodamientos y pistas.</p></div>
+    <div class="card"><h3><span class="code-tag">DIR-04</span> Ajuste que no aguanta</h3><p><strong>Síntomas:</strong> la holgura vuelve a los pocos días.</p><p><strong>Diagnóstico:</strong> tubo de horquilla demasiado largo (tapón haciendo tope), araña suelta, anillo de compresión mal puesto o pista mal asentada.</p><p><strong>Solución:</strong> añadir un espaciador, recolocar araña o expansor, montar las piezas en orden. En carbono usa expansor, nunca araña.</p></div>
+    <div class="card"><h3><span class="code-tag">DIR-05</span> Tubo de dirección de la horquilla marcado o agrietado <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> crujidos, surco bajo la potencia o en la pista inferior.</p><p><strong>Diagnóstico:</strong> desmonta e inspecciona.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Sustituir horquilla.</p></div>
+  </section>
+
+  <!-- 9. MANILLAR Y POTENCIA -->
+  <section class="tab-panel" id="tab-manillar" data-t="Manillar y potencia">
+    <div class="section-head"><h2>Manillar, potencia y puños</h2></div>
+    <div class="card"><h3><span class="code-tag">MAN-01</span> Manillar que gira en la potencia</h3><p><strong>Síntomas:</strong> se baja al apoyarte.</p><p><strong>Diagnóstico:</strong> empuja los extremos con fuerza.</p><p><strong>Solución:</strong> limpiar, apretar en cruz al par marcado, dejando igual separación arriba y abajo (salvo diseños que cierran por un lado). En carbono, pasta de fricción.</p></div>
+    <div class="card"><h3><span class="code-tag">MAN-02</span> Potencia desalineada o floja</h3><p><strong>Síntomas:</strong> manillar torcido respecto a la rueda, o gira solo.</p><p><strong>Diagnóstico:</strong> sujeta la rueda entre las piernas y gira el manillar.</p><p><strong>Solución:</strong> alinear y apretar. Comprueba después la holgura de dirección.</p></div>
+    <div class="card"><h3><span class="code-tag">MAN-03</span> Manillar doblado o fisurado</h3><p><strong>Síntomas:</strong> asimetría, marcas junto a la potencia o las manetas, crujidos.</p><p><strong>Diagnóstico:</strong> quita puños o cinta tras una caída.</p><p><strong>Solución:</strong> sustituir. No se endereza.</p></div>
+    <div class="card"><h3><span class="code-tag">MAN-04</span> Puños que giran o cinta deteriorada</h3><p><strong>Síntomas:</strong> tacto inestable, cinta rota.</p><p><strong>Diagnóstico:</strong> torsión con la mano.</p><p><strong>Solución:</strong> puños con abrazadera o adhesivo; cinta nueva. Tapa siempre los extremos del manillar.</p></div>
+    <div class="card"><h3><span class="code-tag">MAN-05</span> Potencia de caña (quill) agarrotada</h3><p><strong>Síntomas:</strong> no sube ni gira.</p><p><strong>Diagnóstico:</strong> tornillo aflojado y el expansor no baja.</p><p><strong>Solución:</strong> golpe suave sobre el tornillo con maza de goma, penetrante y giro con la rueda sujeta. Respeta la marca de inserción mínima al montar.</p></div>
+  </section>
+
+  <!-- 10. SILLÍN Y TIJA -->
+  <section class="tab-panel" id="tab-sillin" data-t="Sillín y tija">
+    <div class="section-head"><h2>Sillín y tija</h2></div>
+    <div class="card"><h3><span class="code-tag">SIL-01</span> La tija se baja</h3><p><strong>Síntomas:</strong> pierdes altura al rodar.</p><p><strong>Diagnóstico:</strong> marca con cinta; comprueba diámetro de tija y estado del cierre.</p><p><strong>Solución:</strong> limpiar, poner grasa (o pasta de fricción si hay carbono) y apretar al par. Tija del diámetro exacto.</p></div>
+    <div class="card"><h3><span class="code-tag">SIL-02</span> Tija agarrotada <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> no se mueve.</p><p><strong>Diagnóstico:</strong> corrosión entre metales o sobreapriete.</p><p><strong>Solución:</strong> penetrante varios días y giro controlado. No apliques calor a carbono. <strong>TALLER ESPECIALIZADO</strong> antes de forzar el cuadro.</p></div>
+    <div class="card"><h3><span class="code-tag">SIL-03</span> Crujido en sillín o tija</h3><p><strong>Síntomas:</strong> suena sentado y calla de pie.</p><p><strong>Diagnóstico:</strong> mueve el sillín con la mano.</p><p><strong>Solución:</strong> limpiar y engrasar raíles, mordaza y tija; apretar al par.</p></div>
+    <div class="card"><h3><span class="code-tag">SIL-04</span> Sillín que se inclina o raíl roto</h3><p><strong>Síntomas:</strong> el morro cambia de ángulo.</p><p><strong>Diagnóstico:</strong> revisa raíles y mordaza.</p><p><strong>Solución:</strong> apretar; sustituir si hay fisura o dientes gastados.</p></div>
+    <div class="card"><h3><span class="code-tag">SIL-05</span> Tija telescópica no baja, no sube o sube lenta</h3><p><strong>Síntomas:</strong> se queda abajo o responde mal.</p><p><strong>Diagnóstico:</strong> revisa tensión del cable, curvas de la funda, apriete del cierre del cuadro (si aprieta demasiado, se frena) y presión si es regulable.</p><p><strong>Solución:</strong> ajustar cable, aflojar cierre hasta el par correcto, limpiar el retén. Fallo del cartucho: servicio.</p></div>
+    <div class="card"><h3><span class="code-tag">SIL-06</span> Tija telescópica con juego o hundimiento</h3><p><strong>Síntomas:</strong> giro lateral excesivo o cede al sentarte.</p><p><strong>Diagnóstico:</strong> compara con la holgura que admite el fabricante.</p><p><strong>Solución:</strong> cambiar casquillos, guías o cartucho.</p></div>
+  </section>
+
+  <!-- 11. RUEDAS Y RADIOS -->
+  <section class="tab-panel" id="tab-ruedas" data-t="Ruedas y radios">
+    <div class="section-head"><h2>Ruedas: llanta y radios</h2></div>
+    <div class="card"><h3><span class="code-tag">RUE-01</span> Descentrado lateral</h3><p><strong>Síntomas:</strong> la llanta oscila de lado, roza la zapata.</p><p><strong>Diagnóstico:</strong> en el centrador o usando las zapatas como referencia.</p><p><strong>Solución:</strong> ajustar tensión por cuartos de vuelta: tensar los radios del lado contrario a la desviación y destensar los del mismo lado.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-02</span> Salto radial (huevo)</h3><p><strong>Síntomas:</strong> bote rítmico al rodar.</p><p><strong>Diagnóstico:</strong> referencia bajo la llanta. Antes, comprueba que la cubierta está bien asentada.</p><p><strong>Solución:</strong> en el punto alto, tensar por igual los radios de ambos lados; en el bajo, destensar.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-03</span> Rueda descentrada respecto al buje (paraguas)</h3><p><strong>Síntomas:</strong> la llanta no queda en el centro de la horquilla o las vainas.</p><p><strong>Diagnóstico:</strong> gira la rueda en el cuadro o usa un medidor de paraguas.</p><p><strong>Solución:</strong> tensar todo un lado y destensar el otro poco a poco. Verifica antes que el eje está bien asentado.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-04</span> Radio roto</h3><p><strong>Síntomas:</strong> chasquido, descentrado brusco, radio suelto.</p><p><strong>Diagnóstico:</strong> visual y apretando los radios por parejas.</p><p><strong>Solución:</strong> radio de igual longitud y grosor, cruce idéntico, tensar y centrar. Si rompen varios, rehacer la rueda.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-05</span> Radios flojos o tensión desigual</h3><p><strong>Síntomas:</strong> crujidos, la rueda se descentra a menudo.</p><p><strong>Diagnóstico:</strong> tensiómetro o sonido al pulsarlos (compara cada lado por separado).</p><p><strong>Solución:</strong> igualar tensión, asentar y volver a centrar.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-06</span> Cabecilla agarrotada o redondeada</h3><p><strong>Síntomas:</strong> la llave resbala o el radio se retuerce.</p><p><strong>Diagnóstico:</strong> marca el radio para ver si gira entero.</p><p><strong>Solución:</strong> aceite penetrante, llave de cuatro caras; si no cede, cortar y sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-07</span> Llanta abollada o golpeada <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> vibración al frenar, fugas en tubeless.</p><p><strong>Diagnóstico:</strong> quita la cubierta y revisa pestañas.</p><p><strong>Solución:</strong> una abolladura leve en aluminio puede corregirse con cuidado. Con fisura, <strong>NO CIRCULAR.</strong> En carbono, inspección especializada.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-08</span> Llanta gastada por el freno <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> superficie cóncava, testigo de desgaste desaparecido, pestaña fina.</p><p><strong>Diagnóstico:</strong> regla sobre la pista de frenado y marcas del fabricante.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Cambiar llanta o rueda: puede reventar.</p></div>
+    <div class="card"><h3><span class="code-tag">RUE-09</span> Grietas en los orificios de radios o en la junta</h3><p><strong>Síntomas:</strong> radios que se aflojan, «tics».</p><p><strong>Diagnóstico:</strong> limpia e inspecciona cada cabecilla.</p><p><strong>Solución:</strong> cambiar llanta.</p></div>
+  </section>
+
+  <!-- 12. BUJES Y NÚCLEO -->
+  <section class="tab-panel" id="tab-bujes" data-t="Bujes y núcleo">
+    <div class="section-head"><h2>Bujes, ejes y núcleo</h2></div>
+    <div class="card"><h3><span class="code-tag">BUJ-01</span> Holgura en el buje</h3><p><strong>Síntomas:</strong> juego lateral, golpeteo.</p><p><strong>Diagnóstico:</strong> mueve la llanta y distingue entre eje mal cerrado y rodamiento.</p><p><strong>Solución (conos):</strong> ajustar cono y contratuerca teniendo en cuenta que el cierre rápido comprime el eje. <strong>Solución (sellados):</strong> ajustar precarga o cambiar rodamientos.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-02</span> Giro áspero o duro</h3><p><strong>Síntomas:</strong> ruido de arena, la rueda se para pronto.</p><p><strong>Diagnóstico:</strong> gira el eje con los dedos.</p><p><strong>Solución:</strong> limpiar, cambiar bolas y engrasar; si las pistas están picadas, cambiar conos, rodamientos o buje.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-03</span> Eje doblado o roto</h3><p><strong>Síntomas:</strong> el eje oscila al girarlo, rueda mal asentada.</p><p><strong>Diagnóstico:</strong> rueda el eje sobre una superficie plana.</p><p><strong>Solución:</strong> sustituir eje y revisar punteras.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-04</span> Cierre rápido o eje pasante flojo o defectuoso</h3><p><strong>Síntomas:</strong> la rueda se mueve, ruidos, leva sin resistencia.</p><p><strong>Diagnóstico:</strong> la palanca debe costar al cerrar y dejar marca en la palma.</p><p><strong>Solución:</strong> ajustar y cerrar de nuevo; respetar el par del eje pasante. Rosca o leva dañada: sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-05</span> Pestaña del buje agrietada <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> radio que se sale con un trozo de buje.</p><p><strong>Diagnóstico:</strong> visual.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Cambiar buje o rueda.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-06</span> Núcleo o piñón libre que patina</h3><p><strong>Síntomas:</strong> pedaleas y la rueda no avanza, o engancha tarde.</p><p><strong>Diagnóstico:</strong> descarta cadena y cambio; gira el piñón a mano en ambos sentidos.</p><p><strong>Solución:</strong> limpiar trinquetes y muelles y lubricar con el producto del fabricante (la grasa espesa los pega). Desgaste: cambiar núcleo o piñón libre.</p></div>
+    <div class="card"><h3><span class="code-tag">BUJ-07</span> Piñón libre o núcleo duro, ruidoso o que arrastra la cadena</h3><p><strong>Síntomas:</strong> al dejar de pedalear la cadena cuelga o avanza.</p><p><strong>Diagnóstico:</strong> gira hacia atrás con la rueda parada.</p><p><strong>Solución:</strong> limpieza, lubricación o sustitución; revisa juntas.</p></div>
+  </section>
+
+  <!-- 13. NEUMÁTICOS Y TUBELESS -->
+  <section class="tab-panel" id="tab-neumaticos" data-t="Neumáticos y tubeless">
+    <div class="section-head"><h2>Neumáticos, cámaras y tubeless</h2></div>
+    <div class="card"><h3><span class="code-tag">NEU-01</span> Pinchazo por objeto</h3><p><strong>Síntomas:</strong> pérdida rápida o lenta de aire.</p><p><strong>Diagnóstico:</strong> infla la cámara y pásala por agua. Localiza el agujero en la cubierta y pasa un trapo por dentro.</p><p><strong>Solución:</strong> retira el objeto; parche o cámara nueva.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-02</span> Pellizco (llantazo)</h3><p><strong>Síntomas:</strong> dos cortes paralelos tras un bache.</p><p><strong>Diagnóstico:</strong> visual; revisa la llanta.</p><p><strong>Solución:</strong> cambiar o parchear y subir presión dentro del rango, o usar sección mayor.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-03</span> Fuga por la válvula</h3><p><strong>Síntomas:</strong> burbujas en obús o base.</p><p><strong>Diagnóstico:</strong> agua jabonosa.</p><p><strong>Solución:</strong> apretar o limpiar obús. Base rajada: cámara nueva. En tubeless, apretar tuerca o cambiar válvula.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-04</span> Pinchazos en la cara interior de la cámara</h3><p><strong>Síntomas:</strong> agujeros del lado de la llanta.</p><p><strong>Diagnóstico:</strong> revisa fondo de llanta y cabecillas.</p><p><strong>Solución:</strong> fondo de llanta nuevo y del ancho correcto; limar rebabas.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-05</span> Tubeless que no sella</h3><p><strong>Síntomas:</strong> pierde por talón, cinta o pinchazo.</p><p><strong>Diagnóstico:</strong> agua jabonosa; agita para ver si queda sellante.</p><p><strong>Solución:</strong> reponer sellante (se seca en pocos meses), rehacer cinta, mecha para el corte.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-06</span> Tubeless que no talona</h3><p><strong>Síntomas:</strong> el aire escapa al inflar.</p><p><strong>Diagnóstico:</strong> compatibilidad entre cubierta y llanta, cinta y posición del talón.</p><p><strong>Solución:</strong> quitar obús, inflado de golpe con depósito o compresor, jabón en el talón. No superes la presión máxima de cubierta ni de llanta; en llantas sin gancho (hookless) el límite habitual es 5 bar (72,5 psi).</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-07</span> Cubierta mal asentada o deformada</h3><p><strong>Síntomas:</strong> bote o bamboleo con la llanta recta.</p><p><strong>Diagnóstico:</strong> sigue la línea de referencia junto a la llanta. Un bulto indica carcasa rota.</p><p><strong>Solución:</strong> desinflar, recolocar e inflar. Con bulto o hernia, cambiar.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-08</span> Cubierta gastada, cortada o cuarteada</h3><p><strong>Síntomas:</strong> centro plano, hilos visibles, grietas laterales.</p><p><strong>Diagnóstico:</strong> visual, con la cubierta inflada.</p><p><strong>Solución:</strong> sustituir. Un parche interior (boot) solo sirve para volver a casa.</p></div>
+    <div class="card"><h3><span class="code-tag">NEU-09</span> Pérdida lenta sin agujero visible</h3><p><strong>Síntomas:</strong> hay que inflar cada pocos días.</p><p><strong>Diagnóstico:</strong> cámara inflada y sumergida por tramos.</p><p><strong>Solución:</strong> cambiar cámara. Cierta pérdida es normal, mayor en látex.</p></div>
+  </section>
+
+  <!-- 14. FRENOS DE LLANTA -->
+  <section class="tab-panel" id="tab-frenos-llanta" data-t="Frenos de llanta">
+    <div class="section-head"><h2>Frenos de llanta (herradura, V-brake, cantilever)</h2></div>
+    <div class="card"><h3><span class="code-tag">FRL-01</span> Zapata que roza</h3><p><strong>Síntomas:</strong> roce constante o de un lado.</p><p><strong>Diagnóstico:</strong> comprueba primero rueda centrada y bien montada.</p><p><strong>Solución:</strong> centrar con los tornillos de muelle o el del puente; limpiar pivotes.</p></div>
+    <div class="card"><h3><span class="code-tag">FRL-02</span> Poca potencia o maneta que llega al manillar</h3><p><strong>Síntomas:</strong> frenada larga.</p><p><strong>Diagnóstico:</strong> zapatas, cable y geometría.</p><p><strong>Solución:</strong> acercar zapatas con el tensor o reapretar el cable; cambiar las gastadas.</p></div>
+    <div class="card"><h3><span class="code-tag">FRL-03</span> Chirrido o vibración</h3><p><strong>Síntomas:</strong> ruido agudo al frenar.</p><p><strong>Diagnóstico:</strong> suciedad, zapata dura, holgura de dirección o pivotes.</p><p><strong>Solución:</strong> limpiar llanta, lijar o cambiar zapatas, dar convergencia (toca antes la parte delantera) y eliminar holguras.</p></div>
+    <div class="card"><h3><span class="code-tag">FRL-04</span> Zapata que toca la cubierta o cae bajo la llanta <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> cubierta raspada; riesgo de reventón.</p><p><strong>Diagnóstico:</strong> frena despacio y observa.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR</strong> hasta recolocar la zapata centrada en la pista.</p></div>
+    <div class="card"><h3><span class="code-tag">FRL-05</span> Cable o funda duros, deshilachados o rotos</h3><p><strong>Síntomas:</strong> maneta pesada, no retorna.</p><p><strong>Diagnóstico:</strong> suelta el cable y prueba freno y funda por separado.</p><p><strong>Solución:</strong> cable y funda de freno nuevos (distinta de la de cambio), con terminales.</p></div>
+    <div class="card"><h3><span class="code-tag">FRL-06</span> Retorno lento del brazo</h3><p><strong>Síntomas:</strong> zapata pegada tras frenar.</p><p><strong>Diagnóstico:</strong> mueve cada brazo sin cable.</p><p><strong>Solución:</strong> limpiar y engrasar pivote; cambiar muelle; no sobreapretar.</p></div>
+  </section>
+
+  <!-- 15. FRENOS DE DISCO -->
+  <section class="tab-panel" id="tab-frenos-disco" data-t="Frenos de disco">
+    <div class="section-head"><h2>Frenos de disco</h2></div>
+    <div class="card"><h3><span class="code-tag">FRD-01</span> Disco que roza</h3><p><strong>Síntomas:</strong> «tsss» continuo o una vez por vuelta.</p><p><strong>Diagnóstico:</strong> continuo apunta a pinza o pistones; intermitente, a disco torcido.</p><p><strong>Solución:</strong> aflojar pinza, apretar la maneta y reapretar al par; centrar pistones; enderezar disco.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-02</span> Chirrido</h3><p><strong>Síntomas:</strong> pitido al frenar.</p><p><strong>Diagnóstico:</strong> contaminación, pastillas cristalizadas, tornillos flojos o rodaje sin hacer.</p><p><strong>Solución:</strong> limpiar disco con alcohol isopropílico; cambiar pastillas contaminadas; hacer rodaje con frenadas progresivas; apretar todo.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-03</span> Pastillas contaminadas</h3><p><strong>Síntomas:</strong> poca frenada y ruido.</p><p><strong>Diagnóstico:</strong> brillo u olor a aceite.</p><p><strong>Solución:</strong> sustituirlas, limpiar el disco y corregir la fuga.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-04</span> Pastillas gastadas o cristalizadas</h3><p><strong>Síntomas:</strong> ruido metálico o superficie brillante.</p><p><strong>Diagnóstico:</strong> desmonta y mide (en Shimano, cambiar con 0,5 mm de material; confirma tu modelo).</p><p><strong>Solución:</strong> pastillas compatibles. Revisa el muelle.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-05</span> Disco gastado, torcido o agrietado</h3><p><strong>Síntomas:</strong> vibración, escalón en la pista.</p><p><strong>Diagnóstico:</strong> calibre; compara con el mínimo grabado en el disco.</p><p><strong>Solución:</strong> enderezar leves desviaciones; con grietas o bajo el mínimo, cambiar.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-06</span> Maneta esponjosa</h3><p><strong>Síntomas:</strong> recorrido largo, mejora al bombear.</p><p><strong>Diagnóstico:</strong> aire en el circuito.</p><p><strong>Solución:</strong> purgar con el kit y líquido de la marca. DOT y aceite mineral no se mezclan: confirma cuál pide la maneta. No aprietes la maneta sin disco o separador.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-07</span> Fuga de líquido <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> manchas en maneta, racores o pistones; pérdida de presión.</p><p><strong>Diagnóstico:</strong> limpia, aprieta la maneta y observa.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Cambiar oliva e inserto, latiguillo o pinza; purgar.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-08</span> Pinza, disco o adaptador flojo</h3><p><strong>Síntomas:</strong> golpe al frenar.</p><p><strong>Diagnóstico:</strong> llave dinamométrica.</p><p><strong>Solución:</strong> apretar al par; tornillos con fijador nuevo si el fabricante lo pide.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-09</span> Pistón agarrotado o asimétrico</h3><p><strong>Síntomas:</strong> una sola pastilla avanza.</p><p><strong>Diagnóstico:</strong> sin rueda, con tope en el pistón libre, acciona suavemente.</p><p><strong>Solución:</strong> limpiar, lubricar con el fluido compatible y ciclar; si no, cambiar pinza.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-10</span> La maneta llega al fondo o se pierde el freno en bajadas largas</h3><p><strong>Síntomas:</strong> pérdida de potencia con calor.</p><p><strong>Diagnóstico:</strong> líquido degradado, aire, pastillas o disco inadecuados.</p><p><strong>Solución:</strong> purga con líquido nuevo; disco mayor si el cuadro lo admite; técnica de frenado intermitente.</p></div>
+    <div class="card"><h3><span class="code-tag">FRD-11</span> Disco mecánico flojo o que no retorna</h3><p><strong>Síntomas:</strong> maneta dura, frenada pobre.</p><p><strong>Diagnóstico:</strong> cable, palanca de pinza y separación de pastillas.</p><p><strong>Solución:</strong> cable y funda nuevos (funda sin compresión si es posible), ajustar pastilla fija y móvil.</p></div>
+  </section>
+
+  <!-- 16. FRENOS CONTRAPEDAL, TAMBOR Y ROLLER -->
+  <section class="tab-panel" id="tab-frenos-otros" data-t="Contrapedal, tambor y roller">
+    <div class="section-head"><h2>Frenos contrapedal, de tambor y roller</h2></div>
+    <div class="card"><h3><span class="code-tag">FRO-01</span> Poca frenada o tirones</h3><p><strong>Síntomas:</strong> responde tarde o bloquea.</p><p><strong>Diagnóstico:</strong> brazo de reacción suelto, falta de la grasa específica o desgaste.</p><p><strong>Solución:</strong> fijar el brazo; engrasar con el producto indicado o cambiar el conjunto.</p></div>
+    <div class="card"><h3><span class="code-tag">FRO-02</span> Ruido o arrastre</h3><p><strong>Síntomas:</strong> zumbido, rueda frenada.</p><p><strong>Diagnóstico:</strong> ajuste de conos o cable.</p><p><strong>Solución:</strong> reajustar; servicio del buje.</p></div>
+  </section>
+
+  <!-- 17. CADENA Y CORREA -->
+  <section class="tab-panel" id="tab-cadena" data-t="Cadena y correa">
+    <div class="section-head"><h2>Cadena y correa</h2></div>
+    <div class="card"><h3><span class="code-tag">CAD-01</span> Cadena sucia o seca</h3><p><strong>Síntomas:</strong> chirrido, cambios lentos.</p><p><strong>Diagnóstico:</strong> visual y al pedalear hacia atrás.</p><p><strong>Solución:</strong> desengrasar, secar, lubricar rodillo a rodillo y retirar el sobrante.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-02</span> Cadena desgastada</h3><p><strong>Síntomas:</strong> saltos bajo fuerza, cambios imprecisos.</p><p><strong>Diagnóstico:</strong> medidor de cadena. Orientativo: cambiar al 0,5 % en 11 velocidades o más; 0,75 % en 10 o menos.</p><p><strong>Solución:</strong> cadena de las mismas velocidades. Si la nueva salta, cambiar también casete y revisar platos.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-03</span> Eslabón duro</h3><p><strong>Síntomas:</strong> salto periódico; el cambio trasero pega un brinco.</p><p><strong>Diagnóstico:</strong> pedalea hacia atrás y mira las roldanas.</p><p><strong>Solución:</strong> flexionar lateralmente, lubricar; si persiste, sustituir eslabón o cadena.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-04</span> Cadena rota</h3><p><strong>Síntomas:</strong> pedaleo en vacío.</p><p><strong>Diagnóstico:</strong> busca la causa: cambio bajo carga, pasador mal puesto, placa doblada.</p><p><strong>Solución:</strong> eslabón rápido de las mismas velocidades. No reutilices pasadores especiales.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-05</span> Cadena torcida o eslabón rápido mal cerrado</h3><p><strong>Síntomas:</strong> ruido, saltos.</p><p><strong>Diagnóstico:</strong> revisa placa por placa.</p><p><strong>Solución:</strong> sustituir tramo o cadena; asentar el eslabón pisando el pedal con la rueda trasera frenada. Algunos son de un solo uso.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-06</span> Cadena demasiado larga o corta</h3><p><strong>Síntomas:</strong> cuelga y golpea, o el cambio queda estirado en las coronas grandes.</p><p><strong>Diagnóstico:</strong> prueba las combinaciones extremas con cuidado.</p><p><strong>Solución:</strong> ajustar longitud según el fabricante; en suspensión total, contando la compresión máxima.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-07</span> Chupado de cadena</h3><p><strong>Síntomas:</strong> la cadena sube pegada al plato y se atasca bajo el pedalier.</p><p><strong>Diagnóstico:</strong> plato gastado, cadena sucia o dañada.</p><p><strong>Solución:</strong> limpiar, limar rebabas o cambiar plato y cadena.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-08</span> Tensión incorrecta (una velocidad o buje interno)</h3><p><strong>Síntomas:</strong> se sale o va dura.</p><p><strong>Diagnóstico:</strong> mide la flecha en varios puntos (orientativo: 1–2 cm).</p><p><strong>Solución:</strong> desplazar rueda, excéntrica o tensor.</p></div>
+    <div class="card"><h3><span class="code-tag">CAD-09</span> Correa: ruido, salto o daño</h3><p><strong>Síntomas:</strong> chirrido, saltos, dientes o hilos dañados.</p><p><strong>Diagnóstico:</strong> tensión y alineación con la herramienta o app del fabricante.</p><p><strong>Solución:</strong> limpiar con agua, ajustar tensión o cambiar correa. No la retuerzas ni la fuerces con palancas.</p></div>
+  </section>
+
+  <!-- 18. CASETE, PIÑÓN Y PLATOS -->
+  <section class="tab-panel" id="tab-casete" data-t="Casete, piñón y platos">
+    <div class="section-head"><h2>Casete, piñón y platos</h2></div>
+    <div class="card"><h3><span class="code-tag">PIN-01</span> Piñones gastados</h3><p><strong>Síntomas:</strong> salto al apretar en ciertas coronas, sobre todo con cadena nueva.</p><p><strong>Diagnóstico:</strong> dientes en forma de aleta; prueba de carga.</p><p><strong>Solución:</strong> cambiar casete o piñón libre.</p></div>
+    <div class="card"><h3><span class="code-tag">PIN-02</span> Casete flojo</h3><p><strong>Síntomas:</strong> juego, traqueteo.</p><p><strong>Diagnóstico:</strong> mueve las coronas con la mano (algo de holgura en el núcleo no es del casete).</p><p><strong>Solución:</strong> apretar el cierre, por lo general a 40 Nm.</p></div>
+    <div class="card"><h3><span class="code-tag">PIN-03</span> Diente doblado o roto</h3><p><strong>Síntomas:</strong> salto rítmico.</p><p><strong>Diagnóstico:</strong> gira lentamente y observa.</p><p><strong>Solución:</strong> enderezar un diente de acero con cuidado; si no, cambiar.</p></div>
+    <div class="card"><h3><span class="code-tag">PIN-04</span> Plato doblado o gastado</h3><p><strong>Síntomas:</strong> roce intermitente, cadena que se sale o se engancha.</p><p><strong>Diagnóstico:</strong> gira las bielas mirando contra el desviador.</p><p><strong>Solución:</strong> corregir dobleces leves o sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">PIN-05</span> Tornillos de plato o cierre flojos</h3><p><strong>Síntomas:</strong> crujido bajo carga.</p><p><strong>Diagnóstico:</strong> comprueba cada tornillo.</p><p><strong>Solución:</strong> apretar (orientativo 8–12 Nm en tornillos; alrededor de 40 Nm en cierres de montaje directo). Manda el fabricante.</p></div>
+    <div class="card"><h3><span class="code-tag">PIN-06</span> Marcas en el núcleo de aluminio</h3><p><strong>Síntomas:</strong> el casete no sale.</p><p><strong>Diagnóstico:</strong> muescas en las estrías.</p><p><strong>Solución:</strong> limar las rebabas; si son profundas, cambiar núcleo.</p></div>
+  </section>
+
+  <!-- 19. CAMBIO TRASERO Y MANDOS -->
+  <section class="tab-panel" id="tab-cambio" data-t="Cambio trasero y mandos">
+    <div class="section-head"><h2>Cambio trasero y mandos</h2></div>
+    <div class="card"><h3>Orden de ajuste</h3><p><strong>Patilla → tope H → tensión del cable → tope L → tensión B.</strong></p></div>
+    <div class="card"><h3><span class="code-tag">CAM-01</span> Indexado desajustado</h3><p><strong>Síntomas:</strong> dos clics para un salto, ruido entre coronas.</p><p><strong>Diagnóstico:</strong> pedalea en el soporte piñón a piñón.</p><p><strong>Solución:</strong> si tarda en subir a coronas grandes, tensar (tensor en sentido antihorario); si tarda en bajar, destensar.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-02</span> Cable o funda deteriorados</h3><p><strong>Síntomas:</strong> cambio duro, lento, no baja.</p><p><strong>Diagnóstico:</strong> óxido, funda partida, curvas cerradas.</p><p><strong>Solución:</strong> cambiar cable y funda; terminales en cada extremo.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-03</span> Topes H y L mal regulados <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> la cadena cae entre casete y cuadro o radios, o no llega a la última corona.</p><p><strong>Diagnóstico:</strong> mira desde atrás la alineación de la roldana superior.</p><p><strong>Solución:</strong> ajustar H (corona pequeña) y L (grande). <strong>NO CIRCULAR</strong> si el cambio puede entrar en los radios.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-04</span> Tensión B incorrecta</h3><p><strong>Síntomas:</strong> ruido en coronas grandes o cambios perezosos.</p><p><strong>Diagnóstico:</strong> distancia entre roldana y corona mayor.</p><p><strong>Solución:</strong> ajustar según la especificación o galga del fabricante.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-05</span> Roldanas gastadas o sucias</h3><p><strong>Síntomas:</strong> chirrido, juego excesivo, saltos.</p><p><strong>Diagnóstico:</strong> gira y mueve cada una.</p><p><strong>Solución:</strong> limpiar o cambiar respetando posición y sentido.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-06</span> Cambio doblado, con holgura o muelle débil</h3><p><strong>Síntomas:</strong> imprecisión persistente, poca tensión de cadena.</p><p><strong>Diagnóstico:</strong> mueve la caja inferior lateralmente.</p><p><strong>Solución:</strong> sustituir cambio. Comprueba la patilla.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-07</span> Embrague del cambio flojo o duro</h3><p><strong>Síntomas:</strong> golpeteo de cadena o rueda difícil de sacar.</p><p><strong>Diagnóstico:</strong> activa y desactiva el embrague.</p><p><strong>Solución:</strong> servicio o ajuste según el modelo.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-08</span> Mando que no engancha</h3><p><strong>Síntomas:</strong> gira sin hacer clic o no retorna.</p><p><strong>Diagnóstico:</strong> suelta el cable y prueba el mando.</p><p><strong>Solución:</strong> limpiar grasa endurecida, lubricar ligero; cambiar si hay trinquetes rotos.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-09</span> Cable roto dentro del mando</h3><p><strong>Síntomas:</strong> falta tensión, cambio en la corona pequeña.</p><p><strong>Diagnóstico:</strong> abre la tapa del mando.</p><p><strong>Solución:</strong> extraer la cabeza y los hilos, montar cable nuevo.</p></div>
+    <div class="card"><h3><span class="code-tag">CAM-10</span> Componentes incompatibles</h3><p><strong>Síntomas:</strong> nunca queda fino en todo el rango.</p><p><strong>Diagnóstico:</strong> compara velocidades, marca, relación de tiro y capacidad.</p><p><strong>Solución:</strong> montar piezas compatibles.</p></div>
+  </section>
+
+  <!-- 20. DESVIADOR DELANTERO -->
+  <section class="tab-panel" id="tab-desviador" data-t="Desviador delantero">
+    <div class="section-head"><h2>Desviador delantero</h2></div>
+    <div class="card"><h3><span class="code-tag">DES-01</span> Roce con la cadena</h3><p><strong>Síntomas:</strong> ruido en combinaciones concretas.</p><p><strong>Diagnóstico:</strong> descarta cadena muy cruzada.</p><p><strong>Solución:</strong> usar la posición de ajuste fino del mando y corregir tensión o topes.</p></div>
+    <div class="card"><h3><span class="code-tag">DES-02</span> La cadena se sale de los platos</h3><p><strong>Síntomas:</strong> cae hacia fuera o hacia el cuadro.</p><p><strong>Diagnóstico:</strong> altura, giro y topes.</p><p><strong>Solución:</strong> jaula paralela al plato grande, con 1–3 mm sobre sus dientes, y topes ajustados.</p></div>
+    <div class="card"><h3><span class="code-tag">DES-03</span> No sube o no baja de plato</h3><p><strong>Síntomas:</strong> maneta dura o sin efecto.</p><p><strong>Diagnóstico:</strong> cable, funda, muelle y pivotes.</p><p><strong>Solución:</strong> cambiar cable, lubricar pivotes o sustituir.</p></div>
+  </section>
+
+  <!-- 21. CAMBIO ELECTRÓNICO -->
+  <section class="tab-panel" id="tab-electronico" data-t="Cambio electrónico">
+    <div class="section-head"><h2>Cambio electrónico</h2></div>
+    <div class="card"><h3><span class="code-tag">ELE-01</span> No responde</h3><p><strong>Síntomas:</strong> se pulsa y no cambia.</p><p><strong>Diagnóstico:</strong> batería del cambio, pilas de los mandos y luz indicadora.</p><p><strong>Solución:</strong> cargar o cambiar; revisar contactos.</p></div>
+    <div class="card"><h3><span class="code-tag">ELE-02</span> Pérdida de emparejamiento o cortes</h3><p><strong>Síntomas:</strong> falla de forma intermitente.</p><p><strong>Diagnóstico:</strong> app del fabricante; en sistemas con cable, conectores y cables pellizcados.</p><p><strong>Solución:</strong> reemparejar, actualizar firmware, reconectar o sustituir cable.</p></div>
+    <div class="card"><h3><span class="code-tag">ELE-03</span> Indexado impreciso</h3><p><strong>Síntomas:</strong> ruido en el casete.</p><p><strong>Diagnóstico:</strong> patilla y desgaste primero.</p><p><strong>Solución:</strong> microajuste desde el mando o la app.</p></div>
+    <div class="card"><h3><span class="code-tag">ELE-04</span> Deja de cambiar tras un golpe</h3><p><strong>Síntomas:</strong> cambio desconectado o en modo protección.</p><p><strong>Diagnóstico:</strong> revisa daños y patilla.</p><p><strong>Solución:</strong> seguir el procedimiento de rearme del modelo; sustituir si hay daño interno.</p></div>
+  </section>
+
+  <!-- 22. CAMBIO INTERNO EN EL BUJE -->
+  <section class="tab-panel" id="tab-buje-interno" data-t="Cambio interno en el buje">
+    <div class="section-head"><h2>Cambio interno en el buje</h2></div>
+    <div class="card"><h3><span class="code-tag">BUI-01</span> Marchas que saltan o no entran</h3><p><strong>Síntomas:</strong> pedaleo en falso, relación equivocada.</p><p><strong>Diagnóstico:</strong> marcas de alineación junto al buje.</p><p><strong>Solución:</strong> poner el mando en la marcha de ajuste del fabricante y alinear con el tensor. Es la primera causa a descartar.</p></div>
+    <div class="card"><h3><span class="code-tag">BUI-02</span> Ruido o dureza interna <span class="badge-warn">TALLER ESPECIALIZADO</span></h3><p><strong>Síntomas:</strong> crujidos que no cambian tras ajustar.</p><p><strong>Diagnóstico:</strong> gira la rueda y descarta cadena.</p><p><strong>Solución:</strong> servicio con el lubricante específico. <strong>TALLER ESPECIALIZADO.</strong></p></div>
+    <div class="card"><h3><span class="code-tag">BUI-03</span> Fuga de aceite o grasa</h3><p><strong>Síntomas:</strong> manchas en el buje.</p><p><strong>Diagnóstico:</strong> localiza la junta.</p><p><strong>Solución:</strong> cambiar juntas; evitar que llegue a la frenada.</p></div>
+  </section>
+
+  <!-- 23. PEDALIER Y BIELAS -->
+  <section class="tab-panel" id="tab-pedalier" data-t="Pedalier y bielas">
+    <div class="section-head"><h2>Pedalier y bielas</h2></div>
+    <div class="card"><h3><span class="code-tag">BIE-01</span> Biela floja <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> golpe o crujido al pedalear.</p><p><strong>Diagnóstico:</strong> agarra ambas bielas y balancea.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Apretar al par. Si el anclaje está deformado, cambiar biela.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-02</span> Holgura en el pedalier</h3><p><strong>Síntomas:</strong> juego lateral en las dos bielas a la vez.</p><p><strong>Diagnóstico:</strong> quita la cadena y mueve.</p><p><strong>Solución:</strong> ajustar precarga o cambiar pedalier.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-03</span> Rodamientos gastados</h3><p><strong>Síntomas:</strong> giro áspero, ruido.</p><p><strong>Diagnóstico:</strong> sin cadena, gira las bielas.</p><p><strong>Solución:</strong> cambiar cartucho, cazoletas o rodamientos.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-04</span> Crujido en pedalier a presión</h3><p><strong>Síntomas:</strong> chasquidos bajo carga.</p><p><strong>Diagnóstico:</strong> descarta pedales, platos, sillín y eje de rueda.</p><p><strong>Solución:</strong> extraer, medir la caja y montar con el compuesto indicado, o usar un pedalier roscado entre sí.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-05</span> Cazoletas flojas</h3><p><strong>Síntomas:</strong> toda la unidad se mueve.</p><p><strong>Diagnóstico:</strong> revisa con la llave del estándar.</p><p><strong>Solución:</strong> apretar. En rosca inglesa (BSA), el lado de la transmisión es rosca izquierda; en italiana, ambos lados son rosca derecha.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-06</span> Rosca de extractor o de biela dañada</h3><p><strong>Síntomas:</strong> no se puede extraer o montar.</p><p><strong>Diagnóstico:</strong> visual.</p><p><strong>Solución:</strong> extractor especial o taller; biela nueva.</p></div>
+    <div class="card"><h3><span class="code-tag">BIE-07</span> Biela doblada o fisurada <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> pedal que describe una elipse lateral; línea en el metal.</p><p><strong>Diagnóstico:</strong> compara ambas. Ciertas bielas Shimano Hollowtech de 11 velocidades tuvieron una llamada a revisión en 2023 por separación del encolado: comprueba modelo y código.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR.</strong> Sustituir o tramitar la revisión con un distribuidor.</p></div>
+  </section>
+
+  <!-- 24. PEDALES Y CALAS -->
+  <section class="tab-panel" id="tab-pedales" data-t="Pedales y calas">
+    <div class="section-head"><h2>Pedales y calas</h2></div>
+    <div class="card"><h3><span class="code-tag">PED-01</span> Pedal flojo en la biela</h3><p><strong>Síntomas:</strong> golpeteo, pedal inclinado.</p><p><strong>Diagnóstico:</strong> llave de 15 mm o Allen.</p><p><strong>Solución:</strong> apretar (orientativo 35–40 Nm). El izquierdo es de rosca izquierda; ambos se aprietan girando la llave hacia la rueda delantera, con ella por encima del pedal.</p></div>
+    <div class="card"><h3><span class="code-tag">PED-02</span> Ruido o juego en el pedal</h3><p><strong>Síntomas:</strong> clic una vez por vuelta.</p><p><strong>Diagnóstico:</strong> mueve y gira el pedal.</p><p><strong>Solución:</strong> engrasar y ajustar eje, o cambiar pedal.</p></div>
+    <div class="card"><h3><span class="code-tag">PED-03</span> Eje doblado</h3><p><strong>Síntomas:</strong> la plataforma oscila.</p><p><strong>Diagnóstico:</strong> gira las bielas mirando desde atrás.</p><p><strong>Solución:</strong> cambiar pedal o eje y revisar la rosca de la biela.</p></div>
+    <div class="card"><h3><span class="code-tag">PED-04</span> Rosca de la biela pasada</h3><p><strong>Síntomas:</strong> el pedal entra torcido o se sale.</p><p><strong>Diagnóstico:</strong> visual.</p><p><strong>Solución:</strong> inserto roscado en taller o biela nueva.</p></div>
+    <div class="card"><h3><span class="code-tag">PED-05</span> Cala que no engancha o no suelta</h3><p><strong>Síntomas:</strong> salidas involuntarias o pie atrapado.</p><p><strong>Diagnóstico:</strong> cala gastada o floja, muelle mal regulado, barro.</p><p><strong>Solución:</strong> limpiar, ajustar tensión, cambiar calas. Marca su posición antes.</p></div>
+  </section>
+
+  <!-- 25. BICICLETA ELÉCTRICA -->
+  <section class="tab-panel" id="tab-ebike" data-t="Bicicleta eléctrica">
+    <div class="section-head"><h2>Bicicleta eléctrica</h2></div>
+    <div class="card">
+      <h3>Seguridad obligatoria</h3>
+      <p>No abras el motor ni la batería. No puentees celdas ni sensores. Apaga y retira la batería antes de tocar conectores. No uses agua a presión.</p>
+      <p><strong>Secuencia básica ante cualquier fallo:</strong> anota o fotografía el código, apaga y enciende, revisa carga, asiento de la batería, conectores y sensor, y actualiza o diagnostica con el software oficial.</p>
+    </div>
+    <div class="card"><h3><span class="code-tag">EBI-01</span> No enciende</h3><p><strong>Síntomas:</strong> pantalla apagada.</p><p><strong>Diagnóstico:</strong> carga, llave, contactos, asiento de batería, fusible accesible si el fabricante lo prevé, mando.</p><p><strong>Solución:</strong> cargar, limpiar contactos en seco, reconectar. Si persiste, diagnosis oficial.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-02</span> Sin asistencia o intermitente</h3><p><strong>Síntomas:</strong> enciende pero el motor no ayuda o corta.</p><p><strong>Diagnóstico:</strong> modo de asistencia, código de error, imán y sensor de velocidad, conectores. Por encima de 25 km/h es normal que no asista (límite en las EPAC europeas).</p><p><strong>Solución:</strong> corregir sensor o cableado; diagnosis.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-03</span> Sensor de velocidad</h3><p><strong>Síntomas:</strong> velocidad 0, error 503 en Bosch o W011 en Shimano.</p><p><strong>Diagnóstico:</strong> posición y distancia del imán al sensor; cable.</p><p><strong>Solución:</strong> recolocar según el manual del modelo (las cotas cambian entre generaciones) o sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-04</span> Sensor de par mal inicializado</h3><p><strong>Síntomas:</strong> asistencia débil o rara; W013 en Shimano.</p><p><strong>Diagnóstico:</strong> suele ocurrir al encender con el pie en el pedal.</p><p><strong>Solución:</strong> apagar, quitar los pies y encender. Si se repite, taller.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-05</span> Sobrecalentamiento</h3><p><strong>Síntomas:</strong> baja la potencia en subidas largas o calor; W010 (Shimano), 540 u otros avisos térmicos (Bosch).</p><p><strong>Diagnóstico:</strong> condiciones de uso y temperatura.</p><p><strong>Solución:</strong> dejar enfriar, usar menos asistencia y más cadencia. Con batería caliente, no cargar.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-06</span> Batería: poca autonomía o no carga</h3><p><strong>Síntomas:</strong> se agota pronto, cargador sin luz o en rojo.</p><p><strong>Diagnóstico:</strong> enchufe, cargador original, contactos, frío, presión de neumáticos, peso y modo. Capacidad con diagnosis.</p><p><strong>Solución:</strong> cambiar cargador o batería. Guardar en lugar seco y templado, con carga media.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-07</span> Batería golpeada, hinchada, caliente o con olor <span class="badge-danger">NO CIRCULAR</span></h3><p><strong>Síntomas:</strong> carcasa rota, deformación, humo.</p><p><strong>Diagnóstico:</strong> visual, sin abrir.</p><p><strong>Solución:</strong> <strong>NO CIRCULAR, no cargar.</strong> Aislar lejos de materiales inflamables y llevar a un distribuidor o punto de reciclaje autorizado. Con humo o fuego, alejarse y llamar al 112.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-08</span> Ruido o juego en el motor</h3><p><strong>Síntomas:</strong> crujido, zumbido nuevo, holgura en bielas.</p><p><strong>Diagnóstico:</strong> descarta bielas, pedales, plato y tornillos de anclaje.</p><p><strong>Solución:</strong> apretar anclajes al par; si es interno, servicio oficial.</p></div>
+    <div class="card"><h3><span class="code-tag">EBI-09</span> Cableado o conector dañado</h3><p><strong>Síntomas:</strong> cortes al mover el manillar o la suspensión.</p><p><strong>Diagnóstico:</strong> busca pellizcos, pines torcidos y humedad.</p><p><strong>Solución:</strong> sustituir el cable. No empalmar.</p></div>
+
+    <div class="card">
+      <h3>Códigos Bosch frecuentes (sistema clásico)</h3>
+      <p>El Smart System usa otra codificación: consulta la app o la web de Bosch.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Significado</th><th>Primera medida</th></tr></thead>
+          <tbody>
+            <tr><td>410, 418</td><td>Botón bloqueado</td><td>Limpiar y soltar el mando</td></tr>
+            <tr><td>414, 422, 423</td><td>Comunicación</td><td>Revisar conexiones</td></tr>
+            <tr><td>430</td><td>Batería interna de la pantalla</td><td>Cargar la pantalla en su soporte</td></tr>
+            <tr><td>440, 450, 500, 511</td><td>Fallo interno</td><td>Reiniciar; si repite, distribuidor</td></tr>
+            <tr><td>502</td><td>Luces</td><td>Revisar luces y cableado</td></tr>
+            <tr><td>503</td><td>Sensor de velocidad</td><td>Revisar imán y sensor</td></tr>
+            <tr><td>510</td><td>Sensor interno</td><td>Reiniciar; distribuidor</td></tr>
+            <tr><td>530, 602, 603</td><td>Batería</td><td>Retirar, revisar; distribuidor</td></tr>
+            <tr><td>540, 605</td><td>Temperatura</td><td>Dejar templar</td></tr>
+            <tr><td>591</td><td>Autenticación</td><td>Apagar, sacar y montar batería</td></tr>
+            <tr><td>620</td><td>Cargador</td><td>Sustituir cargador</td></tr>
+            <tr><td>656</td><td>Software</td><td>Actualizar en distribuidor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Códigos Shimano STEPS frecuentes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Significado</th><th>Primera medida</th></tr></thead>
+          <tbody>
+            <tr><td>W010</td><td>Temperatura alta</td><td>Dejar enfriar</td></tr>
+            <tr><td>W011</td><td>No detecta velocidad</td><td>Revisar imán y sensor</td></tr>
+            <tr><td>W013</td><td>Inicialización del sensor de par</td><td>Encender sin pisar el pedal</td></tr>
+            <tr><td>E010</td><td>Error del sistema</td><td>Reiniciar; anotar subcódigo</td></tr>
+            <tr><td>E013</td><td>Anomalía del firmware</td><td>Restaurar en distribuidor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26. ACCESORIOS Y EQUIPAMIENTO -->
+  <section class="tab-panel" id="tab-accesorios" data-t="Accesorios y equipamiento">
+    <div class="section-head"><h2>Accesorios y equipamiento</h2></div>
+    <div class="card"><h3><span class="code-tag">ACC-01</span> Luces que no funcionan</h3><p><strong>Síntomas:</strong> apagadas o parpadeo irregular.</p><p><strong>Diagnóstico:</strong> carga o pilas; en dinamo, cable, masa y conector.</p><p><strong>Solución:</strong> limpiar contactos, reparar cable, cambiar piloto compatible.</p></div>
+    <div class="card"><h3><span class="code-tag">ACC-02</span> Dinamo que no da corriente o frena</h3><p><strong>Síntomas:</strong> sin luz o resistencia excesiva.</p><p><strong>Diagnóstico:</strong> contacto del rodillo o conector del buje.</p><p><strong>Solución:</strong> alinear, limpiar o sustituir.</p></div>
+    <div class="card"><h3><span class="code-tag">ACC-03</span> Guardabarros que roza o vibra</h3><p><strong>Síntomas:</strong> tintineo, roce.</p><p><strong>Diagnóstico:</strong> varillas y tornillos.</p><p><strong>Solución:</strong> alinear, apretar; comprobar que nada puede engancharse en la rueda.</p></div>
+    <div class="card"><h3><span class="code-tag">ACC-04</span> Portabultos o portabidón flojo</h3><p><strong>Síntomas:</strong> traqueteo, tornillos partidos.</p><p><strong>Diagnóstico:</strong> carga y roscas.</p><p><strong>Solución:</strong> arandelas y fijador medio; respetar la carga máxima.</p></div>
+    <div class="card"><h3><span class="code-tag">ACC-05</span> Timbre, caballete o candado</h3><p><strong>Síntomas:</strong> no suena, la bici cae, roces.</p><p><strong>Diagnóstico:</strong> suciedad, tornillería, longitud del caballete.</p><p><strong>Solución:</strong> limpiar, apretar o cambiar. No aprietes un caballete sobre vainas de carbono.</p></div>
+    <div class="card"><h3><span class="code-tag">ACC-06</span> Ciclocomputador sin señal</h3><p><strong>Síntomas:</strong> no marca velocidad o cadencia.</p><p><strong>Diagnóstico:</strong> pila, sensor, imán, emparejamiento.</p><p><strong>Solución:</strong> cambiar pila, recolocar y reemparejar.</p></div>
+  </section>
+
+  <!-- 27. PARES, MANTENIMIENTO Y ENTREGA -->
+  <section class="tab-panel" id="tab-pares" data-t="Pares, mantenimiento y entrega">
+    <div class="section-head"><h2>Pares de apriete, mantenimiento y entrega</h2></div>
+    <div class="card">
+      <h3>Pares de apriete orientativos</h3>
+      <p>El valor grabado en la pieza o indicado en su manual prevalece siempre. Si dos piezas dan límites distintos, usa el menor y confirma la compatibilidad.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Unión</th><th>Nm</th></tr></thead>
+          <tbody>
+            <tr><td>Potencia (manillar y horquilla)</td><td>5–6</td></tr>
+            <tr><td>Tapón de dirección (solo precarga)</td><td>1–2</td></tr>
+            <tr><td>Cierre de tija</td><td>4–6 en carbono; 6–8 en aluminio</td></tr>
+            <tr><td>Pedales</td><td>35–40</td></tr>
+            <tr><td>Tornillos de pinza de freno</td><td>5–8</td></tr>
+            <tr><td>Disco de 6 tornillos</td><td>según fabricante (Shimano 2–4; otros cerca de 6)</td></tr>
+            <tr><td>Cierre de disco Center Lock</td><td>40</td></tr>
+            <tr><td>Cierre de casete</td><td>40</td></tr>
+            <tr><td>Tornillos de plato</td><td>8–12</td></tr>
+            <tr><td>Tornillos laterales de biela Shimano Hollowtech II</td><td>12–14</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Mantenimiento preventivo</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cuándo</th><th>Qué hacer</th></tr></thead>
+          <tbody>
+            <tr><td>Antes de salir</td><td>Presión, frenos, cierres de rueda, ruidos</td></tr>
+            <tr><td>Cada semana o tras lluvia o barro</td><td>Limpiar y lubricar la cadena</td></tr>
+            <tr><td>Cada mes</td><td>Medir cadena, mirar pastillas, cubiertas y radios</td></tr>
+            <tr><td>Cada 3–6 meses</td><td>Cables, holguras, sellante, apriete</td></tr>
+            <tr><td>Cada año</td><td>Revisión completa, líquido de frenos según marca, rodamientos</td></tr>
+            <tr><td>Suspensión</td><td>Según horas de uso y manual</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Tras una caída:</strong> revisa patilla, manillar, potencia, sillín, cuadro, horquilla, ruedas y batería.</p>
+    </div>
+    <div class="card">
+      <h3>Checklist: Entrega de la bicicleta</h3>
+      <div id="delivery-checklist">
+        <label class="check-item"><input type="checkbox" data-chk="ent-1"><span>Ruedas cerradas y centradas, presión correcta.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-2"><span>Ambos frenos detienen con firmeza y no rozan.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-3"><span>Todas las marchas entran y la cadena no se sale.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-4"><span>Dirección y pedalier sin holgura.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-5"><span>Manillar, potencia, sillín y pedales apretados al par.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-6"><span>En eléctricas, sin códigos de error y con la batería bien bloqueada.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-7"><span>Prueba en marcha y nueva revisión de fugas y aprietes.</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="ent-8"><span>Anota trabajos, piezas montadas y próximas sustituciones.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28. 33 PREGUNTAS (Q&A) - ANTES QUE ERRORES -->
+  <section class="tab-panel" id="tab-qa" data-t="33 Preguntas (Q&A)">
+    <div class="section-head"><h2>33 Preguntas (Q&amp;A)</h2></div>
+    <p style="margin-top:0;color:var(--text-muted);font-size:0.92rem;">Ordenadas por nivel de dificultad: <strong>Nivel 1 (Básico)</strong>, <strong>Nivel 2 (Intermedio)</strong> y <strong>Nivel 3 (Avanzado)</strong>. Por defecto todas aparecen plegadas.</p>
+    <div class="qa-controls">
+      <button class="btn btn-primary btn-sm" id="qa-expand-all">+ Desplegar todas respuestas</button>
+      <button class="btn btn-outline btn-sm" id="qa-collapse-all">- Plegar todas las respuestas</button>
+    </div>
+    <div id="qa-container"></div>
+  </section>
+
+  <!-- 29. ERRORES -->
+  <section class="tab-panel" id="tab-errores" data-t="ERRORES">
+    <div class="section-head"><h2>ERRORES frecuentes de taller y cómo evitarlos</h2></div>
+    <div class="card"><h3>1. Diagnosticar sobre una bici sucia</h3><p>La suciedad tapa grietas en el cuadro, fugas de aceite en frenos o retenes de horquilla y fisuras en cabecillas de radio. Lava siempre antes de diagnosticar.</p></div>
+    <div class="card"><h3>2. Mezclar DOT y aceite mineral</h3><p>En frenos de disco hidráulicos (<span class="code-tag">FRD-06</span>), nunca mezcles líquido DOT con aceite mineral. Destruye juntas y sellos. Confirma siempre qué fluido pide la maneta.</p></div>
+    <div class="card"><h3>3. Apretar la maneta hidráulica sin disco ni separador</h3><p>Los pistones pueden salirse de su alojamiento y provocar una fuga (<span class="code-tag">FRD-07</span>) o dejar el freno bloqueado.</p></div>
+    <div class="card"><h3>4. Usar araña en tubo de dirección de carbono</h3><p>En horquillas de carbono (<span class="code-tag">DIR-04</span>) utiliza siempre un <strong>expansor</strong>, nunca una araña metálica de golpe.</p></div>
+    <div class="card"><h3>5. Sobreapretar el tapón superior de la dirección</h3><p>El tapón superior en dirección ahead (<span class="code-tag">DIR-01</span>) solo da precarga (1–2 Nm). Si aprietas de más, dejas la dirección dura o dañas los rodamientos.</p></div>
+    <div class="card"><h3>6. No respetar la rosca izquierda en pedales o pedalier BSA</h3><p>El pedal izquierdo es de rosca izquierda (<span class="code-tag">PED-01</span>). En pedalier de rosca inglesa BSA (<span class="code-tag">BIE-05</span>), el lado de la transmisión es rosca izquierda.</p></div>
+    <div class="card"><h3>7. Usar grasa espesa en trinquetes del núcleo</h3><p>La grasa espesa pega los trinquetes y provoca que el núcleo patine (<span class="code-tag">BUJ-06</span>). Usa el lubricante específico del fabricante.</p></div>
+    <div class="card"><h3>8. Lavar una e-bike con agua a presión</h3><p>Introduce humedad en motor, batería y conectores. Apaga y retira la batería antes de trabajar en transmisión o cableado.</p></div>
+  </section>
+
+  <!-- 30. PROMPTS -->
+  <section class="tab-panel" id="tab-prompts" data-t="PROMPTS">
+    <div class="section-head"><h2>PROMPTS de taller y diagnóstico con IA</h2></div>
+    <p style="color:var(--text-muted);font-size:0.93rem;">Copia y pega estos prompts en tu asistente de IA para acelerar la recepción, el diagnóstico y los presupuestos de taller.</p>
+    <div id="prompts-container"></div>
+  </section>
+
+  <!-- 31. 10 CASOS PRÁCTICOS -->
+  <section class="tab-panel" id="tab-casos" data-t="10 Casos Prácticos">
+    <div class="section-head"><h2>10 Casos Prácticos</h2></div>
+    <div id="casos-container" class="grid-2"></div>
+  </section>
+
+  <!-- 32. 10 PROYECTOS -->
+  <section class="tab-panel" id="tab-proyectos" data-t="10 Proyectos">
+    <div class="section-head"><h2>10 Proyectos de taller</h2></div>
+    <div id="proyectos-container" class="grid-2"></div>
+  </section>
+
+  <!-- 33. GLOSARIO -->
+  <section class="tab-panel" id="tab-glosario" data-t="Glosario">
+    <div class="section-head"><h2>Glosario técnico ciclista</h2></div>
+    <div id="glosario-container" class="grid-2"></div>
+  </section>
+
+  <!-- 34. FUENTES -->
+  <section class="tab-panel" id="tab-fuentes" data-t="FUENTES">
+    <div class="section-head"><h2>FUENTES</h2></div>
+    <div class="card">
+      <p>Consultadas el <strong>24/12/2026</strong> mediante búsqueda web; de muchas se revisó el extracto, no la página completa. La guía combina estas referencias con conocimiento general de mecánica ciclista, así que no todas las frases proceden de una fuente. Los pares de apriete, desgastes y códigos conviene confirmarlos en el manual del componente.</p>
+    </div>
+    <div id="fuentes-container"></div>
+  </section>
+
+  <!-- 35. CRÉDITOS -->
+  <section class="tab-panel" id="tab-creditos" data-t="CRÉDITOS">
+    <div class="section-head"><h2>CRÉDITOS</h2></div>
+    <div class="hero-card" style="text-align:center;">
+      <div class="svg-hero-box" id="svg-creditos-mount"></div>
+      <p style="font-size:0.86rem;color:#FFD7D9;max-width:460px;margin:8px auto;">Ilustración vectorial animada compartida con INICIO: rueda de radios, disco de freno, arcos de par y nodos de diagnóstico ciclista en movimiento continuo.</p>
+      <div class="credits-author">Rubén Sbarsky</div>
+      <p style="font-size:1.05rem;font-weight:700;color:#FFFFFF;margin:0 0 14px;">Autor del tutorial</p>
+      <div style="display:inline-block;text-align:left;background:rgba(31,16,8,0.55);border:1px solid rgba(255,215,217,0.35);border-radius:12px;padding:12px 16px;font-size:0.9rem;color:#FFE7E8;">
+        <div><strong>Producto:</strong> Guía de Taller de Reparación de Bicicletas</div>
+        <div><strong>Versión:</strong> V001</div>
+        <div><strong>Fecha y hora de creación:</strong> 24/12/2026 — 13:37:15</div>
+        <div><strong>Archivo autónomo:</strong> HTML + CSS + JS + SVG sin dependencias externas</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Draggable Floating Action Buttons -->
+<button class="fab-float" id="fab-home" aria-label="Ir a INICIO (arrastrable)">🏠 INICIO</button>
+<button class="fab-float" id="fab-top" aria-label="Ir arriba (arrastrable)">⬆️ ARRIBA</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const APP_VERSION = "V001";
+  const STORAGE_KEY_THEME = "taller_bici_theme_v1";
+  const STORAGE_KEY_FONT = "taller_bici_font_v1";
+  const STORAGE_KEY_CHECKS = "taller_bici_checks_v1";
+
+  const sections = Array.from(document.querySelectorAll("section.tab-panel"));
+  const navChipsContainer = document.getElementById("nav-chips");
+  const drawer = document.getElementById("dr");
+  const drawerList = document.getElementById("dr-list");
+  const drawerBackdrop = document.getElementById("dr-backdrop");
+  const menuBtn = document.getElementById("mb");
+  const closeDrawerBtn = document.getElementById("dr-close");
+  const progressBar = document.getElementById("progress-bar");
+  const toastEl = document.getElementById("toast");
+
+  let activeIndex = 0;
+  let toastTimer = null;
+  let svgTemplateHtml = "";
+
+  /* --- Data: 33 Q&A ordered by difficulty --- */
+  const QA_DATA = [
+    // Nivel 1 (11)
+    { lvl: "Nivel 1 · Básico", q: "1. ¿Qué es lo primero que debo hacer antes de tocar una bicicleta que entra al taller?", a: "Preguntar qué pasa, desde cuándo, en qué situación y si hubo caída, lavado a presión, transporte o reparación reciente. Anota el número de cuadro, retira la batería si es eléctrica y lava la bici antes de diagnosticar." },
+    { lvl: "Nivel 1 · Básico", q: "2. ¿En qué consiste la revisión en M?", a: "Recorrer la bicicleta de rueda a rueda siguiendo una M: buje delantero, potencia y manillar, pedalier, sillín y buje trasero. En cada punto se buscan holguras, grietas, tornillos flojos y roces." },
+    { lvl: "Nivel 1 · Básico", q: "3. ¿Cómo funciona la prueba rápida de caída?", a: "Levanta la bicicleta unos 5 cm del suelo y déjala caer. Cualquier elemento que suene suelto indica una holgura o pieza floja que debe revisarse." },
+    { lvl: "Nivel 1 · Básico", q: "4. ¿Cómo sé si el pedal izquierdo o derecho está aflojado y hacia dónde se aprieta?", a: "Usa llave de 15 mm o Allen (orientativo 35–40 Nm). El izquierdo tiene rosca izquierda; ambos se aprietan girando la llave hacia la rueda delantera con la llave colocada por encima del pedal." },
+    { lvl: "Nivel 1 · Básico", q: "5. ¿Por qué no debo usar agua a presión en una bicicleta eléctrica?", a: "El agua a presión introduce humedad en el motor, la batería, los conectores y los rodamientos, además de dificultar un diagnóstico seguro." },
+    { lvl: "Nivel 1 · Básico", q: "6. ¿Cuál es el límite de velocidad habitual en Europa para la asistencia de una e-bike (EPAC)?", a: "Por encima de 25 km/h es completamente normal que el motor deje de asistir, ya que es el límite legal en las EPAC europeas." },
+    { lvl: "Nivel 1 · Básico", q: "7. ¿Cuándo debo cambiar la cadena según su estiramiento?", a: "Orientativamente: al 0,5 % en transmisiones de 11 velocidades o más, y al 0,75 % en 10 velocidades o menos. Si una cadena nueva salta, cambia también el casete." },
+    { lvl: "Nivel 1 · Básico", q: "8. ¿Qué significa un pellizco (llantazo) en la cámara?", a: "Dos cortes paralelos tras golpear un bache. Conviene cambiar o parchear la cámara, revisar la llanta y subir la presión dentro del rango permitido o usar una cubierta de mayor sección." },
+    { lvl: "Nivel 1 · Básico", q: "9. ¿Cómo limpio y lubrico correctamente una cadena?", a: "Desengrasa, seca por completo, lubrica rodillo a rodillo y retira el exceso de lubricante para evitar que atraiga suciedad." },
+    { lvl: "Nivel 1 · Básico", q: "10. ¿Qué hago si una batería de e-bike está hinchada, golpeada o huele raro?", a: "NO CIRCULAR y no cargar. Aíslala lejos de materiales inflamables y llévala a un distribuidor o punto de reciclaje autorizado. Si hay humo o fuego, aléjate y llama al 112." },
+    { lvl: "Nivel 1 · Básico", q: "11. ¿Cada cuánto conviene revisar la bicicleta en mantenimiento preventivo?", a: "Antes de salir: presión, frenos, cierres y ruidos. Cada semana o tras lluvia/barro: cadena. Cada mes: desgaste de cadena, pastillas, cubiertas y radios. Cada 3–6 meses: cables, holguras, sellante y aprietes." },
+    // Nivel 2 (11)
+    { lvl: "Nivel 2 · Intermedio", q: "12. ¿Cómo distingo un ruido del pedalier de uno de la cadena?", a: "Si suena una vez por vuelta de biela, mira pedales, bielas y pedalier. Si suena cada varias vueltas de biela, sospecha de la cadena." },
+    { lvl: "Nivel 2 · Intermedio", q: "13. ¿Cuál es el orden correcto para ajustar un cambio trasero?", a: "Primero comprueba la patilla, después tope H (corona pequeña), tensión del cable, tope L (corona grande) y por último la tensión B." },
+    { lvl: "Nivel 2 · Intermedio", q: "14. Si la cadena tarda en subir a coronas grandes, ¿giro el tensor en sentido horario o antihorario?", a: "En sentido antihorario para tensar el cable. Si tarda en bajar, gira en sentido horario para destensar." },
+    { lvl: "Nivel 2 · Intermedio", q: "15. ¿Qué causa que un freno de disco roce de forma continua frente a intermitente?", a: "El roce continuo apunta a pinza desalineada o pistones mal centrados. El roce intermitente (una vez por vuelta) suele deberse a un disco torcido." },
+    { lvl: "Nivel 2 · Intermedio", q: "16. ¿Por qué no se pueden mezclar líquido DOT y aceite mineral en frenos hidráulicos?", a: "Son fluidos químicamente incompatibles que destruyen las juntas internas del sistema. Confirma siempre qué fluido indica la maneta antes de purgar." },
+    { lvl: "Nivel 2 · Intermedio", q: "17. ¿Cómo corrijo un descentrado lateral de la rueda?", a: "Trabaja por cuartos de vuelta: tensa los radios del lado contrario a la desviación y destensa los del mismo lado." },
+    { lvl: "Nivel 2 · Intermedio", q: "18. ¿Qué es el sag orientativo en una horquilla y en un amortiguador trasero?", a: "Como referencia orientativa: 15–25 % del recorrido en la horquilla delantera y 20–30 % en el amortiguador trasero con el equipo puesto." },
+    { lvl: "Nivel 2 · Intermedio", q: "19. ¿Qué hago si una cubierta tubeless no talona al inflar?", a: "Quita el obús, usa inflado de golpe con depósito o compresor y aplica jabón en el talón. Nunca superes la presión máxima; en llantas hookless el límite habitual es 5 bar (72,5 psi)." },
+    { lvl: "Nivel 2 · Intermedio", q: "20. ¿Qué significa el error 503 en Bosch o W011 en Shimano?", a: "Ambos indican problema con el sensor de velocidad. Revisa la posición y distancia del imán respecto al sensor y el estado del cable." },
+    { lvl: "Nivel 2 · Intermedio", q: "21. ¿Por qué se produce el error W013 en Shimano STEPS?", a: "Por una mala inicialización del sensor de par, habitualmente al encender la bici con el pie apoyado en el pedal. Apaga, retira los pies y vuelve a encender." },
+    { lvl: "Nivel 2 · Intermedio", q: "22. ¿Cuál es el par de apriete orientativo de un cierre de casete y de un disco Center Lock?", a: "Por lo general 40 Nm en ambos casos, prevaleciendo siempre el valor grabado en la pieza o el manual del fabricante." },
+    // Nivel 3 (11)
+    { lvl: "Nivel 3 · Avanzado", q: "23. ¿Cómo se distingue una holgura de dirección de una holgura en los casquillos de la horquilla?", a: "Aprieta el freno delantero y balancea la bici: pon los dedos en el juego de dirección para DIR-01 y en la unión barra-retén para HOR-04." },
+    { lvl: "Nivel 3 · Avanzado", q: "24. ¿Por qué una holgura de dirección ahead vuelve a aparecer a los pocos días?", a: "Tubo de horquilla demasiado largo (el tapón hace tope), araña suelta, anillo de compresión mal colocado o pista mal asentada. En carbono usa expansor, nunca araña." },
+    { lvl: "Nivel 3 · Avanzado", q: "25. ¿Qué ocurre si el cuadro de carbono tiene pintura cuarteada y zona blanda tras un golpe?", a: "NO CIRCULAR. La prueba de golpecitos con moneda solo orienta, no descarta daño interno. Requiere inspección profesional (ultrasonidos u otra técnica) en TALLER ESPECIALIZADO." },
+    { lvl: "Nivel 3 · Avanzado", q: "26. ¿Por qué no debe aplicarse calor a una tija agarrotada en un cuadro de carbono?", a: "El calor degrada la resina del carbono y puede destruir el cuadro de forma irreversible. Usa penetrante controlado o acude a taller especializado." },
+    { lvl: "Nivel 3 · Avanzado", q: "27. ¿Cómo soluciono un chupado de cadena persistente?", a: "Revisa plato gastado, cadena sucia o rebabas en los dientes. Limpia, lima rebabas leves o sustituye plato y cadena." },
+    { lvl: "Nivel 3 · Avanzado", q: "28. ¿Por qué se debe considerar el recorrido de compresión máxima al medir la cadena en doble suspensión?", a: "Porque al comprimirse la suspensión trasera la distancia entre pedalier y buje trasero aumenta; si la cadena queda corta puede arrancar el cambio." },
+    { lvl: "Nivel 3 · Avanzado", q: "29. ¿Cuál es la diferencia de rosca entre un pedalier BSA y uno italiano?", a: "En rosca inglesa (BSA), el lado de la transmisión es rosca izquierda. En rosca italiana, ambos lados son rosca derecha." },
+    { lvl: "Nivel 3 · Avanzado", q: "30. ¿Qué precaución debo tener con ciertas bielas Shimano Hollowtech de 11 velocidades?", a: "Hubo una llamada a revisión en 2023 por posible separación del encolado. Inspecciona modelo y código; ante fisura o separación, NO CIRCULAR y tramita la revisión." },
+    { lvl: "Nivel 3 · Avanzado", q: "31. ¿Qué hago si una maneta de freno hidráulico pierde potencia en bajadas largas?", a: "Líquido degradado, aire en el circuito o pastillas/disco inadecuados. Purga con líquido nuevo, valora un disco mayor si el cuadro lo admite y aplica frenado intermitente." },
+    { lvl: "Nivel 3 · Avanzado", q: "32. ¿Por qué no debo usar grasa espesa al dar mantenimiento a los trinquetes de un núcleo?", a: "La grasa espesa pega los trinquetes y muelles, impidiendo que engranen correctamente y provocando pedaleo en vacío (BUJ-06)." },
+    { lvl: "Nivel 3 · Avanzado", q: "33. ¿Cómo actúo ante un fallo interno en el amortiguador o en un cambio interno de buje?", a: "Descarta primero tornillería externa, anclajes o alineación de cable. Si el fallo es interno, no lo abras sin formación ni utillaje específico: deriva a TALLER ESPECIALIZADO." }
+  ];
+
+  /* --- Data: Prompts --- */
+  const PROMPTS_DATA = [
+    { title: "Prompt 1 · Triaje rápido de recepción", where: "Se emplea en la pestaña Recepción y diagnóstico al recibir una bicicleta nueva en taller.", text: "Actúa como jefe de taller ciclista. Un cliente describe: [SÍNTOMA], desde [TIEMPO], tras [CAÍDA/LAVADO/TRANSPORTE]. Haz una lista de 5 preguntas clave, indica qué códigos de avería revisar primero y señala si hay riesgo de NO CIRCULAR." },
+    { title: "Prompt 2 · Diagnóstico de ruidos y crujidos", where: "Se emplea en Buscador por síntoma para aislar el origen de un crujido al pedalear.", text: "Tengo un crujido en una bicicleta [CARRETERA/MTB/GRAVEL/E-BIKE] que ocurre [SENTADO/DE PIE/POR VUELTA DE BIELA/CADA VARIAS VUELTAS]. Propón una secuencia ordenada de pruebas descartando de lo más simple a lo más complejo." },
+    { title: "Prompt 3 · Secuencia de ajuste de cambio trasero", where: "Se emplea en Cambio trasero y mandos cuando el indexado no queda fino.", text: "Guíame paso a paso para ajustar un cambio trasero siguiendo el orden exacto: patilla, tope H, tensión del cable, tope L y tensión B. Explica cómo detectar si la patilla está doblada o si el cable/funda están deteriorados." },
+    { title: "Prompt 4 · Protocolo de seguridad para frenos hidráulicos", where: "Se emplea en Frenos de disco ante maneta esponjosa o fuga de líquido.", text: "Redacta una lista de verificación previa para purgar un freno de disco hidráulico de la marca [MARCA/MODELO]. Recuerda verificar tipo de fluido (DOT vs aceite mineral), uso de separador de pistones y control de fugas." },
+    { title: "Prompt 5 · Revisión de códigos de error e-bike", where: "Se emplea en Bicicleta eléctrica para interpretar códigos Bosch o Shimano.", text: "En una e-bike con sistema [BOSCH CLÁSICO / SHIMANO STEPS] aparece el código [CÓDIGO]. Indica su significado probable, la primera medida de comprobación y qué precauciones de seguridad tomar con la batería." },
+    { title: "Prompt 6 · Checklist de entrega y presupuesto", where: "Se emplea en Pares, mantenimiento y entrega antes de devolver la bici al cliente.", text: "Genera un informe breve de entrega para el cliente detallando: trabajos realizados [LISTA], piezas sustituidas [PIEZAS], comprobación de pares de apriete y próxima revisión recomendada en 1/3/6 meses." }
+  ];
+
+  /* --- Data: 10 Casos Prácticos --- */
+  const CASOS_DATA = [
+    { t: "Caso 1 · Crujido al pedalear sentado", p: "Desaparece al pedalear de pie.", s: "Sospecha de SIL-03 (sillín o tija). Limpia y engrasa raíles, mordaza y tija; aprieta al par (4–6 Nm carbono, 6–8 Nm aluminio)." },
+    { t: "Caso 2 · Golpeteo al frenar delante", p: "Se nota holgura en baches y al frenar.", s: "Comprueba DIR-01 antes que HOR-04. Si es ahead, afloja potencia, precarga tapón (1–2 Nm), alinea y reaprieta." },
+    { t: "Caso 3 · Cadena salta en coronas medias", p: "Empezó tras cambiar solo la cadena.", s: "Revisa CAD-02 y PIN-01. Dientes en forma de aleta indican casete gastado: toca sustituir el casete." },
+    { t: "Caso 4 · Maneta esponjosa tras viaje", p: "La bici viajó tumbada y mejora al bombear.", s: "Aire en el circuito (FRD-06). Confirma si usa DOT o aceite mineral y purga con el kit de la marca." },
+    { t: "Caso 5 · Error 503 en Bosch clásico", p: "Marca 0 km/h y corta asistencia.", s: "Fallo de sensor de velocidad (EBI-03). Recoloca el imán según la cota del modelo y revisa el cableado." },
+    { t: "Caso 6 · Error W013 en Shimano STEPS", p: "Asistencia débil desde que enciende.", s: "Sensor de par mal inicializado (EBI-04) por apoyar el pie en el pedal al encender. Apaga, quita los pies y enciende." },
+    { t: "Caso 7 · La tija se baja sola en ruta", p: "Se pierden 2 cm de altura cada hora.", s: "SIL-01: marca con cinta, limpia, aplica grasa o pasta de fricción si hay carbono y verifica diámetro exacto y par." },
+    { t: "Caso 8 · Rueda nueva con roce en zapata", p: "La llanta oscila de lado en un punto.", s: "RUE-01: tensa por cuartos de vuelta los radios del lado contrario a la desviación y destensa los del mismo lado." },
+    { t: "Caso 9 · Pedaleo en vacío intermitente", p: "Las bielas giran sin mover la rueda.", s: "BUJ-06: desmonta el núcleo, limpia trinquetes y muelles, y lubrica con el producto fino del fabricante." },
+    { t: "Caso 10 · Cubierta tubeless que pierde aire", p: "Sin pinchazo grande visible.", s: "NEU-05: prueba agua jabonosa en talón y válvula; repón sellante (se seca en meses) o rehace la cinta." }
+  ];
+
+  /* --- Data: 10 Proyectos --- */
+  const PROYECTOS_DATA = [
+    { t: "Proyecto 1 · Montar un puesto de recepción en M", d: "Prepara una ficha de entrada con número de cuadro, estado general, golpes previos y checklist de 5 puntos." },
+    { t: "Proyecto 2 · Kit básico de diagnóstico en casa", d: "Reúne Allen 1,5–10 mm, Torx T10–T30, dinamométrica 2–15 Nm, medidor de cadena, bomba con manómetro y alcohol isopropílico." },
+    { t: "Proyecto 3 · Limpieza profunda y lubricación de transmisión", d: "Desengrasa cadena, casete y roldanas; seca y lubrica rodillo a rodillo retirando el sobrante." },
+    { t: "Proyecto 4 · Ajuste completo de cambio trasero", d: "Ejecuta el orden maestro: patilla, tope H, tensión de cable, tope L y tensión B." },
+    { t: "Proyecto 5 · Alineación de pinza y rodaje de pastillas", d: "Centra una pinza de disco (FRD-01), limpia disco con alcohol isopropílico y realiza rodaje progresivo." },
+    { t: "Proyecto 6 · Conversión o mantenimiento tubeless", d: "Revisa fondo/cinta de llanta, válvula, talón y presión máxima (5 bar en hookless)." },
+    { t: "Proyecto 7 · Revisión de pares de apriete críticos", d: "Verifica con dinamométrica potencia (5–6 Nm), tija, pinzas (5–8 Nm), casete (40 Nm) y pedales (35–40 Nm)." },
+    { t: "Proyecto 8 · Ajuste de sag en horquilla y amortiguador", d: "Mide con el equipo puesto: 15–25 % delante y 20–30 % detrás, ajustando luego el rebote." },
+    { t: "Proyecto 9 · Auditoría de seguridad para e-bike", d: "Revisa estado físico de batería, conectores, imán de velocidad y ausencia de códigos de error." },
+    { t: "Proyecto 10 · Inspección post-caída documentada", d: "Revisa patilla, manillar, potencia, sillín, cuadro, horquilla, ruedas y batería antes de volver a rodar." }
+  ];
+
+  /* --- Data: Glosario --- */
+  const GLOSARIO_DATA = [
+    { t: "Ahead (dirección)", d: "Sistema moderno sin rosca donde el tapón superior da precarga y los tornillos laterales de la potencia fijan el conjunto." },
+    { t: "BSA (rosca inglesa)", d: "Estándar de pedalier roscado en el que el lado de la transmisión tiene rosca izquierda." },
+    { t: "Center Lock", d: "Sistema de fijación de disco de freno mediante estriado y cierre roscado (habitualmente a 40 Nm)." },
+    { t: "DOT / Aceite mineral", d: "Dos tipos de fluido hidráulico de frenos incompatibles entre sí; nunca deben mezclarse." },
+    { t: "EPAC", d: "Bicicleta eléctrica de pedaleo asistido cuya asistencia en Europa se corta a los 25 km/h." },
+    { t: "Hookless", d: "Llanta sin gancho interior en el talón; su presión máxima habitual es 5 bar (72,5 psi)." },
+    { t: "Núcleo / Trinquetes", d: "Mecanismo del buje trasero que permite el avance libre al dejar de pedalear y engancha al hacer fuerza." },
+    { t: "Paraguas (rueda)", d: "Centrado lateral de la llanta respecto al centro exacto del buje y entre las vainas/horquilla." },
+    { t: "Patilla de cambio", d: "Pieza fusible que sujeta el cambio trasero al cuadro y se dobla antes de dañar el cuadro." },
+    { t: "Sag", d: "Hundimiento inicial de la suspensión por el peso del ciclista equipado (orientativo 15–25 % delante, 20–30 % detrás)." }
+  ];
+
+  /* --- Data: Fuentes --- */
+  const FUENTES_GROUPS = [
+    { g: "General y diagnóstico", items: [
+      { n: "Park Tool, índice de reparación", u: "https://www.parktool.com/en-us/blog/repair-help" },
+      { n: "Park Tool, ruidos de transmisión", u: "https://www.parktool.com/blog/repair-help/troubleshooting-a-noisy-drivetrain" },
+      { n: "Park Tool, localizar ruidos y averías", u: "https://www.parktool.com/en-int/blog/calvins-corner/getting-a-sense-of-the-problem" },
+      { n: "Park Tool School, temario", u: "https://www.parktool.com/en-us/trade-resources/become-a-park-tool-school/bbb-4tg-instructor-manual-table-of-contents" },
+      { n: "Sheldon Brown, índice de artículos", u: "https://www.sheldonbrown.com/articlesBIG.html" },
+      { n: "REI, crujidos", u: "https://www.rei.com/learn/expert-advice/bike-creaks.html" }
+    ]},
+    { g: "Cuadro", items: [
+      { n: "Velo, grietas en carbono", u: "https://velo.outsideonline.com/road/road-racing/technical-faq-how-to-find-cracks-in-carbon-frames/?scope=anon" },
+      { n: "Fiido (fabricante), inspección tras caída", u: "https://eu.fiido.com/blogs/news/how-to-check-ebike-frame-after-crash" }
+    ]},
+    { g: "Suspensión", items: [
+      { n: "Park Tool, servicio de RockShox Pike", u: "https://www.parktool.com/en-int/blog/repair-help/rockshox-pike-suspension-fork-service" },
+      { n: "Singletracks, intervalos de servicio", u: "https://www.singletracks.com/mtb-repair/how-often-should-mtb-suspension-components-be-serviced" },
+      { n: "Competitive Cyclist, preguntas sobre suspensión y sag", u: "https://www.competitivecyclist.com/bulletin/bike-suspension-faqs" }
+    ]},
+    { g: "Frenos", items: [
+      { n: "Park Tool, alineación de disco hidráulico", u: "https://www.parktool.com/en-us/blog/repair-help/hydraulic-disc-brake-alignment" },
+      { n: "Park Tool, alineación de disco mecánico", u: "https://www.parktool.com/en-int/blog/repair-help/mechanical-disc-brake-alignment" },
+      { n: "Park Tool, cambio de pastillas", u: "https://www.parktool.com/en-us/blog/repair-help/disc-brake-pad-removal-installation" },
+      { n: "Park Tool, enderezado de discos", u: "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-truing" },
+      { n: "Sheldon Brown, frenos contrapedal", u: "https://www.sheldonbrown.com/coaster-brakes.html" }
+    ]},
+    { g: "Ruedas, bujes y neumáticos", items: [
+      { n: "Park Tool, artículos de ruedas y centrado", u: "https://www.parktool.com/en-us/blog/repair-help?area%5B%5D=62" },
+      { n: "Sheldon Brown, piñones libres y núcleos", u: "https://www.sheldonbrown.com/rebuild-freewheel.html" }
+    ]},
+    { g: "Transmisión", items: [
+      { n: "Park Tool, alineación de patilla", u: "https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-hanger-alignment" },
+      { n: "Park Tool, problemas del cambio trasero", u: "https://www.parktool.com/blog/repair-help/rear-derailleur-advanced-troubleshooting" },
+      { n: "Unior, cadena que salta y límites de desgaste", u: "https://uniorusa.com/blogs/tech-tips/why-is-my-bike-chain-skipping" },
+      { n: "Sheldon Brown, bujes con cambio interno", u: "https://www.sheldonbrown.com/internal-gears.html" },
+      { n: "Velofix, cambios Di2 y AXS", u: "https://www.velofix.com/blog/electronic-shifting-maintenance-di2-axs/" },
+      { n: "CPSC, llamada a revisión de bielas Shimano", u: "https://www.cpsc.gov/Recalls/2023/Shimano-Recalls-Cranksets-for-Bicycles-Due-to-Crash-Hazard" },
+      { n: "Shimano, programa de inspección de bielas", u: "https://bike.shimano.com/en-US/information/customer-services/recalls-and-repairs/11-speed-HOLLOWTECH-Road-Cranksets.html" }
+    ]},
+    { g: "Bicicleta eléctrica", items: [
+      { n: "Bosch, tabla de códigos (PDF)", u: "https://terratrike.com/wp-content/uploads/2025/01/Bosch-Error-Codes.pdf" },
+      { n: "Bike Magazin, fallos eléctricos y códigos", u: "https://www.bike-magazin.de/en/bicycles/buying-advice/electrical-faults-and-error-codes-on-e-mountain-bikes-how-to-find-the-cause/" },
+      { n: "Shimano, manual de E-TUBE PROJECT", u: "https://bike.shimano.com/content/dam/one-website/common/products/apps/e-tube-project-cyclist/image/UM-7J4MA-003-ENG.pdf" },
+      { n: "Códigos Shimano (PDF)", u: "https://hollandbikeshop.com/pdf_dutch_repairs/52-5-shimano-e-bike-error-codes.pdf" },
+      { n: "Westcycle, seguridad de baterías", u: "https://westcycle.org.au/wp-content/uploads/2023/09/E-bike-battery-safety-guide-FINAL.pdf" },
+      { n: "Cannondale, manual de seguridad de baterías", u: "https://www.cannondale.com/-/media/files/manual-uploads/manuals/196208-rev-0-cannondale-lithium-ion-battery-safety-manual-12-language.ashx" }
+    ]},
+    { g: "Pares de apriete", items: [
+      { n: "Park Tool, tabla de pares", u: "https://www.parktool.com/en-us/blog/repair-help/torque-specifications-and-concepts" },
+      { n: "Unior, tabla de pares", u: "https://uniorusa.com/blogs/tech-tips/bike-bolt-torque-chart" }
+    ]}
+  ];
+
+  /* --- Helpers --- */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+  }
+
+  function safeCopy(text, okMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(okMsg || "Copiado al portapapeles"),
+          () => fallbackCopy(text, okMsg)
+        );
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    } catch (e) {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? (okMsg || "Copiado al portapapeles") : "No se pudo copiar automáticamente");
+    } catch (err) {
+      showToast("No se pudo copiar automáticamente");
+    }
+  }
+
+  function getBrandLogoSvg(suffix) {
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+      <defs>
+        <linearGradient id="lg_${suffix}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#6366f1"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="18" fill="#071124"/>
+      <path d="M50 12 L84 26 V52 C84 72 68 85 50 92 C32 85 16 72 16 52 V26 Z" fill="none" stroke="url(#lg_${suffix})" stroke-width="4.5"/>
+      <circle cx="50" cy="48" r="14" fill="#0f2547" stroke="#38bdf8" stroke-width="2.5"/>
+      <polygon points="46,41 58,48 46,55" fill="#38bdf8"/>
+      <text x="50" y="81" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="13" font-weight="900">IA</text>
+    </svg>`;
+  }
+
+  /* --- Shared SVG Template Mounting --- */
+  function initSvgTemplate() {
+    const tpl = document.getElementById("hero-svg-template");
+    if (!tpl) return;
+    svgTemplateHtml = tpl.innerHTML;
+    tpl.remove(); // Remove hidden source from DOM
+  }
+
+  function mountSharedSvg(containerId, uniqueSuffix) {
+    const el = document.getElementById(containerId);
+    if (!el || !svgTemplateHtml) return;
+    let html = svgTemplateHtml
+      .replaceAll('id="bgGlow"', `id="bgGlow_${uniqueSuffix}"`)
+      .replaceAll('url(#bgGlow)', `url(#bgGlow_${uniqueSuffix})`)
+      .replaceAll('id="metalGrad"', `id="metalGrad_${uniqueSuffix}"`)
+      .replaceAll('url(#metalGrad)', `url(#metalGrad_${uniqueSuffix})`)
+      .replaceAll('id="discGrad"', `id="discGrad_${uniqueSuffix}"`)
+      .replaceAll('url(#discGrad)', `url(#discGrad_${uniqueSuffix})`)
+      .replaceAll('id="softGlow"', `id="softGlow_${uniqueSuffix}"`)
+      .replaceAll('url(#softGlow)', `url(#softGlow_${uniqueSuffix})`);
+    el.innerHTML = html;
+  }
+
+  function repairVisibleSvgs() {
+    const inicioMount = document.getElementById("svg-inicio-mount");
+    const creditosMount = document.getElementById("svg-creditos-mount");
+    if (inicioMount && !inicioMount.querySelector("svg")) mountSharedSvg("svg-inicio-mount", "inicio");
+    if (creditosMount && !creditosMount.querySelector("svg")) mountSharedSvg("svg-creditos-mount", "creditos");
+  }
+
+  /* --- Render Dynamic Sections --- */
+  function renderQaSection() {
+    const container = document.getElementById("qa-container");
+    let currentLvl = "";
+    QA_DATA.forEach(item => {
+      if (item.lvl !== currentLvl) {
+        currentLvl = item.lvl;
+        const h = document.createElement("h3");
+        h.textContent = currentLvl;
+        h.style.margin = "16px 0 8px";
+        h.style.color = "var(--text-accent)";
+        container.appendChild(h);
+      }
+      const det = document.createElement("details");
+      det.className = "qa-item";
+      det.innerHTML = `<summary>${item.q}</summary><div class="qa-body">${item.a}</div>`;
+      container.appendChild(det);
+    });
+
+    document.getElementById("qa-expand-all").addEventListener("click", () => {
+      container.querySelectorAll("details.qa-item").forEach(d => d.open = true);
+      showToast("Todas las respuestas desplegadas");
+    });
+    document.getElementById("qa-collapse-all").addEventListener("click", () => {
+      container.querySelectorAll("details.qa-item").forEach(d => d.open = false);
+      showToast("Todas las respuestas plegadas");
+    });
+  }
+
+  function renderPromptsSection() {
+    const container = document.getElementById("prompts-container");
+    PROMPTS_DATA.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${p.title}</h3>
+        <p><strong>Dónde se emplea:</strong> ${p.where}</p>
+        <div class="prompt-box">
+          <pre>${p.text}</pre>
+          <button class="btn btn-primary btn-sm">📋 COPIAR prompt</button>
+        </div>
+      `;
+      card.querySelector("button").addEventListener("click", () => safeCopy(p.text, "Prompt copiado"));
+      container.appendChild(card);
+    });
+  }
+
+  function renderSimpleCards(containerId, items, mode) {
+    const container = document.getElementById(containerId);
+    items.forEach(it => {
+      const card = document.createElement("div");
+      card.className = "card";
+      if (mode === "caso") {
+        card.innerHTML = `<h3>${it.t}</h3><p><strong>Problema:</strong> ${it.p}</p><p><strong>Resolución:</strong> ${it.s}</p>`;
+      } else {
+        card.innerHTML = `<h3>${it.t}</h3><p>${it.d}</p>`;
+      }
+      container.appendChild(card);
+    });
+  }
+
+  function renderFuentesSection() {
+    const container = document.getElementById("fuentes-container");
+    FUENTES_GROUPS.forEach(grp => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const h = document.createElement("h3");
+      h.textContent = grp.g;
+      card.appendChild(h);
+      grp.items.forEach(src => {
+        const row = document.createElement("div");
+        row.className = "source-row";
+        row.innerHTML = `
+          <div><strong>${src.n}</strong></div>
+          <div class="source-url">${src.u}</div>
+          <div class="source-actions">
+            <a class="btn btn-primary btn-sm" href="${src.u}" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+            <button class="btn btn-outline btn-sm" type="button">📋 COPIAR URL</button>
+          </div>
+        `;
+        row.querySelector("button").addEventListener("click", () => safeCopy(src.u, "URL copiada"));
+        card.appendChild(row);
+      });
+      container.appendChild(card);
+    });
+  }
+
+  /* --- Append Mandatory Footer & Signature to Every Tab --- */
+  function appendTabFooters() {
+    sections.forEach((sec, idx) => {
+      const nav = document.createElement("div");
+      nav.className = "tab-nav-footer";
+      if (idx > 0) {
+        const prevBtn = document.createElement("button");
+        prevBtn.className = "btn btn-outline";
+        prevBtn.textContent = "← Anterior: " + (sections[idx - 1].dataset.t || "");
+        prevBtn.addEventListener("click", () => go(idx - 1));
+        nav.appendChild(prevBtn);
+      } else {
+        nav.appendChild(document.createElement("span"));
+      }
+      if (idx < sections.length - 1) {
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = "Siguiente: " + (sections[idx + 1].dataset.t || "") + " →";
+        nextBtn.addEventListener("click", () => go(idx + 1));
+        nav.appendChild(nextBtn);
+      }
+      sec.appendChild(nav);
+
+      const sig = document.createElement("div");
+      sig.className = "author-signature";
+      sig.innerHTML = "RUBÉN SBARSKY<br>VENI, VIDI, COGITAVI.";
+      sec.appendChild(sig);
+    });
+  }
+
+  /* --- Navigation & Drawer Index --- */
+  function buildNavigationAndDrawer() {
+    sections.forEach((sec, i) => {
+      const title = sec.dataset.t || sec.querySelector("h2")?.textContent || "Sección";
+      const chip = document.createElement("button");
+      chip.className = "chip" + (i === 0 ? " active" : "");
+      chip.textContent = title;
+      chip.addEventListener("click", () => go(i));
+      navChipsContainer.appendChild(chip);
+
+      const link = document.createElement("a");
+      link.textContent = (i ? i + ". " : "") + title;
+      link.href = "#" + sec.id;
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        go(i);
+        toggleDrawer(false);
+      });
+      drawerList.appendChild(link);
+    });
+  }
+
+  function toggleDrawer(forceState) {
+    const isOpen = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("o");
+    drawer.classList.toggle("o", isOpen);
+    drawerBackdrop.classList.toggle("o", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function go(index) {
+    if (index < 0 || index >= sections.length) return;
+    activeIndex = index;
+    sections.forEach((s, i) => s.classList.toggle("active", i === index));
+    Array.from(navChipsContainer.children).forEach((c, i) => {
+      c.classList.toggle("active", i === index);
+      if (i === index) c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+    Array.from(drawerList.children).forEach((a, i) => a.classList.toggle("on", i === index));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    repairVisibleSvgs();
+  }
+
+  /* --- Search Engine --- */
+  function setupSearch() {
+    const input = document.getElementById("global-search");
+    const results = document.getElementById("search-results");
+    const clearBtn = document.getElementById("search-clear");
+
+    function runSearch() {
+      const q = input.value.trim().toLowerCase();
+      clearBtn.style.display = q ? "inline-flex" : "none";
+      if (q.length < 2) {
+        results.classList.remove("open");
+        results.innerHTML = "";
+        return;
+      }
+      const matches = [];
+      sections.forEach((sec, idx) => {
+        const text = sec.textContent.toLowerCase();
+        const pos = text.indexOf(q);
+        if (pos !== -1) {
+          const snippet = sec.textContent.replace(/\s+/g, " ").slice(Math.max(0, pos - 30), pos + 80);
+          matches.push({ idx, title: sec.dataset.t || "Sección", snippet });
+        }
+      });
+      results.innerHTML = "";
+      if (!matches.length) {
+        results.innerHTML = `<div style="padding:10px;color:var(--text-muted);font-size:0.9rem;">Sin resultados para «${input.value}».</div>`;
+      } else {
+        matches.slice(0, 12).forEach(m => {
+          const btn = document.createElement("button");
+          btn.className = "sr-item";
+          btn.innerHTML = `<small>${m.title}</small>${m.snippet}...`;
+          btn.addEventListener("click", () => {
+            go(m.idx);
+            results.classList.remove("open");
+          });
+          results.appendChild(btn);
+        });
+      }
+      results.classList.add("open");
+    }
+
+    input.addEventListener("input", runSearch);
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      runSearch();
+      input.focus();
+    });
+  }
+
+  /* --- Theme, Font Size, Checklists Persistence --- */
+  function loadPreferences() {
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === "light") document.documentElement.classList.remove("dark");
+      else document.documentElement.classList.add("dark");
+      updateThemeIcon();
+
+      const savedFont = parseInt(localStorage.getItem(STORAGE_KEY_FONT), 10);
+      if (savedFont >= 13 && savedFont <= 22) {
+        document.documentElement.style.setProperty("--font-size", savedFont + "px");
+      }
+
+      const savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || "{}");
+      document.querySelectorAll('input[type="checkbox"][data-chk]').forEach(cb => {
+        cb.checked = !!savedChecks[cb.dataset.chk];
+      });
+    } catch (e) { /* Ignore storage restrictions */ }
+  }
+
+  function updateThemeIcon() {
+    const isDark = document.documentElement.classList.contains("dark");
+    document.getElementById("btn-theme").textContent = isDark ? "☀️" : "🌙";
+  }
+
+  function setupControls() {
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      updateThemeIcon();
+      try { localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light"); } catch (e) {}
+    });
+
+    const changeFont = delta => {
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-size")) || 16;
+      const next = Math.max(13, Math.min(22, cur + delta));
+      document.documentElement.style.setProperty("--font-size", next + "px");
+      try { localStorage.setItem(STORAGE_KEY_FONT, String(next)); } catch (e) {}
+    };
+    document.getElementById("btn-font-inc").addEventListener("click", () => changeFont(1));
+    document.getElementById("btn-font-dec").addEventListener("click", () => changeFont(-1));
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      repairVisibleSvgs();
+      const closedDetails = Array.from(document.querySelectorAll("details:not([open])"));
+      closedDetails.forEach(d => d.open = true);
+      try {
+        window.print();
+      } catch (e) {
+        showToast("Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P");
+      } finally {
+        closedDetails.forEach(d => d.open = false);
+      }
+    });
+
+    document.querySelectorAll('input[type="checkbox"][data-chk]').forEach(cb => {
+      cb.addEventListener("change", () => {
+        try {
+          const state = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || "{}");
+          state[cb.dataset.chk] = cb.checked;
+          localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(state));
+        } catch (e) {}
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = sections.findIndex(s => s.id === btn.dataset.goto);
+        if (idx !== -1) go(idx);
+      });
+    });
+
+    document.getElementById("ix").addEventListener("click", () => toggleDrawer(true));
+    menuBtn.addEventListener("click", () => toggleDrawer());
+    closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
+    drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") toggleDrawer(false); });
+  }
+
+  /* --- Draggable Floating Buttons --- */
+  function makeDraggable(el, onClickAction) {
+    let startX = 0, startY = 0, initLeft = 0, initTop = 0, moved = false;
+
+    const onDown = e => {
+      const pt = e.touches ? e.touches[0] : e;
+      startX = pt.clientX;
+      startY = pt.clientY;
+      const rect = el.getBoundingClientRect();
+      initLeft = rect.left;
+      initTop = rect.top;
+      moved = false;
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      window.addEventListener("touchmove", onMove, { passive: false });
+      window.addEventListener("touchend", onUp);
+    };
+
+    const onMove = e => {
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - startX;
+      const dy = pt.clientY - startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        moved = true;
+        if (e.cancelable) e.preventDefault();
+        const maxX = window.innerWidth - el.offsetWidth - 6;
+        const maxY = window.innerHeight - el.offsetHeight - 6;
+        el.style.left = Math.max(6, Math.min(maxX, initLeft + dx)) + "px";
+        el.style.top = Math.max(64, Math.min(maxY, initTop + dy)) + "px";
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+      }
+    };
+
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onUp);
+      if (!moved) onClickAction();
+    };
+
+    el.addEventListener("mousedown", onDown);
+    el.addEventListener("touchstart", onDown, { passive: true });
+  }
+
+  /* --- Scroll Progress Bar --- */
+  window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    progressBar.style.width = pct + "%";
+  }, { passive: true });
+
+  /* --- Boot Sequence --- */
+  function init() {
+    document.getElementById("brand-topbar").innerHTML = getBrandLogoSvg("top");
+    document.getElementById("brand-hero").innerHTML = getBrandLogoSvg("hero");
+    initSvgTemplate();
+    mountSharedSvg("svg-inicio-mount", "inicio");
+    mountSharedSvg("svg-creditos-mount", "creditos");
+
+    renderQaSection();
+    renderPromptsSection();
+    renderSimpleCards("casos-container", CASOS_DATA, "caso");
+    renderSimpleCards("proyectos-container", PROYECTOS_DATA, "proj");
+    renderSimpleCards("glosario-container", GLOSARIO_DATA, "glos");
+    renderFuentesSection();
+
+    appendTabFooters();
+    buildNavigationAndDrawer();
+    setupSearch();
+    setupControls();
+    loadPreferences();
+
+    makeDraggable(document.getElementById("fab-home"), () => go(0));
+    makeDraggable(document.getElementById("fab-top"), () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Periodic repair check for shared animated SVGs
+    setInterval(repairVisibleSvgs, 4000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
+
