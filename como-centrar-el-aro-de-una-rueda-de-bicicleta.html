@@ -1,0 +1,2004 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Cómo Centrar el Aro de una Rueda de Bicicleta by Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO — PALETA OFICIAL TERRACOTA Y EXPRESO
+       ========================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+      --color-cocoa-muted: #7C462A;
+      --color-trail-green: #10B981;
+
+      /* Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --shadow-card: 0 10px 28px rgba(96, 50, 24, 0.08);
+      --font-size-base: 16px;
+    }
+
+    html.dark {
+      /* Modo Oscuro (Default) */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #1A0C06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET Y TIPOGRAFÍA BASE (MOBILE-FIRST / SAMSUNG GALAXY A02s 360px)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: 62px;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::selection {
+      background: var(--color-pastel);
+      color: var(--color-espresso);
+    }
+
+    a {
+      color: var(--text-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--color-salmon);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. BARRA DE PROGRESO Y CABECERA FIJA
+       ========================================================================== */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      z-index: 60;
+      transition: width 0.15s ease;
+    }
+
+    #topbar {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-default);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+    }
+
+    .nav-chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 4px 0;
+    }
+
+    .nav-chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--color-terracotta);
+      background: rgba(221, 100, 80, 0.14);
+    }
+
+    .chip.active {
+      background: var(--color-sienna);
+      border-color: var(--color-terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(167, 73, 38, 0.4);
+    }
+
+    #mb {
+      background: linear-gradient(135deg, #603218, #A74926);
+      color: #FFF1F0;
+      border-color: var(--color-salmon);
+      font-weight: 700;
+    }
+
+    .topbar-logo {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       4. PANEL LATERAL DESLIZABLE (ÍNDICE)
+       ========================================================================== */
+    #dr {
+      position: fixed;
+      top: 62px;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-default);
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
+    }
+
+    #dr.o {
+      transform: translateX(0);
+    }
+
+    .dr-header {
+      padding: 8px 10px 12px;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-salmon);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #dr a:hover {
+      background: rgba(255, 215, 217, 0.1);
+    }
+
+    #dr a.on {
+      background: rgba(221, 100, 80, 0.22);
+      color: var(--color-pastel);
+      border-left: 3px solid var(--color-terracotta);
+      font-weight: 700;
+    }
+
+    html:not(.dark) #dr a.on {
+      background: rgba(221, 100, 80, 0.16);
+      color: var(--color-espresso);
+    }
+
+    #dr-backdrop {
+      position: fixed;
+      inset: 62px 0 0 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 40;
+      display: none;
+    }
+
+    #dr-backdrop.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       5. CONTENEDOR PRINCIPAL, SECCIONES Y TARJETAS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+    }
+
+    .toolbar-search {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    #search-input {
+      flex: 1;
+      min-width: 200px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    #search-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    #search-results {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--color-terracotta);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    #search-results.show {
+      display: block;
+    }
+
+    .search-hit {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+    }
+
+    .search-hit:hover {
+      border-color: var(--color-salmon);
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeInTab 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Gradient */
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFF1F0;
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 215, 217, 0.25);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: rgba(31, 16, 8, 0.55);
+      border: 1px solid rgba(255, 215, 217, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #FFD7D9;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 215, 217, 0.18);
+      color: #FFD7D9;
+      border: 1px solid rgba(255, 215, 217, 0.35);
+    }
+
+    .badge.accent {
+      background: var(--color-terracotta);
+      color: #FFFFFF;
+      border-color: var(--color-pastel);
+    }
+
+    /* SVG Hero Container */
+    .svg-stage {
+      width: 100%;
+      max-width: 440px;
+      margin: 14px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #140904;
+      border: 1px solid rgba(249, 148, 144, 0.35);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-accent);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 14px 0 6px;
+    }
+
+    .card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--color-salmon);
+      margin: 10px 0 4px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .card ul, .card ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card li {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .callout {
+      border-left: 4px solid var(--color-terracotta);
+      background: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      margin: 12px 0;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .callout.warning {
+      border-left-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .callout.success {
+      border-left-color: var(--color-trail-green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-default);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 300px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    th {
+      background: rgba(167, 73, 38, 0.25);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: 1px solid var(--color-terracotta);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-espresso);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 215, 217, 0.15);
+      color: var(--color-pastel);
+      border: 1px solid rgba(255, 215, 217, 0.4);
+    }
+
+    html:not(.dark) .btn-secondary {
+      background: var(--color-pastel);
+      color: var(--color-espresso);
+      border-color: var(--color-salmon);
+    }
+
+    .btn-copy {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      background: var(--color-sienna);
+      color: #FFFFFF;
+      border: 1px solid var(--color-terracotta);
+    }
+
+    .btn-copy.copied {
+      background: var(--color-trail-green);
+      border-color: var(--color-trail-green);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--color-terracotta);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.done span {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    /* Code / Prompt Blocks */
+    .prompt-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Accordions / Q&A */
+    details.qa-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    details.qa-item summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      color: var(--text-primary);
+    }
+
+    details.qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--color-salmon);
+      flex-shrink: 0;
+    }
+
+    details.qa-item[open] summary::after {
+      content: "−";
+    }
+
+    details.qa-item[open] summary {
+      border-bottom: 1px solid var(--border-default);
+      background: rgba(167, 73, 38, 0.16);
+    }
+
+    .qa-body {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tab Bottom Navigation & Signature */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-footer-nav .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .author-signature {
+      margin-top: 22px;
+      padding: 16px;
+      text-align: center;
+      border-top: 1px solid var(--border-default);
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      letter-spacing: 0.08em;
+    }
+
+    .author-signature .sig-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-accent);
+    }
+
+    .author-signature .sig-motto {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Grid responsive */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       6. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+       ========================================================================== */
+    .fab-draggable {
+      position: fixed;
+      z-index: 55;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #A74926, #603218);
+      color: #FFF1F0;
+      border: 1.5px solid #F99490;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .fab-draggable:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    #fab-home {
+      bottom: 18px;
+      left: 12px;
+    }
+
+    #fab-top {
+      bottom: 18px;
+      right: 12px;
+    }
+
+    /* ==========================================================================
+       7. ANIMACIONES SVG HERO Y CRÉDITOS
+       ========================================================================== */
+    @keyframes spinWheelSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+    @keyframes wobbleWrench {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    .svg-wheel-spin { transform-origin: 200px 210px; animation: spinWheelSlow 18s linear infinite; }
+    .svg-ring-pulse { transform-origin: 200px 210px; animation: pulseGlow 3.2s ease-in-out infinite; }
+    .svg-wrench { transform-origin: 295px 305px; animation: wobbleWrench 3.6s ease-in-out infinite; }
+    .svg-flow { stroke-dasharray: 6 6; animation: dashFlow 2.2s linear infinite; }
+    .svg-particle { animation: floatParticle 4s ease-in-out infinite; }
+
+    .svg-paused * {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-wheel-spin,
+      .svg-ring-pulse,
+      .svg-wrench,
+      .svg-flow,
+      .svg-particle {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       8. IMPRESIÓN Y PDF (A4 VERTICAL)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      #topbar, #dr, #dr-backdrop, #reading-progress,
+      .toolbar-search, #search-results, .fab-draggable,
+      .tab-footer-nav, .btn-copy, .qa-controls {
+        display: none !important;
+      }
+      .tab-section {
+        display: block !important;
+        page-break-inside: auto;
+      }
+      .card, .hero-card {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+      }
+      .card p, .card li, .qa-body {
+        color: #111111 !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: underline;
+      }
+      .svg-stage {
+        background: #1F1008 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Barra superior fija -->
+  <header id="topbar">
+    <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+
+    <!-- Logo tutoriales IA integrado en SVG (pequeño en barra superior) -->
+    <span class="topbar-logo" title="Tutoriales IA">
+      <svg viewBox="0 0 64 64" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+        <defs>
+          <linearGradient id="logoGradNav" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00f2fe"/>
+            <stop offset="50%" stop-color="#4facfe"/>
+            <stop offset="100%" stop-color="#9b51e0"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="#071224"/>
+        <path d="M32 6 L54 14 V30 C54 44 43 54 32 58 C21 54 10 44 10 30 V14 Z" fill="none" stroke="url(#logoGradNav)" stroke-width="3.2"/>
+        <circle cx="32" cy="30" r="9" fill="rgba(0,242,254,0.16)" stroke="url(#logoGradNav)" stroke-width="2"/>
+        <polygon points="30,25 38,30 30,35" fill="#00f2fe"/>
+      </svg>
+    </span>
+
+    <nav class="nav-chips-scroll" id="nav-chips" aria-label="Secciones del tutorial"></nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-font-dec" title="Reducir tamaño de letra" aria-label="Reducir tamaño de letra">A−</button>
+      <button class="icon-btn" id="btn-font-inc" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">A+</button>
+      <button class="icon-btn" id="btn-theme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">☀</button>
+      <button class="icon-btn" id="btn-print" title="Imprimir o guardar PDF" aria-label="Imprimir o guardar PDF">🖨</button>
+    </div>
+  </header>
+
+  <!-- Panel lateral deslizable (Índice) -->
+  <div id="dr-backdrop" aria-hidden="true"></div>
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div class="dr-header">Índice del Tutorial</div>
+    <div id="dr-list"></div>
+  </aside>
+
+  <!-- Plantilla ÚNICA del SVG animado (se extrae a cadena y se elimina del DOM) -->
+  <template id="hero-svg-template">
+    <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de una rueda de bicicleta centrándose con radios, buje, indicadores laterales y llave de radios">
+      <defs>
+        <radialGradient id="bgGlow-__ID__" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#A74926" stop-opacity="0.48"/>
+          <stop offset="55%" stop-color="#2D170C" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#140904" stop-opacity="1"/>
+        </radialGradient>
+        <linearGradient id="rimGrad-__ID__" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD7D9"/>
+          <stop offset="50%" stop-color="#DD6450"/>
+          <stop offset="100%" stop-color="#F99490"/>
+        </linearGradient>
+        <linearGradient id="wrenchGrad-__ID__" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F99490"/>
+          <stop offset="100%" stop-color="#FFD7D9"/>
+        </linearGradient>
+        <filter id="glow-__ID__" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo cinematográfico -->
+      <rect width="400" height="420" fill="url(#bgGlow-__ID__)"/>
+
+      <!-- Rejilla técnica sutil -->
+      <g opacity="0.14" stroke="#FFD7D9" stroke-width="0.6">
+        <line x1="0" y1="210" x2="400" y2="210"/>
+        <line x1="200" y1="0" x2="200" y2="420"/>
+        <circle cx="200" cy="210" r="170" fill="none" stroke-dasharray="4 6"/>
+      </g>
+
+      <!-- Ondas de tensión radiales -->
+      <circle class="svg-ring-pulse" cx="200" cy="210" r="158" fill="none" stroke="#DD6450" stroke-width="1.5" opacity="0.5"/>
+      <circle class="svg-ring-pulse" cx="200" cy="210" r="178" fill="none" stroke="#F99490" stroke-width="1" opacity="0.3"/>
+
+      <!-- Rueda animada giratoria -->
+      <g class="svg-wheel-spin" filter="url(#glow-__ID__)">
+        <!-- Radios (16 pares estilizados) -->
+        <g stroke="#FFD7D9" stroke-width="1.35" opacity="0.82">
+          <line x1="200" y1="210" x2="200" y2="68"/>
+          <line x1="200" y1="210" x2="254" y2="79"/>
+          <line x1="200" y1="210" x2="300" y2="110"/>
+          <line x1="200" y1="210" x2="331" y2="156"/>
+          <line x1="200" y1="210" x2="342" y2="210"/>
+          <line x1="200" y1="210" x2="331" y2="264"/>
+          <line x1="200" y1="210" x2="300" y2="310"/>
+          <line x1="200" y1="210" x2="254" y2="341"/>
+          <line x1="200" y1="210" x2="200" y2="352"/>
+          <line x1="200" y1="210" x2="146" y2="341"/>
+          <line x1="200" y1="210" x2="100" y2="310"/>
+          <line x1="200" y1="210" x2="69" y2="264"/>
+          <line x1="200" y1="210" x2="58" y2="210"/>
+          <line x1="200" y1="210" x2="69" y2="156"/>
+          <line x1="200" y1="210" x2="100" y2="110"/>
+          <line x1="200" y1="210" x2="146" y2="79"/>
+        </g>
+
+        <!-- Aro / Llanta exterior e interior -->
+        <circle cx="200" cy="210" r="144" fill="none" stroke="url(#rimGrad-__ID__)" stroke-width="11"/>
+        <circle cx="200" cy="210" r="136" fill="none" stroke="#603218" stroke-width="3"/>
+
+        <!-- Cabecillas destacadas -->
+        <g fill="#10B981">
+          <circle cx="200" cy="74" r="3.8"/>
+          <circle cx="336" cy="210" r="3.8"/>
+          <circle cx="200" cy="346" r="3.8"/>
+          <circle cx="64" cy="210" r="3.8"/>
+        </g>
+
+        <!-- Válvula de referencia -->
+        <rect x="197" y="53" width="6" height="16" rx="2" fill="#F99490"/>
+      </g>
+
+      <!-- Flujos de alineación lateral -->
+      <line class="svg-flow" x1="36" y1="120" x2="36" y2="300" stroke="#10B981" stroke-width="2"/>
+      <line class="svg-flow" x1="364" y1="120" x2="364" y2="300" stroke="#10B981" stroke-width="2"/>
+
+      <!-- Buje central -->
+      <circle cx="200" cy="210" r="24" fill="#2D170C" stroke="#FFD7D9" stroke-width="3"/>
+      <circle cx="200" cy="210" r="10" fill="#DD6450"/>
+      <circle cx="200" cy="210" r="4" fill="#FFFFFF"/>
+
+      <!-- Llave de radios animada -->
+      <g class="svg-wrench" filter="url(#glow-__ID__)">
+        <circle cx="295" cy="305" r="22" fill="#603218" stroke="url(#wrenchGrad-__ID__)" stroke-width="4"/>
+        <rect x="287" y="297" width="16" height="16" rx="3" fill="#1F1008"/>
+        <circle cx="295" cy="305" r="5" fill="#F99490"/>
+      </g>
+
+      <!-- Partículas flotantes -->
+      <g fill="#FFD7D9">
+        <circle class="svg-particle" cx="72" cy="84" r="2.5" style="animation-delay:0s"/>
+        <circle class="svg-particle" cx="332" cy="92" r="3" style="animation-delay:0.8s"/>
+        <circle class="svg-particle" cx="88" cy="340" r="2.5" style="animation-delay:1.5s"/>
+        <circle class="svg-particle" cx="348" cy="260" r="2" style="animation-delay:2.1s"/>
+      </g>
+
+      <!-- Etiqueta inferior editorial -->
+      <text x="200" y="394" text-anchor="middle" fill="#FFD7D9" font-size="13" font-weight="700" letter-spacing="2">CENTRADO · APARAGUADO · TENSIÓN</text>
+    </svg>
+  </template>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container">
+    <!-- Buscador interno -->
+    <div class="toolbar-search">
+      <input type="search" id="search-input" placeholder="Buscar en todo el tutorial (ej: aparaguado, 1/8, cabecilla, punto alto)..." aria-label="Buscar en el tutorial" />
+      <button class="btn btn-secondary" id="btn-clear-search" style="display:none;">Limpiar</button>
+    </div>
+    <div id="search-results" role="region" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         PESTAÑA 1: INICIO
+         ====================================================================== -->
+    <section class="tab-section active" data-t="INICIO" id="tab-inicio">
+      <div class="hero-card">
+        <div class="hero-title-row">
+          <div class="hero-logo-box" title="Tutoriales IA">
+            <svg viewBox="0 0 64 64" width="42" height="42" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Tutoriales IA">
+              <defs>
+                <linearGradient id="logoGradHero" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00f2fe"/>
+                  <stop offset="50%" stop-color="#4facfe"/>
+                  <stop offset="100%" stop-color="#9b51e0"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="14" fill="#071224"/>
+              <path d="M32 6 L54 14 V30 C54 44 43 54 32 58 C21 54 10 44 10 30 V14 Z" fill="none" stroke="url(#logoGradHero)" stroke-width="3.2"/>
+              <circle cx="32" cy="30" r="10" fill="rgba(0,242,254,0.16)" stroke="url(#logoGradHero)" stroke-width="2.2"/>
+              <polygon points="29,24 39,30 29,36" fill="#00f2fe"/>
+            </svg>
+          </div>
+          <h1 class="hero-title">Cómo Centrar el Aro de una Rueda de Bicicleta by Rubén Sbarsky</h1>
+        </div>
+        <p class="hero-subtitle">Manual práctico de taller para principiantes — Aprende de forma autónoma a comprobar y corregir el centrado lateral, radial, aparaguado y tensión de los radios.</p>
+        <div class="badge-row">
+          <span class="badge accent">V001 · Agencia Premium</span>
+          <span class="badge">24/12/2026 — 12:27:15</span>
+          <span class="badge">100% Autónomo · Offline</span>
+          <span class="badge">Mobile-First</span>
+        </div>
+
+        <div class="svg-stage" id="svg-hero-home"></div>
+
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" id="btn-start-tutorial">Empezar Tutorial →</button>
+          <button class="btn btn-secondary" id="ix">☰ Ver índice</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Objetivo del Tutorial</h2>
+        <p>Este manual enseña a comprobar y corregir el centrado del aro de una rueda de bicicleta mediante el ajuste de los radios. Está escrito para una persona que nunca ha centrado una rueda, no tiene experiencia como mecánica y necesita instrucciones claras para aprender de manera autónoma.</p>
+        <h3>Aprenderás a:</h3>
+        <ol>
+          <li>Identificar las partes de una rueda.</li>
+          <li>Comprender cómo funcionan los radios.</li>
+          <li>Identificar una desviación lateral.</li>
+          <li>Identificar una desviación radial.</li>
+          <li>Comprobar el aparaguado.</li>
+          <li>Utilizar correctamente una llave de radios.</li>
+          <li>Corregir las desviaciones mediante pequeños ajustes.</li>
+          <li>Comprobar la tensión de los radios.</li>
+          <li>Realizar las comprobaciones finales de seguridad.</li>
+        </ol>
+        <div class="callout">
+          <strong>Una rueda correctamente centrada debe tener:</strong> un centrado lateral adecuado, una redondez radial correcta, un aparaguado adecuado, una tensión de radios apropiada y todos sus componentes en buen estado.
+        </div>
+        <div class="callout warning">
+          <strong>ADVERTENCIA:</strong> El centrado no repara grietas, radios rotos, bridas dañadas ni deformaciones estructurales importantes. Si detectas alguno de estos problemas, debes detener el trabajo y reparar o sustituir los componentes afectados.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: FUNDAMENTOS
+         ====================================================================== -->
+    <section class="tab-section" data-t="Fundamentos" id="tab-fundamentos">
+      <div class="card">
+        <h2>1. Qué significa centrar una rueda</h2>
+        <p>Imagina una rueda girando lentamente. Si está correctamente centrada, el aro debe mantener una trayectoria estable. No debe desplazarse apreciablemente hacia la izquierda o la derecha ni subir y bajar de forma irregular.</p>
+        <h3>1.1. Desviación lateral</h3>
+        <p>Es un movimiento del aro de lado a lado. Al girar la rueda, una parte del aro se acerca a la zapata de freno o al indicador situado a un lado y después se aleja. Visto desde delante de la bicicleta, parece que el aro serpentea. En frenos de llanta puede rozar las zapatas; en frenos de disco también es importante corregirla para mantener la alineación con el cuadro o la horquilla.</p>
+        <h3>1.2. Desviación radial</h3>
+        <p>Es una variación de la distancia entre el aro y el eje de la rueda. Visto de perfil, el aro puede parecer ligeramente ovalado:</p>
+        <ul>
+          <li><strong>Punto alto:</strong> zona del aro más alejada del eje.</li>
+          <li><strong>Punto bajo:</strong> zona del aro más cercana al eje.</li>
+        </ul>
+        <h3>1.3. Aparaguado o centrado respecto del buje</h3>
+        <p>Indica si el aro está situado exactamente en el plano central del buje. Una rueda puede girar recta y, sin embargo, tener el aro desplazado hacia un lado respecto del centro del buje.</p>
+        <h3>1.4. Tensión de los radios</h3>
+        <p>Los radios mantienen el aro unido al buje mediante tensión. Cada radio tira del aro hacia la brida del buje a la que está conectado. No significa que todos deban tener exactamente la misma tensión: en ruedas traseras con cassette, ambos lados trabajan con tensiones diferentes.</p>
+        <div class="callout"><strong>IDEA FUNDAMENTAL:</strong> una rueda puede parecer perfectamente recta y estar mal construida o tener una tensión peligrosa.</div>
+      </div>
+
+      <div class="card">
+        <h2>2. Cómo está construida una rueda</h2>
+        <div class="grid-2">
+          <div>
+            <h3>2.1. Aro o llanta</h3>
+            <p>Anillo metálico o de material compuesto (aluminio, carbono u otros) que sostiene el neumático. Incluye paredes laterales, canal central, orificios para los radios, unión del aro y zona de apoyo del neumático.</p>
+          </div>
+          <div>
+            <h3>2.2. Radios</h3>
+            <p>Varillas metálicas que conectan el buje con el aro. Cada radio tiene cabeza o codo, cuerpo recto, rosca y cabecilla. No todos los radios son intercambiables.</p>
+          </div>
+          <div>
+            <h3>2.3. Cabecillas o nipples</h3>
+            <p>Pequeñas piezas roscadas, normalmente de latón o aluminio, alojadas en los orificios del aro. Al apretarlas aumenta la tensión; al aflojarlas disminuye.</p>
+          </div>
+          <div>
+            <h3>2.4. Buje, bridas y válvula</h3>
+            <p>El <strong>buje</strong> contiene el eje y los rodamientos. Sus superficies laterales son las <strong>bridas</strong>. En la trasera distinguimos el lado de transmisión (cassette) y el contrario. La <strong>válvula</strong> sirve como punto de referencia para contar radios.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Cómo funcionan los radios</h2>
+        <p><strong>Los radios no empujan el aro: los radios tiran del aro.</strong> Al apretar una cabecilla, el radio aumenta su tensión y atrae esa zona hacia la brida correspondiente. Al aflojarla, los radios del lado contrario pueden desplazar el aro en sentido opuesto.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Desviación del aro</th><th>Dirección de corrección</th><th>Acción habitual</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Derecha</td><td>Izquierda</td><td>Apretar radios izquierdos</td></tr>
+              <tr><td>Izquierda</td><td>Derecha</td><td>Apretar radios derechos</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Por qué trabajamos con varios radios:</strong> la fuerza debe repartirse entre dos o tres radios cercanos para evitar deformaciones locales, tensión excesiva, zonas planas, cabecillas dañadas o grietas en el aro.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: HERRAMIENTAS Y SEGURIDAD
+         ====================================================================== -->
+    <section class="tab-section" data-t="Herramientas y Seguridad" id="tab-herramientas">
+      <div class="card">
+        <h2>4. Herramientas y materiales</h2>
+        <h3>4.1. Llave de radios</h3>
+        <p>Herramienta imprescindible que encaja sobre las caras de la cabecilla. Debe ser del tamaño exacto; nunca uses alicates ni llave inglesa como sustituto.</p>
+        <ol>
+          <li>Identifica el tamaño de las cabecillas.</li>
+          <li>Consulta las recomendaciones del fabricante.</li>
+          <li>Presenta la llave sin forzarla.</li>
+          <li>Comprueba que encaje firmemente.</li>
+        </ol>
+        <h3>4.2. Soporte centrador</h3>
+        <p>Sujeta el eje y permite girar la rueda con indicadores laterales y, en muchos modelos, un palpador radial.</p>
+        <h3>4.3. Calibre de aparaguado</h3>
+        <p>Comprueba si el aro está centrado respecto de las superficies de apoyo del buje.</p>
+        <h3>4.4. Tensiómetro de radios</h3>
+        <p>Mide la tensión relativa del radio. Su lectura debe convertirse usando la tabla correspondiente al diámetro y material del radio.</p>
+        <h3>4.5. Herramientas auxiliares</h3>
+        <p>Llaves para desmontar la rueda, desmontables de neumático, bomba de inflado, rotulador lavable, cinta adhesiva, trapo limpio, buena iluminación, lubricante apropiado para cabecillas y guantes finos opcionales.</p>
+        <div class="callout success"><strong>¿Sin soporte profesional?</strong> Puedes usar la propia bicicleta tomando como referencia las zapatas de freno o una brida plástica colocada cerca del aro sin tocar los radios.</div>
+      </div>
+
+      <div class="card">
+        <h2>5. Seguridad y preparación</h2>
+        <ol>
+          <li>Trabaja sobre una superficie firme y estable.</li>
+          <li>Utiliza buena iluminación.</li>
+          <li>Mantén alejados niños y mascotas.</li>
+          <li>Evita ropa holgada y cordones sueltos.</li>
+          <li>Comprueba que la bicicleta esté bien sujeta.</li>
+          <li>Si utilizas frenos de disco, evita tocar el disco con los dedos.</li>
+          <li>No pongas grasa ni aceite en las superficies de frenado.</li>
+          <li>No apoyes herramientas sobre el disco.</li>
+          <li>No fuerces una cabecilla que no gira.</li>
+          <li>No sigas apretando si la cabecilla comienza a deformarse.</li>
+          <li>Si el aro es de carbono, consulta las especificaciones del fabricante antes de intervenir.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: INSPECCIÓN Y DIAGNÓSTICO
+         ====================================================================== -->
+    <section class="tab-section" data-t="Inspección y Diagnóstico" id="tab-inspeccion">
+      <div class="card">
+        <h2>6. Inspección inicial de la rueda</h2>
+        <ul>
+          <li><strong>PASO 1. Identifica la rueda:</strong> delantera/trasera, freno de llanta/disco, cámara/tubeless, aluminio/carbono, radios rectos/acodados y lado de transmisión.</li>
+          <li><strong>PASO 2. Comprueba el estado del aro:</strong> limpia el aro y busca grietas, abolladuras, zonas aplastadas, desgaste excesivo o unión separada.</li>
+          <li><strong>PASO 3. Revisa los radios:</strong> que no falte ninguno, sin radios doblados, cabezas rotas ni contacto anormal.</li>
+          <li><strong>PASO 4. Revisa las cabecillas:</strong> oxidadas, rajadas, redondeadas, torcidas o atascadas.</li>
+          <li><strong>PASO 5. Comprueba el buje y el eje:</strong> sin eje doblado, sin holgura anormal en rodamientos y con bridas intactas.</li>
+          <li><strong>PASO 6. Decide si desmontar el neumático:</strong> desmonta si necesitas acceder a las cabecillas, revisar deformaciones ocultas o trabajar en profundidad. Cuida la cinta en ruedas tubeless.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>7. Cómo identificar una desviación lateral</h2>
+        <ol>
+          <li>Coloca la rueda en el soporte o levantando la bicicleta de forma segura.</li>
+          <li>Acerca el indicador lateral dejando una pequeña separación.</li>
+          <li>Gira lentamente y observa cuándo el aro se acerca o aleja.</li>
+          <li>Localiza el centro de la desviación y márcalo con rotulador lavable.</li>
+          <li>Determina si se desvía hacia la derecha o la izquierda mirando de frente.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>8. Cómo identificar una desviación radial</h2>
+        <ol>
+          <li>Sitúa el indicador radial frente a la superficie del aro.</li>
+          <li>Gira lentamente: si se acerca es un <strong>punto alto</strong>; si se aleja es un <strong>punto bajo</strong>.</li>
+          <li>Comprueba que el neumático no cause la variación y marca los puntos.</li>
+          <li>Evalúa si el defecto es una deformación permanente por impacto.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>9. Cómo comprobar el aparaguado</h2>
+        <p>La referencia son las superficies de apoyo del buje (no el cassette ni el disco). Apoya el calibre de aparaguado, ajusta el palpador al aro y repite la medición por el lado contrario sin cambiar el ajuste. Si coincide en ambos lados, el aparaguado es correcto. No confundas aparaguado con centrado lateral ni intentes igualar tensiones en ruedas traseras asimétricas.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5: PROCEDIMIENTO PASO A PASO
+         ====================================================================== -->
+    <section class="tab-section" data-t="Procedimiento Paso a Paso" id="tab-procedimiento">
+      <div class="card">
+        <h2>10. Cómo entender el sentido de giro de la llave de radios</h2>
+        <p>No memorices simplemente «sentido horario aprieta». Marca la posición inicial con un lápiz, gira unos grados y observa si la cabecilla avanza hacia el interior del aro (aprieta) o retrocede (afloja).</p>
+        <ul>
+          <li><strong>Corrección lateral inicial:</strong> 1/8 o 1/4 de vuelta.</li>
+          <li><strong>Ajustes finos:</strong> 1/8 de vuelta o menos.</li>
+          <li><strong>Corrección radial:</strong> movimientos pequeños y repartidos.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>11. Centrado lateral: procedimiento paso a paso</h2>
+        <ol>
+          <li>Establece la válvula como punto de referencia.</li>
+          <li>Encuentra la desviación más importante.</li>
+          <li>Determina el sentido (derecha → corregir hacia la izquierda; izquierda → hacia la derecha).</li>
+          <li>Identifica los radios según la brida del buje de la que parten.</li>
+          <li>Prepara la llave del tamaño exacto.</li>
+          <li>Realiza una corrección pequeña (1/8 de vuelta repartida).</li>
+          <li>Retira la llave, gira lentamente y evalúa el resultado.</li>
+          <li>Si no mejora, evalúa combinar apriete de un lado con aflojado del contrario.</li>
+          <li>Corrige las desviaciones alternando lados por toda la rueda.</li>
+          <li>Repite hasta lograr una trayectoria uniforme sin roce en las zapatas.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>12. Centrado radial: procedimiento paso a paso</h2>
+        <p><strong>Punto alto (más lejos del eje):</strong> aumenta gradualmente la tensión de los radios que llegan a esa zona, repartido entre ambos lados.</p>
+        <p><strong>Punto bajo (más cerca del eje):</strong> reduce suavemente la tensión de los radios correspondientes vigilando que no queden demasiado flojos.</p>
+        <p>Comprueba siempre el centrado lateral después de cada serie de ajustes radiales. Nunca intentes corregir un gran salto o abolladura a la fuerza.</p>
+      </div>
+
+      <div class="card">
+        <h2>13. Comprobación y corrección del aparaguado</h2>
+        <ol>
+          <li>Mide con el calibre apoyado en las referencias del buje.</li>
+          <li>Identifica hacia qué lado debe desplazarse el aro.</li>
+          <li>Ajusta los radios de forma uniforme empezando junto a la válvula (apretando el lado destino y/o aflojando el contrario).</li>
+          <li>Invierte la orientación en el calibre y vuelve a medir.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 6: TENSIÓN Y FINALIZACIÓN
+         ====================================================================== -->
+    <section class="tab-section" data-t="Tensión y Finalización" id="tab-tension">
+      <div class="card">
+        <h2>14. Control de la tensión de los radios</h2>
+        <p>Usa un tensiómetro siguiendo la tabla de conversión del diámetro y material del radio. La comprobación manual comparativa solo sirve como orientación para principiantes.</p>
+        <div class="grid-2">
+          <div class="callout warning">
+            <strong>Señales de tensión insuficiente:</strong> radios que se mueven con facilidad, golpeteos/chasquidos, cabecillas que se aflojan y pérdida rápida de centrado.
+          </div>
+          <div class="callout warning">
+            <strong>Señales de tensión excesiva:</strong> cabecillas muy duras, grietas en orificios, roturas repetidas y deformación del aro.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>15. Asentamiento y liberación de tensiones</h2>
+        <ol>
+          <li>Sujeta la rueda de forma segura.</li>
+          <li>Aprieta suavemente pares de radios paralelos con las manos, sin hacer palanca sobre el aro.</li>
+          <li>Recorre la rueda de forma ordenada sin doblar radios.</li>
+          <li>Vuelve a comprobar el centrado lateral, radial, aparaguado y tensión.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>16. Comprobación final y montaje (Lista interactiva)</h2>
+        <p>Marca cada punto verificado. Tu progreso se guarda automáticamente en este dispositivo.</p>
+        <div id="checklist-container"></div>
+        <h3>Prueba estática y prueba dinámica prudente</h3>
+        <p>Con la bicicleta detenida, asienta bien la rueda, acciona el freno, gira y escucha posibles chasquidos. Luego realiza una primera prueba a baja velocidad en zona segura, frena suavemente y revisa visualmente.</p>
+      </div>
+
+      <div class="card">
+        <h2>18. Cuándo detenerse y acudir a un taller</h2>
+        <ul>
+          <li>Aro agrietado o de carbono con daño/sospecha de daño.</li>
+          <li>Deformación importante por impacto, zona plana o abolladura profunda.</li>
+          <li>Cabecillas redondeadas o agarrotadas; radios rotos, doblados o roscas dañadas.</li>
+          <li>Bridas agrietadas, eje doblado o tensiones muy desiguales.</li>
+          <li>Si no puedes identificar el sentido de giro o no mejora tras varios ajustes pequeños.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 7: 10 CASOS PRÁCTICOS
+         ====================================================================== -->
+    <section class="tab-section" data-t="10 Casos Prácticos" id="tab-casos">
+      <div class="card">
+        <h2>10 Casos Prácticos de Taller</h2>
+        <p>Aplicaciones reales de los principios de centrado lateral, radial, aparaguado y seguridad descritos en el manual:</p>
+        <ol>
+          <li><strong>Roce rítmico en zapata derecha:</strong> identifica la sección exacta, marca con rotulador, aprieta 1/8 de vuelta los 2–3 radios izquierdos de la zona y vuelve a girar.</li>
+          <li><strong>Roce rítmico en zapata izquierda:</strong> aplica el principio inverso actuando sobre los radios derechos en incrementos de 1/8 de vuelta.</li>
+          <li><strong>Salto vertical leve en el aro (punto alto):</strong> verifica primero que no sea el neumático mal asentado; luego aprieta ligeramente de forma repartida los radios de ambos lados.</li>
+          <li><strong>Zona ligeramente hundida (punto bajo):</strong> reduce con cautela la tensión de los radios de esa sección vigilando que ninguno quede flojo.</li>
+          <li><strong>Rueda recta que roza el cuadro en un lado:</strong> realiza una comprobación de aparaguado con calibre y corrige uniformemente toda la circunferencia partiendo de la válvula.</li>
+          <li><strong>Chasquidos tras un primer centrado:</strong> realiza la liberación de tensiones apretando pares paralelos con la mano y vuelve a verificar.</li>
+          <li><strong>Rueda trasera con radios izquierdos más blandos que los derechos:</strong> confirma que es normal por el diseño asimétrico del cassette; compara solo radios del mismo lado.</li>
+          <li><strong>Cabecilla oxidada que no gira:</strong> detente inmediatamente sin forzar; evita retorcer el radio y valora su sustitución.</li>
+          <li><strong>Oscilación aparente por holgura en el eje:</strong> sujeta el buje antes de tocar radios y soluciona primero el juego de los rodamientos.</li>
+          <li><strong>Abolladura profunda tras un golpe contra bordillo:</strong> no intentes forzar la redondez mediante tensión excesiva; inspecciona y sustituye el aro.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 8: 10 PROYECTOS
+         ====================================================================== -->
+    <section class="tab-section" data-t="10 Proyectos" id="tab-proyectos">
+      <div class="card">
+        <h2>10 Proyectos de Práctica Progresiva</h2>
+        <p>Plan de entrenamiento práctico para dominar el centrado de ruedas con autonomía:</p>
+        <ol>
+          <li><strong>Mapa visual de una rueda:</strong> identifica aro, válvula, buje, bridas, lado de transmisión y distingue radios izquierdos y derechos.</li>
+          <li><strong>Prueba de orientación de llave:</strong> practica con una cabecilla marcada con lápiz girando 1/8 de vuelta para confirmar apriete y aflojado.</li>
+          <li><strong>Montaje de indicador casero:</strong> instala una brida plástica en la horquilla o cuadro como referencia lateral segura.</li>
+          <li><strong>Inspección completa pre-taller:</strong> completa los 6 pasos de revisión inicial en una bicicleta real y anota hallazgos.</li>
+          <li><strong>Diagnóstico lateral sin ajustar:</strong> detecta y marca con rotulador lavable todas las desviaciones laterales de una rueda.</li>
+          <li><strong>Diagnóstico radial separado del neumático:</strong> mide únicamente sobre la pared del aro para localizar puntos altos o bajos.</li>
+          <li><strong>Corrección fina en bicicleta urbana:</strong> elimina un pequeño roce de freno usando únicamente pasos de 1/8 de vuelta.</li>
+          <li><strong>Medición de aparaguado con calibre:</strong> invierte la rueda en el calibre y documenta si coincide en ambos lados.</li>
+          <li><strong>Auditoría de tensión comparativa:</strong> evalúa con tensiómetro (o manualmente por pares) diferenciando ambos lados en rueda trasera.</li>
+          <li><strong>Protocolo completo de liberación y prueba segura:</strong> asienta radios, completa la lista de control final y realiza prueba estática y dinámica.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 9: PROMPTS
+         ====================================================================== -->
+    <section class="tab-section" data-t="PROMPTS" id="tab-prompts">
+      <div class="card">
+        <h2>PROMPTS de Apoyo y Diagnóstico</h2>
+        <p>Colección centralizada de prompts listos para copiar y utilizar con asistentes de IA durante tu aprendizaje y diagnóstico mecánico.</p>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <strong>Prompt 1 — Diagnóstico de desviación lateral</strong>
+            <button class="btn-copy" data-copy-target="prompt-1">COPIAR</button>
+          </div>
+          <div class="prompt-text" id="prompt-1">Actúa como mecánico de bicicletas experto en centrado de ruedas. Mi rueda [delantera/trasera] tiene una desviación hacia la [derecha/izquierda] en una sección de [número] radios. Explícame paso a paso qué radios debo apretar o aflojar empezando con 1/8 de vuelta y cómo evitar una tensión excesiva.</div>
+          <p style="margin-top:8px;font-size:0.84rem;"><em>Dónde se emplea:</em> En la pestaña «Procedimiento Paso a Paso» (Sección 11).</p>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <strong>Prompt 2 — Evaluación de seguridad del aro</strong>
+            <button class="btn-copy" data-copy-target="prompt-2">COPIAR</button>
+          </div>
+          <div class="prompt-text" id="prompt-2">He inspeccionado el aro de mi bicicleta (material: [aluminio/carbono], freno: [llanta/disco]) y encontré: [describe el daño]. Indica si es seguro intentar un centrado o si debo detenerme y acudir a un taller profesional.</div>
+          <p style="margin-top:8px;font-size:0.84rem;"><em>Dónde se emplea:</em> En «Inspección y Diagnóstico» (Sección 6) y «Tensión y Finalización» (Sección 18).</p>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <strong>Prompt 3 — Guía de aparaguado en rueda trasera</strong>
+            <button class="btn-copy" data-copy-target="prompt-3">COPIAR</button>
+          </div>
+          <div class="prompt-text" id="prompt-3">Explícame cómo comprobar y corregir el aparaguado de una rueda trasera con cassette sin intentar igualar erróneamente la tensión de ambos lados, usando la válvula como punto de referencia.</div>
+          <p style="margin-top:8px;font-size:0.84rem;"><em>Dónde se emplea:</em> En «Procedimiento Paso a Paso» (Sección 13).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 10: 33 Preguntas (Q&A)  [OBLIGATORIAMENTE ANTES DE ERRORES]
+         ====================================================================== -->
+    <section class="tab-section" data-t="33 Preguntas (Q&A)" id="tab-qa">
+      <div class="card">
+        <h2>33 Preguntas y Respuestas (Q&amp;A)</h2>
+        <p>Ordenadas por nivel de dificultad: Nivel 1 (Principiante), Nivel 2 (Intermedio) y Nivel 3 (Avanzado).</p>
+        <div class="btn-row qa-controls">
+          <button class="btn btn-primary" id="btn-expand-qa">+ Desplegar todas respuestas</button>
+          <button class="btn btn-secondary" id="btn-collapse-qa">- Plegar todas las respuestas</button>
+        </div>
+        <div id="qa-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 11: ERRORES
+         ====================================================================== -->
+    <section class="tab-section" data-t="ERRORES" id="tab-errores">
+      <div class="card">
+        <h2>17. Errores frecuentes y cómo evitarlos</h2>
+        <ol>
+          <li><strong>Apretar todos los radios por igual:</strong> aumenta la tensión general sin corregir la desviación. <em>Solución:</em> identifica primero la zona desviada.</li>
+          <li><strong>Girar demasiado la cabecilla:</strong> provoca corrección excesiva. <em>Solución:</em> usa 1/8 o 1/4 de vuelta y mide.</li>
+          <li><strong>Confundir izquierda y derecha:</strong> cambia según cómo coloques la rueda. <em>Solución:</em> define la perspectiva y marca el lado de transmisión.</li>
+          <li><strong>Utilizar una llave incorrecta:</strong> redondea la cabecilla. <em>Solución:</em> usa el tamaño exacto bien encajado.</li>
+          <li><strong>Corregir solo con radios de un lado:</strong> eleva demasiado la tensión. <em>Solución:</em> combina apriete y aflojado cuando corresponda.</li>
+          <li><strong>Confundir el neumático con el aro:</strong> un talón mal asentado parece salto radial. <em>Solución:</em> usa siempre el aro como referencia.</li>
+          <li><strong>No comprobar el aparaguado:</strong> la rueda puede girar recta pero desplazada. <em>Solución:</em> usa calibre de aparaguado.</li>
+          <li><strong>Igualar la tensión de ambos lados:</strong> incorrecto en ruedas traseras con cassette. <em>Solución:</em> compara radios del mismo lado.</li>
+          <li><strong>Forzar cabecillas agarrotadas:</strong> retuerce o rompe el radio. <em>Solución:</em> detente y evalúa sustitución.</li>
+          <li><strong>Intentar corregir un aro doblado mediante tensión:</strong> puede agrietar el aro. <em>Solución:</em> sustituye la pieza dañada.</li>
+          <li><strong>No volver a medir después de cada corrección:</strong> puede empeorar otra zona. <em>Solución:</em> gira y revisa periódicamente.</li>
+          <li><strong>Dar por terminada una rueda solo porque no roza el freno:</strong> <em>Solución:</em> realiza todas las comprobaciones finales.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 12: Glosario
+         ====================================================================== -->
+    <section class="tab-section" data-t="Glosario" id="tab-glosario">
+      <div class="card">
+        <h2>19. Glosario Técnico</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Término</th><th>Definición</th></tr>
+            </thead>
+            <tbody id="glossary-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 13: FUENTES
+         ====================================================================== -->
+    <section class="tab-section" data-t="FUENTES" id="tab-fuentes">
+      <div class="card">
+        <h2>21. Fuentes técnicas</h2>
+        <p>Las siguientes fuentes se utilizan como referencia para los principios de centrado lateral, radial, aparaguado, tensión, selección de herramientas y liberación de tensiones.</p>
+        <div id="sources-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 14: CRÉDITOS
+         ====================================================================== -->
+    <section class="tab-section" data-t="CRÉDITOS" id="tab-creditos">
+      <div class="hero-card" style="text-align:center;">
+        <h2>CRÉDITOS</h2>
+        <div class="svg-stage" id="svg-hero-creditos"></div>
+        <p style="color:#FFD7D9;font-size:0.9rem;">Ilustración SVG vectorial animada compartida desde plantilla única: rueda de bicicleta en proceso de centrado, aparaguado y ajuste de tensión.</p>
+        <div style="margin:18px 0;">
+          <div style="font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;color:#FFFFFF;letter-spacing:0.04em;">Rubén Sbarsky</div>
+          <div style="font-size:1.05rem;color:#FFD7D9;font-weight:600;">Autor del tutorial</div>
+        </div>
+        <p style="font-size:0.9rem;color:#F8DDDC;"><strong>Nota final del autor:</strong> Centrar una rueda es una tarea de precisión que se aprende con paciencia, observación y pequeños ajustes. Observar → Identificar → Comprender → Ajustar poco → Girar → Volver a medir → Comprobar tensión y aparaguado.</p>
+        <div class="badge-row" style="justify-content:center;margin-top:14px;">
+          <span class="badge accent">Versión: V001</span>
+          <span class="badge">24/12/2026 — 12:27:15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegación inferior fija por pestaña + firma -->
+    <div class="tab-footer-nav" id="tab-footer-nav">
+      <button class="btn btn-secondary" id="btn-prev-tab">← Anterior</button>
+      <button class="btn btn-primary" id="btn-next-tab">Siguiente →</button>
+    </div>
+
+    <footer class="author-signature">
+      <div class="sig-name">RUBÉN SBARSKY</div>
+      <div class="sig-motto">VENI, VIDI, COGITAVI.</div>
+    </footer>
+  </main>
+
+  <!-- Botones flotantes arrastrables -->
+  <button class="fab-draggable" id="fab-home" title="Ir a INICIO (arrastrable)">⌂ INICIO</button>
+  <button class="fab-draggable" id="fab-top" title="Subir al inicio de la pestaña (arrastrable)">↑ ARRIBA</button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. DATOS ESTRUCTURADOS DEL MANUAL (33 Q&A, GLOSARIO, CHECKLIST, FUENTES)
+         ====================================================================== */
+      const QA_DATA = [
+        { level: "NIVEL 1 — PRINCIPIANTE", items: [
+          ["1. ¿Qué significa centrar el aro de una rueda?", "Significa corregir la trayectoria del aro para que, al girar, no se desplace excesivamente de lado a lado ni presente saltos radiales. También hay que comprobar que esté centrado respecto del buje y que los radios tengan una tensión adecuada."],
+          ["2. ¿Qué diferencia hay entre aro y neumático?", "El aro es la estructura circular rígida que sostiene el neumático. El neumático es la cubierta de goma que entra en contacto con el suelo. Para centrar la rueda se mide el aro, no las irregularidades de la cubierta."],
+          ["3. ¿Qué es un radio?", "Es una varilla metálica que conecta el buje con el aro. Trabaja principalmente a tracción: tira del aro hacia la brida del buje."],
+          ["4. ¿Qué es una cabecilla?", "Es la pequeña pieza roscada que se encuentra en el extremo del radio, normalmente dentro del aro. Al girarla con la llave de radios se aumenta o disminuye la tensión del radio."],
+          ["5. ¿Qué herramienta necesito para centrar una rueda?", "Como mínimo, una llave de radios del tamaño correcto y una forma segura de hacer girar la rueda observando el aro. Un soporte centrador facilita el trabajo. Un tensiómetro y un calibre de aparaguado permiten comprobar aspectos con mayor precisión."],
+          ["6. ¿Puedo centrar una rueda sin desmontarla de la bicicleta?", "Sí, para corregir una desviación lateral sencilla. La bicicleta debe estar firmemente sujeta y la rueda debe girar libremente. Para trabajos más completos conviene desmontar la rueda y utilizar un soporte centrador."],
+          ["7. ¿Qué es una desviación lateral?", "Es el movimiento del aro hacia la izquierda y la derecha mientras gira. Desde delante parece que la rueda serpentea."],
+          ["8. ¿Qué es una desviación radial?", "Es una variación de la distancia entre el aro y el eje. La rueda parece tener puntos altos y bajos, como si no fuera perfectamente redonda."],
+          ["9. ¿Qué es el aparaguado?", "Es la posición del aro respecto del centro del buje. Una rueda puede estar recta al girar y, aun así, tener el aro desplazado hacia un lado."],
+          ["10. ¿Por qué debo revisar la rueda antes de tocar los radios?", "Porque una grieta, un radio roto, una cabecilla dañada, un eje doblado o una holgura del buje no se solucionan centrando. Ajustar los radios sin reparar esos problemas puede empeorar la rueda y crear un riesgo de rotura."],
+          ["11. ¿Por qué se recomienda hacer ajustes pequeños?", "Porque cada giro de una cabecilla modifica la tensión del radio y puede afectar varias zonas de la rueda. Los ajustes pequeños permiten observar el resultado y evitar pasarse de corrección."]
+        ]},
+        { level: "NIVEL 2 — INTERMEDIO", items: [
+          ["12. Si el aro se desvía hacia la derecha, ¿hacia dónde debo corregirlo?", "Debes desplazar esa zona hacia la izquierda. Normalmente se aumenta un poco la tensión de los radios izquierdos de esa zona, se reduce ligeramente la de los derechos o se combinan ambas acciones, según la tensión existente."],
+          ["13. Si el aro se desvía hacia la izquierda, ¿qué hago?", "Aplicas el principio contrario. Intentas desplazar la zona hacia la derecha, normalmente actuando sobre los radios derechos y, si hace falta, reduciendo un poco la tensión de los izquierdos."],
+          ["14. ¿Por qué no debo apretar solamente un radio?", "Porque puedes crear una deformación local, aumentar demasiado la tensión de ese radio y dejar una zona plana. La corrección debe repartirse entre los radios que actúan sobre la zona afectada."],
+          ["15. ¿Qué cantidad debo girar la llave de radios?", "Como principiante, empieza con 1/8 de vuelta y evalúa. En algunas correcciones se utiliza 1/4 de vuelta. Los ajustes finos pueden ser menores. No existe una cantidad universal: depende del defecto y de la respuesta de la rueda."],
+          ["16. ¿Cómo sé si estoy apretando o aflojando?", "Observa si la cabecilla avanza hacia el interior del aro, aumentando la tensión, o retrocede, reduciéndola. Haz una prueba mínima y controlada. No te fíes de una regla de sentido horario sin considerar desde qué lado estás mirando."],
+          ["17. ¿Por qué debo utilizar una llave del tamaño exacto?", "Porque una llave con holgura puede redondear las caras de la cabecilla. Una cabecilla dañada puede volverse imposible de ajustar sin sustituirla."],
+          ["18. ¿Qué hago si una cabecilla no gira?", "No la fuerces. Puede estar oxidada, agarrotada o dañada. Si aplicas demasiada fuerza puedes retorcer o romper el radio. La cabecilla debe liberarse o sustituirse con el procedimiento apropiado."],
+          ["19. ¿Cómo se corrige un punto alto radial?", "Un punto alto está más lejos del eje. En una rueda convencional se suele acercar al eje aumentando la tensión de los radios que llegan a esa zona, de forma repartida y gradual. Después se revisa el centrado lateral y la tensión."],
+          ["20. ¿Cómo se corrige un punto bajo radial?", "Un punto bajo está más cerca del eje. Normalmente se reduce un poco la tensión de los radios correspondientes para permitir que el aro se aleje del eje. Hay que evitar que esos radios queden demasiado flojos."],
+          ["21. ¿Por qué debo comprobar el centrado lateral después de corregir el radial?", "Porque al modificar la tensión de los radios también puedes desplazar el aro hacia un lado. El centrado radial y el lateral están relacionados y deben revisarse alternativamente."],
+          ["22. ¿Por qué el aro puede estar recto y no estar centrado respecto del buje?", "Porque el centrado lateral describe cómo gira el aro, mientras que el aparaguado describe dónde está situado respecto del plano central del buje. Son mediciones distintas."]
+        ]},
+        { level: "NIVEL 3 — AVANZADO", items: [
+          ["23. ¿Por qué los radios de una rueda trasera pueden tener tensiones diferentes entre ambos lados?", "Porque el cassette ocupa espacio en el lado de transmisión y obliga a desplazar la brida derecha hacia el centro. Los radios de ese lado suelen tener un ángulo de trabajo diferente y necesitan una tensión mayor para equilibrar las fuerzas y mantener el aro centrado."],
+          ["24. ¿Debo conseguir que todos los radios tengan exactamente la misma tensión?", "No. Deben compararse radios equivalentes del mismo lado y respetarse las diferencias propias del diseño. En muchas ruedas la tensión correcta del lado derecho y del izquierdo es distinta."],
+          ["25. ¿Qué es un tensiómetro y por qué es útil?", "Es un instrumento que mide la tensión de un radio mediante su deformación controlada. Permite comparar radios y verificar límites. La lectura del aparato debe convertirse con la tabla correspondiente al diámetro y material del radio."],
+          ["26. ¿Qué puede ocurrir si aprieto demasiado los radios?", "Puedes superar la tensión máxima permitida, dañar las cabecillas, agrietar el aro, deformar los orificios o provocar roturas. Una rueda no es más resistente simplemente porque sus radios estén más tensos."],
+          ["27. ¿Qué puede ocurrir si los radios están demasiado flojos?", "La rueda puede perder el centrado, producir ruidos, permitir que las cabecillas se aflojen y favorecer la fatiga de los radios."],
+          ["28. ¿Cómo sé si el problema es el aro o la tensión de los radios?", "Primero inspecciona el aro en busca de grietas, abolladuras, zonas planas y deformaciones. Si para corregir habría que llevar radios a tensiones excesivas o dejar otros demasiado flojos, el aro puede estar deformado permanentemente y necesitar sustitución."],
+          ["29. ¿Qué ocurre si corrijo una desviación lateral apretando un solo lado?", "Puedes desplazar el aro, pero también aumentar la tensión total de la rueda. A veces conviene combinar un pequeño apriete de un lado con un pequeño aflojado del otro."],
+          ["30. ¿Por qué hay que comprobar el aparaguado con una herramienta específica?", "Porque mirar la rueda montada en el cuadro puede inducir a error. El calibre compara el aro con las superficies de apoyo del buje y permite verificar el centro geométrico correcto."],
+          ["31. ¿Qué es la liberación de tensiones y para qué sirve?", "Es un proceso controlado de asentamiento de radios, codos y cabecillas que ayuda a reducir tensiones residuales. Después se vuelve a medir la rueda."],
+          ["32. ¿Cuándo debo dejar de intentar centrar una rueda?", "Cuando hay grietas, deformaciones importantes, radios o cabecillas dañados, tensiones excesivas, bridas agrietadas o una desviación que no mejora con ajustes pequeños."],
+          ["33. ¿Cómo sé que una rueda está realmente bien centrada y lista para circular?", "Debe girar con desviación lateral y radial dentro de las tolerancias, tener aparaguado correcto, radios con tensión apropiada, aro y cabecillas en buen estado, buje sin holguras, frenos ajustados y superar prueba estática y dinámica prudente."]
+        ]}
+      ];
+
+      const GLOSSARY_DATA = [
+        ["APARAGUADO", "Posición del aro respecto del plano central del buje."],
+        ["ARO O LLANTA", "Anillo que sostiene el neumático y al que se conectan los radios."],
+        ["BUJE", "Conjunto central de la rueda que contiene el eje y los rodamientos."],
+        ["BRIDA", "Parte lateral del buje donde se sujetan los radios."],
+        ["CABECILLA O NIPPLE", "Pieza roscada que permite regular la tensión de un radio."],
+        ["CENTRADO LATERAL", "Corrección del movimiento del aro de izquierda a derecha."],
+        ["CENTRADO RADIAL", "Corrección de las variaciones de distancia entre el aro y el eje."],
+        ["DESVIACIÓN", "Diferencia respecto de la trayectoria ideal del aro."],
+        ["FONDO DE LLANTA", "Cinta o banda que protege la cámara de los orificios de las cabecillas, según el diseño."],
+        ["PUNTO ALTO", "Zona del aro más alejada del eje."],
+        ["PUNTO BAJO", "Zona del aro más cercana al eje."],
+        ["RADIO", "Varilla que conecta el buje con el aro."],
+        ["TENSIÓMETRO", "Herramienta que mide la tensión de un radio."],
+        ["TENSIÓN", "Fuerza de tracción que soporta un radio."],
+        ["SOPORTE CENTRADOR", "Herramienta que sujeta la rueda y permite medir sus desviaciones."],
+        ["LLAVE DE RADIOS", "Herramienta que gira las cabecillas."],
+        ["LIBERACIÓN DE TENSIONES", "Proceso de asentamiento de radios, codos y cabecillas para reducir tensiones residuales."]
+      ];
+
+      const CHECKLIST_ITEMS = [
+        "El aro no presenta grietas ni daños estructurales.",
+        "No hay radios rotos.",
+        "Las cabecillas están en buen estado.",
+        "La rueda gira sin una desviación lateral importante.",
+        "La rueda no presenta un salto radial anormal.",
+        "El aparaguado es correcto.",
+        "La tensión de los radios es adecuada.",
+        "No hay radios excesivamente flojos ni por encima de la tensión máxima.",
+        "El neumático, cámara, fondo de llanta y válvula están bien instalados.",
+        "La rueda está bien montada, asegurada y los frenos funcionan correctamente."
+      ];
+
+      const SOURCES_DATA = [
+        ["21.1. PARK TOOL — Wheel and Rim Truing", "Centrado lateral y radial, herramientas y principios generales.", "https://www.parktool.com/en-us/blog/repair-help/wheel-and-rim-truing"],
+        ["21.2. PARK TOOL — How Wheel Truing Works", "Los cuatro aspectos fundamentales: lateral, radial, aparaguado y tensión.", "https://www.parktool.com/en-us/blog/repair-help/how-wheel-truing-works"],
+        ["21.3. PARK TOOL — Wheel Dishing (Centering)", "Cómo comprobar y corregir el aparaguado de una rueda.", "https://www.parktool.com/en-int/blog/repair-help/wheel-dishing-centering"],
+        ["21.4. PARK TOOL — Spoke Tension Measurement", "Cómo medir y ajustar la tensión de los radios.", "https://www.parktool.com/en-int/blog/repair-help/wheel-tension-measurement"],
+        ["21.5. PARK TOOL — How to Build a Wheel", "Tensión, centrado, aparaguado y liberación de tensiones.", "https://www.parktool.com/en-int/blog/repair-help/how-to-build-a-wheel"],
+        ["21.6. PARK TOOL — Instrucciones PB-7 (PDF)", "Instrucciones de centrado lateral mediante pequeños giros.", "https://www.parktool.com/assets/doc/product/PB-7_instructions.pdf"],
+        ["21.7. PARK TOOL — Instrucciones Llave SW-2 (PDF)", "Uso de la llave de radios y correcciones básicas.", "https://www.parktool.com/assets/doc/product/SW-2_instructions.pdf"],
+        ["21.8. SHELDON BROWN — Truing Wheels", "Guía práctica sobre centrado, tensión y reparto de ajustes.", "https://www.sheldonbrown.com/tooltips/truing.html"],
+        ["21.9. SHELDON BROWN — Wheelbuilding", "Explicación extensa sobre construcción y centrado de ruedas.", "https://sheldonbrown.com/wheelbuild.html"],
+        ["21.10. PARK TOOL — Vídeo: How a Wheel Works (Part 1)", "Introducción visual a las partes de la rueda.", "https://www.youtube.com/watch?v=MFOng1UXn-g"],
+        ["21.11. PARK TOOL — Vídeo: Lateral Truing (Part 2)", "Demostración del centrado lateral y asentamiento.", "https://www.youtube.com/watch?v=xz6nM6SY-aY"]
+      ];
+
+      /* ======================================================================
+         2. RENDERIZADO DE SVG DESDE PLANTILLA ÚNICA (INICIO Y CRÉDITOS)
+         ====================================================================== */
+      const templateEl = document.getElementById("hero-svg-template");
+      const svgTemplateMarkup = templateEl ? templateEl.innerHTML : "";
+      if (templateEl) templateEl.remove();
+
+      function mountSharedSvg(containerId, instanceSuffix) {
+        const host = document.getElementById(containerId);
+        if (!host || !svgTemplateMarkup) return;
+        if (host.dataset.mounted === "true" && host.querySelector("svg")) return;
+        host.innerHTML = svgTemplateMarkup.replace(/__ID__/g, instanceSuffix);
+        host.dataset.mounted = "true";
+      }
+
+      function ensureVisibleSvgs() {
+        mountSharedSvg("svg-hero-home", "home");
+        mountSharedSvg("svg-hero-creditos", "creditos");
+      }
+
+      /* ======================================================================
+         3. RENDERIZADO DE Q&A (DEFAULT PLEGADO), GLOSARIO, CHECKLIST Y FUENTES
+         ====================================================================== */
+      function renderQA() {
+        const container = document.getElementById("qa-container");
+        if (!container) return;
+        container.innerHTML = QA_DATA.map(group => `
+          <h3 style="margin-top:16px;color:var(--color-salmon);">${group.level}</h3>
+          ${group.items.map(([q, a]) => `
+            <details class="qa-item">
+              <summary>${q}</summary>
+              <div class="qa-body">${a}</div>
+            </details>
+          `).join("")}
+        `).join("");
+      }
+
+      function renderGlossary() {
+        const tbody = document.getElementById("glossary-body");
+        if (!tbody) return;
+        tbody.innerHTML = GLOSSARY_DATA.map(([term, def]) => `
+          <tr><td><strong>${term}</strong></td><td>${def}</td></tr>
+        `).join("");
+      }
+
+      function renderSources() {
+        const container = document.getElementById("sources-container");
+        if (!container) return;
+        container.innerHTML = SOURCES_DATA.map(([title, desc, url], idx) => `
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <strong>${title}</strong>
+              <button class="btn-copy" data-copy-text="${url}">COPIAR</button>
+            </div>
+            <p style="margin-bottom:8px;font-size:0.9rem;">${desc}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-primary" style="min-height:38px;font-size:0.84rem;" data-open-url="${url}">Abrir enlace en nueva ventana</button>
+              <span style="font-size:0.78rem;color:var(--text-secondary);word-break:break-all;">${url}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById("checklist-container");
+        if (!container) return;
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem("rueda_checklist_v1") || "{}"); } catch (e) {}
+        container.innerHTML = CHECKLIST_ITEMS.map((text, idx) => {
+          const checked = Boolean(saved[idx]);
+          return `
+            <label class="checklist-item ${checked ? "done" : ""}">
+              <input type="checkbox" data-check-idx="${idx}" ${checked ? "checked" : ""} />
+              <span>${text}</span>
+            </label>
+          `;
+        }).join("");
+
+        container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const idx = cb.dataset.checkIdx;
+            cb.closest(".checklist-item").classList.toggle("done", cb.checked);
+            try {
+              const curr = JSON.parse(localStorage.getItem("rueda_checklist_v1") || "{}");
+              curr[idx] = cb.checked;
+              localStorage.setItem("rueda_checklist_v1", JSON.stringify(curr));
+            } catch (e) {}
+          });
+        });
+      }
+
+      /* ======================================================================
+         4. NAVEGACIÓN SPA, CHIPS Y PANEL LATERAL «☰ ÍNDICE»
+         ====================================================================== */
+      const sections = Array.from(document.querySelectorAll(".tab-section"));
+      const navChips = document.getElementById("nav-chips");
+      const dr = document.getElementById("dr");
+      const drList = document.getElementById("dr-list");
+      const drBackdrop = document.getElementById("dr-backdrop");
+      const mb = document.getElementById("mb");
+      let currentTab = 0;
+
+      sections.forEach((sec, i) => {
+        const title = sec.dataset.t || (sec.querySelector("h2") ? sec.querySelector("h2").textContent : `Sección ${i + 1}`);
+        const chip = document.createElement("button");
+        chip.className = "chip" + (i === 0 ? " active" : "");
+        chip.textContent = title;
+        chip.addEventListener("click", () => goToTab(i));
+        navChips.appendChild(chip);
+
+        const item = document.createElement("a");
+        item.textContent = (i ? `${i}. ` : "") + title;
+        item.setAttribute("role", "button");
+        item.addEventListener("click", () => {
+          goToTab(i);
+          toggleDrawer(false);
+        });
+        drList.appendChild(item);
+      });
+
+      function toggleDrawer(forceState) {
+        const shouldOpen = typeof forceState === "boolean" ? forceState : !dr.classList.contains("o");
+        dr.classList.toggle("o", shouldOpen);
+        drBackdrop.classList.toggle("show", shouldOpen);
+        mb.setAttribute("aria-expanded", String(shouldOpen));
+      }
+
+      function goToTab(index) {
+        if (index < 0 || index >= sections.length) return;
+        currentTab = index;
+        sections.forEach((sec, i) => sec.classList.toggle("active", i === index));
+        Array.from(navChips.children).forEach((chip, i) => {
+          chip.classList.toggle("active", i === index);
+          if (i === index) chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+        Array.from(drList.children).forEach((a, i) => a.classList.toggle("on", i === index));
+
+        document.getElementById("btn-prev-tab").disabled = index === 0;
+        document.getElementById("btn-prev-tab").style.opacity = index === 0 ? "0.4" : "1";
+        document.getElementById("btn-next-tab").disabled = index === sections.length - 1;
+        document.getElementById("btn-next-tab").style.opacity = index === sections.length - 1 ? "0.4" : "1";
+
+        ensureVisibleSvgs();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        try { localStorage.setItem("rueda_active_tab_v1", String(index)); } catch (e) {}
+      }
+
+      mb.addEventListener("click", () => toggleDrawer());
+      drBackdrop.addEventListener("click", () => toggleDrawer(false));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") toggleDrawer(false); });
+      document.getElementById("ix").addEventListener("click", () => toggleDrawer(true));
+      document.getElementById("btn-start-tutorial").addEventListener("click", () => goToTab(1));
+      document.getElementById("btn-prev-tab").addEventListener("click", () => goToTab(currentTab - 1));
+      document.getElementById("btn-next-tab").addEventListener("click", () => goToTab(currentTab + 1));
+
+      /* ======================================================================
+         5. Q&A DESPLEGAR / PLEGAR TODAS
+         ====================================================================== */
+      document.getElementById("btn-expand-qa").addEventListener("click", () => {
+        document.querySelectorAll("#qa-container details").forEach(d => { d.open = true; });
+      });
+      document.getElementById("btn-collapse-qa").addEventListener("click", () => {
+        document.querySelectorAll("#qa-container details").forEach(d => { d.open = false; });
+      });
+
+      /* ======================================================================
+         6. COPIAR AL PORTAPAPELES Y ABRIR ENLACES EN NUEVA VENTANA
+         ====================================================================== */
+      function copyTextSafe(text, btn) {
+        const done = () => {
+          const orig = btn.textContent;
+          btn.textContent = "COPIADO";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1400);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        cb();
+      }
+
+      document.body.addEventListener("click", e => {
+        const copyBtn = e.target.closest("[data-copy-target], [data-copy-text]");
+        if (copyBtn) {
+          const text = copyBtn.dataset.copyText || document.getElementById(copyBtn.dataset.copyTarget)?.innerText || "";
+          copyTextSafe(text, copyBtn);
+        }
+        const urlBtn = e.target.closest("[data-open-url]");
+        if (urlBtn) {
+          window.open(urlBtn.dataset.openUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      /* ======================================================================
+         7. BUSCADOR INTERNO
+         ====================================================================== */
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+      const btnClearSearch = document.getElementById("btn-clear-search");
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        btnClearSearch.style.display = q ? "inline-flex" : "none";
+        if (q.length < 2) {
+          searchResults.classList.remove("show");
+          searchResults.innerHTML = "";
+          return;
+        }
+        const hits = [];
+        sections.forEach((sec, idx) => {
+          const txt = sec.innerText;
+          const pos = txt.toLowerCase().indexOf(q);
+          if (pos !== -1) {
+            const snippet = txt.substring(Math.max(0, pos - 40), pos + 90).replace(/\s+/g, " ");
+            hits.push({ idx, title: sec.dataset.t, snippet });
+          }
+        });
+        searchResults.classList.add("show");
+        if (!hits.length) {
+          searchResults.innerHTML = `<p style="margin:0;color:var(--text-secondary);">Sin resultados para «${q}».</p>`;
+          return;
+        }
+        searchResults.innerHTML = `<strong>${hits.length} sección(es) encontrada(s):</strong>` + hits.map(h => `
+          <button class="search-hit" data-hit-idx="${h.idx}">
+            <strong>${h.title}</strong><br/>
+            <span style="font-size:0.84rem;color:var(--text-secondary);">…${h.snippet}…</span>
+          </button>
+        `).join("");
+        searchResults.querySelectorAll(".search-hit").forEach(btn => {
+          btn.addEventListener("click", () => {
+            goToTab(Number(btn.dataset.hitIdx));
+            searchResults.classList.remove("show");
+          });
+        });
+      });
+
+      btnClearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        btnClearSearch.style.display = "none";
+        searchResults.classList.remove("show");
+      });
+
+      /* ======================================================================
+         8. TEMA, TAMAÑO DE LETRA, PROGRESO E IMPRESIÓN
+         ====================================================================== */
+      const btnTheme = document.getElementById("btn-theme");
+      btnTheme.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        btnTheme.textContent = isDark ? "☀" : "🌙";
+      });
+
+      let fontSize = 16;
+      document.getElementById("btn-font-inc").addEventListener("click", () => {
+        fontSize = Math.min(22, fontSize + 1);
+        document.documentElement.style.setProperty("--font-size-base", fontSize + "px");
+      });
+      document.getElementById("btn-font-dec").addEventListener("click", () => {
+        fontSize = Math.max(13, fontSize - 1);
+        document.documentElement.style.setProperty("--font-size-base", fontSize + "px");
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        try {
+          ensureVisibleSvgs();
+          const closedDetails = Array.from(document.querySelectorAll("details")).filter(d => !d.open);
+          closedDetails.forEach(d => { d.open = true; });
+          window.print();
+          closedDetails.forEach(d => { d.open = false; });
+        } catch (e) {
+          alert("Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P");
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        const doc = document.documentElement;
+        const pct = doc.scrollHeight - doc.clientHeight > 0
+          ? Math.min(100, (window.scrollY / (doc.scrollHeight - doc.clientHeight)) * 100)
+          : 0;
+        document.getElementById("reading-progress").style.width = pct + "%";
+      });
+
+      /* ======================================================================
+         9. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ====================================================================== */
+      function makeDraggable(el, onClickAction) {
+        let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        el.addEventListener("pointerdown", e => {
+          dragging = true;
+          moved = false;
+          const rect = el.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener("pointermove", e => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          const maxL = window.innerWidth - el.offsetWidth - 6;
+          const maxT = window.innerHeight - el.offsetHeight - 6;
+          el.style.left = Math.max(6, Math.min(maxL, origLeft + dx)) + "px";
+          el.style.top = Math.max(66, Math.min(maxT, origTop + dy)) + "px";
+          el.style.right = "auto";
+          el.style.bottom = "auto";
+        });
+
+        el.addEventListener("pointerup", () => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved) onClickAction();
+        });
+      }
+
+      makeDraggable(document.getElementById("fab-home"), () => goToTab(0));
+      makeDraggable(document.getElementById("fab-top"), () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      /* ======================================================================
+         10. INICIALIZACIÓN
+         ====================================================================== */
+      renderQA();
+      renderGlossary();
+      renderSources();
+      renderChecklist();
+      ensureVisibleSvgs();
+      goToTab(0);
+    })();
+  </script>
+</body>
+</html>
+
+
