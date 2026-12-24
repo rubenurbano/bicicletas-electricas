@@ -1,0 +1,1531 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Guía Completa para Leer, Entender y Reemplazar Cubiertas de Bicicleta by Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       1. TOKENS DE DISEÑO — PALETA OFICIAL TERRACOTA Y EXPRESO
+       ========================================================================== */
+    :root {
+      --color-pastel: #FFD7D9;
+      --color-salmon: #F99490;
+      --color-terracotta: #DD6450;
+      --color-sienna: #A74926;
+      --color-espresso: #603218;
+      --color-mahogany: #7D361C;
+      --color-clay: #C4553B;
+      --color-rust: #843B1F;
+
+      /* Modo Claro */
+      --bg-app: #FFF8F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFECEE;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-default: #FFD7D9;
+      --text-primary: #603218;
+      --text-secondary: #7C462A;
+      --text-accent: #A74926;
+      --shadow-card: 0 8px 24px rgba(96, 50, 24, 0.08);
+
+      --font-scale: 16px;
+      --header-h: 58px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+    }
+
+    html.dark {
+      /* Modo Oscuro (Por defecto) */
+      --bg-app: #1F1008;
+      --bg-card: #2D170C;
+      --bg-subtle: #180C06;
+      --bg-nav: rgba(31, 16, 8, 0.95);
+      --border-default: #4D2815;
+      --text-primary: #FFF1F0;
+      --text-secondary: #F8DDDC;
+      --text-accent: #F99490;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET, BASE Y OPTIMIZACIÓN MÓVIL (SAMSUNG GALAXY A02s — 360px)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    a { color: var(--text-accent); text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--color-salmon);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. BARRA DE PROGRESO Y CABECERA FIJA CON CHIPS + ÍNDICE
+       ========================================================================== */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+      z-index: 60;
+      transition: width 0.15s ease-out;
+    }
+
+    header.topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--border-default);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      z-index: 40;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    nav.chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      padding: 6px 0;
+    }
+    nav.chips-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .chip:hover {
+      border-color: var(--color-salmon);
+      background: rgba(221, 100, 80, 0.14);
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #A74926 0%, #603218 100%);
+      border-color: var(--color-salmon);
+      color: #FFD7D9;
+      box-shadow: 0 4px 12px rgba(167, 73, 38, 0.35);
+    }
+    #mb {
+      background: rgba(167, 73, 38, 0.22);
+      border-color: var(--color-terracotta);
+      color: var(--text-accent);
+      font-weight: 700;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .tool-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .tool-btn:hover { background: rgba(221, 100, 80, 0.2); }
+
+    /* ==========================================================================
+       4. PANEL LATERAL DESLIZABLE (ÍNDICE SANDWICH)
+       ========================================================================== */
+    #dr {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #1F1008;
+      border-right: 1px solid #4D2815;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 30px rgba(0, 0, 0, 0.55);
+    }
+    html:not(.dark) #dr {
+      background: #FFF8F7;
+      border-right-color: #FFD7D9;
+    }
+    #dr.o { transform: none; }
+    #dr-backdrop {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 42;
+      display: none;
+    }
+    #dr-backdrop.o { display: block; }
+
+    #dr .dr-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-salmon);
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+    #dr a:hover { background: rgba(255, 215, 217, 0.1); }
+    #dr a.on {
+      background: rgba(221, 100, 80, 0.25);
+      color: #FFD7D9;
+      border-left: 3px solid #DD6450;
+      font-weight: 700;
+    }
+    html:not(.dark) #dr a.on {
+      background: #FFD7D9;
+      color: #603218;
+    }
+
+    /* ==========================================================================
+       5. BARRA DE BÚSQUEDA Y CONTENEDOR PRINCIPAL
+       ========================================================================== */
+    .search-wrap {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #search-input {
+      flex: 1;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 0 16px;
+      font-size: 0.92rem;
+    }
+    #search-input::placeholder { color: var(--text-secondary); opacity: 0.75; }
+    #search-results {
+      max-width: 1040px;
+      margin: 8px auto 0;
+      padding: 0 12px;
+      display: none;
+    }
+    #search-results.open { display: block; }
+    .search-hit {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .search-hit strong { color: var(--text-accent); }
+
+    main.container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 12px 100px;
+    }
+
+    section.tab-panel {
+      display: none;
+      animation: fadeInTab 0.25s ease;
+    }
+    section.tab-panel.active { display: block; }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       6. HERO, TARJETAS, TIPOGRAFÍA Y TABLAS ADAPTABLES
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+      color: #FFF1F0;
+      border: 1px solid #4D2815;
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title-row h1 {
+      font-size: clamp(1.32rem, 4.5vw, 2.05rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: #FFF1F0;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .hero-sub {
+      color: #FFE7E8;
+      margin-top: 10px;
+      font-size: 0.96rem;
+    }
+
+    .svg-mount {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #180C06;
+      border: 1px solid rgba(255, 215, 217, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .svg-mount svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-heading {
+      font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+      color: var(--text-accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-default);
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--color-salmon);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+    html:not(.dark) h3 { color: #A74926; }
+
+    p, li {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    html:not(.dark) p, html:not(.dark) li { color: #603218; }
+
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(221, 100, 80, 0.22);
+      color: #FFD7D9;
+      border: 1px solid #DD6450;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    html:not(.dark) .badge {
+      background: #FFD7D9;
+      color: #603218;
+      border-color: #A74926;
+    }
+
+    .callout {
+      border-left: 4px solid var(--color-terracotta);
+      background: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 14px 0;
+    }
+    .callout strong { color: var(--text-accent); }
+
+    code.inline {
+      background: rgba(167, 73, 38, 0.22);
+      color: #FFD7D9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+    }
+    html:not(.dark) code.inline {
+      background: #FFECEE;
+      color: #603218;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+      vertical-align: top;
+    }
+    th {
+      background: rgba(167, 73, 38, 0.28);
+      color: #FFF1F0;
+      font-weight: 700;
+    }
+    html:not(.dark) th {
+      background: #FFD7D9;
+      color: #603218;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* ==========================================================================
+       7. BOTONES, ACORDEONES Q&A, CHECKLIST Y NAVEGACIÓN ENTRE PESTAÑAS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: #A74926;
+      color: #FFFFFF;
+      border-color: #DD6450;
+    }
+    .btn-primary:hover { background: #603218; }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+    .btn-secondary:hover { border-color: var(--color-salmon); }
+
+    .qa-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    details.qa-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    details.qa-item summary {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-height: 44px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.qa-item summary::after {
+      content: "+";
+      color: var(--color-salmon);
+      font-size: 1.2rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.qa-item[open] summary::after { content: "−"; }
+    details.qa-item .qa-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-default);
+      padding-top: 10px;
+      color: var(--text-secondary);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #DD6450;
+      flex-shrink: 0;
+    }
+
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-default);
+      flex-wrap: wrap;
+    }
+
+    .signature-footer {
+      text-align: center;
+      margin-top: 26px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(96, 50, 24, 0.35) 0%, rgba(167, 73, 38, 0.25) 100%);
+      border: 1px solid var(--border-default);
+    }
+    .signature-footer .sig-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #FFD7D9;
+    }
+    html:not(.dark) .signature-footer .sig-name { color: #603218; }
+    .signature-footer .sig-motto {
+      font-size: 0.84rem;
+      letter-spacing: 0.18em;
+      color: var(--color-salmon);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    html:not(.dark) .signature-footer .sig-motto { color: #A74926; }
+
+    /* ==========================================================================
+       8. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+       ========================================================================== */
+    .fab-drag {
+      position: fixed;
+      z-index: 50;
+      min-width: 52px;
+      height: 52px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #FFD7D9;
+      background: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+      color: #FFF1F0;
+      font-weight: 800;
+      font-size: 0.78rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      cursor: grab;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      user-select: none;
+    }
+    .fab-drag:active { cursor: grabbing; }
+    #fab-home { right: 14px; bottom: 82px; }
+    #fab-top  { right: 14px; bottom: 20px; }
+
+    /* ==========================================================================
+       9. ANIMACIONES DEL SVG HERO MULTICAPA (CUBIERTA, LLANTA Y FLECHAS)
+       ========================================================================== */
+    @keyframes wheelSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes wheelSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .anim-spin { transform-origin: 200px 230px; animation: wheelSpinSlow 18s linear infinite; }
+    .anim-spin-rev { transform-origin: 200px 230px; animation: wheelSpinReverse 28s linear infinite; }
+    .anim-pulse { transform-origin: 200px 230px; animation: pulseGlow 3.6s ease-in-out infinite; }
+    .anim-dash { stroke-dasharray: 14 10; animation: dashFlow 4s linear infinite; }
+    .anim-float { animation: floatSoft 4.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-spin, .anim-spin-rev, .anim-pulse, .anim-dash, .anim-float {
+        animation: none !important;
+      }
+    }
+
+    /* Toast de feedback */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(80px);
+      background: #603218;
+      color: #FFD7D9;
+      border: 1px solid #F99490;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      transition: transform 0.25s, opacity 0.25s;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ==========================================================================
+       10. IMPRESIÓN / PDF A4
+       ========================================================================== */
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; padding-top: 0 !important; }
+      header.topbar, #dr, #dr-backdrop, .search-wrap, #search-results, .fab-drag, #reading-progress, .tab-footer-nav, #toast { display: none !important; }
+      section.tab-panel { display: block !important; page-break-after: auto; }
+      .hero-card, .card { background: #ffffff !important; color: #000000 !important; border: 1px solid #cccccc !important; box-shadow: none !important; }
+      p, li, td, th, h1, h2, h3, summary { color: #000000 !important; }
+      details.qa-item { border: 1px solid #999 !important; }
+      .anim-spin, .anim-spin-rev, .anim-pulse, .anim-dash, .anim-float { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- CABECERA FIJA CON LOGO SVG INTEGRADO, BOTÓN ÍNDICE Y CHIPS -->
+  <header class="topbar">
+    <span class="brand-mini" aria-label="Logo Tutoriales IA">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Tutoriales IA">
+        <defs>
+          <linearGradient id="logoGradNav" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4C44 4 54 9 56 12C56 32 46 50 32 60C18 50 8 32 8 12C10 9 20 4 32 4Z" fill="#0b132b" stroke="url(#logoGradNav)" stroke-width="3.5"/>
+        <path d="M30 17C22 17 18 22 18 29C18 36 22 41 30 41" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="34" cy="29" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="32,24 39,29 32,34" fill="#38bdf8"/>
+        <circle cx="44" cy="21" r="2.2" fill="#a855f7"/>
+        <circle cx="46" cy="29" r="2.2" fill="#38bdf8"/>
+        <circle cx="44" cy="37" r="2.2" fill="#a855f7"/>
+      </svg>
+    </span>
+
+    <nav class="chips-bar" id="nav-chips" aria-label="Navegación principal del tutorial">
+      <button class="chip" id="mb" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button class="tool-btn" id="btn-font-dec" title="Reducir letra" aria-label="Reducir tamaño de letra">A−</button>
+      <button class="tool-btn" id="btn-font-inc" title="Aumentar letra" aria-label="Aumentar tamaño de letra">A+</button>
+      <button class="tool-btn" id="btn-theme" title="Cambiar tema" aria-label="Alternar tema oscuro y claro">☀️</button>
+      <button class="tool-btn" id="btn-print" title="Imprimir o guardar PDF" aria-label="Imprimir o guardar como PDF">🖨</button>
+    </div>
+  </header>
+
+  <!-- PANEL LATERAL ÍNDICE SANDWICH -->
+  <div id="dr-backdrop" aria-hidden="true"></div>
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div class="dr-title">Índice del Tutorial</div>
+    <div id="dr-list"></div>
+  </aside>
+
+  <!-- BUSCADOR INTERNO -->
+  <div class="search-wrap">
+    <input type="search" id="search-input" placeholder="Buscar en el tutorial (ej. ETRTO, 622, TPI, EXO, Kevlar, FRONT)..." aria-label="Buscar en el tutorial">
+  </div>
+  <div id="search-results" aria-live="polite"></div>
+
+  <!-- PLANTILLA ÚNICA SVG HERO (CUBIERTA, FLANCO, ETRTO, TPI, FLECHAS FRONT/REAR) -->
+  <template id="svg-hero-template">
+    <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica animada de una cubierta de bicicleta con aro, flanco ETRTO, capas TPI y flechas de sentido de giro">
+      <defs>
+        <radialGradient id="HERO_BG" cx="50%" cy="48%" r="60%">
+          <stop offset="0%" stop-color="#603218"/>
+          <stop offset="55%" stop-color="#2D170C"/>
+          <stop offset="100%" stop-color="#140904"/>
+        </radialGradient>
+        <linearGradient id="HERO_RING" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFD7D9"/>
+          <stop offset="50%" stop-color="#DD6450"/>
+          <stop offset="100%" stop-color="#A74926"/>
+        </linearGradient>
+        <linearGradient id="HERO_GLOW" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F99490" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#DD6450" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Fondo técnico -->
+      <rect width="400" height="460" fill="url(#HERO_BG)"/>
+
+      <!-- Ondas orbitales de presión -->
+      <circle cx="200" cy="230" r="175" fill="none" stroke="#F99490" stroke-opacity="0.16" stroke-width="1.5" class="anim-pulse"/>
+      <circle cx="200" cy="230" r="154" fill="none" stroke="#FFD7D9" stroke-opacity="0.22" stroke-width="2" class="anim-dash"/>
+
+      <!-- Cubierta exterior giratoria con tacos -->
+      <g class="anim-spin">
+        <circle cx="200" cy="230" r="126" fill="none" stroke="#1F1008" stroke-width="34"/>
+        <circle cx="200" cy="230" r="142" fill="none" stroke="url(#HERO_RING)" stroke-width="4" stroke-dasharray="14 8"/>
+        <circle cx="200" cy="230" r="110" fill="none" stroke="#F99490" stroke-opacity="0.55" stroke-width="2.5"/>
+        <!-- Grabados técnicos en el flanco -->
+        <text x="200" y="96" text-anchor="middle" fill="#FFD7D9" font-size="11" font-weight="800" letter-spacing="2">ETRTO 51-584</text>
+        <text x="200" y="372" text-anchor="middle" fill="#F99490" font-size="10" font-weight="700" letter-spacing="2">120 TPI · TR · EXO</text>
+      </g>
+
+      <!-- Radios y buje interior giratorio inverso -->
+      <g class="anim-spin-rev" opacity="0.85">
+        <circle cx="200" cy="230" r="92" fill="none" stroke="#DD6450" stroke-width="3"/>
+        <line x1="200" y1="138" x2="200" y2="322" stroke="#FFD7D9" stroke-opacity="0.3" stroke-width="1.5"/>
+        <line x1="108" y1="230" x2="292" y2="230" stroke="#FFD7D9" stroke-opacity="0.3" stroke-width="1.5"/>
+        <line x1="135" y1="165" x2="265" y2="295" stroke="#F99490" stroke-opacity="0.28" stroke-width="1.5"/>
+        <line x1="265" y1="165" x2="135" y2="295" stroke="#F99490" stroke-opacity="0.28" stroke-width="1.5"/>
+        <circle cx="200" cy="230" r="22" fill="#2D170C" stroke="#FFD7D9" stroke-width="3"/>
+        <circle cx="200" cy="230" r="9" fill="#DD6450"/>
+      </g>
+
+      <!-- Etiquetas flotantes FRONT / REAR / PSI -->
+      <g class="anim-float">
+        <rect x="22" y="28" width="122" height="32" rx="16" fill="#2D170C" stroke="#F99490" stroke-width="1.5"/>
+        <text x="83" y="49" text-anchor="middle" fill="#FFD7D9" font-size="11" font-weight="800">← FRONT / REAR →</text>
+
+        <rect x="256" y="28" width="122" height="32" rx="16" fill="#2D170C" stroke="#DD6450" stroke-width="1.5"/>
+        <text x="317" y="49" text-anchor="middle" fill="#F99490" font-size="11" font-weight="800">35–60 PSI · BAR</text>
+      </g>
+
+      <!-- Pie técnico -->
+      <rect x="70" y="400" width="260" height="38" rx="19" fill="rgba(45,23,12,0.9)" stroke="#4D2815" stroke-width="1.5"/>
+      <text x="200" y="424" text-anchor="middle" fill="#FFF1F0" font-size="12" font-weight="800" letter-spacing="1.4">26" (559) · 27.5" (584) · 29" (622)</text>
+    </svg>
+  </template>
+
+  <main class="container" id="main-content">
+
+    <!-- ======================================================================
+         PESTAÑA 1: INICIO
+         ====================================================================== -->
+    <section class="tab-panel active" id="tab-inicio" data-t="INICIO">
+      <div class="hero-card">
+        <div class="svg-mount" id="hero-svg-inicio"></div>
+        <div class="hero-title-row">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Tutoriales IA">
+            <defs>
+              <linearGradient id="logoGradHero" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4C44 4 54 9 56 12C56 32 46 50 32 60C18 50 8 32 8 12C10 9 20 4 32 4Z" fill="#0b132b" stroke="url(#logoGradHero)" stroke-width="3.5"/>
+            <path d="M30 17C22 17 18 22 18 29C18 36 22 41 30 41" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="34" cy="29" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <polygon points="32,24 39,29 32,34" fill="#38bdf8"/>
+          </svg>
+          <h1>Guía Completa Paso a Paso para Leer, Entender y Reemplazar Cubiertas de Bicicleta by Rubén Sbarsky</h1>
+        </div>
+        <p class="hero-sub">Aprendizaje autónomo desde cero hasta nivel profesional, estructurado a partir de las explicaciones técnicas documentadas en <em>Sin Limite Bikes</em>, <em>ThePersonTube</em> y <em>Mammoth Bikes</em>.</p>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="ix">☰ Ver índice</button>
+          <button class="btn btn-secondary" onclick="goTab(1)">Empezar por Fundamentos →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Índice maestro jerárquico</h2>
+        <p>Esta guía reúne y estructura paso a paso todo el conocimiento técnico práctico necesario para leer, interpretar, comparar y reemplazar cubiertas de bicicleta sin errores de compatibilidad.</p>
+        <ol>
+          <li><strong>Índice maestro jerárquico</strong></li>
+          <li><strong>Requisitos previos y fundamentos para principiantes absolutos</strong></li>
+          <li><strong>Nivel Inicial:</strong> Identificación básica en el flanco (Marca, Modelo y Tipo de Aro)</li>
+          <li><strong>Nivel Básico-Intermedio:</strong> Sistemas de medida y compatibilidad física (Pulgadas, Francés y ETRTO)</li>
+          <li><strong>Nivel Intermedio:</strong> Presión de inflado, unidades (kPa, bares, PSI) y seguridad en marcha</li>
+          <li><strong>Nivel Avanzado:</strong> Carcasa (TPI) y compuestos de goma (Shore A)</li>
+          <li><strong>Nivel Profesional:</strong> Tecnología Tubeless, protecciones laterales y sentido de giro</li>
+          <li><strong>Procedimiento maestro paso a paso:</strong> De la lectura actual al reemplazo compatible</li>
+          <li><strong>Integración del sistema completo:</strong> Llanta, cubierta, cámara o tubeless y cuadro</li>
+          <li><strong>10 Casos Prácticos</strong> resueltos paso a paso</li>
+          <li><strong>Buenas prácticas, 33 Preguntas (Q&amp;A) y Solución de errores frecuentes</strong></li>
+          <li><strong>10 Proyectos</strong> integradores de aprendizaje autónomo</li>
+          <li><strong>Glosario, PROMPTS, FUENTES y CRÉDITOS</strong></li>
+        </ol>
+      </div>
+
+      <div class="tab-footer-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="goTab(1)">Siguiente: Fundamentos →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: FUNDAMENTOS Y ARO
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-fundamentos" data-t="Fundamentos y Aro">
+      <div class="card">
+        <h2 class="section-heading">Requisitos previos y fundamentos para principiantes absolutos</h2>
+        <h3>Qué es una cubierta y por qué su flanco contiene información crítica</h3>
+        <p>La cubierta es el neumático exterior de la bicicleta que entra en contacto directo con el suelo. Tal como explica <em>ThePersonTube</em>, dos neumáticos que a simple vista parecen iguales pueden tener precios y comportamientos completamente distintos; la única forma de diferenciarlos es leer las letras, siglas y números grabados en sus <strong>flancos</strong> o en su embalaje.</p>
+
+        <h3>Qué necesitas para empezar a leer tu cubierta</h3>
+        <ol>
+          <li><strong>Acceso visual al lateral:</strong> Coloca la bicicleta con buena iluminación, ya que muchas medidas no van pintadas sino <strong>selladas o grabadas en relieve</strong> en la goma negra (<em>Sin Limite Bikes</em>).</li>
+          <li><strong>Un trapo húmedo o seco:</strong> Limpia el polvo o barro del flanco para distinguir el código ETRTO o los límites de presión.</li>
+          <li><strong>Papel y nota rápida:</strong> Anota los datos de la rueda delantera y la trasera por separado.</li>
+          <li><strong>Objetivo de cambio claro:</strong> Define si buscas la misma medida o variar ancho, agarre o resistencia.</li>
+        </ol>
+
+        <h3>Información comercial frente a datos técnicos obligatorios</h3>
+        <p>Los elementos grandes (marca y modelo) cumplen una función de identificación rápida y marketing, mientras que los datos obligatorios de medida y presión suelen aparecer grabados de forma más discreta en la goma.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Nivel Inicial: Marca, Modelo y Tipo de Aro</h2>
+        <h3>Marca y distinción OEM vs. tienda (Maxxis)</h3>
+        <ul>
+          <li><strong>Letras en color amarillo:</strong> Neumático comercializado en blíster para venta al público como repuesto.</li>
+          <li><strong>Letras en color blanco:</strong> Neumático <strong>OEM</strong>, montado de serie en bicicletas completas de fábrica.</li>
+        </ul>
+
+        <h3>Modelo y dibujo de los tacos</h3>
+        <p>El nombre del modelo identifica el diseño específico del dibujo o taqueado, el terreno o disciplina recomendada y si resulta más adecuado para rueda delantera o trasera.</p>
+
+        <h3>Tipo de aro o talón: Acero frente a Kevlar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tipo de aro</th><th>Comportamiento físico</th><th>Ventajas</th><th>Desventajas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Aro de hilos de acero</strong></td><td>Cubierta <strong>rígida</strong></td><td>Menor coste habitual</td><td>Más pesada y más difícil de colocar</td></tr>
+              <tr><td><strong>Aro de Kevlar</strong></td><td>Cubierta <strong>flexible</strong> (plegable)</td><td>Mucho más ligera y fácil de colocar</td><td>Suele ser más cara</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>Idea clave:</strong> El peso situado en la <strong>zona exterior de la rueda</strong> genera <strong>inercias</strong> al girar, haciéndose mucho más notorio al acelerar que el peso en las partes fijas de la bicicleta.</div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(0)">← Anterior: INICIO</button>
+        <button class="btn btn-primary" onclick="goTab(2)">Siguiente: Medidas y ETRTO →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: MEDIDAS Y ETRTO
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-medidas" data-t="Medidas y ETRTO">
+      <div class="card">
+        <h2 class="section-heading">Nivel Básico-Intermedio: Sistemas de medida y compatibilidad</h2>
+        <p><em>Sin Limite Bikes</em> resume la regla de oro: la <strong>primera medida (diámetro)</strong> debe coincidir sí o sí con tu llanta actual; la <strong>segunda medida (ancho)</strong> admite márgenes limitados por el cuadro, la horquilla y la cámara.</p>
+
+        <h3>Sistema en pulgadas (Montaña)</h3>
+        <p>Ejemplos: <code class="inline">29 x 2.25</code>, <code class="inline">29 x 2.20</code>, <code class="inline">27.5 x 2</code>, <code class="inline">26 x 2.35</code>. El primer número es el diámetro exterior en pulgadas y el segundo es el ancho en pulgadas <strong>sin contar los tacos</strong>.</p>
+
+        <h3>Sistema fraccionario (Cicloturismo e Infantil)</h3>
+        <p>Ejemplo: <code class="inline">28 x 1 5/8 x 1 3/8</code>. El primero es el diámetro exterior, el segundo es la altura del neumático (no siempre aparece) y el tercero es el ancho.</p>
+
+        <h3>Sistema francés (Carretera) y la trampa de las letras B y C</h3>
+        <p>Ejemplos: <code class="inline">700 x 23</code>, <code class="inline">700 x 23C</code>, <code class="inline">700 x 32</code>. La misma letra cambia de diámetro interior según el número exterior:</p>
+        <ul>
+          <li><code class="inline">700C</code> = diámetro interior <strong>622 mm</strong></li>
+          <li><code class="inline">700B</code> = diámetro interior <strong>635 mm</strong></li>
+          <li><code class="inline">650C</code> = diámetro interior <strong>571 mm</strong></li>
+          <li><code class="inline">650B</code> = diámetro interior <strong>584 mm</strong></li>
+        </ul>
+
+        <h3>Estándar internacional ETRTO</h3>
+        <p>Formato de <strong>dos dígitos – tres dígitos</strong> (ej. <code class="inline">51-584</code>): <strong>51 mm</strong> es la anchura real sin contar tacos y <strong>584 mm</strong> es el diámetro exacto del aro interior.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Diámetro comercial</th><th>Diámetro ETRTO (mm)</th><th>Ejemplo en las fuentes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>26"</strong></td><td><strong>559 mm</strong></td><td><code class="inline">26 x 2.35</code></td></tr>
+              <tr><td><strong>27.5" / 650B</strong></td><td><strong>584 mm</strong></td><td><code class="inline">51-584</code> (<code class="inline">27.5 x 2</code>)</td></tr>
+              <tr><td><strong>29" / 700C</strong></td><td><strong>622 mm</strong></td><td><code class="inline">29 x 2.20</code>, <code class="inline">29 x 2.25</code>, <code class="inline">700 x 23C</code>, <code class="inline">700 x 32</code></td></tr>
+              <tr><td><strong>650C</strong></td><td><strong>571 mm</strong></td><td>Denominación <code class="inline">650C</code></td></tr>
+              <tr><td><strong>700B</strong></td><td><strong>635 mm</strong></td><td>Denominación <code class="inline">700B</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(1)">← Anterior: Fundamentos y Aro</button>
+        <button class="btn btn-primary" onclick="goTab(3)">Siguiente: Presión, TPI y Tubeless →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: PRESIÓN, TPI Y TUBELESS
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-tecnica" data-t="Presión, TPI y Tubeless">
+      <div class="card">
+        <h2 class="section-heading">Nivel Intermedio: Presión de inflado y seguridad</h2>
+        <p>Unidades grabadas en el flanco: <strong>kPa</strong> (ej. <code class="inline">250 a 410 kPa</code>), <strong>PSI</strong> (<code class="inline">35 a 60 PSI</code>) y <strong>bares</strong> (<code class="inline">2.5 a 4.1 bares</code>). De la presión dependen directamente la <strong>tracción</strong>, la <strong>capacidad de frenada</strong> y el <strong>agarre en curva</strong>.</p>
+        <div class="callout"><strong>Limitación práctica:</strong> El rango del flanco suele ser genérico de fabricante, no se adapta al peso del ciclista, no siempre diferencia <code class="inline">26"</code> de <code class="inline">29"</code> y no distingue entre uso con cámara o <em>tubeless</em>.</div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Nivel Avanzado: Carcasa (TPI) y compuestos (Shore A)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nivel TPI</th><th>Goma al vulcanizar</th><th>Peso y adaptabilidad</th><th>Resistencia</th><th>Disciplinas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>TPI alto</strong> (ej. 120 TPI)</td><td>Menos goma entre hilos</td><td>Más ligera; se adapta bien a baja presión</td><td>Pincha más fácil</td><td>Rally, XC, maratón y carretera</td></tr>
+              <tr><td><strong>TPI bajo</strong> (ej. 60 TPI o menos)</td><td>Más goma entre hilos</td><td>Más pesada y rígida</td><td>Muy robusta contra cortes y llantazos</td><td>Descenso y enduro</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Dureza Shore A:</strong> Número bajo (<code class="inline">42A</code>) = goma blanda, mayor agarre y desgaste rápido. Número alto (<code class="inline">70A</code>) = goma dura, menor resistencia a la rodadura y mayor duración. En <strong>doble/triple compuesto</strong>, la goma dura va en el centro y la blanda en los laterales.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Nivel Profesional: Tubeless, Protecciones y Sentido de Giro</h2>
+        <ul>
+          <li><strong><code class="inline">TR</code> (Tubeless Ready)</strong> / <em>Tubeless Easy</em> / <em>Tubeless Fast</em> / <em>Tubeless</em>: Una cubierta <code class="inline">TR</code> <strong>SÍ</strong> admite cámara; una cubierta NO <em>tubeless</em> <strong>NO</strong> se puede usar sin cámara.</li>
+          <li><strong>Protecciones y tecnologías:</strong> <code class="inline">EXO Protection</code> (refuerzo lateral Maxxis), <code class="inline">3C MaxxSpeed</code>, <code class="inline">3C MaxxTerra</code>, <code class="inline">SmartGrip Compound</code>.</li>
+          <li><strong>Sentido de giro:</strong> Flecha única o doble flecha <code class="inline">FRONT</code> / <code class="inline">REAR</code> (como en la <em>Mavic Aksion</em>): delante gira hacia <code class="inline">FRONT</code> y detrás al revés, hacia <code class="inline">REAR</code>.</li>
+        </ul>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(2)">← Anterior: Medidas y ETRTO</button>
+        <button class="btn btn-primary" onclick="goTab(4)">Siguiente: Procedimiento →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5: PROCEDIMIENTO
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-procedimiento" data-t="Procedimiento">
+      <div class="card">
+        <h2 class="section-heading">Procedimiento maestro en 4 fases</h2>
+        <ol>
+          <li><strong>Fase 1 — Inspección y registro:</strong> Limpia ambos flancos, anota diámetro/ancho, ETRTO, presión (<code class="inline">kPa/PSI/bares</code>), <code class="inline">TR</code>, TPI, dureza <code class="inline">A</code> y protecciones.</li>
+          <li><strong>Fase 2 — Compatibilidad física:</strong> Verifica ETRTO idéntico (<code class="inline">559</code>, <code class="inline">584</code>, <code class="inline">622</code>, <code class="inline">571</code> o <code class="inline">635 mm</code>), holgura en vainas y arco de horquilla, compatibilidad de cámara y requisito <code class="inline">TR</code>.</li>
+          <li><strong>Fase 3 — Selección técnica:</strong> Elige aro (Kevlar o acero), TPI (alto o bajo) y dureza/compuesto (<code class="inline">42A</code>, <code class="inline">70A</code> o múltiple).</li>
+          <li><strong>Fase 4 — Sentido de giro:</strong> Comprueba flecha única o <code class="inline">FRONT</code> / <code class="inline">REAR</code> antes de talonar.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Checklist de compra (se guarda en tu navegador)</h2>
+        <label class="check-row"><input type="checkbox" data-check="f1"><span><strong>Filtro 1:</strong> Diámetro ETRTO idéntico (<code class="inline">559</code>, <code class="inline">584</code>, <code class="inline">622</code>, <code class="inline">571</code> o <code class="inline">635 mm</code>).</span></label>
+        <label class="check-row"><input type="checkbox" data-check="f2"><span><strong>Filtro 2:</strong> Ancho libre entre vainas traseras y arco de horquilla.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="f3"><span><strong>Filtro 3:</strong> Sistema de aire compatible (<code class="inline">TR</code> si es tubeless; cámara adecuada si aumentas ancho).</span></label>
+        <label class="check-row"><input type="checkbox" data-check="f4"><span><strong>Filtro 4:</strong> Carcasa (TPI) y compuesto (<code class="inline">42A</code>/<code class="inline">70A</code>/múltiple) acordes al terreno.</span></label>
+        <label class="check-row"><input type="checkbox" data-check="f5"><span><strong>Filtro 5:</strong> Sentido de montaje verificado (flecha única o <code class="inline">FRONT</code>/<code class="inline">REAR</code>).</span></label>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(3)">← Anterior: Presión, TPI y Tubeless</button>
+        <button class="btn btn-primary" onclick="goTab(5)">Siguiente: 33 Preguntas (Q&amp;A) →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 6: 33 PREGUNTAS (Q&A) — OBLIGATORIAMENTE ANTES DE ERRORES
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-qa" data-t="33 Preguntas (Q&amp;A)">
+      <div class="card">
+        <h2 class="section-heading">33 Preguntas y Respuestas por Nivel de Dificultad</h2>
+        <div class="qa-controls">
+          <button class="btn btn-primary" id="btn-expand-all">+ Desplegar todas respuestas</button>
+          <button class="btn btn-secondary" id="btn-collapse-all">- Plegar todas las respuestas</button>
+        </div>
+        <div id="qa-container"></div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(4)">← Anterior: Procedimiento</button>
+        <button class="btn btn-primary" onclick="goTab(6)">Siguiente: ERRORES →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 7: ERRORES
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-errores" data-t="ERRORES">
+      <div class="card">
+        <h2 class="section-heading">Solución de problemas, errores frecuentes y limitaciones</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error frecuente</th><th>Causa raíz</th><th>Solución paso a paso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>No entra en la llanta o queda enorme</strong></td><td>No coincide el diámetro ETRTO</td><td>Verifica los 3 dígitos (<code class="inline">559</code>, <code class="inline">584</code>, <code class="inline">622</code>, <code class="inline">571</code>, <code class="inline">635 mm</code>).</td></tr>
+              <tr><td><strong>Roza en cuadro u horquilla</strong></td><td>Ancho superior al permitido</td><td>Baja el ancho (ej. de <code class="inline">29 x 2.4</code> a <code class="inline">2.25</code> o <code class="inline">2.0</code>).</td></tr>
+              <tr><td><strong>No se ven las medidas</strong></td><td>Grabado en relieve en goma negra</td><td>Limpia el flanco e inclina la luz para leer el relieve.</td></tr>
+              <tr><td><strong>Ancho visual distinto</strong></td><td>Variación en pulgadas (<code class="inline">2.1</code>, <code class="inline">2.2</code>, <code class="inline">2.3</code>)</td><td>Compara la primera cifra del estándar ETRTO en mm.</td></tr>
+              <tr><td><strong>Pinchazos/llantazos frecuentes</strong></td><td>TPI muy alto o sin refuerzo lateral</td><td>Baja el TPI y elige <code class="inline">EXO Protection</code>.</td></tr>
+              <tr><td><strong>Poco agarre o desgaste rápido</strong></td><td>Dureza Shore inadecuada</td><td>Usa goma más blanda o doble/triple compuesto.</td></tr>
+              <tr><td><strong>Mala tracción, frenada o curva</strong></td><td>Presión incorrecta</td><td>Ajusta PSI, bares o kPa según rango seguro.</td></tr>
+              <tr><td><strong>Fallo al tubelizar</strong></td><td>Cubierta no <code class="inline">TR</code></td><td>Usa solo <code class="inline">TR</code>, <em>Tubeless Easy</em>, <em>Fast</em> o <em>Tubeless</em>.</td></tr>
+              <tr><td><strong>Bajo rendimiento del taqueado</strong></td><td>Montada al revés</td><td>Reorienta según flecha única o <code class="inline">FRONT</code>/<code class="inline">REAR</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(5)">← Anterior: 33 Preguntas (Q&amp;A)</button>
+        <button class="btn btn-primary" onclick="goTab(7)">Siguiente: 10 Casos Prácticos →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 8: 10 CASOS PRÁCTICOS
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-casos" data-t="10 Casos Prácticos">
+      <div class="card">
+        <h2 class="section-heading">10 Casos Prácticos resueltos paso a paso</h2>
+        <div id="casos-container"></div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(6)">← Anterior: ERRORES</button>
+        <button class="btn btn-primary" onclick="goTab(8)">Siguiente: 10 Proyectos →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 9: 10 PROYECTOS
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-proyectos" data-t="10 Proyectos">
+      <div class="card">
+        <h2 class="section-heading">10 Proyectos integradores de aprendizaje autónomo</h2>
+        <div id="proyectos-container"></div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(7)">← Anterior: 10 Casos Prácticos</button>
+        <button class="btn btn-primary" onclick="goTab(9)">Siguiente: Glosario →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 10: GLOSARIO
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-glosario" data-t="Glosario">
+      <div class="card">
+        <h2 class="section-heading">Glosario de términos técnicos</h2>
+        <div id="glosario-container"></div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(8)">← Anterior: 10 Proyectos</button>
+        <button class="btn btn-primary" onclick="goTab(10)">Siguiente: PROMPTS →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 11: PROMPTS
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-prompts" data-t="PROMPTS">
+      <div class="card">
+        <h2 class="section-heading">Prompts mencionados en el tutorial</h2>
+        <div class="callout">
+          <strong>Nota de rigor documental:</strong> Al tratarse de un tutorial técnico de mecánica ciclista centrado en la lectura e interpretación física de cubiertas de bicicleta —y elaborado estrictamente a partir de las tres fuentes audiovisuales del cuaderno (<em>Sin Limite Bikes</em>, <em>ThePersonTube</em> y <em>Mammoth Bikes</em>)—, <strong>las fuentes originales no mencionan ni contienen prompts de inteligencia artificial</strong>. Por fidelidad documental, no se han añadido prompts externos ajenos al material fuente.
+        </div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(9)">← Anterior: Glosario</button>
+        <button class="btn btn-primary" onclick="goTab(11)">Siguiente: FUENTES →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 12: FUENTES
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-fuentes" data-t="FUENTES">
+      <div class="card">
+        <h2 class="section-heading">Fuentes fiables y referencias</h2>
+        <p>Todo el contenido técnico, las equivalencias numéricas, los ejemplos de siglas y los criterios de compatibilidad de esta guía proceden exclusivamente de las tres fuentes del cuaderno (las transcripciones disponibles no incluyen direcciones URL directas):</p>
+        <ul>
+          <li><strong>Como Leer la Medida de mi Cubierta | Sin Limite Bikes</strong> — Canal de YouTube <em>Sin Limite Bicicletería</em>.</li>
+          <li><strong>LETRAS Y NÚMEROS DE LAS RUEDAS - QUÉ SON?</strong> — Canal de YouTube <em>ThePersonTube</em>.</li>
+          <li><strong>Qué significan los datos de las cubiertas de las bicicletas</strong> — Canal de YouTube <em>Mammoth Bikes</em>.</li>
+        </ul>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(10)">← Anterior: PROMPTS</button>
+        <button class="btn btn-primary" onclick="goTab(12)">Siguiente: CRÉDITOS →</button>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 13: CRÉDITOS
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-creditos" data-t="CRÉDITOS">
+      <div class="hero-card" style="text-align:center;">
+        <h2 class="section-heading" style="color:#FFF1F0; border-bottom-color:rgba(255,215,217,0.3);">CRÉDITOS</h2>
+        <div class="svg-mount" id="hero-svg-creditos" style="margin:14px auto;"></div>
+        <p style="color:#FFE7E8; font-size:0.9rem;">Ilustración SVG vectorial animada compartida con INICIO: cubierta giratoria, código ETRTO, carcasa TPI, presiones y doble flecha direccional FRONT / REAR.</p>
+        <div style="margin-top:20px; font-size:2rem; font-weight:900; color:#FFD7D9; letter-spacing:0.06em;">Rubén Sbarsky</div>
+        <div style="font-size:1.05rem; color:#F99490; font-weight:600; margin-top:4px;">Autor del tutorial</div>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,215,217,0.25); font-size:0.9rem; color:#FFE7E8;">
+          <div><strong>Versión:</strong> V001 (<code class="inline">tutorial_cubiertas_bicicleta_V001.html</code>)</div>
+          <div style="margin-top:4px;"><strong>Fecha y hora de creación:</strong> 24/12/2026 — 09:37:15</div>
+        </div>
+      </div>
+
+      <div class="tab-footer-nav">
+        <button class="btn btn-secondary" onclick="goTab(11)">← Anterior: FUENTES</button>
+        <span></span>
+      </div>
+      <div class="signature-footer"><div class="sig-name">RUBÉN SBARSKY</div><div class="sig-motto">VENI, VIDI, COGITAVI.</div></div>
+    </section>
+
+  </main>
+
+  <!-- BOTONES FLOTANTES ARRASTRABLES -->
+  <button class="fab-drag" id="fab-home" aria-label="Ir a INICIO">🏠 Inicio</button>
+  <button class="fab-drag" id="fab-top" aria-label="Volver arriba">↑ Arriba</button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ======================================================================
+         DATOS COMPLETOS DEL TUTORIAL (33 Q&A, 10 CASOS, 10 PROYECTOS, GLOSARIO)
+         ====================================================================== */
+      const QA_DATA = [
+        { level: "Nivel 1 — Básico", q: "¿Qué dos datos principales debes mirar siempre antes de reemplazar una cubierta?", a: "Debes mirar el rodado (diámetro) y el ancho de la cubierta, ambos escritos o grabados en el flanco." },
+        { level: "Nivel 1 — Básico", q: "¿Puedes montar una cubierta con un diámetro distinto al de tu llanta actual?", a: "No. La primera medida (el diámetro o rodado) debe coincidir sí o sí; no se puede poner otro diámetro." },
+        { level: "Nivel 1 — Básico", q: "¿Dónde aparecen escritos los datos si no los ves pintados en color?", a: "Todas las cubiertas los tienen siempre presentes; si no destacan en color, están sellados o grabados en relieve en la goma durante la fabricación." },
+        { level: "Nivel 1 — Básico", q: "¿Qué indica el nombre del modelo escrito en grande en el flanco?", a: "Indica el dibujo específico de los tacos, el uso al que va destinado el neumático y si es preferible montarlo delante o detrás." },
+        { level: "Nivel 1 — Básico", q: "¿Qué diferencia física existe entre una cubierta con aro de acero y una con aro de Kevlar?", a: "La de aro de hilos de acero es rígida, mientras que la de aro de Kevlar es flexible, mucho más ligera y normalmente más fácil de colocar en la llanta, aunque suele ser más cara." },
+        { level: "Nivel 1 — Básico", q: "¿Qué significa cada número en la medida de montaña 29 x 2.25?", a: "El 29 indica el diámetro exterior de la rueda en pulgadas y el 2.25 indica el ancho de la cubierta en pulgadas (sin contar los tacos)." },
+        { level: "Nivel 1 — Básico", q: "¿Qué significa cada número en la medida de carretera 700 x 23?", a: "El 700 indica el tamaño aproximado de la rueda en milímetros y el 23 indica el ancho de la cubierta en milímetros." },
+        { level: "Nivel 1 — Básico", q: "Si tienes una cubierta 700 x 23, ¿puedes montar una 700 x 25 o 700 x 28?", a: "Sí, manteniendo el 700 puedes pasar a 25 o 28, aunque al subir a 28 conviene revisar si hace falta cambiar la cámara." },
+        { level: "Nivel 1 — Básico", q: "¿Qué limita hasta cuánto puedes aumentar el ancho de una cubierta de montaña?", a: "Lo limita el cuadro y la horquilla de la bicicleta: debes comprobar que la cubierta pase por entre las vainas traseras y por el arco de la horquilla." },
+        { level: "Nivel 1 — Básico", q: "¿Qué significa la flecha de dirección o sentido de giro en el flanco?", a: "Indica el sentido en el que debe girar la rueda al avanzar para aprovechar al 100 % el diseño de los tacos." },
+        { level: "Nivel 1 — Básico", q: "¿Por qué es importante llevar la presión correcta en las cubiertas?", a: "Porque un neumático solo funciona adecuadamente con la presión correcta; de ella dependen la tracción, la capacidad de frenada y el agarre en curva." },
+
+        { level: "Nivel 2 — Avanzado", q: "¿Qué significan las siglas ETRTO y qué mide cada una de sus dos cifras?", a: "Significan European Tyre and Rim Technical Organisation. La primera cifra (dos dígitos) es el ancho del neumático en milímetros sin contar los tacos, y la segunda (tres dígitos) es el diámetro interior del aro en milímetros." },
+        { level: "Nivel 2 — Avanzado", q: "¿Cuáles son los diámetros ETRTO equivalentes a las ruedas de 26\", 27.5\" y 29\"?", a: "26\" equivale a 559 mm, 27.5\" equivale a 584 mm y 29\" equivale a 622 mm." },
+        { level: "Nivel 2 — Avanzado", q: "¿Por qué el código ETRTO es más fiable que la medida en pulgadas al comparar cubiertas?", a: "Porque dos cubiertas etiquetadas en pulgadas (2.1, 2.2, 2.3) pueden verse más estrechas o más anchas una vez montadas, mientras que el ETRTO indica una medida exacta e independiente en milímetros." },
+        { level: "Nivel 2 — Avanzado", q: "¿Qué significan los tres números en una medida fraccionaria como 28 x 1 5/8 x 1 3/8?", a: "Es una nomenclatura de cicloturismo o niño: el primero es el diámetro exterior, el segundo (no siempre aparece) es la altura del neumático y el tercero es el ancho." },
+        { level: "Nivel 2 — Avanzado", q: "En el sistema francés, ¿qué diámetros interiores corresponden a 700C, 700B, 650C y 650B?", a: "700C corresponde a 622 mm, 700B a 635 mm, 650C a 571 mm y 650B a 584 mm." },
+        { level: "Nivel 2 — Avanzado", q: "¿Por qué se recomienda el aro de Kevlar frente al de acero desde el punto de vista dinámico?", a: "Porque el peso situado en la zona exterior de la rueda genera inercias al girar, haciéndose mucho más notorio que el peso en las partes fijas de la bicicleta." },
+        { level: "Nivel 2 — Avanzado", q: "¿Qué significan las siglas TPI y qué relación tienen con la vulcanización?", a: "Threads Per Inch (hilos por pulgada). Con TPI alto penetra menos goma entre los hilos al vulcanizar (cubierta más ligera); con TPI bajo entra más goma (más pesada, pero más dura y resistente al corte)." },
+        { level: "Nivel 2 — Avanzado", q: "¿Para qué usos se recomienda un TPI alto frente a un TPI bajo?", a: "Un TPI alto (ej. 120 TPI) se usa en rally, cross-country, maratón y carretera; un TPI bajo se usa en descenso y enduro por su robustez frente a pinchazos y llantazos." },
+        { level: "Nivel 2 — Avanzado", q: "¿Qué indican las letras A acompañadas de un número (como 42A o 70A)?", a: "Indican la dureza del compuesto de goma (escala Shore). Número bajo (42A) es goma blanda con más agarre y desgaste rápido; número alto (70A) ofrece mayor rendimiento y duración, pero menos agarre." },
+        { level: "Nivel 2 — Avanzado", q: "¿Cómo funciona una cubierta de doble o triple compuesto?", a: "Coloca el compuesto más duro en la banda central de rodadura y el compuesto más blando en los extremos laterales para ofrecer mayor agarre al tumbar en curva." },
+        { level: "Nivel 2 — Avanzado", q: "¿En qué unidades suele venir expresada la presión recomendada en el flanco?", a: "En kilopascales (kPa), bares y PSI (libras por pulgada al cuadrado), por ejemplo 250 a 410 kPa (35 a 60 PSI o 2.5 a 4.1 bares)." },
+
+        { level: "Nivel 3 — PRO", q: "¿Cómo distinguir un neumático Maxxis de blíster de uno OEM de serie?", a: "Los Maxxis de venta al público en blíster llevan letras amarillas, mientras que los OEM (de serie) llevan letras blancas." },
+        { level: "Nivel 3 — PRO", q: "¿Qué diferencia práctica existe entre 27.5\" y 650B respecto a la llanta?", a: "Ninguna en el diámetro de asiento: ambos comparten exactamente el diámetro ETRTO de 584 mm (igual que 29\" y 700C comparten 622 mm)." },
+        { level: "Nivel 3 — PRO", q: "¿Qué limitación técnica tiene la presión grabada en el flanco de muchas cubiertas?", a: "Es genérica, no se adapta al peso del ciclista, no distingue entre cámara o tubeless y en muchos modelos no ha cambiado desde ruedas de 26\" hasta 29\"." },
+        { level: "Nivel 3 — PRO", q: "¿Qué significa TR y qué regla de compatibilidad rige con las cámaras de aire?", a: "Tubeless Ready (similar a Tubeless Easy, Fast o Tubeless). Una cubierta tubeless sí admite cámara, pero una no tubeless nunca puede usarse como tubeless." },
+        { level: "Nivel 3 — PRO", q: "¿Qué aporta la tecnología EXO Protection en un neumático?", a: "Es un refuerzo con otro tipo de goma en los laterales de la cubierta para hacerlos más resistentes ante pinchazos y llantazos." },
+        { level: "Nivel 3 — PRO", q: "¿Qué indican siglas como 3C MaxxSpeed, 3C MaxxTerra o SmartGrip Compound?", a: "Identifican la composición específica de la carcasa y los compuestos de goma diseñados por cada fabricante." },
+        { level: "Nivel 3 — PRO", q: "¿Cómo se interpreta una cubierta polivalente con dos flechas opuestas (FRONT y REAR)?", a: "En rueda delantera debe girar hacia FRONT; en rueda trasera debe girar en el sentido opuesto, hacia REAR (ej. Mavic Aksion)." },
+        { level: "Nivel 3 — PRO", q: "¿Por qué un neumático de 120 TPI se adapta mejor a baja presión pero pincha más fácil?", a: "Porque su malla de hilos es muy densa y contiene menos goma tras la vulcanización, haciéndola más flexible y ligera pero menos gruesa ante cortes." },
+        { level: "Nivel 3 — PRO", q: "¿Dónde buscar la dureza del compuesto (42A, 70A) si no aparece en el flanco?", a: "En el embalaje (blíster) o en las especificaciones del producto en la web del fabricante." },
+        { level: "Nivel 3 — PRO", q: "¿Qué precaución tener si lees 60 PSI donde esperarías ver el TPI en el embalaje?", a: "Verificar si es una errata de impresión en el blíster (como el caso Maxxis donde ponía 60 PSI en lugar de 60 TPI) contrastando con el rango real grabado en el flanco." },
+        { level: "Nivel 3 — PRO", q: "¿Cuál es la diferencia entre el primer número del sistema francés (700) y el segundo del ETRTO (622)?", a: "700 indica una medida aproximada del diámetro exterior en mm; 622 indica el diámetro interior exacto del aro donde encaja la llanta." }
+      ];
+
+      const CASOS_DATA = [
+        ["Reemplazar una carretera 700 x 23 por una más ancha", "Mantienes el 700 (622 mm si es 700C). Puedes subir a 700 x 25 sin problema habitual o a 700 x 28 verificando holgura y si necesitas nueva cámara."],
+        ["Cambiar el ancho en montaña (29 x 2.25 a 2.4 o 2.0)", "El 29 (622 mm) es obligatorio. Bajar a 2.0 no dará problemas; subir a 2.4 o 2.5 exige comprobar vainas traseras y arco de horquilla."],
+        ["Interpretar 51-584 frente a 27.5 x 2", "51-584 es ETRTO (51 mm de ancho sin tacos y 584 mm de aro interior); 27.5 x 2 es su equivalencia en pulgadas."],
+        ["Evitar la trampa francesa (700C, 700B, 650C, 650B)", "700C = 622 mm, 700B = 635 mm, 650C = 571 mm, 650B = 584 mm. No son intercambiables."],
+        ["Distinguir Maxxis OEM vs. blíster", "Letras amarillas = repuesto en blíster; letras blancas = neumático OEM de serie."],
+        ["Elegir entre 60 TPI y 120 TPI", "120 TPI para rally, XC, maratón y carretera; 60 TPI o menos para enduro y descenso."],
+        ["Elegir dureza 42A frente a 70A", "42A = más agarre y desgaste rápido; 70A = más velocidad y duración; doble/triple compuesto = lo mejor de ambos."],
+        ["Montar una cubierta TR cuando usas cámara", "Puedes montarla sin problema con cámara. Nunca intentes tubelizar una cubierta que no sea TR."],
+        ["Montar una cubierta polivalente FRONT / REAR", "En rueda delantera orienta la flecha FRONT; en rueda trasera dale la vuelta hacia REAR."],
+        ["Detectar errata en embalaje (PSI por TPI)", "Si un blíster marca 60 PSI en la zona de carcasa, puede ser errata por 60 TPI; verifica siempre el rango real en el flanco."]
+      ];
+
+      const PROYECTOS_DATA = [
+        ["Proyecto 1: Auditoría de tu rueda delantera", "Limpia el flanco delantero y registra marca, modelo, color de logo (si es Maxxis), aro, medida, ETRTO, presión y sentido de giro."],
+        ["Proyecto 2: Auditoría de tu rueda trasera", "Repite el proceso atrás y compara ancho, modelo y orientación respecto a la delantera."],
+        ["Proyecto 3: Verificación de montaje direccional", "Localiza la flecha de rodadura en ambas ruedas y comprueba que apuntan correctamente al avanzar."],
+        ["Proyecto 4: Cálculo de margen de anchura", "Inspecciona el espacio libre en vainas traseras y arco de horquilla para saber si admite subir un escalón de ancho."],
+        ["Proyecto 5: Conversión a ETRTO", "Verifica la equivalencia entre tu medida comercial y tu código ETRTO (559, 584 o 622 mm)."],
+        ["Proyecto 6: Control de presión en tres unidades", "Anota tu rango en kPa, PSI y bares y compruébalo con manómetro."],
+        ["Proyecto 7: Diagnóstico de carcasa (TPI)", "Identifica tu TPI actual y evalúa si coincide con tu modalidad (XC/carretera frente a enduro/descenso)."],
+        ["Proyecto 8: Evaluación de compuesto y desgaste", "Observa la banda central frente a los tacos laterales para identificar si es 70A, 42A o múltiple."],
+        ["Proyecto 9: Plan de reemplazo compatible", "Prepara 3 opciones compatibles con tu llanta: económica (acero), ligera (Kevlar, alto TPI) y reforzada (bajo TPI/EXO/TR)."],
+        ["Proyecto 10: Guía rápida personal de bolsillo", "Resume en 5 datos críticos tu bicicleta: ETRTO, ancho máximo, TR, rango PSI/bares y sentido FRONT/REAR."]
+      ];
+
+      const GLOSARIO_DATA = [
+        ["Aro (o talón)", "Borde interior que encaja en la llanta: rígido (acero) o flexible (Kevlar)."],
+        ["Bares", "Unidad de presión de inflado habitual (ej. 2.5 a 4.1 bares)."],
+        ["Compuesto de goma (Shore A)", "Dureza del caucho medida con un número seguido de A (ej. 42A blando, 70A duro)."],
+        ["Doble / triple compuesto", "Goma dura en el centro y blanda en los laterales para agarre en curva."],
+        ["ETRTO", "European Tyre and Rim Technical Organisation. Ancho real en mm sin tacos – diámetro interior del aro en mm."],
+        ["EXO Protection", "Refuerzo lateral en Maxxis con otro tipo de goma frente a pinchazos y llantazos."],
+        ["Flanco", "Pared lateral de la cubierta donde se imprimen o graban los datos técnicos."],
+        ["FRONT / REAR", "Doble sentido de giro en cubiertas polivalentes: delantera (FRONT) y trasera (REAR)."],
+        ["Inercia", "Resistencia al cambio de movimiento muy notoria con peso en el exterior giratorio de la rueda."],
+        ["Kevlar", "Material del aro en cubiertas flexibles; reduce peso y facilita montaje."],
+        ["kPa", "Kilopascales, unidad de presión métrica (ej. 250 a 410 kPa)."],
+        ["OEM", "Neumático de serie montado originalmente en bicicleta nueva (letras blancas en Maxxis)."],
+        ["PSI", "Libras por pulgada al cuadrado, unidad estándar de presión."],
+        ["Rodado", "Denominación habitual del diámetro de la rueda (20, 24, 26, 27.5, 28, 29, 700)."],
+        ["TPI", "Threads Per Inch (hilos por pulgada de la carcasa)."],
+        ["TR (Tubeless Ready)", "Cubierta preparada para usarse sin cámara; sí admite cámara."],
+        ["Vulcanización", "Proceso de fabricación que integra la goma con los hilos de la carcasa."]
+      ];
+
+      /* ======================================================================
+         RENDERIZADO DINÁMICO DE CONTENIDO
+         ====================================================================== */
+      const renderQA = () => {
+        const container = document.getElementById("qa-container");
+        let currentLevel = "";
+        container.innerHTML = QA_DATA.map((item, idx) => {
+          const header = item.level !== currentLevel
+            ? `<h3>${(currentLevel = item.level)}</h3>`
+            : "";
+          return `${header}
+            <details class="qa-item">
+              <summary>${idx + 1}. ${item.q}</summary>
+              <div class="qa-body">${item.a}</div>
+            </details>`;
+        }).join("");
+      };
+
+      const renderCards = (id, list) => {
+        document.getElementById(id).innerHTML = list
+          .map(([t, d]) => `<div class="callout"><strong>${t}</strong><p style="margin:6px 0 0;">${d}</p></div>`)
+          .join("");
+      };
+
+      /* ======================================================================
+         SISTEMA SVG ÚNICO (INICIO Y CRÉDITOS DESDE <template>)
+         ====================================================================== */
+      const svgTemplate = document.getElementById("svg-hero-template").innerHTML;
+      const mountSvg = (containerId, prefix) => {
+        const el = document.getElementById(containerId);
+        if (!el || el.dataset.mounted === "1") return;
+        el.innerHTML = svgTemplate
+          .replaceAll("HERO_BG", `${prefix}_BG`)
+          .replaceAll("HERO_RING", `${prefix}_RING`)
+          .replaceAll("HERO_GLOW", `${prefix}_GLOW`);
+        el.dataset.mounted = "1";
+      };
+
+      /* ======================================================================
+         NAVEGACIÓN SPA, CHIPS E ÍNDICE SANDWICH
+         ====================================================================== */
+      const secs = [...document.querySelectorAll("section.tab-panel")];
+      const navChips = document.getElementById("nav-chips");
+      const dr = document.getElementById("dr");
+      const drList = document.getElementById("dr-list");
+      const drBackdrop = document.getElementById("dr-backdrop");
+      const mb = document.getElementById("mb");
+      let currentTab = 0;
+
+      const showToast = (msg) => {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
+      };
+
+      const toggleDrawer = (forceState) => {
+        const open = typeof forceState === "boolean" ? forceState : !dr.classList.contains("o");
+        dr.classList.toggle("o", open);
+        drBackdrop.classList.toggle("o", open);
+        mb.setAttribute("aria-expanded", String(open));
+      };
+
+      window.goTab = (index) => {
+        const i = Math.max(0, Math.min(secs.length - 1, index));
+        currentTab = i;
+        secs.forEach((s, idx) => s.classList.toggle("active", idx === i));
+        [...navChips.querySelectorAll(".chip[data-idx]")].forEach((c) => c.classList.toggle("active", Number(c.dataset.idx) === i));
+        [...drList.children].forEach((a, idx) => a.classList.toggle("on", idx === i));
+
+        if (secs[i].id === "tab-inicio") mountSvg("hero-svg-inicio", "INI");
+        if (secs[i].id === "tab-creditos") mountSvg("hero-svg-creditos", "CRD");
+
+        const activeChip = navChips.querySelector(`.chip[data-idx="${i}"]`);
+        if (activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateProgress();
+      };
+
+      const buildNavigation = () => {
+        secs.forEach((sec, i) => {
+          const title = sec.dataset.t || sec.querySelector("h2")?.textContent || `Sección ${i + 1}`;
+          const chip = document.createElement("button");
+          chip.className = "chip" + (i === 0 ? " active" : "");
+          chip.dataset.idx = String(i);
+          chip.textContent = title;
+          chip.addEventListener("click", () => goTab(i));
+          navChips.appendChild(chip);
+
+          const link = document.createElement("a");
+          link.textContent = (i ? `${i}. ` : "") + title;
+          link.addEventListener("click", () => { goTab(i); toggleDrawer(false); });
+          drList.appendChild(link);
+        });
+      };
+
+      /* ======================================================================
+         BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ====================================================================== */
+      const makeDraggable = (el, onClickAction) => {
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0, moved = false;
+        el.addEventListener("pointerdown", (e) => {
+          moved = false;
+          const rect = el.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+          el.setPointerCapture(e.pointerId);
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!el.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          const maxL = window.innerWidth - el.offsetWidth - 6;
+          const maxT = window.innerHeight - el.offsetHeight - 6;
+          el.style.left = Math.max(6, Math.min(maxL, origLeft + dx)) + "px";
+          el.style.top = Math.max(64, Math.min(maxT, origTop + dy)) + "px";
+          el.style.right = "auto";
+          el.style.bottom = "auto";
+        });
+        el.addEventListener("pointerup", (e) => {
+          if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+          if (!moved) onClickAction();
+        });
+      };
+
+      /* ======================================================================
+         BARRA DE PROGRESO, BUSCADOR, TEMA, FUENTE, IMPRESIÓN Y PERSISTENCIA
+         ====================================================================== */
+      const updateProgress = () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 100;
+        document.getElementById("reading-progress").style.width = pct + "%";
+      };
+
+      const initSearch = () => {
+        const input = document.getElementById("search-input");
+        const results = document.getElementById("search-results");
+        input.addEventListener("input", () => {
+          const q = input.value.trim().toLowerCase();
+          if (q.length < 2) { results.classList.remove("open"); results.innerHTML = ""; return; }
+          const hits = secs
+            .map((s, i) => ({ i, title: s.dataset.t, text: s.textContent.toLowerCase() }))
+            .filter((x) => x.text.includes(q));
+          results.classList.add("open");
+          results.innerHTML = hits.length
+            ? hits.map((h) => `<div class="search-hit" data-go="${h.i}"><strong>${h.title}</strong> — Coincidencia encontrada</div>`).join("")
+            : `<div class="search-hit">Sin resultados para "${q}".</div>`;
+          results.querySelectorAll("[data-go]").forEach((el) => {
+            el.addEventListener("click", () => { goTab(Number(el.dataset.go)); results.classList.remove("open"); input.value = ""; });
+          });
+        });
+      };
+
+      const initChecklist = () => {
+        document.querySelectorAll("input[data-check]").forEach((cb) => {
+          const key = "chk_" + cb.dataset.check;
+          try { cb.checked = localStorage.getItem(key) === "1"; } catch {}
+          cb.addEventListener("change", () => {
+            try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch {}
+          });
+        });
+      };
+
+      const initTools = () => {
+        let fontSize = 16;
+        const btnTheme = document.getElementById("btn-theme");
+        btnTheme.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.toggle("dark");
+          btnTheme.textContent = isDark ? "☀️" : "🌙";
+          try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch {}
+        });
+        document.getElementById("btn-font-dec").addEventListener("click", () => {
+          fontSize = Math.max(13, fontSize - 1);
+          document.documentElement.style.setProperty("--font-scale", fontSize + "px");
+        });
+        document.getElementById("btn-font-inc").addEventListener("click", () => {
+          fontSize = Math.min(22, fontSize + 1);
+          document.documentElement.style.setProperty("--font-scale", fontSize + "px");
+        });
+        document.getElementById("btn-print").addEventListener("click", () => {
+          mountSvg("hero-svg-inicio", "INI");
+          mountSvg("hero-svg-creditos", "CRD");
+          const closed = [...document.querySelectorAll("details.qa-item:not([open])")];
+          closed.forEach((d) => (d.open = true));
+          try {
+            window.print();
+          } catch {
+            showToast("Abre este archivo en el navegador y pulsa Ctrl+P o Cmd+P");
+          }
+          closed.forEach((d) => (d.open = false));
+        });
+      };
+
+      /* ======================================================================
+         INICIALIZACIÓN
+         ====================================================================== */
+      renderQA();
+      renderCards("casos-container", CASOS_DATA);
+      renderCards("proyectos-container", PROYECTOS_DATA);
+      renderCards("glosario-container", GLOSARIO_DATA);
+      buildNavigation();
+      mountSvg("hero-svg-inicio", "INI");
+      initSearch();
+      initChecklist();
+      initTools();
+
+      document.getElementById("btn-expand-all").addEventListener("click", () => {
+        document.querySelectorAll("#qa-container details.qa-item").forEach((d) => (d.open = true));
+        showToast("Todas las respuestas desplegadas");
+      });
+      document.getElementById("btn-collapse-all").addEventListener("click", () => {
+        document.querySelectorAll("#qa-container details.qa-item").forEach((d) => (d.open = false));
+        showToast("Todas las respuestas plegadas");
+      });
+
+      mb.addEventListener("click", () => toggleDrawer());
+      document.getElementById("ix").addEventListener("click", () => toggleDrawer(true));
+      drBackdrop.addEventListener("click", () => toggleDrawer(false));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleDrawer(false); });
+      window.addEventListener("scroll", updateProgress, { passive: true });
+
+      makeDraggable(document.getElementById("fab-home"), () => goTab(0));
+      makeDraggable(document.getElementById("fab-top"), () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+  </script>
+</body>
+</html>
+
