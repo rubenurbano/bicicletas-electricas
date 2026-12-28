@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151d">
+<title>Tipos de direcciones para bicicletas - Rubén Sbarsky</title>
+
+<style>
+:root{
+--bg:#10151d;
+--panel:#1b2633;
+--panel2:#263545;
+--text:#edf3f8;
+--muted:#aab8c7;
+--line:#394b5e;
+--accent:#65d8c3;
+--link:#83baff;
+--warning:#f0c674;
+}
+body.claro{
+--bg:#f1f5f8;
+--panel:#ffffff;
+--panel2:#e7eef3;
+--text:#17232e;
+--muted:#536575;
+--line:#cbd6df;
+--accent:#087d70;
+--link:#075fb3;
+--warning:#95620b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.65;
+transition:.25s;
+}
+header{
+padding:45px 20px;
+background:linear-gradient(135deg,#102d39,#1c2635,#392d22);
+}
+.hero{max-width:1100px;margin:auto}
+.eyebrow{
+color:#8ce4d5;
+letter-spacing:3px;
+font-size:12px;
+font-weight:bold;
+}
+header h1{
+font-size:clamp(30px,5vw,55px);
+line-height:1.1;
+margin:15px 0;
+color:white;
+}
+header p{color:#d5e0e9;max-width:850px}
+.toolbar{
+position:sticky;
+top:0;
+z-index:100;
+background:var(--bg);
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 14px;
+}
+button{
+background:var(--panel);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px 13px;
+cursor:pointer;
+font-size:14px;
+}
+button:hover{
+border-color:var(--accent);
+color:var(--accent);
+}
+#tabs{
+display:flex;
+overflow-x:auto;
+gap:6px;
+max-width:1100px;
+margin:auto;
+padding:12px 10px 0;
+}
+.tab{white-space:nowrap}
+.tab.active{
+background:var(--accent);
+color:#09221e;
+font-weight:bold;
+}
+main{
+max-width:1100px;
+margin:auto;
+padding:25px 16px 70px;
+}
+.panel{display:none}
+.panel.active{display:block}
+h2{font-size:27px;line-height:1.25}
+h3{color:var(--accent);margin-top:30px}
+h4{margin-bottom:5px}
+p{margin:10px 0}
+a{color:var(--link);overflow-wrap:anywhere}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px;
+margin:14px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:12px;
+}
+.note{
+background:var(--panel2);
+border-left:4px solid var(--warning);
+padding:14px;
+margin:18px 0;
+border-radius:5px;
+}
+.tag{
+display:inline-block;
+background:var(--panel2);
+color:var(--accent);
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin:15px 0;
+display:block;
+overflow-x:auto;
+}
+th,td{
+border:1px solid var(--line);
+padding:10px;
+text-align:left;
+vertical-align:top;
+min-width:120px;
+}
+th{background:var(--panel2);color:var(--accent)}
+.formula{
+background:var(--panel2);
+border-radius:10px;
+padding:15px;
+font-family:monospace;
+font-size:17px;
+overflow-wrap:anywhere;
+}
+details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+margin:10px 0;
+}
+summary{
+cursor:pointer;
+padding:13px;
+font-weight:bold;
+}
+.answer{
+padding:0 14px 14px;
+color:var(--muted);
+}
+.drawer{
+display:none;
+position:fixed;
+inset:0;
+z-index:200;
+}
+.drawer.show{display:block}
+.shade{
+position:absolute;
+inset:0;
+background:#0009;
+}
+.drawerbox{
+position:absolute;
+left:0;
+top:0;
+bottom:0;
+width:min(360px,88vw);
+overflow-y:auto;
+background:var(--panel);
+padding:20px;
+}
+.drawerbox a{
+display:block;
+padding:10px;
+border-bottom:1px solid var(--line);
+text-decoration:none;
+}
+.urlbox{
+background:var(--panel);
+border:1px solid var(--line);
+padding:14px;
+border-radius:10px;
+margin:12px 0;
+}
+.urlrow{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+align-items:center;
+}
+.urlrow a{flex:1;min-width:180px}
+.small{font-size:13px;color:var(--muted)}
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid var(--line);
+color:var(--muted);
+}
+@media(max-width:600px){
+header{padding:30px 16px}
+main{padding:18px 12px}
+h2{font-size:23px}
+}
+@media print{
+.toolbar,#tabs,.drawer{display:none!important}
+.panel{display:block!important}
+body{background:white;color:black}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="hero">
+<div class="eyebrow">MECÁNICA DE BICICLETAS · GUÍA TÉCNICA</div>
+<h1>TIPOS DE DIRECCIONES PARA BICICLETAS</h1>
+<p><strong>by Rubén Sbarsky</strong></p>
+<p>Historia, evolución, tipos, estándares, medidas, compatibilidades, rodamientos, mantenimiento y matemáticas aplicadas a los sistemas de dirección de bicicletas.</p>
+</div>
+</header>
+
+<div class="toolbar">
+<button id="menuBtn">☰ ÍNDICE</button>
+<span class="small">Navegación permanente</span>
+<div style="flex:1"></div>
+<button id="themeBtn">☀️ / 🌙 CAMBIAR MODO</button>
+</div>
+
+<nav id="tabs"></nav>
+
+<div class="drawer" id="drawer">
+<div class="shade" onclick="closeMenu()"></div>
+<div class="drawerbox">
+<div style="display:flex;justify-content:space-between">
+<h3>ÍNDICE GENERAL</h3>
+<button onclick="closeMenu()">✕</button>
+</div>
+<div id="drawerLinks"></div>
+</div>
+</div>
+
+<main>
+
+<!-- 0 -->
+
+<section class="panel active" id="inicio">
+
+<h2>0. INTRODUCCIÓN</h2>
+
+<p>La dirección es uno de los conjuntos mecánicos fundamentales de una bicicleta. Permite que la horquilla y la rueda delantera giren respecto al cuadro, haciendo posible cambiar la trayectoria del vehículo.</p>
+
+<p>Aunque parece un componente sencillo, existen numerosas soluciones técnicas desarrolladas durante más de un siglo de evolución de la bicicleta.</p>
+
+<div class="note">
+<strong>Concepto fundamental:</strong> la dirección no es el manillar, ni la potencia, ni la horquilla. Es el conjunto mecánico que permite el giro de la horquilla dentro del tubo de dirección del cuadro.
+</div>
+
+<h3>Qué vamos a estudiar</h3>
+
+<div class="grid">
+<div class="card"><h3>Historia</h3><p>Los sistemas antiguos y su evolución.</p></div>
+<div class="card"><h3>Clasificación</h3><p>Roscadas, externas, semiintegradas, integradas y cónicas.</p></div>
+<div class="card"><h3>Medidas</h3><p>Pulgadas, milímetros, diámetros y estándares SHIS.</p></div>
+<div class="card"><h3>Mecánica</h3><p>Rodamientos, cazoletas, pistas, precarga y ajustes.</p></div>
+<div class="card"><h3>Matemáticas</h3><p>Fórmulas explicadas desde cero.</p></div>
+<div class="card"><h3>Aplicaciones</h3><p>Qué dirección encontramos en cada tipo de bicicleta.</p></div>
+</div>
+
+<h3>La dirección tiene tres misiones principales</h3>
+
+<ol>
+<li>Permitir el giro de la horquilla y la rueda delantera.</li>
+<li>Soportar las cargas transmitidas entre rueda, horquilla y cuadro.</li>
+<li>Conservar un movimiento suave, preciso y sin holguras.</li>
+</ol>
+
+</section>
+
+<!-- 1 -->
+
+<section class="panel" id="anatomia">
+
+<h2>1. ANATOMÍA DE UNA DIRECCIÓN</h2>
+
+<h3>1.1. Componentes principales</h3>
+
+<div class="card">
+<h4>1. Tubo de dirección del cuadro</h4>
+Es la parte del cuadro por donde atraviesa el tubo de la horquilla. Aloja los rodamientos o las cazoletas.
+</div>
+
+<div class="card">
+<h4>2. Tubo de horquilla</h4>
+Es el tubo superior de la horquilla. Atraviesa el cuadro y se conecta con la potencia.
+</div>
+
+<div class="card">
+<h4>3. Rodamiento superior</h4>
+Permite el giro de la parte superior del conjunto.
+</div>
+
+<div class="card">
+<h4>4. Rodamiento inferior</h4>
+Soporta una parte importante de las cargas transmitidas por la horquilla.
+</div>
+
+<div class="card">
+<h4>5. Cazoletas</h4>
+Son piezas que alojan los rodamientos en los sistemas que utilizan cazoletas independientes.
+</div>
+
+<div class="card">
+<h4>6. Pista de corona</h4>
+Es el anillo que se instala en la base del tubo de horquilla y sirve de apoyo al rodamiento inferior cuando corresponde.
+</div>
+
+<div class="card">
+<h4>7. Guardapolvos</h4>
+Protege los rodamientos contra suciedad, polvo y humedad.
+</div>
+
+<div class="card">
+<h4>8. Anillo de compresión</h4>
+Ayuda a centrar y transmitir correctamente la precarga en los sistemas sin rosca.
+</div>
+
+<div class="card">
+<h4>9. Tapa superior</h4>
+Permite aplicar la precarga mediante un tornillo.
+</div>
+
+<div class="card">
+<h4>10. Araña o expansor</h4>
+Es el elemento que proporciona el anclaje del tornillo de precarga dentro del tubo de horquilla.
+</div>
+
+<h3>1.2. Cómo funciona el conjunto</h3>
+
+<p>La horquilla atraviesa el tubo de dirección del cuadro. Los rodamientos permiten que pueda girar alrededor de su eje.</p>
+
+<p>El rodamiento superior y el inferior mantienen la horquilla centrada y soportan las cargas que aparecen durante la conducción.</p>
+
+<p>La potencia conecta el tubo de horquilla con el manillar, transmitiendo el movimiento de las manos.</p>
+
+<h3>1.3. Qué es la precarga</h3>
+
+<p>La precarga es una pequeña presión inicial aplicada al conjunto de rodamientos para eliminar el juego entre las piezas.</p>
+
+<p>Si es insuficiente, aparece holgura.</p>
+
+<p>Si es excesiva, los rodamientos giran con dificultad y pueden desgastarse prematuramente.</p>
+
+<div class="note">
+En una dirección ahead, primero se aplica la precarga con la potencia floja. Después se aprietan los tornillos de la potencia. La tapa superior no sustituye la función de sujeción de la potencia.
+</div>
+
+</section>
+
+<!-- 2 -->
+
+<section class="panel" id="historia">
+
+<h2>2. HISTORIA Y EVOLUCIÓN DE LAS DIRECCIONES</h2>
+
+<h3>2.1. Las primeras direcciones</h3>
+
+<p>Las primeras bicicletas de finales del siglo XIX utilizaban soluciones mecánicas sencillas para permitir el giro de la horquilla.</p>
+
+<p>Con el desarrollo de la bicicleta moderna se consolidó el uso de rodamientos y sistemas ajustables que permitían reducir la fricción y eliminar holguras.</p>
+
+<h3>2.2. Dirección con bolas sueltas</h3>
+
+<p>En los sistemas antiguos era habitual utilizar bolas de acero independientes, colocadas en pistas mecanizadas y lubricadas con grasa.</p>
+
+<p>Estas bolas podían instalarse individualmente o mediante jaulas que mantenían su separación.</p>
+
+<p>Su mantenimiento requería desmontaje, limpieza, engrase y ajuste.</p>
+
+<h3>2.3. Dirección roscada clásica</h3>
+
+<p>Durante décadas fue el sistema predominante.</p>
+
+<p>El tubo de horquilla tiene una rosca en su parte superior. Sobre ella se instalan las piezas de ajuste y bloqueo.</p>
+
+<p>La potencia tradicional se introduce dentro del tubo de horquilla y se fija mediante una cuña o expansor.</p>
+
+<p>Es una solución que todavía encontramos en bicicletas clásicas, urbanas, económicas e infantiles.</p>
+
+<h3>2.4. Aparición de los sistemas sin rosca</h3>
+
+<p>La evolución hacia bicicletas deportivas más ligeras y fáciles de ajustar impulsó los sistemas sin rosca, popularizados por el concepto Aheadset.</p>
+
+<p>La horquilla utiliza un tubo liso y la potencia se abraza exteriormente.</p>
+
+<p>La tapa superior permite aplicar precarga y los tornillos de la potencia bloquean finalmente el conjunto.</p>
+
+<h3>2.5. Direcciones externas</h3>
+
+<p>Se desarrollaron sistemas con cazoletas exteriores que alojan los rodamientos fuera del tubo del cuadro.</p>
+
+<p>Estos sistemas permiten utilizar rodamientos reemplazables y son relativamente sencillos de mantener.</p>
+
+<h3>2.6. Direcciones semiintegradas</h3>
+
+<p>Las cazoletas pasan a introducirse dentro del tubo de dirección del cuadro.</p>
+
+<p>Esto reduce la altura exterior del conjunto y proporciona una apariencia más limpia.</p>
+
+<h3>2.7. Direcciones integradas</h3>
+
+<p>Los fabricantes comenzaron a mecanizar directamente en el cuadro los asientos donde apoyan los rodamientos.</p>
+
+<p>Desaparecen las cazoletas prensadas independientes.</p>
+
+<h3>2.8. Aparición de los sistemas cónicos</h3>
+
+<p>La parte inferior del tubo de horquilla pasa a tener un diámetro mayor que la superior.</p>
+
+<p>El objetivo es aumentar la sección estructural en la zona inferior de la horquilla y mejorar la resistencia a la flexión del conjunto.</p>
+
+<h3>2.9. ¿Qué direcciones ya no se utilizan?</h3>
+
+<p>Conviene distinguir entre tecnologías antiguas y tecnologías desaparecidas.</p>
+
+<ul>
+<li>Las direcciones roscadas han perdido protagonismo en bicicletas deportivas modernas, pero siguen utilizándose.</li>
+<li>Las bolas sueltas han sido sustituidas en muchos diseños por cartuchos sellados, pero todavía existen.</li>
+<li>Algunos estándares de diámetros antiguos han quedado prácticamente abandonados.</li>
+<li>Determinados sistemas propietarios de fabricantes han desaparecido al cambiar las generaciones de cuadros.</li>
+<li>Las soluciones de dirección de bicicletas históricas pueden requerir piezas específicas difíciles de encontrar.</li>
+</ul>
+
+<div class="note">
+No existe una fecha universal en la que desaparezca una dirección. La industria mantiene numerosos estándares antiguos porque todavía circulan millones de bicicletas que necesitan mantenimiento y repuestos.
+</div>
+
+</section>
+
+<!-- 3 -->
+
+<section class="panel" id="tipos">
+
+<h2>3. TIPOS DE DIRECCIONES</h2>
+
+<h3>3.1. Dirección roscada (Threaded)</h3>
+
+<p>Es el sistema clásico.</p>
+
+<p>El tubo de horquilla tiene una rosca exterior. La dirección se ajusta mediante una pieza superior y una contratuerca.</p>
+
+<p>La potencia entra dentro del tubo de horquilla.</p>
+
+<h4>Características</h4>
+<ul>
+<li>Tubo de horquilla roscado.</li>
+<li>Potencia de inserción.</li>
+<li>Contratuerca de bloqueo.</li>
+<li>Ajuste mecánico tradicional.</li>
+<li>Frecuente en bicicletas antiguas.</li>
+</ul>
+
+<h4>Ventajas</h4>
+<ul>
+<li>Diseño sencillo.</li>
+<li>Fácil reparación en muchos modelos.</li>
+<li>Amplia disponibilidad de repuestos clásicos.</li>
+</ul>
+
+<h4>Desventajas</h4>
+<ul>
+<li>Menor facilidad de ajuste que los sistemas modernos.</li>
+<li>Limitaciones de compatibilidad.</li>
+<li>Potencias y tubos de horquilla específicos.</li>
+</ul>
+
+<h3>3.2. Dirección sin rosca (Threadless)</h3>
+
+<p>El tubo de horquilla es liso. La potencia se coloca por fuera y se aprieta mediante tornillos.</p>
+
+<p>El sistema utiliza una tapa superior y una araña o expansor para aplicar la precarga.</p>
+
+<h4>Ventajas</h4>
+<ul>
+<li>Ajuste sencillo.</li>
+<li>Diseño limpio.</li>
+<li>Gran variedad de potencias.</li>
+<li>Muy extendido en bicicletas modernas.</li>
+</ul>
+
+<h3>3.3. Dirección externa (EC)</h3>
+
+<p>EC significa External Cup.</p>
+
+<p>Las cazoletas se montan por fuera del tubo de dirección del cuadro.</p>
+
+<p>Los rodamientos quedan parcialmente exteriores.</p>
+
+<h4>Ventajas</h4>
+<ul>
+<li>Construcción relativamente sencilla.</li>
+<li>Rodamientos reemplazables.</li>
+<li>Amplia utilización en determinados cuadros MTB.</li>
+</ul>
+
+<h3>3.4. Dirección semiintegrada (ZS)</h3>
+
+<p>ZS significa ZeroStack.</p>
+
+<p>Las cazoletas se introducen dentro del tubo de dirección del cuadro.</p>
+
+<p>El rodamiento queda más protegido y el conjunto presenta una apariencia más integrada.</p>
+
+<h3>3.5. Dirección integrada (IS)</h3>
+
+<p>IS significa Integrated System.</p>
+
+<p>Los rodamientos se apoyan directamente en asientos mecanizados en el cuadro.</p>
+
+<p>No necesita cazoletas prensadas independientes.</p>
+
+<h4>Ventajas</h4>
+<ul>
+<li>Menos piezas independientes.</li>
+<li>Menor altura de montaje en muchos diseños.</li>
+<li>Integración estética.</li>
+</ul>
+
+<h4>Desventajas</h4>
+<ul>
+<li>Exige precisión en los asientos del cuadro.</li>
+<li>Compatibilidad dimensional muy específica.</li>
+<li>Un asiento dañado puede ser complicado de reparar.</li>
+</ul>
+
+<h3>3.6. Dirección cónica (Tapered)</h3>
+
+<p>Una dirección cónica utiliza una configuración en la que el tubo de horquilla tiene mayor diámetro en la parte inferior que en la superior.</p>
+
+<p>Una combinación muy extendida es:</p>
+
+<div class="formula">Superior: 1⅛″ = 28,6 mm aproximadamente</div>
+<div class="formula">Inferior: 1½″ = 38,1 mm</div>
+
+<p>Este diseño aumenta la sección inferior y puede mejorar la rigidez frente a flexión.</p>
+
+<p>Importante: tapered describe una geometría de diámetros. No significa que todas las direcciones cónicas sean iguales.</p>
+
+<h3>3.7. Sistemas especiales y propietarios</h3>
+
+<p>Algunos fabricantes desarrollan direcciones específicas para sus cuadros.</p>
+
+<p>Pueden incorporar:</p>
+<ul>
+<li>Rodamientos de dimensiones especiales.</li>
+<li>Asientos particulares.</li>
+<li>Integración de cables.</li>
+<li>Geometrías aerodinámicas.</li>
+<li>Soluciones de dirección internas.</li>
+</ul>
+
+<p>En estos casos es imprescindible consultar la documentación del fabricante.</p>
+
+</section>
+
+<!-- 4 -->
+
+<section class="panel" id="rodamientos">
+
+<h2>4. TIPOS DE RODAMIENTOS</h2>
+
+<h3>4.1. Bolas sueltas</h3>
+
+<p>Las bolas se colocan individualmente en las pistas, utilizando grasa para mantenerlas lubricadas.</p>
+
+<p>Es una solución tradicional y económica.</p>
+
+<h3>4.2. Bolas en jaula</h3>
+
+<p>Las bolas están sujetas por una pequeña estructura que mantiene su separación.</p>
+
+<p>Facilita el montaje y evita que las bolas se desplacen individualmente durante la instalación.</p>
+
+<h3>4.3. Rodamientos de cartucho sellado</h3>
+
+<p>Las bolas y sus pistas forman una unidad cerrada.</p>
+
+<p>Cuando se deterioran, normalmente se sustituye el cartucho completo.</p>
+
+<p>Son muy utilizados en direcciones modernas.</p>
+
+<h3>4.4. Rodamientos de contacto angular</h3>
+
+<p>Están diseñados para soportar cargas combinadas.</p>
+
+<p>Su geometría permite transmitir fuerzas tanto radiales como axiales.</p>
+
+<p>Son frecuentes en direcciones modernas.</p>
+
+<h3>4.5. Diferencias</h3>
+
+<table>
+<tr><th>Tipo</th><th>Ventajas</th><th>Desventajas</th></tr>
+<tr><td>Bolas sueltas</td><td>Económicas y reparables.</td><td>Requieren más mantenimiento.</td></tr>
+<tr><td>Jaula</td><td>Montaje más sencillo.</td><td>Dependen de la calidad de pistas y jaula.</td></tr>
+<tr><td>Cartucho sellado</td><td>Fácil sustitución.</td><td>Cuando se deteriora se cambia la unidad.</td></tr>
+<tr><td>Contacto angular</td><td>Buena capacidad para cargas combinadas.</td><td>Necesitan geometría y ajuste compatibles.</td></tr>
+</table>
+
+<h3>4.6. ¿Qué rodamiento es mejor?</h3>
+
+<p>No existe una respuesta universal.</p>
+
+<p>Depende de:</p>
+<ul>
+<li>Calidad de fabricación.</li>
+<li>Materiales.</li>
+<li>Sellado.</li>
+<li>Lubricación.</li>
+<li>Cargas de trabajo.</li>
+<li>Precisión de montaje.</li>
+<li>Mantenimiento.</li>
+</ul>
+
+</section>
+
+<!-- 5 -->
+
+<section class="panel" id="medidas">
+
+<h2>5. MEDIDAS Y ESTÁNDARES</h2>
+
+<p>Esta es una de las partes más importantes para identificar y comprar una dirección.</p>
+
+<h3>5.1. Medidas habituales en pulgadas</h3>
+
+<table>
+<tr><th>Medida</th><th>Milímetros</th></tr>
+<tr><td>1″</td><td>25,4 mm</td></tr>
+<tr><td>1⅛″</td><td>28,575 mm</td></tr>
+<tr><td>1¼″</td><td>31,75 mm</td></tr>
+<tr><td>1½″</td><td>38,1 mm</td></tr>
+</table>
+
+<h3>5.2. ¿Qué significa EC34/28.6?</h3>
+
+<p>Es un ejemplo de identificación de una dirección mediante el sistema SHIS.</p>
+
+<ul>
+<li>EC: cazoleta exterior.</li>
+<li>34: diámetro nominal del alojamiento del cuadro.</li>
+<li>28.6: diámetro nominal del tubo de horquilla compatible en ese extremo.</li>
+</ul>
+
+<h3>5.3. ¿Qué significa ZS44/28.6?</h3>
+
+<ul>
+<li>ZS: semiintegrada.</li>
+<li>44: diámetro nominal del alojamiento.</li>
+<li>28.6: diámetro nominal del tubo de horquilla.</li>
+</ul>
+
+<h3>5.4. ¿Qué significa IS42/28.6?</h3>
+
+<ul>
+<li>IS: integrada.</li>
+<li>42: diámetro nominal del asiento superior.</li>
+<li>28.6: diámetro del tubo superior de horquilla.</li>
+</ul>
+
+<h3>5.5. Ejemplo de dirección cónica</h3>
+
+<p>Una combinación ilustrativa puede ser:</p>
+
+<div class="formula">IS42/28.6 | IS52/40</div>
+
+<p>Esto describe dos extremos distintos:</p>
+<ul>
+<li>Superior: alojamiento integrado nominal de 42 mm y tubo de horquilla de 28,6 mm.</li>
+<li>Inferior: alojamiento integrado nominal de 52 mm y asiento de corona de 40 mm.</li>
+</ul>
+
+<div class="note">
+Las cifras SHIS no representan siempre el mismo tipo de diámetro. Es necesario interpretar cada extremo por separado y comprobar las especificaciones del fabricante.
+</div>
+
+<h3>5.6. Qué hay que medir</h3>
+
+<ol>
+<li>Diámetro interior superior del tubo del cuadro.</li>
+<li>Diámetro interior inferior del tubo del cuadro.</li>
+<li>Diámetro del tubo de horquilla superior.</li>
+<li>Diámetro del asiento de la pista de corona.</li>
+<li>Altura de las cazoletas.</li>
+<li>Altura de pila de la dirección.</li>
+<li>Longitud disponible del tubo de horquilla.</li>
+</ol>
+
+<h3>5.7. Errores habituales</h3>
+
+<ul>
+<li>Confundir diámetro de horquilla con diámetro de cuadro.</li>
+<li>Confundir dirección integrada y semiintegrada.</li>
+<li>Creer que todas las direcciones de 1⅛″ son intercambiables.</li>
+<li>Comprar una dirección cónica sin comprobar el asiento inferior.</li>
+<li>Ignorar la altura de pila.</li>
+<li>Mezclar componentes de estándares diferentes.</li>
+</ul>
+
+</section>
+
+<!-- 6 -->
+
+<section class="panel" id="bicicletas">
+
+<h2>6. DIRECCIONES SEGÚN EL TIPO DE BICICLETA</h2>
+
+<h3>6.1. Bicicletas de carretera</h3>
+
+<p>En bicicletas clásicas encontramos direcciones roscadas de 1″.</p>
+
+<p>En modelos posteriores aparecen sistemas sin rosca de 1⅛″.</p>
+
+<p>En bicicletas modernas son frecuentes las direcciones integradas y semiintegradas, con soluciones rectas o cónicas.</p>
+
+<h3>6.2. Bicicletas MTB</h3>
+
+<p>Las bicicletas de montaña utilizan una gran variedad de sistemas.</p>
+
+<p>Son habituales:</p>
+<ul>
+<li>Direcciones externas EC.</li>
+<li>Direcciones semiintegradas ZS.</li>
+<li>Direcciones integradas IS.</li>
+<li>Horquillas de tubo cónico.</li>
+</ul>
+
+<p>En MTB la robustez y la resistencia a las cargas tienen especial importancia.</p>
+
+<h3>6.3. Bicicletas gravel</h3>
+
+<p>Comparten muchos estándares con carretera y MTB.</p>
+
+<p>Son frecuentes los sistemas integrados y cónicos.</p>
+
+<h3>6.4. Bicicletas urbanas</h3>
+
+<p>Podemos encontrar direcciones roscadas tradicionales y sistemas modernos sin rosca.</p>
+
+<p>La facilidad de mantenimiento y la disponibilidad de repuestos suelen ser aspectos importantes.</p>
+
+<h3>6.5. Bicicletas trekking</h3>
+
+<p>Conviven soluciones roscadas, externas, semiintegradas e integradas.</p>
+
+<h3>6.6. BMX</h3>
+
+<p>Utilizan frecuentemente direcciones integradas o semiintegradas de 1⅛″, aunque existen estándares específicos.</p>
+
+<h3>6.7. Bicicletas infantiles</h3>
+
+<p>Utilizan diferentes sistemas según el precio, la edad de la bicicleta y el fabricante.</p>
+
+<h3>6.8. Bicicletas plegables</h3>
+
+<p>Pueden utilizar direcciones roscadas, sin rosca o diseños propietarios compactos.</p>
+
+<h3>6.9. Bicicletas eléctricas (E-bike)</h3>
+
+<p>Las bicicletas eléctricas pueden utilizar prácticamente cualquiera de los estándares empleados en bicicletas convencionales.</p>
+
+<p>No existe una dirección universal exclusiva para E-bike.</p>
+
+<p>Hay que prestar atención a:</p>
+<ul>
+<li>Calidad de los rodamientos.</li>
+<li>Resistencia del conjunto.</li>
+<li>Compatibilidad con la horquilla.</li>
+<li>Integración de cables.</li>
+<li>Disponibilidad de repuestos.</li>
+<li>Montaje y mantenimiento correctos.</li>
+</ul>
+
+<div class="note">
+Una E-bike pesada o destinada a circular por terrenos exigentes necesita componentes correctamente dimensionados. No basta con elegir una dirección porque tenga rodamientos grandes.
+</div>
+
+</section>
+
+<!-- 7 -->
+
+<section class="panel" id="comparacion">
+
+<h2>7. DIFERENCIAS Y COMPARACIÓN</h2>
+
+<table>
+<tr><th>Sistema</th><th>Ventajas</th><th>Limitaciones</th></tr>
+<tr><td>Roscada</td><td>Simple y reparable.</td><td>Menor flexibilidad de ajuste y compatibilidad.</td></tr>
+<tr><td>EC</td><td>Diseño sencillo y rodamientos reemplazables.</td><td>Cazoletas externas y mayor altura.</td></tr>
+<tr><td>ZS</td><td>Integración y menor altura externa.</td><td>Requiere prensado adecuado.</td></tr>
+<tr><td>IS</td><td>Menos piezas y diseño integrado.</td><td>Exige asientos precisos.</td></tr>
+<tr><td>Tapered</td><td>Mayor sección inferior del tubo de horquilla.</td><td>Compatibilidad específica.</td></tr>
+</table>
+
+<h3>¿Cuál es la más moderna?</h3>
+
+<p>Las direcciones integradas, semiintegradas y las configuraciones cónicas representan soluciones muy extendidas en bicicletas actuales.</p>
+
+<p>Pero no existe una única solución superior para todas las bicicletas.</p>
+
+<h3>¿Cuál es la más resistente?</h3>
+
+<p>La resistencia depende de:</p>
+<ul>
+<li>Material del cuadro.</li>
+<li>Diseño de los alojamientos.</li>
+<li>Diámetro y geometría de la horquilla.</li>
+<li>Calidad de los rodamientos.</li>
+<li>Precisión del montaje.</li>
+<li>Condiciones de utilización.</li>
+</ul>
+
+<h3>¿Una dirección integrada es mejor que una externa?</h3>
+
+<p>No necesariamente.</p>
+
+<p>La integrada puede reducir piezas y altura, pero requiere asientos mecanizados precisos.</p>
+
+<p>Una dirección externa bien diseñada puede ser perfectamente fiable.</p>
+
+<h3>¿Una dirección cónica hace que la bicicleta gire mejor?</h3>
+
+<p>No por sí sola.</p>
+
+<p>La geometría de dirección depende principalmente del ángulo de dirección, avance de horquilla, trail, diámetro de rueda y otros factores.</p>
+
+</section>
+
+<!-- 8 -->
+
+<section class="panel" id="geometria">
+
+<h2>8. GEOMETRÍA Y COMPORTAMIENTO DE LA DIRECCIÓN</h2>
+
+<h3>8.1. Ángulo de dirección</h3>
+
+<p>Es el ángulo que forma el eje de dirección con el suelo.</p>
+
+<p>Influye en la estabilidad y la respuesta de la bicicleta.</p>
+
+<h3>8.2. Avance de horquilla (Offset)</h3>
+
+<p>Es la distancia entre el eje de dirección y el eje de la rueda delantera, medida según la geometría del diseño.</p>
+
+<h3>8.3. Trail o avance geométrico</h3>
+
+<p>Es la distancia sobre el suelo entre la proyección del eje de dirección y el punto de contacto del neumático.</p>
+
+<p>Es un factor importante en el comportamiento de la bicicleta.</p>
+
+<h3>8.4. Distancia entre ejes</h3>
+
+<p>Es la distancia entre el centro de la rueda delantera y el centro de la rueda trasera.</p>
+
+<h3>8.5. ¿Qué influye en la estabilidad?</h3>
+
+<ul>
+<li>Ángulo de dirección.</li>
+<li>Trail.</li>
+<li>Avance de horquilla.</li>
+<li>Diámetro de rueda.</li>
+<li>Distribución de masas.</li>
+<li>Distancia entre ejes.</li>
+<li>Neumáticos.</li>
+<li>Rigidez del cuadro y horquilla.</li>
+</ul>
+
+<div class="note">
+La dirección mecánica permite girar la horquilla. La geometría de la bicicleta determina en gran medida cómo responde el conjunto al movimiento.
+</div>
+
+</section>
+
+<!-- 9 -->
+
+<section class="panel" id="mantenimiento">
+
+<h2>9. MANTENIMIENTO Y DIAGNÓSTICO</h2>
+
+<h3>9.1. Síntomas de una dirección defectuosa</h3>
+
+<ul>
+<li>Holgura al frenar con el freno delantero.</li>
+<li>Golpes en la zona del tubo de dirección.</li>
+<li>Giro áspero.</li>
+<li>Ruidos o chasquidos.</li>
+<li>Puntos duros durante el giro.</li>
+<li>Oxidación o contaminación.</li>
+</ul>
+
+<h3>9.2. Cómo comprobar si tiene holgura</h3>
+
+<ol>
+<li>Colocar la bicicleta estable.</li>
+<li>Accionar el freno delantero.</li>
+<li>Colocar los dedos entre cuadro y dirección.</li>
+<li>Mover suavemente la bicicleta hacia delante y atrás.</li>
+<li>Comprobar si existe movimiento o golpe.</li>
+</ol>
+
+<p>Esta prueba es orientativa. El ruido también puede proceder del freno, la rueda, el buje o la suspensión.</p>
+
+<h3>9.3. Cómo comprobar el giro</h3>
+
+<ol>
+<li>Levantar la rueda delantera.</li>
+<li>Girar lentamente el manillar.</li>
+<li>Comprobar que no existan puntos duros.</li>
+<li>Verificar que los cables no estén tirantes.</li>
+<li>Comprobar que el movimiento sea uniforme.</li>
+</ol>
+
+<h3>9.4. Limpieza</h3>
+
+<ul>
+<li>Desmontar siguiendo el procedimiento adecuado.</li>
+<li>Limpiar las piezas.</li>
+<li>Eliminar grasa contaminada.</li>
+<li>Inspeccionar las pistas.</li>
+<li>Comprobar los rodamientos.</li>
+<li>Aplicar lubricación apropiada.</li>
+</ul>
+
+<h3>9.5. Montaje</h3>
+
+<ul>
+<li>Utilizar herramientas de prensado adecuadas.</li>
+<li>Evitar introducir cazoletas torcidas.</li>
+<li>Comprobar la compatibilidad de la pista de corona.</li>
+<li>Utilizar el expansor correcto en tubos de carbono.</li>
+<li>Aplicar la precarga adecuada.</li>
+<li>Respetar los pares de apriete indicados por el fabricante.</li>
+</ul>
+
+<h3>9.6. Errores peligrosos</h3>
+
+<ul>
+<li>Apretar excesivamente la dirección.</li>
+<li>Montar rodamientos incompatibles.</li>
+<li>Golpear directamente las cazoletas.</li>
+<li>Utilizar una araña convencional en carbono cuando el fabricante no lo permite.</li>
+<li>Ignorar fisuras en el cuadro o en la horquilla.</li>
+</ul>
+
+<div class="note">
+Una dirección mal montada puede provocar pérdida de control. Si hay fisuras, daños en carbono, asientos deformados o roscas deterioradas, no se debe seguir utilizando la bicicleta hasta inspeccionarla.
+</div>
+
+</section>
+
+<!-- 10 -->
+
+<section class="panel" id="matematicas">
+
+<h2>10. FÓRMULAS MATEMÁTICAS EXPLICADAS DESDE CERO</h2>
+
+<p>Esta sección está pensada para personas que no tienen formación técnica ni matemática.</p>
+
+<p>Vamos a utilizar operaciones sencillas para comprender las medidas de las direcciones.</p>
+
+<h3>10.1. Convertir pulgadas en milímetros</h3>
+
+<div class="formula">MILÍMETROS = PULGADAS × 25,4</div>
+
+<p>Una pulgada equivale exactamente a 25,4 milímetros.</p>
+
+<p>Ejemplo: queremos convertir 1⅛ pulgadas.</p>
+
+<p>Primero transformamos la fracción:</p>
+
+<div class="formula">1⅛ = 1,125</div>
+
+<p>Después multiplicamos:</p>
+
+<div class="formula">1,125 × 25,4 = 28,575 mm</div>
+
+<p>Resultado: aproximadamente 28,6 mm.</p>
+
+<h3>10.2. Convertir milímetros en pulgadas</h3>
+
+<div class="formula">PULGADAS = MILÍMETROS ÷ 25,4</div>
+
+<p>Ejemplo:</p>
+
+<div class="formula">38,1 ÷ 25,4 = 1,5 pulgadas</div>
+
+<p>Resultado: 1½ pulgadas.</p>
+
+<h3>10.3. Calcular el radio</h3>
+
+<p>El diámetro es la distancia de un extremo al otro de un círculo pasando por el centro.</p>
+
+<p>El radio es la mitad del diámetro.</p>
+
+<div class="formula">RADIO = DIÁMETRO ÷ 2</div>
+
+<p>Ejemplo:</p>
+
+<div class="formula">28,6 ÷ 2 = 14,3 mm</div>
+
+<h3>10.4. Diferencia entre dos diámetros</h3>
+
+<div class="formula">DIFERENCIA = DIÁMETRO MAYOR − DIÁMETRO MENOR</div>
+
+<p>Ejemplo:</p>
+
+<div class="formula">38,1 − 28,6 = 9,5 mm</div>
+
+<p>La diferencia entre ambos diámetros es de 9,5 mm.</p>
+
+<h3>10.5. Calcular la circunferencia</h3>
+
+<p>La circunferencia es la longitud del borde de un círculo.</p>
+
+<div class="formula">CIRCUNFERENCIA = π × DIÁMETRO</div>
+
+<p>π es un número que aproximadamente vale 3,1416.</p>
+
+<p>Ejemplo:</p>
+
+<div class="formula">3,1416 × 28,6 = 89,85 mm</div>
+
+<h3>10.6. Calcular el porcentaje de aumento</h3>
+
+<p>Sirve para saber cuánto aumenta un diámetro respecto de otro.</p>
+
+<div class="formula">
+AUMENTO (%) =
+[(NUEVO − ANTIGUO) ÷ ANTIGUO] × 100
+</div>
+
+<p>Ejemplo: pasamos de 28,6 mm a 38,1 mm.</p>
+
+<div class="formula">
+[(38,1 − 28,6) ÷ 28,6] × 100
+= 33,2 %
+</div>
+
+<p>El diámetro nuevo es aproximadamente un 33,2 % mayor.</p>
+
+<p>Esto no significa que la horquilla sea automáticamente un 33,2 % más rígida.</p>
+
+<h3>10.7. Tolerancias</h3>
+
+<p>Las piezas mecánicas no tienen siempre una medida absolutamente idéntica. Existe un pequeño margen de variación permitido.</p>
+
+<div class="formula">DIFERENCIA = MEDIDA REAL − MEDIDA NOMINAL</div>
+
+<p>Ejemplo:</p>
+
+<p>Una pieza debería medir 44 mm y medimos 44,1 mm.</p>
+
+<div class="formula">44,1 − 44 = 0,1 mm</div>
+
+<p>La diferencia es de 0,1 mm.</p>
+
+<p>Las tolerancias válidas deben proceder de la especificación del fabricante o de la norma correspondiente.</p>
+
+<h3>10.8. Altura de pila (Stack Height)</h3>
+
+<p>Es la altura que ocupa el conjunto de dirección, según las referencias de medición utilizadas por el fabricante.</p>
+
+<div class="formula">ALTURA TOTAL = ALTURA SUPERIOR + ALTURA INFERIOR</div>
+
+<p>Ejemplo simplificado:</p>
+
+<div class="formula">15 mm + 12 mm = 27 mm</div>
+
+<p>La altura total sería 27 mm.</p>
+
+<h3>10.9. Fórmula del trail</h3>
+
+<p>El trail o avance geométrico relaciona el ángulo de dirección, el radio de rueda y el avance de horquilla.</p>
+
+<div class="formula">
+TRAIL = (R × cos α − f) ÷ sin α
+</div>
+
+<p>Donde:</p>
+
+<ul>
+<li>R = radio efectivo de la rueda.</li>
+<li>α = ángulo de dirección medido desde el suelo.</li>
+<li>f = avance de la horquilla.</li>
+<li>cos = coseno.</li>
+<li>sin = seno.</li>
+</ul>
+
+<p>Las funciones trigonométricas deben calcularse utilizando grados si el ángulo está expresado en grados.</p>
+
+<p>Esta fórmula es una aproximación geométrica para una bicicleta convencional.</p>
+
+<h3>10.10. Por qué el diámetro importa estructuralmente</h3>
+
+<p>Un tubo de mayor diámetro puede ofrecer mayor resistencia a la flexión, dependiendo de su material, espesor y geometría.</p>
+
+<p>En un tubo circular hueco, el momento de inercia geométrico para flexión es:</p>
+
+<div class="formula">
+I = π × (D⁴ − d⁴) ÷ 64
+</div>
+
+<p>Donde:</p>
+
+<ul>
+<li>D = diámetro exterior.</li>
+<li>d = diámetro interior.</li>
+<li>I = momento de inercia de la sección.</li>
+</ul>
+
+<p>La cuarta potencia significa que el diámetro tiene una influencia importante, pero no podemos comparar dos horquillas únicamente por su diámetro exterior.</p>
+
+<div class="note">
+Las fórmulas ayudan a comprender las dimensiones. No sustituyen las tolerancias, planos técnicos ni especificaciones necesarias para fabricar o montar una dirección.
+</div>
+
+</section>
+
+<!-- 11 -->
+
+<section class="panel" id="eleccion">
+
+<h2>11. CÓMO ELEGIR UNA DIRECCIÓN</h2>
+
+<h3>11.1. Identificar el cuadro</h3>
+
+<p>Antes de comprar hay que conocer:</p>
+
+<ul>
+<li>Marca.</li>
+<li>Modelo.</li>
+<li>Año.</li>
+<li>Tipo de tubo de dirección.</li>
+<li>Estándar de dirección.</li>
+</ul>
+
+<h3>11.2. Identificar la horquilla</h3>
+
+<ul>
+<li>Diámetro superior del tubo.</li>
+<li>Diámetro inferior.</li>
+<li>Tipo de tubo: recto o cónico.</li>
+<li>Longitud disponible.</li>
+<li>Tipo de asiento inferior.</li>
+</ul>
+
+<h3>11.3. Comprobar la dirección</h3>
+
+<ul>
+<li>EC, ZS o IS.</li>
+<li>Medida superior.</li>
+<li>Medida inferior.</li>
+<li>Altura de pila.</li>
+<li>Tipo de rodamiento.</li>
+<li>Ángulos y dimensiones del cartucho.</li>
+</ul>
+
+<h3>11.4. Lista de comprobación</h3>
+
+<div class="card">
+<p>☐ Modelo y año del cuadro.</p>
+<p>☐ Diámetro interior superior.</p>
+<p>☐ Diámetro interior inferior.</p>
+<p>☐ Tipo de dirección.</p>
+<p>☐ Diámetro de horquilla.</p>
+<p>☐ Medida de pista de corona.</p>
+<p>☐ Altura de pila.</p>
+<p>☐ Compatibilidad de rodamientos.</p>
+<p>☐ Compatibilidad confirmada por fabricante.</p>
+</div>
+
+<h3>11.5. ¿Se pueden utilizar adaptadores?</h3>
+
+<p>Existen adaptadores que permiten combinar determinados cuadros y horquillas con diferentes estándares.</p>
+
+<p>Pero no todos los sistemas pueden adaptarse.</p>
+
+<p>Hay que comprobar:</p>
+
+<ul>
+<li>Diámetros.</li>
+<li>Alturas.</li>
+<li>Asientos.</li>
+<li>Compatibilidad estructural.</li>
+<li>Instrucciones del fabricante.</li>
+</ul>
+
+</section>
+
+<!-- 12 -->
+
+<section class="panel" id="preguntas">
+
+<h2>12. 33 PREGUNTAS Y RESPUESTAS</h2>
+
+<p>Ordenadas por nivel de dificultad. Las respuestas permiten repasar todos los conceptos del tutorial.</p>
+
+<h3><span class="tag">NIVEL 1 · BÁSICO</span></h3>
+
+<div id="basicas"></div>
+
+<h3><span class="tag">NIVEL 2 · INTERMEDIO</span></h3>
+
+<div id="intermedias"></div>
+
+<h3><span class="tag">NIVEL 3 · AVANZADO</span></h3>
+
+<div id="avanzadas"></div>
+
+</section>
+
+<!-- 13 -->
+
+<section class="panel" id="glosario">
+
+<h2>13. GLOSARIO TÉCNICO</h2>
+
+<p>Diccionario de términos técnicos, abreviaturas y acrónimos utilizados en el tutorial.</p>
+
+<p class="small">Pulsa sobre cada término para consultar su significado.</p>
+
+<div id="glossary"></div>
+
+</section>
+
+<!-- 14 -->
+
+<section class="panel" id="fuentes">
+
+<h2>14. FUENTES Y DOCUMENTACIÓN</h2>
+
+<p>Fuentes técnicas de referencia para profundizar en estándares, mantenimiento, identificación y construcción de direcciones.</p>
+
+<div id="sources"></div>
+
+</section>
+
+<!-- 15 -->
+
+<section class="panel" id="creditos">
+
+<h2>15. CRÉDITOS</h2>
+
+<div class="card">
+
+<h3>CRÉDITOS: RUBÉN SBARSKY.</h3>
+
+<p><strong>FECHA 📆 : 26/12/2026.</strong></p>
+
+<p><strong>HORA 🕰: 08:09:32. VALENCIA</strong></p>
+
+<p>Material educativo sobre mecánica, tecnología y evolución de las bicicletas.</p>
+
+<p>by Rubén Sbarsky.</p>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+TIPOS DE DIRECCIONES PARA BICICLETAS · RUBÉN SBARSKY
+</footer>
+
+<script>
+
+// NAVEGACIÓN
+
+const sections=[
+['inicio','INICIO'],
+['anatomia','ANATOMÍA'],
+['historia','HISTORIA'],
+['tipos','TIPOS DE DIRECCIONES'],
+['rodamientos','RODAMIENTOS'],
+['medidas','MEDIDAS'],
+['bicicletas','TIPOS DE BICICLETAS'],
+['comparacion','COMPARACIÓN'],
+['geometria','GEOMETRÍA'],
+['mantenimiento','MANTENIMIENTO'],
+['matematicas','MATEMÁTICAS'],
+['eleccion','ELECCIÓN'],
+['preguntas','33 PREGUNTAS'],
+['glosario','GLOSARIO'],
+['fuentes','FUENTES'],
+['creditos','CRÉDITOS']
+];
+
+const tabs=document.getElementById('tabs');
+const drawerLinks=document.getElementById('drawerLinks');
+
+sections.forEach(([id,label],i)=>{
+
+let b=document.createElement('button');
+b.className='tab';
+b.textContent=label;
+b.onclick=()=>show(id);
+tabs.appendChild(b);
+
+let a=document.createElement('a');
+a.href='#'+id;
+a.textContent=(i+1)+'. '+label;
+a.onclick=()=>{
+show(id);
+closeMenu();
+};
+drawerLinks.appendChild(a);
+
+});
+
+function show(id){
+
+document.querySelectorAll('.panel').forEach(p=>{
+p.classList.toggle('active',p.id===id);
+});
+
+[...tabs.children].forEach((b,i)=>{
+b.classList.toggle('active',sections[i][0]===id);
+});
+
+history.replaceState(null,'','#'+id);
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+document.getElementById('menuBtn').onclick=()=>{
+document.getElementById('drawer').classList.add('show');
+};
+
+function closeMenu(){
+document.getElementById('drawer').classList.remove('show');
+}
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeMenu();
+});
+
+// MODO OSCURO Y CLARO
+
+document.getElementById('themeBtn').onclick=()=>{
+
+document.body.classList.toggle('claro');
+
+document.getElementById('themeBtn').textContent=
+document.body.classList.contains('claro')
+?'🌙 ACTIVAR MODO OSCURO'
+:'☀️ ACTIVAR MODO CLARO';
+
+};
+
+// 33 PREGUNTAS Y RESPUESTAS
+
+const questions=[
+
+['B','¿Qué es la dirección de una bicicleta?','Es el conjunto mecánico que permite que la horquilla gire respecto al cuadro.'],
+
+['B','¿Dirección y manillar son lo mismo?','No. El manillar es donde colocamos las manos. La dirección permite el giro de la horquilla.'],
+
+['B','¿Dónde se encuentra la dirección?','En el tubo de dirección del cuadro, alrededor del tubo superior de la horquilla.'],
+
+['B','¿Para qué sirven los rodamientos?','Permiten que la horquilla gire con poca fricción y soportan las cargas del conjunto.'],
+
+['B','¿Qué es una dirección roscada?','Es una dirección cuyo tubo de horquilla tiene rosca y utiliza piezas de ajuste y contratuerca.'],
+
+['B','¿Qué es una dirección ahead?','Es un sistema sin rosca donde la potencia se abraza exteriormente al tubo de horquilla.'],
+
+['B','¿Qué significa 1⅛ pulgadas?','Equivale a 28,575 mm, aproximadamente 28,6 mm.'],
+
+['B','¿Qué significa tapered?','Significa cónico: el diámetro inferior es mayor que el superior.'],
+
+['B','¿Todas las bicicletas utilizan la misma dirección?','No. Existen distintos diámetros, sistemas de montaje y estándares.'],
+
+['B','¿Qué puede indicar una holgura?','Un golpe o movimiento entre cuadro y horquilla, aunque también puede proceder de otros componentes.'],
+
+['I','¿Qué significa EC?','External Cup. La cazoleta se encuentra por fuera del tubo de dirección.'],
+
+['I','¿Qué significa ZS?','ZeroStack. Las cazoletas se introducen dentro del tubo de dirección.'],
+
+['I','¿Qué significa IS?','Integrated System. Los rodamientos apoyan directamente en asientos mecanizados en el cuadro.'],
+
+['I','¿Qué es una pista de corona?','Es el anillo situado en la base de la horquilla que sirve de apoyo al rodamiento inferior cuando corresponde.'],
+
+['I','¿Qué es la altura de pila?','Es la altura que ocupa la dirección según las referencias de medición del fabricante.'],
+
+['I','¿Qué es SHIS?','Es un sistema normalizado para identificar tipos y dimensiones de direcciones.'],
+
+['I','¿Qué significa 28,6 en una dirección?','En muchos códigos representa el diámetro nominal del tubo superior de horquilla.'],
+
+['I','¿Qué tipos de rodamientos existen?','Bolas sueltas, bolas en jaula y cartuchos sellados, entre otros.'],
+
+['I','¿Las direcciones roscadas han desaparecido?','No. Han perdido protagonismo en bicicletas deportivas modernas, pero siguen utilizándose.'],
+
+['I','¿Por qué no basta con medir la horquilla?','También hay que conocer los alojamientos del cuadro, cazoletas, pista inferior y altura de montaje.'],
+
+['I','¿Una dirección integrada es siempre más ligera?','No necesariamente. Depende del diseño completo.'],
+
+['A','¿Cómo se convierte 1⅛ pulgadas a milímetros?','Se multiplica 1,125 por 25,4. El resultado es 28,575 mm.'],
+
+['A','¿Qué es una araña?','Es un anclaje interno que permite sujetar el tornillo de precarga en determinados tubos metálicos.'],
+
+['A','¿Por qué no se utiliza una araña convencional en carbono?','Porque puede dañar el tubo. Normalmente se utiliza un expansor aprobado por el fabricante.'],
+
+['A','¿Qué significa ángulo de contacto?','Es la orientación de la zona de contacto entre las bolas y las pistas del rodamiento.'],
+
+['A','¿Por qué una dirección cónica puede mejorar la rigidez?','Porque una sección inferior de mayor diámetro puede ofrecer mayor resistencia a la flexión.'],
+
+['A','¿Qué es el trail?','Es una medida geométrica que relaciona el eje de dirección con el punto de contacto de la rueda en el suelo.'],
+
+['A','¿Cómo se calcula el porcentaje de aumento de diámetro?','Se resta el diámetro antiguo del nuevo, se divide por el antiguo y se multiplica por 100.'],
+
+['A','¿Qué sucede si se aprieta demasiado la precarga?','La dirección puede girar con dificultad y los rodamientos pueden deteriorarse.'],
+
+['A','¿Por qué no se deben golpear las cazoletas para instalarlas?','Porque pueden entrar torcidas o dañar el alojamiento. Debe utilizarse una herramienta de prensado adecuada.'],
+
+['A','¿Cómo se identifica una dirección propietaria?','Consultando la documentación del fabricante y verificando las medidas exactas.'],
+
+['A','¿La dirección determina por sí sola el comportamiento de giro?','No. También influyen ángulo de dirección, trail, avance de horquilla, ruedas y distribución de masas.'],
+
+['A','¿Qué hacer ante una fisura en el tubo de dirección?','Dejar de utilizar la bicicleta y solicitar una inspección profesional.']
+
+];
+
+questions.forEach((q,i)=>{
+
+let d=document.createElement('details');
+let s=document.createElement('summary');
+let a=document.createElement('div');
+
+s.textContent=(i+1)+'. '+q[1];
+a.className='answer';
+a.textContent=q[2];
+
+d.append(s,a);
+
+let target=q[0]==='B'?'basicas':q[0]==='I'?'intermedias':'avanzadas';
+
+document.getElementById(target).appendChild(d);
+
+});
+
+// GLOSARIO
+
+const terms=[
+
+['Ahead / Aheadset','Sistema de dirección sin rosca con potencia abrazada exteriormente al tubo de horquilla.'],
+
+['Ángulo de dirección','Ángulo que forma el eje de dirección con el suelo.'],
+
+['Ángulo de contacto','Orientación de la zona de contacto entre las bolas y las pistas del rodamiento.'],
+
+['Araña','Pieza que se instala dentro del tubo de horquilla para sujetar el tornillo de precarga.'],
+
+['Bolas sueltas','Rodamientos cuyas bolas se colocan individualmente.'],
+
+['Bolas en jaula','Bolas retenidas mediante una estructura que mantiene su separación.'],
+
+['Cartucho sellado','Rodamiento completo que se sustituye como una unidad.'],
+
+['Cazoleta','Pieza que aloja el rodamiento en determinados sistemas de dirección.'],
+
+['Contratuerca','Tuerca que bloquea el ajuste de una dirección roscada.'],
+
+['EC','External Cup. Dirección con cazoletas exteriores.'],
+
+['E-bike','Bicicleta con asistencia eléctrica al pedaleo.'],
+
+['Expansor','Pieza que se fija dentro del tubo de horquilla mediante expansión.'],
+
+['Guardapolvos','Elemento que protege contra suciedad y humedad.'],
+
+['IS','Integrated System. Dirección integrada.'],
+
+['MTB','Mountain Bike. Bicicleta de montaña.'],
+
+['N·m','Newton metro. Unidad utilizada para expresar el par de apriete.'],
+
+['Offset','Avance de horquilla: desplazamiento entre el eje de dirección y el eje de la rueda.'],
+
+['Pista de corona','Anillo que se instala en la base de la horquilla para apoyar el rodamiento inferior.'],
+
+['Potencia','Componente que conecta el manillar con el tubo de horquilla.'],
+
+['Precarga','Presión inicial que elimina el juego de los rodamientos.'],
+
+['Rodamiento','Elemento mecánico que permite movimiento con fricción reducida.'],
+
+['SHIS','Standardized Headset Identification System. Sistema normalizado de identificación de direcciones.'],
+
+['Stack Height','Altura de pila del conjunto de dirección.'],
+
+['Tapered','Cónico. De mayor diámetro inferior que superior.'],
+
+['Threaded','Roscado. Sistema con rosca en el tubo de horquilla.'],
+
+['Threadless','Sin rosca. Sistema con tubo liso y potencia exterior.'],
+
+['Trail','Avance geométrico de dirección medido sobre el suelo.'],
+
+['Tubo de dirección','Parte del cuadro donde se aloja la dirección.'],
+
+['Tubo de horquilla','Tubo superior de la horquilla que atraviesa el cuadro.'],
+
+['ZS','ZeroStack. Dirección semiintegrada.'],
+
+['Diámetro','Distancia entre dos puntos opuestos de un círculo pasando por el centro.'],
+
+['Radio','Distancia desde el centro de un círculo hasta su borde.'],
+
+['Pi (π)','Número aproximado 3,1416 utilizado para calcular la circunferencia.'],
+
+['Pulgada (″)','Unidad de longitud equivalente a 25,4 milímetros.'],
+
+['Milímetro (mm)','Unidad de longitud equivalente a una milésima parte de un metro.'],
+
+['Tolerancia','Margen de variación dimensional permitido en una pieza.'],
+
+['Prensado','Montaje mediante presión controlada de una pieza dentro de otra.'],
+
+['Contacto angular','Diseño de rodamiento preparado para soportar cargas combinadas.'],
+
+['BMX','Bicycle Motocross. Modalidad deportiva de bicicleta.'],
+
+['Gravel','Bicicleta diseñada para circular por asfalto y caminos de grava.']
+
+];
+
+terms.forEach(([name,description])=>{
+
+let d=document.createElement('details');
+let s=document.createElement('summary');
+let a=document.createElement('div');
+
+s.textContent=name;
+a.className='answer';
+a.textContent=description;
+
+d.append(s,a);
+document.getElementById('glossary').appendChild(d);
+
+});
+
+// FUENTES
+
+const sources=[
+
+['Park Tool - Headset Standards',
+'https://www.parktool.com/en-us/blog/repair-help/headset-standards'],
+
+['Park Tool - Threadless Headset Service',
+'https://www.parktool.com/en-us/blog/repair-help/threadless-headset-service'],
+
+['Cane Creek - Headset Fit Finder',
+'https://canecreek.com/pages/headset-fit-finder'],
+
+['Cane Creek - Headsets',
+'https://canecreek.com/collections/headsets'],
+
+['Sheldon Brown - Headsets',
+'https://www.sheldonbrown.com/headsets.html'],
+
+['Chris King - Headsets',
+'https://chrisking.com/collections/headsets'],
+
+['Wolf Tooth - Headsets',
+'https://www.wolftoothcomponents.com/collections/headsets'],
+
+['Wheels Manufacturing',
+'https://wheelsmfg.com/'],
+
+['ISO - Organización Internacional de Normalización',
+'https://www.iso.org/']
+
+];
+
+sources.forEach(([name,url])=>{
+
+let div=document.createElement('div');
+div.className='urlbox';
+
+let title=document.createElement('strong');
+title.textContent=name;
+
+let row=document.createElement('div');
+row.className='urlrow';
+
+let link=document.createElement('a');
+link.href=url;
+link.textContent=url;
+link.target='_blank';
+link.rel='noopener noreferrer';
+
+let button=document.createElement('button');
+button.textContent='Abrir enlace en nueva ventana';
+
+button.onclick=()=>{
+window.open(url,'_blank','noopener,noreferrer');
+};
+
+row.append(link,button);
+div.append(title,row);
+
+document.getElementById('sources').appendChild(div);
+
+});
+
+// ABRIR CAPÍTULO MEDIANTE URL
+
+if(location.hash){
+
+let id=location.hash.substring(1);
+
+if(sections.some(s=>s[0]===id)){
+show(id);
+}
+
+}else{
+
+show('inicio');
+
+}
+
+</script>
+
+</body>
+</html>
