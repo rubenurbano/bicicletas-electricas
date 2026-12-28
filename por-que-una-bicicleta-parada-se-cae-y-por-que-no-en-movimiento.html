@@ -1,0 +1,969 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Por qué una bicicleta parada se cae y por qué no en movimiento — Rubén Sbarsky</title>
+
+<style>
+:root{
+--bg:#101522;
+--panel:#192235;
+--panel2:#202c42;
+--txt:#edf2fa;
+--muted:#aebbd0;
+--accent:#69d5c4;
+--line:#34435d;
+--link:#8ecbff;
+}
+body.light{
+--bg:#f3f6fa;
+--panel:#ffffff;
+--panel2:#e9eff6;
+--txt:#172235;
+--muted:#536278;
+--accent:#087f72;
+--line:#d3dce8;
+--link:#075eaa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+margin:0;
+background:var(--bg);
+color:var(--txt);
+font:16px/1.65 Arial,Helvetica,sans-serif;
+transition:.2s;
+}
+header{
+padding:40px 20px;
+background:linear-gradient(135deg,#16283b,#183b4b,#152336);
+border-bottom:1px solid var(--line);
+}
+.hero{max-width:1050px;margin:auto}
+.eyebrow{
+color:#8fe5d6;
+text-transform:uppercase;
+letter-spacing:3px;
+font-size:12px;
+font-weight:bold;
+}
+h1{
+font-size:clamp(28px,5vw,48px);
+line-height:1.12;
+margin:12px 0;
+}
+header p{color:#d4e4ef}
+.toolbar{
+position:sticky;
+top:0;
+z-index:100;
+background:var(--bg);
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+gap:10px;
+padding:9px 14px;
+}
+button{
+border:1px solid var(--line);
+background:var(--panel2);
+color:var(--txt);
+border-radius:10px;
+padding:10px 13px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{border-color:var(--accent)}
+.grow{flex:1}
+.menu{position:relative}
+.menuitems{
+display:none;
+position:absolute;
+top:48px;
+left:0;
+width:min(300px,85vw);
+max-height:70vh;
+overflow:auto;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:8px;
+box-shadow:0 12px 35px #0005;
+grid-template-columns:1fr 1fr;
+gap:4px;
+}
+.menuitems.open{display:grid}
+.menuitems a{
+padding:9px;
+border-radius:8px;
+color:var(--txt);
+text-decoration:none;
+font-size:13px;
+}
+.menuitems a:hover{background:var(--panel2)}
+.tabs{
+max-width:1050px;
+margin:18px auto 0;
+padding:0 14px;
+display:flex;
+gap:7px;
+overflow-x:auto;
+}
+.tab{
+white-space:nowrap;
+border:1px solid var(--line);
+background:var(--panel);
+padding:10px 13px;
+border-radius:9px 9px 0 0;
+color:var(--muted);
+}
+.tab.active{
+background:var(--panel2);
+color:var(--accent);
+}
+main{
+max-width:1050px;
+margin:auto;
+padding:24px 16px 70px;
+}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:27px;line-height:1.2}
+h3{font-size:19px;color:var(--accent);margin-top:27px}
+h4{margin-bottom:5px}
+p{margin:10px 0 15px}
+.muted,.small{color:var(--muted)}
+.small{font-size:13px}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
+padding:18px;
+margin:14px 0;
+}
+.callout{
+border-left:4px solid var(--accent);
+background:var(--panel2);
+padding:15px;
+border-radius:0 12px 12px 0;
+margin:18px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+}
+.pill{
+display:inline-block;
+background:var(--panel2);
+border:1px solid var(--line);
+padding:3px 9px;
+border-radius:30px;
+color:var(--accent);
+font-size:12px;
+font-weight:bold;
+}
+.formula{
+font-family:Consolas,monospace;
+font-size:18px;
+font-weight:bold;
+background:var(--panel2);
+border:1px solid var(--line);
+padding:13px;
+border-radius:10px;
+overflow-x:auto;
+}
+details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:11px;
+padding:12px 15px;
+margin:9px 0;
+}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-bottom:3px}
+.source{
+padding:14px 0;
+border-bottom:1px solid var(--line);
+}
+.openlink{
+display:inline-block;
+margin-top:8px;
+padding:8px 11px;
+background:var(--panel2);
+border:1px solid var(--line);
+border-radius:9px;
+color:var(--link);
+text-decoration:none;
+font-size:13px;
+font-weight:bold;
+}
+footer{
+border-top:1px solid var(--line);
+padding:25px;
+text-align:center;
+color:var(--muted);
+}
+@media(max-width:600px){
+header{padding:28px 17px}
+main{padding:18px 13px 55px}
+.card{padding:14px}
+.tab{font-size:12px;padding:8px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="hero">
+<div class="eyebrow">Física cotidiana · Mecánica de la bicicleta</div>
+<h1>Por qué una bicicleta parada se cae y por qué no en movimiento</h1>
+<p>Una explicación desde la intuición hasta las fórmulas matemáticas: equilibrio, dirección, geometría, efecto giroscópico y estabilidad dinámica.</p>
+<p><strong>by Rubén Sbarsky</strong></p>
+</div>
+</header>
+
+<div class="toolbar">
+<div class="menu">
+<button id="menuBtn">☰ ÍNDICE</button>
+<nav class="menuitems" id="menuItems"></nav>
+</div>
+<div class="grow"></div>
+<button id="themeBtn">☀️ / 🌙 Tema</button>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+
+<!-- INICIO -->
+
+<section class="page active" id="inicio">
+
+<h2>INTRODUCCIÓN</h2>
+
+<div class="callout">
+<strong>La idea fundamental:</strong> una bicicleta parada no puede corregir por sí misma una inclinación. En movimiento, la rueda delantera puede orientarse y hacer que la bicicleta describa una curva. Esa curva ayuda a colocar los puntos de apoyo debajo del centro de gravedad y recuperar el equilibrio.
+</div>
+
+<p>La bicicleta no se mantiene vertical simplemente porque avance como una flecha ni únicamente porque sus ruedas giren.</p>
+
+<p>Se mantiene mediante una combinación de movimientos y fuerzas. En una bicicleta convencional intervienen la dirección, la geometría de la horquilla, la distribución de masas, el contacto de los neumáticos con el suelo y también los efectos giroscópicos.</p>
+
+<div class="grid">
+
+<div class="card">
+<span class="pill">PARADA</span>
+<h3>Sin corrección</h3>
+<p>Si se inclina, la gravedad tiende a aumentar la inclinación. La dirección no puede desplazar los apoyos para recuperar la vertical.</p>
+</div>
+
+<div class="card">
+<span class="pill">EN MARCHA</span>
+<h3>Puede maniobrar</h3>
+<p>La bicicleta puede girar hacia el lado de la inclinación y modificar su trayectoria.</p>
+</div>
+
+<div class="card">
+<span class="pill">IMPORTANTE</span>
+<h3>No hay una sola causa</h3>
+<p>El efecto giroscópico ayuda, pero no es imprescindible. La estabilidad nace de la interacción de varios factores.</p>
+</div>
+
+</div>
+
+<h3>¿Está continuamente cayendo?</h3>
+
+<p>Es una buena imagen mental, pero no debe tomarse literalmente.</p>
+
+<p>Una bicicleta que avanza no está necesariamente cayéndose todo el tiempo. Está en equilibrio dinámico y puede sufrir pequeñas inclinaciones que el ciclista o la propia geometría ayudan a corregir.</p>
+
+<p>En la conducción real, el ciclista participa activamente. Algunas bicicletas sin conductor también pueden autoestabilizarse durante cierto intervalo de velocidades y condiciones.</p>
+
+<h3>Qué aprenderás</h3>
+
+<ul>
+<li>Por qué el equilibrio parado es tan delicado.</li>
+<li>Cómo se relacionan inclinación, dirección y curva.</li>
+<li>Qué hace realmente el efecto giroscópico.</li>
+<li>Qué significa el avance de dirección o trail.</li>
+<li>Cómo interpretar fórmulas sin formación matemática.</li>
+<li>Por qué no todas las bicicletas se comportan igual.</li>
+</ul>
+
+</section>
+
+<!-- EQUILIBRIO -->
+
+<section class="page" id="equilibrio">
+
+<h2>1. LA BICICLETA PARADA: UN EQUILIBRIO MUY FRÁGIL</h2>
+
+<p>Una bicicleta normal toca el suelo en dos zonas pequeñas: una bajo la rueda delantera y otra bajo la trasera.</p>
+
+<p>La línea imaginaria que une esos contactos es muy estrecha lateralmente. El conjunto bicicleta-ciclista debe mantener su centro de gravedad aproximadamente sobre esa línea.</p>
+
+<h3>Centro de gravedad</h3>
+
+<p>Es el punto imaginario donde podemos considerar concentrado el peso total del conjunto.</p>
+
+<p>Si la vertical que baja desde ese punto queda fuera de la zona de apoyo, el peso produce un giro que hace aumentar la caída.</p>
+
+<p>La bicicleta parada se parece, en este aspecto, a un péndulo invertido: una pequeña desviación no se corrige sola.</p>
+
+<h3>¿Por qué una bicicleta apoyada en una pared no se cae?</h3>
+
+<p>Porque la pared añade otro apoyo. Ya no depende únicamente de la estrecha línea entre los neumáticos.</p>
+
+<h3>¿Y si el ciclista pone un pie en el suelo?</h3>
+
+<p>Amplía la base de apoyo. El cuerpo puede mantener el centro de gravedad dentro de una zona mucho más amplia.</p>
+
+<div class="callout">
+<strong>Idea fundamental:</strong> parada, la bicicleta no tiene una forma práctica de mover sus puntos de apoyo para seguir al centro de gravedad. Por eso el equilibrio resulta tan difícil.
+</div>
+
+</section>
+
+<!-- MOVIMIENTO -->
+
+<section class="page" id="movimiento">
+
+<h2>2. QUÉ CAMBIA CUANDO EMPIEZA A AVANZAR</h2>
+
+<p>Al moverse, las ruedas pueden rodar y la dirección puede cambiar la trayectoria.</p>
+
+<p>Si la bicicleta se inclina hacia la derecha, una corrección de dirección hacia la derecha puede iniciar una curva hacia ese lado.</p>
+
+<p>La fuerza lateral necesaria para curvar la trayectoria permite que el conjunto siga una trayectoria compatible con la inclinación.</p>
+
+<h3>La secuencia intuitiva</h3>
+
+<ol>
+<li>Una perturbación inclina la bicicleta hacia un lado.</li>
+<li>El ciclista, o la dinámica de la propia bicicleta, orienta la rueda delantera hacia ese lado.</li>
+<li>La bicicleta comienza a curvar su trayectoria.</li>
+<li>Los apoyos de los neumáticos siguen una trayectoria que ayuda a situarse debajo del centro de gravedad.</li>
+<li>La inclinación puede reducirse; después hacen falta nuevas correcciones.</li>
+</ol>
+
+<p>El manillar no levanta directamente la bicicleta. Cambia la dirección de marcha. Las fuerzas entre neumático y suelo, junto con la trayectoria curva, producen el efecto que puede recuperar el equilibrio.</p>
+
+<h3>¿La bicicleta siempre se endereza sola?</h3>
+
+<p>No. Depende de su diseño, velocidad, distribución de masas, perturbación, superficie y condiciones iniciales.</p>
+
+<p>A baja velocidad el margen de estabilidad disminuye y el ciclista suele necesitar correcciones mayores.</p>
+
+<h3>¿Puede avanzar sin ciclista?</h3>
+
+<p>Sí. Algunas bicicletas, si se impulsan adecuadamente y alcanzan una velocidad suficiente, pueden rodar sin conductor y recuperarse de pequeñas perturbaciones.</p>
+
+<p>No significa que cualquier bicicleta vaya a hacerlo en cualquier circunstancia.</p>
+
+</section>
+
+<!-- DIRECCIÓN -->
+
+<section class="page" id="direccion">
+
+<h2>3. EL MANILLAR, LA GEOMETRÍA Y EL AVANCE (TRAIL)</h2>
+
+<p>La dirección es decisiva porque permite cambiar la trayectoria. Pero una bicicleta convencional también tiene una geometría que influye en cómo responde la rueda delantera.</p>
+
+<h3>Ángulo de dirección</h3>
+
+<p>Es la inclinación del eje alrededor del cual gira la horquilla y el manillar. No es vertical: está inclinado hacia atrás en la mayoría de las bicicletas convencionales.</p>
+
+<h3>Avance o trail</h3>
+
+<p>Es la distancia sobre el suelo entre el punto donde el eje de dirección imaginario llega al suelo y el punto donde el neumático delantero toca el suelo.</p>
+
+<p>En una geometría convencional suele ser positivo: el contacto del neumático queda detrás de la intersección del eje de dirección con el suelo.</p>
+
+<p>Este avance puede generar un efecto parecido al de las ruedas giratorias de un carrito de supermercado: el contacto con el suelo tiende a orientar la rueda en relación con la marcha.</p>
+
+<p>Es una tendencia, no una garantía universal de estabilidad.</p>
+
+<h3>Distribución de masas</h3>
+
+<p>La posición y la altura de las masas del conjunto delantero y del cuadro influyen en la relación entre inclinación y giro de dirección.</p>
+
+<p>No basta con mirar una sola pieza: importa el sistema completo.</p>
+
+<div class="callout">
+<strong>Corrección importante:</strong> no es correcto decir que el manillar siempre gira automáticamente hacia el lado de la caída por una única causa. En una bicicleta convencional pueden contribuir la geometría, las fuerzas del suelo, el efecto giroscópico y la distribución de masas. El ciclista también puede intervenir.
+</div>
+
+</section>
+
+<!-- GIROSCÓPICO -->
+
+<section class="page" id="giroscopico">
+
+<h2>4. EL EFECTO GIROSCÓPICO DE LAS RUEDAS</h2>
+
+<p>Una rueda que gira se comporta, en cierto sentido, como un giroscopio.</p>
+
+<p>Su rotación le da momento angular: una cantidad física relacionada con lo rápido que gira y con cómo está distribuida su masa.</p>
+
+<p>Ese momento angular hace que cambiar la orientación del eje de giro requiera una acción mecánica.</p>
+
+<h3>Una imagen sencilla</h3>
+
+<p>Piensa en una peonza o en una rueda de bicicleta levantada del suelo y girando.</p>
+
+<p>Cuando intentas cambiar la orientación de su eje, la respuesta no aparece simplemente en la dirección en la que empujas. Puede aparecer una respuesta lateral característica: la precesión.</p>
+
+<h3>Precesión giroscópica</h3>
+
+<p>La precesión es el cambio de orientación del eje de giro producido por un torque.</p>
+
+<p>En una bicicleta, el giro de la dirección y la inclinación del conjunto pueden interactuar con el momento angular de las ruedas.</p>
+
+<p>El resultado depende de la dirección de giro y de la geometría; no debe resumirse como «la rueda quiere quedarse vertical».</p>
+
+<h3>¿El efecto giroscópico mantiene por sí solo la bicicleta vertical?</h3>
+
+<p>No.</p>
+
+<p>Contribuye al comportamiento y puede facilitar determinadas respuestas, pero no explica por sí solo la estabilidad.</p>
+
+<div class="card">
+<h3>El experimento que cambió la explicación</h3>
+
+<p>En 2011, Kooijman, Meijaard, Papadopoulos, Ruina y Schwab publicaron en <em>Science</em> un estudio titulado:</p>
+
+<p><strong>A bicycle can be self-stable without gyroscopic or caster effects.</strong></p>
+
+<p>Construyeron y analizaron una bicicleta experimental que podía autoestabilizarse sin el efecto giroscópico neto habitual y sin avance positivo convencional.</p>
+
+<p>Demostraron que esos dos efectos no son requisitos imprescindibles para la autoestabilidad.</p>
+</div>
+
+<p>Esto no significa que el efecto giroscópico no exista o no importe. Significa que no es una condición necesaria: otros acoplamientos entre masas, dirección, inclinación y movimiento pueden producir estabilidad.</p>
+
+</section>
+
+<!-- FÓRMULAS -->
+
+<section class="page" id="formulas">
+
+<h2>5. FÓRMULAS MATEMÁTICAS EXPLICADAS DESDE CERO</h2>
+
+<p>No hace falta memorizar símbolos. Cada fórmula es una manera compacta de expresar una relación entre cosas que podemos observar.</p>
+
+<h3>5.1 Velocidad de giro de la rueda</h3>
+
+<div class="formula">v = ω × r</div>
+
+<p><strong>En palabras:</strong> velocidad de avance = rapidez de giro de la rueda × radio de la rueda.</p>
+
+<ul>
+<li><strong>v:</strong> velocidad de la bicicleta, por ejemplo metros por segundo.</li>
+<li><strong>ω (omega):</strong> cuánto gira la rueda por segundo, en radianes por segundo.</li>
+<li><strong>r:</strong> radio de la rueda, en metros.</li>
+</ul>
+
+<p>Si una rueda es más grande, para una misma rapidez de giro recorre más distancia en cada vuelta. La fórmula supone rodadura sin deslizamiento.</p>
+
+<h3>5.2 Momento angular de una rueda</h3>
+
+<div class="formula">L = I × ω</div>
+
+<p><strong>En palabras:</strong> momento angular = resistencia rotacional de la rueda × rapidez de giro.</p>
+
+<ul>
+<li><strong>L:</strong> momento angular.</li>
+<li><strong>I:</strong> momento de inercia: indica cómo está distribuida la masa respecto al eje. Una masa más alejada del eje suele aumentar este valor.</li>
+<li><strong>ω:</strong> velocidad angular.</li>
+</ul>
+
+<p>Una rueda que gira más rápido, o que tiene más masa distribuida lejos del eje, suele tener más momento angular. Por eso puede ser más difícil cambiar la orientación de su eje.</p>
+
+<h3>5.3 Torque y cambio del momento angular</h3>
+
+<div class="formula">τ = ΔL / Δt</div>
+
+<p><strong>En palabras:</strong> el torque mide cuánto cambia el momento angular durante un intervalo de tiempo.</p>
+
+<ul>
+<li><strong>τ:</strong> torque o momento de fuerza.</li>
+<li><strong>ΔL:</strong> cambio del momento angular.</li>
+<li><strong>Δt:</strong> tiempo empleado.</li>
+</ul>
+
+<p>En forma más general, el torque es la rapidez de cambio del vector momento angular.</p>
+
+<h3>5.4 Equilibrio en una curva</h3>
+
+<div class="formula">tan(θ) = v² / (R × g)</div>
+
+<p>Esta relación describe aproximadamente una bicicleta que toma una curva estable, sin aceleración lateral adicional y con el conjunto inclinado de forma compatible con la curva.</p>
+
+<ul>
+<li><strong>θ:</strong> ángulo de inclinación respecto de la vertical.</li>
+<li><strong>v:</strong> velocidad.</li>
+<li><strong>R:</strong> radio de la curva.</li>
+<li><strong>g:</strong> aceleración de la gravedad, aproximadamente 9,81 m/s².</li>
+<li><strong>tan:</strong> función trigonométrica que relaciona el ángulo con las proporciones de un triángulo.</li>
+</ul>
+
+<p>Lectura intuitiva: a más velocidad, para una curva del mismo radio hace falta más inclinación. Para una misma velocidad, una curva más cerrada exige más inclinación.</p>
+
+<h3>5.5 Fuerza centrípeta</h3>
+
+<div class="formula">F = m × v² / R</div>
+
+<p>Es la fuerza neta dirigida hacia el centro de la curva necesaria para cambiar continuamente la dirección del movimiento.</p>
+
+<ul>
+<li><strong>F:</strong> fuerza, en newtons.</li>
+<li><strong>m:</strong> masa total.</li>
+<li><strong>v:</strong> velocidad.</li>
+<li><strong>R:</strong> radio de la curva.</li>
+</ul>
+
+<p>Duplicar la velocidad, manteniendo la misma curva, multiplica por cuatro la fuerza necesaria: aparece el cuadrado de la velocidad.</p>
+
+<h3>5.6 Torque producido por el peso</h3>
+
+<div class="formula">τ = m × g × d</div>
+
+<p>Es una forma sencilla de calcular el torque del peso cuando la distancia d es la distancia perpendicular entre el eje de giro considerado y la línea de acción del peso.</p>
+
+<p>Cuanto mayor sea la masa o el brazo de palanca, mayor puede ser el efecto de vuelco.</p>
+
+<h3>5.7 ¿Qué fórmula explica toda la bicicleta?</h3>
+
+<p>No existe una fórmula escolar única que explique por completo la estabilidad de cualquier bicicleta.</p>
+
+<p>Los modelos completos de dinámica de bicicletas combinan ecuaciones de movimiento, geometría, masas, inercias, velocidad y contacto con el suelo.</p>
+
+<p>El modelo clásico de Whipple, por ejemplo, es un modelo matemático mucho más elaborado.</p>
+
+<div class="callout">
+<strong>Qué conviene recordar:</strong> las fórmulas anteriores explican piezas del fenómeno. No deben sumarse como si fueran una receta universal para calcular si cualquier bicicleta se mantendrá sola en pie.
+</div>
+
+</section>
+
+<!-- AUTOESTABILIDAD -->
+
+<section class="page" id="autoestabilidad">
+
+<h2>6. AUTOESTABILIDAD: UNA BICICLETA QUE SE CORRIGE SOLA</h2>
+
+<p>Se llama autoestabilidad a la capacidad de una bicicleta sin conductor para recuperar, dentro de ciertas condiciones, una marcha aproximadamente vertical después de una pequeña perturbación.</p>
+
+<h3>El experimento de 2011</h3>
+
+<p>El equipo de investigación construyó una bicicleta experimental con ruedas adicionales contrarrotatorias para cancelar el momento angular giroscópico neto y una geometría de contacto que eliminaba el avance positivo convencional.</p>
+
+<p>Aun así, el vehículo podía recuperar la marcha vertical a velocidades adecuadas.</p>
+
+<p>La lección fue que la estabilidad depende de la interacción de muchos parámetros.</p>
+
+<p>La posición de las masas del conjunto delantero y la inclinación del eje de dirección pueden generar acoplamientos que favorecen que la dirección responda a una caída.</p>
+
+<h3>¿Todas las bicicletas son autoestables?</h3>
+
+<p>No.</p>
+
+<p>La autoestabilidad depende de la velocidad y del diseño. Una bicicleta puede ser estable en cierto intervalo de velocidades y no serlo por debajo o por encima.</p>
+
+<p>Además, una perturbación grande, un neumático que pierde adherencia, una holgura mecánica o un suelo irregular pueden impedir la recuperación.</p>
+
+<h3>Estabilidad no significa conducción sin esfuerzo</h3>
+
+<p>Que una bicicleta pueda autoestabilizarse no significa que el ciclista no tenga que conducir.</p>
+
+<p>Para elegir la trayectoria, evitar obstáculos, frenar y mantener una velocidad adecuada, el ciclista debe controlar la bicicleta.</p>
+
+</section>
+
+<!-- MITOS -->
+
+<section class="page" id="mitos">
+
+<h2>7. MITOS Y ERRORES FRECUENTES</h2>
+
+<div class="card">
+<h3>Mito 1: «Las ruedas giran y por eso la bicicleta no cae»</h3>
+<p><strong>Realidad:</strong> el efecto giroscópico ayuda, pero no es imprescindible ni explica por sí solo la estabilidad.</p>
+</div>
+
+<div class="card">
+<h3>Mito 2: «El manillar siempre gira solo hacia donde cae»</h3>
+<p><strong>Realidad:</strong> puede ocurrir como parte de la respuesta dinámica, pero depende de la geometría, las masas, las fuerzas de contacto y la velocidad. El ciclista también puede provocar la corrección.</p>
+</div>
+
+<div class="card">
+<h3>Mito 3: «Cuanto más rápido, más estable siempre»</h3>
+<p><strong>Realidad:</strong> la estabilidad no crece indefinidamente con la velocidad. Cada diseño tiene un comportamiento propio y existen riesgos adicionales al aumentar la velocidad.</p>
+</div>
+
+<div class="card">
+<h3>Mito 4: «La bicicleta está cayéndose continuamente»</h3>
+<p><strong>Realidad:</strong> es una metáfora útil para describir pequeñas desviaciones y correcciones. En marcha recta estable, no tiene por qué estar en una caída permanente.</p>
+</div>
+
+<div class="card">
+<h3>Mito 5: «Si cancelo el efecto giroscópico, la bicicleta será imposible de equilibrar»</h3>
+<p><strong>Realidad:</strong> el experimento publicado en Science en 2011 demostró lo contrario: otros mecanismos pueden proporcionar autoestabilidad.</p>
+</div>
+
+</section>
+
+<!-- PREGUNTAS -->
+
+<section class="page" id="preguntas">
+
+<h2>8. PREGUNTAS Y RESPUESTAS POR NIVEL DE DIFICULTAD</h2>
+
+<p class="muted">De lo más sencillo a lo más avanzado. Las respuestas repasan los conceptos del tutorial.</p>
+
+<h3><span class="pill">NIVEL 1</span> COMPRENSIÓN BÁSICA</h3>
+
+<details><summary>1. ¿Por qué se cae una bicicleta parada?</summary>
+<p>Porque sus dos ruedas ofrecen una base de apoyo lateral muy estrecha. Si el centro de gravedad se desplaza fuera de la línea de apoyo, la gravedad aumenta la inclinación y la bicicleta cae si nadie la corrige.</p></details>
+
+<details><summary>2. ¿Qué es el centro de gravedad?</summary>
+<p>Es el punto imaginario donde podemos considerar concentrado el peso del conjunto bicicleta y ciclista.</p></details>
+
+<details><summary>3. ¿Por qué un pie en el suelo ayuda?</summary>
+<p>Porque añade un tercer apoyo y amplía mucho la zona dentro de la cual puede mantenerse el centro de gravedad.</p></details>
+
+<details><summary>4. ¿Qué cambia cuando la bicicleta avanza?</summary>
+<p>Puede cambiar su trayectoria mediante la dirección. Esa capacidad permite que los puntos de apoyo sigan una curva y ayuden a recuperar el equilibrio.</p></details>
+
+<details><summary>5. ¿La bicicleta está cayéndose todo el tiempo?</summary>
+<p>No literalmente. Es una metáfora: en marcha puede experimentar inclinaciones pequeñas que se corrigen de forma continua o dinámica.</p></details>
+
+<h3><span class="pill">NIVEL 2</span> MOVIMIENTO Y DIRECCIÓN</h3>
+
+<details><summary>6. ¿Qué hace el manillar para evitar la caída?</summary>
+<p>Orienta la rueda delantera y modifica la trayectoria. Si la bicicleta se inclina hacia un lado, una curva hacia ese lado puede ayudar a colocar los apoyos debajo del centro de gravedad.</p></details>
+
+<details><summary>7. ¿El manillar levanta la bicicleta?</summary>
+<p>No directamente. Cambia la trayectoria; las fuerzas entre neumáticos y suelo y el movimiento curvo permiten que el conjunto recupere una inclinación menor.</p></details>
+
+<details><summary>8. ¿Qué es el avance o trail?</summary>
+<p>Es la distancia en el suelo entre la intersección del eje de dirección con el suelo y el contacto del neumático delantero. En bicicletas convencionales suele ser positivo y contribuye a la respuesta de la dirección.</p></details>
+
+<details><summary>9. ¿Qué tiene que ver el carrito del supermercado?</summary>
+<p>Su rueda giratoria tiende a alinearse con la dirección de desplazamiento. El avance de una horquilla puede producir una tendencia de orientación parecida, aunque una bicicleta es un sistema mucho más complejo.</p></details>
+
+<details><summary>10. ¿Cualquier bicicleta se mantiene sola?</summary>
+<p>No. Depende del diseño, la velocidad, la superficie y el tamaño de la perturbación.</p></details>
+
+<h3><span class="pill">NIVEL 3</span> EFECTO GIROSCÓPICO</h3>
+
+<details><summary>11. ¿Qué es un giroscopio?</summary>
+<p>Es un sistema giratorio cuyo momento angular condiciona cómo cambia la orientación de su eje.</p></details>
+
+<details><summary>12. ¿Qué es el momento angular?</summary>
+<p>Es una magnitud que describe el estado de rotación. Para una rueda que gira alrededor de su eje, depende de su momento de inercia y de su velocidad angular.</p></details>
+
+<details><summary>13. ¿Qué es la precesión?</summary>
+<p>Es el cambio de orientación del eje de giro que aparece cuando actúa un torque. La respuesta puede darse en una dirección distinta de la intuida al empujar.</p></details>
+
+<details><summary>14. ¿El efecto giroscópico impide que la bicicleta caiga?</summary>
+<p>No por sí solo. Contribuye a la dinámica, pero no es una condición necesaria para la autoestabilidad.</p></details>
+
+<details><summary>15. ¿Qué demostró el estudio de 2011?</summary>
+<p>Que una bicicleta experimental podía autoestabilizarse sin momento angular giroscópico neto habitual y sin avance positivo convencional. Por tanto, esos efectos no son imprescindibles.</p></details>
+
+<h3><span class="pill">NIVEL 4</span> FÓRMULAS Y RAZONAMIENTO</h3>
+
+<details><summary>16. ¿Qué significa v = ω × r?</summary>
+<p>Que la velocidad de avance de una rueda que rueda sin deslizar es su rapidez angular multiplicada por el radio.</p></details>
+
+<details><summary>17. ¿Qué significa L = I × ω?</summary>
+<p>Que el momento angular depende de cómo está distribuida la masa respecto al eje (I) y de lo rápido que gira la rueda (ω).</p></details>
+
+<details><summary>18. ¿Qué expresa τ = ΔL / Δt?</summary>
+<p>Que el torque mide la rapidez con la que cambia el momento angular. En forma vectorial general, el torque es la derivada temporal del momento angular.</p></details>
+
+<details><summary>19. ¿Qué expresa tan(θ) = v² / (R × g)?</summary>
+<p>La inclinación aproximada necesaria para una curva estable: más velocidad o una curva más cerrada requieren más inclinación.</p></details>
+
+<details><summary>20. ¿Por qué aparece v² en la fuerza centrípeta?</summary>
+<p>Porque la fuerza necesaria para curvar el movimiento crece con el cuadrado de la velocidad. Duplicar la velocidad exige cuatro veces la fuerza para el mismo radio.</p></details>
+
+<details><summary>21. ¿Qué representa τ = m × g × d?</summary>
+<p>Una expresión sencilla del torque del peso: masa por gravedad por brazo de palanca perpendicular.</p></details>
+
+<h3><span class="pill">NIVEL 5</span> COMPRENSIÓN AVANZADA</h3>
+
+<details><summary>22. ¿Qué es la autoestabilidad?</summary>
+<p>La capacidad de una bicicleta sin conductor para recuperar una marcha aproximadamente vertical después de una perturbación pequeña, dentro de un intervalo de condiciones.</p></details>
+
+<details><summary>23. ¿Por qué importan las masas del conjunto delantero?</summary>
+<p>Su posición modifica cómo se acoplan la inclinación y la dirección. En el experimento de 2011, la distribución de masas fue una pieza importante de la estabilidad.</p></details>
+
+<details><summary>24. ¿Qué es el modelo de Whipple?</summary>
+<p>Es un modelo matemático clásico que representa la bicicleta como cuerpos rígidos conectados, ruedas y dirección, y permite estudiar su dinámica y estabilidad.</p></details>
+
+<details><summary>25. ¿Una bicicleta estable no necesita al ciclista?</summary>
+<p>No. La autoestabilidad de un vehículo sin conductor bajo condiciones concretas no equivale a poder elegir ruta, esquivar obstáculos o frenar sin control humano.</p></details>
+
+<details><summary>26. ¿Cuál es la explicación completa en una frase?</summary>
+<p>Una bicicleta en movimiento puede equilibrarse porque inclinación, dirección, geometría, distribución de masas, fuerzas de contacto y efectos giroscópicos interactúan para modificar su trayectoria; ningún factor aislado explica todos los casos.</p></details>
+
+</section>
+
+<!-- GLOSARIO -->
+
+<section class="page" id="glosario">
+
+<h2>9. GLOSARIO DE TÉRMINOS TÉCNICOS Y SÍMBOLOS</h2>
+
+<p class="muted">Toca cada término para desplegar su explicación.</p>
+
+<details><summary>Aceleración</summary><p>Cambio de velocidad con el tiempo. También puede cambiar la dirección del movimiento, aunque la rapidez sea constante.</p></details>
+
+<details><summary>Aceleración centrípeta</summary><p>Aceleración dirigida hacia el centro de una curva que cambia continuamente la dirección de la velocidad.</p></details>
+
+<details><summary>Autoestabilidad</summary><p>Capacidad de un sistema en movimiento para recuperar el equilibrio tras una pequeña perturbación sin intervención de un conductor.</p></details>
+
+<details><summary>Avance / Trail</summary><p>Distancia sobre el suelo entre el punto de contacto del neumático delantero y donde el eje de dirección imaginario corta el suelo.</p></details>
+
+<details><summary>Base de apoyo</summary><p>Zona delimitada por los puntos o superficies que sostienen un objeto.</p></details>
+
+<details><summary>Centro de gravedad</summary><p>Punto imaginario donde se considera concentrado el peso total de un cuerpo o conjunto.</p></details>
+
+<details><summary>Centro de masa</summary><p>Punto que representa la distribución de la masa. En un campo gravitatorio uniforme coincide prácticamente con el centro de gravedad.</p></details>
+
+<details><summary>Curvatura / radio de curva</summary><p>La curvatura indica cuánto gira una trayectoria; el radio es la distancia desde el centro de la curva hasta esa trayectoria. Radio pequeño significa curva cerrada.</p></details>
+
+<details><summary>Dinámica</summary><p>Parte de la física que estudia cómo las fuerzas producen o modifican el movimiento.</p></details>
+
+<details><summary>Equilibrio dinámico</summary><p>Estado en movimiento en el que las fuerzas y los movimientos se combinan para mantener una condición estable, aunque el sistema no esté inmóvil.</p></details>
+
+<details><summary>Fuerza centrípeta</summary><p>Nombre de la fuerza neta dirigida hacia el centro de una trayectoria curva. No es una fuerza nueva: puede proceder de varias fuerzas reales.</p></details>
+
+<details><summary>Giroscopio</summary><p>Objeto giratorio cuyo momento angular condiciona cómo cambia la orientación de su eje.</p></details>
+
+<details><summary>Gravedad (g)</summary><p>Atracción terrestre. Cerca de la superficie de la Tierra, g vale aproximadamente 9,81 metros por segundo al cuadrado.</p></details>
+
+<details><summary>Inercia</summary><p>Tendencia de un cuerpo a oponerse a cambios en su movimiento.</p></details>
+
+<details><summary>Momento de inercia (I)</summary><p>Medida de cómo está distribuida la masa respecto a un eje de giro. Cuanta más masa haya lejos del eje, mayor suele ser.</p></details>
+
+<details><summary>Momento angular (L)</summary><p>Magnitud que describe el movimiento de rotación de un objeto.</p></details>
+
+<details><summary>Neumático / cubierta</summary><p>Elemento de goma que toca el suelo y transmite fuerzas de frenado, avance y giro mediante el contacto.</p></details>
+
+<details><summary>Precesión</summary><p>Cambio de orientación del eje de un objeto giratorio cuando actúa un torque.</p></details>
+
+<details><summary>Radio de rueda (r)</summary><p>Distancia desde el centro de la rueda hasta la superficie exterior de rodadura.</p></details>
+
+<details><summary>Radian</summary><p>Unidad para medir ángulos. Una vuelta completa equivale a 2π radianes.</p></details>
+
+<details><summary>Rodadura sin deslizamiento</summary><p>Situación en la que la rueda rueda sin patinar sobre el suelo en el punto de contacto.</p></details>
+
+<details><summary>Torque / momento de fuerza (τ)</summary><p>Capacidad de una fuerza para producir giro alrededor de un punto o eje. Depende de la fuerza y de su brazo de palanca.</p></details>
+
+<details><summary>Velocidad angular (ω)</summary><p>Indica cuánto gira un objeto por unidad de tiempo; se mide habitualmente en radianes por segundo.</p></details>
+
+<details><summary>Whipple, modelo de</summary><p>Modelo matemático clásico de la bicicleta que permite estudiar su movimiento y estabilidad teniendo en cuenta masas, ruedas, geometría y dirección.</p></details>
+
+<details><summary>Yaw / guiñada</summary><p>Giro del vehículo alrededor de un eje vertical: cambia hacia dónde apunta la bicicleta vista desde arriba.</p></details>
+
+<details><summary>θ (theta)</summary><p>Letra griega usada aquí para representar el ángulo de inclinación de la bicicleta respecto de la vertical.</p></details>
+
+<details><summary>ω (omega)</summary><p>Letra griega que representa la velocidad angular, es decir, la rapidez de giro.</p></details>
+
+<details><summary>τ (tau)</summary><p>Letra griega usada para representar el torque o momento de fuerza.</p></details>
+
+<details><summary>Δ (delta)</summary><p>Significa «cambio» o «variación». Por ejemplo, Δt es un intervalo de tiempo y ΔL un cambio del momento angular.</p></details>
+
+</section>
+
+<!-- FUENTES -->
+
+<section class="page" id="fuentes">
+
+<h2>10. FUENTES Y LECTURAS</h2>
+
+<p>Fuentes científicas y divulgativas utilizadas para contrastar la explicación. Todos los enlaces tienen un botón para abrirlos en una nueva ventana.</p>
+
+<div class="source">
+<strong>1. Kooijman et al. (2011) — A bicycle can be self-stable without gyroscopic or caster effects.</strong>
+<p>Artículo científico publicado en Science. Fuente principal para la demostración de que ni el efecto giroscópico ni el avance positivo son imprescindibles para la autoestabilidad.</p>
+<a class="openlink" href="https://doi.org/10.1126/science.1201959" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>2. Cornell Chronicle — Researchers explain why bicycles balance themselves (2011).</strong>
+<p>Explicación divulgativa del experimento, el diseño de la bicicleta y el papel de la distribución de masas.</p>
+<a class="openlink" href="https://news.cornell.edu/stories/2011/04/researchers-explain-why-bicycles-balance-themselves" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>3. Arend Schwab — TMS bicycle / Stable bicycle.</strong>
+<p>Material del grupo de investigación y explicaciones del experimento de la bicicleta autoestable.</p>
+<a class="openlink" href="https://arendschwab.com/research/stablebicycle/" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>4. Hugh Hunt, University of Cambridge — Are Gyroscopic Effects Significant When Riding A Bicycle?</strong>
+<p>Demostraciones y discusión divulgativa sobre el papel de los efectos giroscópicos y el avance de dirección.</p>
+<a class="openlink" href="https://www3.eng.cam.ac.uk/~hemh1/gyrobike.htm" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>5. CORDIS, Comisión Europea — New research uncovers why a bicycle stays stable when moving (2011).</strong>
+<p>Resumen del hallazgo y de la importancia de la distribución de masas.</p>
+<a class="openlink" href="https://cordis.europa.eu/article/id/33320-new-research-uncovers-why-a-bicycle-stays-stable-when-moving" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>6. ArXiv — The self-stabilising dynamics of bicycles.</strong>
+<p>Trabajo teórico sobre la dinámica lateral y la relación entre inclinación y dirección.</p>
+<a class="openlink" href="https://arxiv.org/abs/1009.5574" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="source">
+<strong>7. Kooijman et al. — Material suplementario del estudio (PDF).</strong>
+<p>Documento técnico complementario con explicaciones de las fuerzas que pueden enderezar una bicicleta.</p>
+<a class="openlink" href="https://arendschwab.com/assets/pdf/kooijman2011bicycleSOM.pdf" target="_blank" rel="noopener">Abrir enlace en nueva ventana ↗</a>
+</div>
+
+<div class="callout">
+<strong>Nota de alcance:</strong> las fórmulas de este tutorial son relaciones físicas introductorias y aproximaciones útiles para comprender aspectos concretos. No sustituyen un modelo completo de dinámica de bicicletas ni un cálculo de diseño.
+</div>
+
+</section>
+
+<!-- CRÉDITOS -->
+
+<section class="page" id="creditos">
+
+<h2>11. CRÉDITOS</h2>
+
+<div class="card">
+
+<p class="kicker">Autoría y edición</p>
+
+<h3>CRÉDITOS: RUBÉN SBARSKY.</h3>
+
+<p><strong>FECHA 📆 :</strong> 26/12/2026.</p>
+
+<p><strong>HORA 🕰:</strong> 06:39:32.</p>
+
+<p><strong>VALENCIA</strong></p>
+
+</div>
+
+<p class="small">Tutorial divulgativo de física y mecánica de la bicicleta. Las fuentes científicas se identifican en la pestaña FUENTES.</p>
+
+</section>
+
+</main>
+
+<footer>
+Por qué una bicicleta parada se cae y por qué no en movimiento · by Rubén Sbarsky
+</footer>
+
+<script>
+
+const pages=[
+['INICIO','inicio'],
+['EQUILIBRIO','equilibrio'],
+['EN MOVIMIENTO','movimiento'],
+['DIRECCIÓN Y GEOMETRÍA','direccion'],
+['EFECTO GIROSCÓPICO','giroscopico'],
+['FÓRMULAS','formulas'],
+['AUTOESTABILIDAD','autoestabilidad'],
+['MITOS','mitos'],
+['PREGUNTAS Y RESPUESTAS','preguntas'],
+['GLOSARIO','glosario'],
+['FUENTES','fuentes'],
+['CRÉDITOS','creditos']
+];
+
+const tabs=document.getElementById('tabs');
+const menu=document.getElementById('menuItems');
+
+pages.forEach(([label,id])=>{
+
+const b=document.createElement('button');
+
+b.className='tab'+(id==='inicio'?' active':'');
+b.textContent=label;
+b.dataset.page=id;
+
+b.addEventListener('click',()=>show(id));
+
+tabs.appendChild(b);
+
+const a=document.createElement('a');
+
+a.href='#'+id;
+a.textContent=label;
+
+a.addEventListener('click',e=>{
+e.preventDefault();
+show(id);
+menu.classList.remove('open');
+});
+
+menu.appendChild(a);
+
+});
+
+function show(id){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.toggle('active',p.id===id);
+});
+
+document.querySelectorAll('.tab').forEach(t=>{
+t.classList.toggle('active',t.dataset.page===id);
+});
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+const menuBtn=document.getElementById('menuBtn');
+
+menuBtn.addEventListener('click',()=>{
+menu.classList.toggle('open');
+});
+
+document.addEventListener('click',e=>{
+if(!e.target.closest('.menu')){
+menu.classList.remove('open');
+}
+});
+
+const themeBtn=document.getElementById('themeBtn');
+
+function setTheme(light){
+
+document.body.classList.toggle('light',light);
+
+themeBtn.textContent=light
+?'🌙 Cambiar a oscuro'
+:'☀️ Cambiar a claro';
+
+}
+
+setTheme(false);
+
+themeBtn.addEventListener('click',()=>{
+setTheme(!document.body.classList.contains('light'));
+});
+
+</script>
+
+</body>
+</html>
