@@ -1,0 +1,3382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1F1008" id="themeMeta">
+<meta name="description" content="Tutorial interactivo y autónomo sobre prevención, identificación de riesgos y actuación ante incendios en baterías de ion-litio para bicicletas eléctricas. Versión V003.">
+<title>Baterías de ion-litio: prevención y emergencias | V003</title>
+
+<!--
+  ============================================================================
+  TUTORIAL HTML PROFESIONAL — VERSIÓN V003
+  Método: SKILL-tutorial-html-profesional-v3.0.0.md
+  Autor del tutorial y método: Rubén Sbarsky
+  Fecha y hora fijadas de creación: 31/12/2026 · 13:40 CET (España)
+  Dependencias externas: NINGUNA (archivo 100 % autocontenido)
+  Diseño base móvil primero: 360 px en adelante
+  ============================================================================
+-->
+
+<style>
+/* ---------------------------------------------------------------------------
+   1. TOKENS DE DISEÑO — PALETA TERRACOTA Y EXPRESO
+   Modo oscuro activado por defecto (bark / barkCard / barkBorder).
+   Modo claro activado con la clase body.light (cream / white / espresso).
+--------------------------------------------------------------------------- */
+:root {
+  /* Paleta fija de referencia */
+  --pastel: #FFD7D9;
+  --salmon: #F99490;
+  --terracotta: #DD6450;
+  --sienna: #A74926;
+  --espresso: #603218;
+  --caoba: #7D361C;
+  --arcilla: #C4553B;
+  --oxido: #843B1F;
+  --white: #FFFFFF;
+  --cream: #FFF8F7;
+  --blush: #FFECEE;
+  --bark: #1F1008;
+  --bark-card: #2D170C;
+  --bark-border: #4D2815;
+  --safe-green: #10B981;
+
+  /* Variables semánticas (modo oscuro por defecto) */
+  --bg: var(--bark);
+  --surface: var(--bark-card);
+  --surface-2: #3A1F11;
+  --surface-hover: #462514;
+  --text: #FFF1F0;
+  --muted: #F8DDDC;
+  --accent: var(--sienna);
+  --accent-text: var(--white);
+  --accent-soft: var(--salmon);
+  --border: var(--bark-border);
+  --danger-bg: #3D1712;
+  --danger-border: var(--terracotta);
+  --danger-text: #FFE7E8;
+  --info-bg: #321C10;
+  --info-border: var(--salmon);
+  --safe-bg: #102B22;
+  --safe-text: #D1FAE5;
+  --tag-bg: #452313;
+  --tag-text: var(--pastel);
+  --code-bg: #160B05;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  /* Gradientes de referencia */
+  --grad-hero: linear-gradient(135deg, #603218 0%, #7D361C 50%, #A74926 100%);
+  --grad-progress: linear-gradient(90deg, #A74926 0%, #DD6450 50%, #F99490 100%);
+  --grad-brand: linear-gradient(135deg, #DD6450 0%, #603218 100%);
+
+  /* Tipografía del sistema (sin fuentes remotas) y escala adaptable */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-scale: 1;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+body.light {
+  --bg: var(--cream);
+  --surface: var(--white);
+  --surface-2: var(--blush);
+  --surface-hover: #FBE0E3;
+  --text: var(--espresso);
+  --muted: var(--caoba);
+  --accent: var(--sienna);
+  --accent-text: var(--white);
+  --accent-soft: var(--oxido);
+  --border: #E6C7C4;
+  --danger-bg: #FFF0EE;
+  --danger-border: #B42318;
+  --danger-text: #7A1C14;
+  --info-bg: #FFECEE;
+  --info-border: var(--oxido);
+  --safe-bg: #ECFDF5;
+  --safe-text: #065F46;
+  --tag-bg: var(--blush);
+  --tag-text: var(--espresso);
+  --code-bg: #FFF1F0;
+  --shadow: 0 8px 24px rgba(96, 50, 24, 0.12);
+}
+
+/* ---------------------------------------------------------------------------
+   2. RESET BASE, ACCESIBILIDAD Y MÓVIL PRIMERO (360 PX)
+--------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Enlace de salto para teclado */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--white);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   3. BARRA DE PROGRESO Y CABECERA COMPACTA FIJA
+--------------------------------------------------------------------------- */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(125, 54, 28, 0.25);
+  z-index: 60;
+}
+.progress-fill {
+  height: 100%;
+  width: 6.25%;
+  background: var(--grad-progress);
+  transition: width 0.25s ease;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px 8px;
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--grad-brand);
+  border: 1px solid var(--accent-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--white);
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.brand-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: block;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Botones con área táctil >= 44 x 44 px */
+button, .btn {
+  appearance: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover, .btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-soft);
+}
+
+button:active, .btn:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.primary, .btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+button.primary:hover, .btn.primary:hover {
+  background: var(--arcilla);
+  border-color: var(--arcilla);
+}
+
+button.ghost-sm {
+  padding: 8px 11px;
+  font-size: 0.82rem;
+}
+
+/* Pestañas horizontales desplazables en móvil */
+.tabs-wrapper {
+  max-width: 1040px;
+  margin: 8px auto 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 7px 13px;
+  font-size: 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------------------
+   4. PANEL DE BÚSQUEDA GLOBAL DESPLEGABLE
+--------------------------------------------------------------------------- */
+.search-drawer {
+  display: none;
+  max-width: 1040px;
+  margin: 8px auto 0;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.search-drawer.open {
+  display: block;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input[type="search"], input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input[type="search"]::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.search-results {
+  margin-top: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-result-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.search-result-section {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-soft);
+}
+
+.search-result-snippet {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   5. ÍNDICE DESPLEGABLE (DRAWER / MODAL)
+--------------------------------------------------------------------------- */
+.index-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 7, 3, 0.78);
+  padding: 16px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.index-backdrop.open {
+  display: flex;
+}
+
+.index-dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 18px;
+  margin-top: 2vh;
+  box-shadow: var(--shadow);
+}
+
+.index-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.index-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.index-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.index-link {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.index-link[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+.index-num {
+  opacity: 0.8;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   6. CONTENIDO PRINCIPAL, HERO Y PANELES
+--------------------------------------------------------------------------- */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 14px 64px;
+}
+
+.panel {
+  margin-bottom: 24px;
+}
+
+/* Mejora progresiva: solo oculta paneles inactivos cuando JS está activo */
+.js-enabled .panel {
+  display: none;
+}
+.js-enabled .panel.active {
+  display: block;
+}
+
+.hero-card {
+  background: var(--grad-hero);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  border: 1px solid var(--accent-soft);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 780px) {
+  .hero-card { padding: 30px; }
+  .hero-grid {
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 30px;
+  }
+}
+
+.hero-svg-box {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 217, 0.35);
+  background: #1F1008;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero-svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.hero-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.hero-controls button {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  background: rgba(31, 16, 8, 0.75);
+  color: #FFF1F0;
+  border-color: rgba(255, 215, 217, 0.4);
+}
+.hero-controls button:hover {
+  background: rgba(31, 16, 8, 0.95);
+}
+
+.hero-signature {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #FFD7D9;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.hero-card h1 {
+  font-size: clamp(1.65rem, 6vw, 2.7rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--white);
+}
+
+.hero-lead {
+  font-size: 1.02rem;
+  color: #FFF1F0;
+  margin: 0 0 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-actions .btn-hero {
+  background: #FFFFFF;
+  color: #603218;
+  border-color: #FFFFFF;
+  font-weight: 800;
+}
+.hero-actions .btn-hero:hover {
+  background: #FFECEE;
+}
+
+.hero-actions .btn-hero-sec {
+  background: rgba(31, 16, 8, 0.5);
+  color: #FFFFFF;
+  border-color: rgba(255, 215, 217, 0.55);
+}
+.hero-actions .btn-hero-sec:hover {
+  background: rgba(31, 16, 8, 0.85);
+}
+
+/* Encabezados de sección */
+h2 {
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  line-height: 1.2;
+  margin: 0.8em 0 0.5em;
+  color: var(--text);
+}
+
+h2.section-title {
+  margin-top: 0.2em;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+h3 {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  margin: 1.1em 0 0.4em;
+  color: var(--accent-soft);
+}
+
+p {
+  margin: 0.65em 0;
+}
+
+ul, ol {
+  margin: 0.5em 0 0.9em;
+  padding-left: 1.35rem;
+}
+
+li {
+  margin: 0.35em 0;
+}
+
+a {
+  color: var(--accent-soft);
+  text-underline-offset: 3px;
+}
+
+.small {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   7. TARJETAS, AVISOS, ETIQUETAS, TABLAS Y DIAGRAMA
+--------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.card h3:first-child,
+.card h4:first-child {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.notice {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 6px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  margin: 14px 0;
+  color: var(--danger-text);
+}
+
+.notice strong {
+  color: var(--danger-text);
+}
+
+.notice-info {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-left: 6px solid var(--info-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.summary-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+
+.summary-box h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 0 4px 4px 0;
+}
+
+.tag-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.tag-safe {
+  background: var(--safe-bg);
+  color: var(--safe-text);
+  border-color: var(--safe-green);
+}
+
+/* Tablas adaptables sin desbordar 360 px */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin: 14px 0;
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 800;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Diagrama de flujo de decisión de emergencia */
+.flow-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 14px 0;
+}
+.flow-question {
+  text-align: center;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-weight: 800;
+}
+.flow-arrow {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--accent-soft);
+  margin: 4px 0;
+  font-weight: 900;
+}
+.flow-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+.flow-yes {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  color: var(--danger-text);
+}
+.flow-no {
+  background: var(--info-bg);
+  border: 2px solid var(--info-border);
+  border-radius: var(--radius-md);
+  padding: 13px;
+}
+
+/* ---------------------------------------------------------------------------
+   8. BLOQUES DESPLEGABLES, CHECKLISTS Y PROMPTS
+--------------------------------------------------------------------------- */
+details.qa, details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+details.qa summary, details.accordion summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 16px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+details.qa summary::-webkit-details-marker,
+details.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.qa summary::after,
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--accent-soft);
+  flex-shrink: 0;
+}
+
+details.qa[open] summary::after,
+details.accordion[open] summary::after {
+  content: "−";
+}
+
+details.qa[open] summary,
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.details-body {
+  padding: 14px 16px;
+}
+
+.details-body p:first-child {
+  margin-top: 0;
+}
+
+.prompt-pre {
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+/* Checklists interactivas */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.checklist li {
+  margin: 6px 0;
+}
+
+.check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.check-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.check-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Filtros */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+/* Glosario */
+.gloss-alpha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.gloss-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+
+.gloss-term {
+  font-weight: 800;
+  color: var(--accent-soft);
+  font-size: 1rem;
+}
+
+/* Resaltado temporal al saltar desde búsqueda */
+.search-highlight {
+  box-shadow: 0 0 0 3px var(--salmon);
+  transition: box-shadow 0.4s ease;
+}
+
+/* Navegación anterior / siguiente */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.pager-info {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   9. CRÉDITOS Y PIE DE PÁGINA
+--------------------------------------------------------------------------- */
+.credits-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.credits-svg {
+  max-width: 300px;
+  margin: 16px auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #1F1008;
+}
+.credits-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.credits-author {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  font-weight: 900;
+  margin: 12px 0 4px;
+  color: var(--accent-soft);
+  letter-spacing: 0.01em;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 16px 36px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* Aviso toast no bloqueante (nunca usar alert()) */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--espresso);
+  color: var(--white);
+  border: 1px solid var(--salmon);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow);
+  max-width: calc(100vw - 24px);
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Control de pausa global de animaciones SVG */
+.motion-paused svg * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg *, .progress-fill, .toast, button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   10. ESTILOS DE IMPRESIÓN
+--------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .progress-track,
+  .topbar,
+  .search-drawer,
+  .index-backdrop,
+  .pager,
+  .hero-controls,
+  .filter-pills,
+  .gloss-alpha,
+  .copy-btn,
+  .reset-ck-btn,
+  .toast,
+  .skip-link,
+  input[type="search"] {
+    display: none !important;
+  }
+  .panel,
+  .js-enabled .panel {
+    display: block !important;
+    page-break-after: auto;
+    margin-bottom: 24px;
+  }
+  .card, .notice, .notice-info, .summary-box, details.qa, details.accordion, .table-wrap, .flow-box {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .hero-card {
+    background: #F5F5F5 !important;
+    color: #000000 !important;
+    border: 1px solid #888888 !important;
+    box-shadow: none !important;
+  }
+  .hero-card h1, .hero-lead, .hero-signature, h2, h3, a, .small, .gloss-term {
+    color: #000000 !important;
+  }
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+  .index-link::after { content: ""; }
+  .hero-actions { display: none !important; }
+  details.qa[open] .details-body,
+  details.accordion[open] .details-body {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<!-- Barra visual de progreso de lectura (gradiente Terracota y Expreso) -->
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- Plantilla SVG original única: cada montaje sustituye __ID__ por un identificador único -->
+<template id="svg-src">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Ilustración vectorial animada de una batería de ion-litio de bicicleta eléctrica con celdas, módulo BMS, indicadores verdes de supervisión y escudo protector">
+  <defs>
+    <linearGradient id="bgGrad__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A1A0E"/>
+      <stop offset="50%" stop-color="#1F1008"/>
+      <stop offset="100%" stop-color="#140904"/>
+    </linearGradient>
+    <radialGradient id="haloGrad__ID__" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#DD6450" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#A74926" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1F1008" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="packFrame__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD7D9"/>
+      <stop offset="45%" stop-color="#F99490"/>
+      <stop offset="100%" stop-color="#A74926"/>
+    </linearGradient>
+    <linearGradient id="cellGrad__ID__" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7D361C"/>
+      <stop offset="35%" stop-color="#DD6450"/>
+      <stop offset="65%" stop-color="#F99490"/>
+      <stop offset="100%" stop-color="#603218"/>
+    </linearGradient>
+    <linearGradient id="bmsGrad__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D170C"/>
+      <stop offset="100%" stop-color="#160B05"/>
+    </linearGradient>
+    <linearGradient id="shieldOuter__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F99490"/>
+      <stop offset="50%" stop-color="#DD6450"/>
+      <stop offset="100%" stop-color="#843B1F"/>
+    </linearGradient>
+    <linearGradient id="shieldCore__ID__" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A1F11"/>
+      <stop offset="100%" stop-color="#1F1008"/>
+    </linearGradient>
+    <pattern id="gridPat__ID__" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#4D2815" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .s-orbit-a__ID__ { transform-origin: 400px 440px; animation: sSpin__ID__ 26s linear infinite; }
+    .s-orbit-b__ID__ { transform-origin: 400px 440px; animation: sSpinRev__ID__ 34s linear infinite; }
+    .s-wheel-l__ID__ { transform-origin: 155px 255px; animation: sSpin__ID__ 16s linear infinite; }
+    .s-wheel-r__ID__ { transform-origin: 645px 255px; animation: sSpin__ID__ 16s linear infinite; }
+    .s-flow__ID__ { stroke-dasharray: 12 14; animation: sFlow__ID__ 2.4s linear infinite; }
+    .s-led-a__ID__ { animation: sBlink__ID__ 2.2s ease-in-out infinite; }
+    .s-led-b__ID__ { animation: sBlink__ID__ 2.2s ease-in-out 0.7s infinite; }
+    .s-led-c__ID__ { animation: sBlink__ID__ 2.2s ease-in-out 1.4s infinite; }
+    .s-pulse__ID__ { transform-origin: 400px 760px; animation: sPulse__ID__ 3.2s ease-in-out infinite; }
+    .s-wave-1__ID__ { animation: sWave__ID__ 3.6s ease-out infinite; }
+    .s-wave-2__ID__ { animation: sWave__ID__ 3.6s ease-out 1.8s infinite; }
+    .s-ion-1__ID__ { animation: sIon__ID__ 3s ease-in-out infinite; }
+    .s-ion-2__ID__ { animation: sIon__ID__ 3s ease-in-out 1s infinite; }
+    .s-ion-3__ID__ { animation: sIon__ID__ 3s ease-in-out 2s infinite; }
+
+    @keyframes sSpin__ID__ { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sSpinRev__ID__ { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes sFlow__ID__ { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+    @keyframes sBlink__ID__ { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes sPulse__ID__ { 0%, 100% { transform: scale(1); opacity: 0.96; } 50% { transform: scale(1.045); opacity: 1; } }
+    @keyframes sWave__ID__ { 0% { opacity: 0.65; transform: scale(0.95); } 100% { opacity: 0; transform: scale(1.12); } }
+    @keyframes sIon__ID__ { 0%, 100% { transform: translateY(0px); opacity: 0.95; } 50% { transform: translateY(-10px); opacity: 0.5; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .s-orbit-a__ID__, .s-orbit-b__ID__, .s-wheel-l__ID__, .s-wheel-r__ID__,
+      .s-flow__ID__, .s-led-a__ID__, .s-led-b__ID__, .s-led-c__ID__,
+      .s-pulse__ID__, .s-wave-1__ID__, .s-wave-2__ID__,
+      .s-ion-1__ID__, .s-ion-2__ID__, .s-ion-3__ID__ {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Fondo atmosférico y retícula técnica -->
+  <rect width="800" height="1000" fill="url(#bgGrad__ID__)"/>
+  <rect width="800" height="1000" fill="url(#gridPat__ID__)"/>
+  <circle cx="400" cy="440" r="390" fill="url(#haloGrad__ID__)"/>
+
+  <!-- Silueta geométrica de ruedas de bicicleta eléctrica en el fondo -->
+  <g opacity="0.22" stroke="#F99490" fill="none">
+    <g class="s-wheel-l__ID__">
+      <circle cx="155" cy="255" r="88" stroke-width="5"/>
+      <circle cx="155" cy="255" r="18" stroke-width="4"/>
+      <path d="M155 167 L155 343 M67 255 L243 255 M93 193 L217 317 M217 193 L93 317" stroke-width="2"/>
+    </g>
+    <g class="s-wheel-r__ID__">
+      <circle cx="645" cy="255" r="88" stroke-width="5"/>
+      <circle cx="645" cy="255" r="18" stroke-width="4"/>
+      <path d="M645 167 L645 343 M557 255 L733 255 M583 193 L707 317 M707 193 L583 317" stroke-width="2"/>
+    </g>
+    <path d="M155 255 L300 175 L500 175 L645 255 M300 175 L250 135 M500 175 L540 120 L585 120" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Anillos orbitales de monitorización -->
+  <g fill="none">
+    <circle class="s-orbit-a__ID__" cx="400" cy="440" r="295" stroke="#DD6450" stroke-width="2" stroke-dasharray="14 22" opacity="0.45"/>
+    <circle class="s-orbit-b__ID__" cx="400" cy="440" r="255" stroke="#FFD7D9" stroke-width="1.5" stroke-dasharray="6 18" opacity="0.32"/>
+  </g>
+
+  <!-- Ondas de supervisión térmica (capas laterales) -->
+  <g fill="none" stroke="#F99490" stroke-width="2.5" opacity="0.55">
+    <path class="s-wave-1__ID__" style="transform-origin:175px 460px" d="M165 390 Q125 460 165 530"/>
+    <path class="s-wave-2__ID__" style="transform-origin:150px 460px" d="M140 365 Q90 460 140 555"/>
+    <path class="s-wave-1__ID__" style="transform-origin:625px 460px" d="M635 390 Q675 460 635 530"/>
+    <path class="s-wave-2__ID__" style="transform-origin:650px 460px" d="M660 365 Q710 460 660 555"/>
+  </g>
+
+  <!-- Etiqueta superior -->
+  <g>
+    <rect x="230" y="54" width="340" height="44" rx="22" fill="#2D170C" stroke="#F99490" stroke-width="1.5"/>
+    <text x="400" y="83" text-anchor="middle" fill="#FFD7D9" font-size="20" font-family="system-ui, sans-serif" font-weight="700" letter-spacing="2">ION-LITIO · E-BIKE</text>
+  </g>
+
+  <!-- Conector superior de la batería -->
+  <rect x="315" y="132" width="170" height="44" rx="12" fill="url(#packFrame__ID__)"/>
+  <rect x="348" y="144" width="24" height="20" rx="4" fill="#1F1008"/>
+  <rect x="388" y="144" width="24" height="20" rx="4" fill="#1F1008"/>
+  <rect x="428" y="144" width="24" height="20" rx="4" fill="#1F1008"/>
+
+  <!-- Carcasa principal del paquete de batería -->
+  <rect x="215" y="168" width="370" height="495" rx="38" fill="#180C06" stroke="url(#packFrame__ID__)" stroke-width="8"/>
+  <rect x="238" y="192" width="324" height="446" rx="24" fill="#2D170C" stroke="#603218" stroke-width="3"/>
+
+  <!-- Módulo BMS superior -->
+  <rect x="262" y="214" width="276" height="84" rx="14" fill="url(#bmsGrad__ID__)" stroke="#A74926" stroke-width="2.5"/>
+  <text x="282" y="246" fill="#FFD7D9" font-size="18" font-family="ui-monospace, monospace" font-weight="700">BMS MONITOR</text>
+  <rect x="282" y="259" width="128" height="22" rx="6" fill="#2D170C" stroke="#4D2815" stroke-width="1.5"/>
+  <text x="346" y="275" text-anchor="middle" fill="#F99490" font-size="12" font-family="ui-monospace, monospace" font-weight="700">V · I · °C</text>
+
+  <!-- LEDs verdes de estado nominal -->
+  <circle class="s-led-a__ID__" cx="445" cy="256" r="9" fill="#10B981"/>
+  <circle class="s-led-b__ID__" cx="478" cy="256" r="9" fill="#10B981"/>
+  <circle class="s-led-c__ID__" cx="511" cy="256" r="9" fill="#10B981"/>
+  <text x="478" y="282" text-anchor="middle" fill="#D1FAE5" font-size="11" font-family="ui-monospace, monospace">CONTROL</text>
+
+  <!-- Líneas de flujo supervisado entre BMS y celdas -->
+  <g fill="none" stroke="#F99490" stroke-width="3" stroke-linecap="round">
+    <path class="s-flow__ID__" d="M300 298 L300 326"/>
+    <path class="s-flow__ID__" d="M366 298 L366 326"/>
+    <path class="s-flow__ID__" d="M434 298 L434 326"/>
+    <path class="s-flow__ID__" d="M500 298 L500 326"/>
+  </g>
+
+  <!-- Matriz de 4 x 2 celdas cilíndricas de ion-litio -->
+  <g>
+    <!-- Fila 1 -->
+    <rect x="272" y="330" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="288" y="324" width="24" height="8" rx="3" fill="#FFD7D9"/>
+    <rect x="338" y="330" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="354" y="324" width="24" height="8" rx="3" fill="#FFD7D9"/>
+    <rect x="404" y="330" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="420" y="324" width="24" height="8" rx="3" fill="#FFD7D9"/>
+    <rect x="470" y="330" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="486" y="324" width="24" height="8" rx="3" fill="#FFD7D9"/>
+
+    <!-- Busbar conector intermedio -->
+    <rect x="272" y="464" width="254" height="14" rx="7" fill="#FFD7D9" opacity="0.88"/>
+    <path class="s-flow__ID__" d="M278 471 L520 471" stroke="#603218" stroke-width="3" fill="none"/>
+
+    <!-- Fila 2 -->
+    <rect x="272" y="490" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="338" y="490" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="404" y="490" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+    <rect x="470" y="490" width="56" height="122" rx="14" fill="url(#cellGrad__ID__)" stroke="#FFD7D9" stroke-width="2"/>
+
+    <!-- Iones Li+ en movimiento didáctico -->
+    <g fill="#FFF1F0">
+      <circle class="s-ion-1__ID__" cx="300" cy="402" r="6"/>
+      <circle class="s-ion-2__ID__" cx="366" cy="390" r="6"/>
+      <circle class="s-ion-3__ID__" cx="432" cy="408" r="6"/>
+      <circle class="s-ion-1__ID__" cx="498" cy="388" r="6"/>
+      <circle class="s-ion-2__ID__" cx="300" cy="560" r="6"/>
+      <circle class="s-ion-3__ID__" cx="498" cy="552" r="6"/>
+    </g>
+    <text x="300" y="544" text-anchor="middle" fill="#1F1008" font-size="14" font-family="system-ui, sans-serif" font-weight="900">Li+</text>
+    <text x="498" y="536" text-anchor="middle" fill="#1F1008" font-size="14" font-family="system-ui, sans-serif" font-weight="900">Li+</text>
+  </g>
+
+  <!-- Escudo protector protagonista -->
+  <g class="s-pulse__ID__">
+    <path d="M400 606 L532 652 L532 740 C532 824 468 878 400 912 C332 878 268 824 268 740 L268 652 Z" fill="url(#shieldOuter__ID__)" stroke="#FFD7D9" stroke-width="4"/>
+    <path d="M400 634 L506 671 L506 736 C506 804 456 849 400 878 C344 849 294 804 294 736 L294 671 Z" fill="url(#shieldCore__ID__)"/>
+    <!-- Rayo seguro dentro del escudo -->
+    <path d="M412 678 L360 760 L400 760 L386 832 L446 742 L404 742 Z" fill="#FFD7D9"/>
+  </g>
+
+  <!-- Pie tipográfico limpio -->
+  <rect x="130" y="928" width="540" height="44" rx="22" fill="#2D170C" stroke="#A74926" stroke-width="2"/>
+  <text x="400" y="957" text-anchor="middle" fill="#FFF1F0" font-size="21" font-family="system-ui, sans-serif" font-weight="800" letter-spacing="1.8">SEGURIDAD Y PREVENCIÓN · 112</text>
+</svg>
+</template>
+
+<!-- Cabecera compacta persistente -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mini">
+      <div class="brand-mark" aria-hidden="true">Li+</div>
+      <div style="min-width:0">
+        <div class="brand-title">Baterías de ion-litio</div>
+        <span class="brand-meta">Guía de seguridad · V003</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="openIndex" aria-expanded="false" aria-controls="indexBackdrop" aria-haspopup="dialog">☰ Índice</button>
+      <button type="button" class="ghost-sm" id="toggleSearch" aria-expanded="false" aria-controls="searchDrawer" aria-label="Buscar en todo el tutorial">🔍 Buscar</button>
+      <button type="button" class="ghost-sm" id="fontDown" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+      <button type="button" class="ghost-sm" id="fontUp" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+      <button type="button" class="ghost-sm" id="themeToggle" aria-label="Cambiar entre modo oscuro y claro" title="Cambiar tema">☀️</button>
+      <button type="button" class="ghost-sm" id="printBtn" aria-label="Imprimir tutorial" title="Imprimir">🖨️</button>
+    </div>
+  </div>
+
+  <!-- Buscador global -->
+  <div class="search-drawer" id="searchDrawer" role="search" aria-label="Búsqueda global en el tutorial">
+    <div class="search-row">
+      <input type="search" id="globalSearch" placeholder="Buscar en todo el tutorial (ej. 112, BMS, cargador, humo)…">
+      <button type="button" id="clearGlobalSearch">Limpiar</button>
+    </div>
+    <div id="globalSearchResults" class="search-results" aria-live="polite"></div>
+  </div>
+
+  <!-- Pestañas navegables -->
+  <div class="tabs-wrapper">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones del tutorial"></nav>
+  </div>
+</header>
+
+<!-- Índice general desplegable -->
+<div class="index-backdrop" id="indexBackdrop" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+  <div class="index-dialog" id="indexDialog">
+    <div class="index-head">
+      <h2 id="indexTitle">Índice general</h2>
+      <button type="button" id="closeIndex" aria-label="Cerrar índice">Cerrar ✕</button>
+    </div>
+    <ul class="index-list" id="indexLinks"></ul>
+  </div>
+</div>
+
+<!-- Contenido principal -->
+<main id="main-content" tabindex="-1">
+
+  <noscript>
+    <div class="notice">
+      <strong>JavaScript desactivado:</strong> puedes leer todas las secciones de forma continua en esta página. Los controles interactivos (búsqueda, pestañas, listas guardadas y copia automática) requieren JavaScript.
+    </div>
+  </noscript>
+
+  <!-- Aviso de emergencia siempre visible al abrir el contenido -->
+  <div class="notice" role="alert">
+    <strong>EMERGENCIA — Prioridad absoluta:</strong>
+    si una batería produce humo, siseos, chasquidos, calor intenso o llamas,
+    aléjate, evacúa, avisa a las demás personas y llama al <strong>112</strong>.
+    No intentes desconectarla, moverla ni apagarla.
+  </div>
+
+  <!-- ===================== PANEL 1: INICIO ===================== -->
+  <section class="panel active" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-svg-box" id="heroSvgMount"></div>
+          <div class="hero-controls">
+            <button type="button" id="toggleMotion" aria-pressed="false">⏸ Pausar animación</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="hero-signature">by Rubén Sbarsky</span>
+          <h1>Baterías de ion-litio en bicicletas eléctricas</h1>
+          <p class="hero-lead">
+            Prevención, identificación de riesgos y actuación ante incendios.
+            Guía autónoma pensada para lectores sin conocimientos previos,
+            clara y utilizable desde un móvil sin conexión a Internet.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-hero" id="openIndexHero">☰ Ver índice</button>
+            <button type="button" class="btn btn-hero-sec" data-goto="emergencia">🚨 Ver protocolo 112</button>
+            <button type="button" class="btn btn-hero-sec" data-goto="fundamentos">Empezar por fundamentos →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Introducción</h2>
+    <div class="card">
+      <p><strong>La prioridad es proteger a las personas, no recuperar la bicicleta ni la batería.</strong></p>
+      <p>Las baterías de ion-litio almacenan mucha energía en poco espacio. Son una tecnología práctica, pero un defecto, un golpe o un uso inadecuado pueden provocar un incendio difícil de controlar.</p>
+    </div>
+
+    <h3>Qué aprenderás</h3>
+    <div class="grid">
+      <div class="card"><strong>Comprender</strong><p>Cómo funciona una batería, qué es el BMS (<em>Battery Management System</em>) y qué ocurre durante una fuga térmica.</p></div>
+      <div class="card"><strong>Reconocer</strong><p>Señales de advertencia físicas y eléctricas antes de que aparezca humo o fuego.</p></div>
+      <div class="card"><strong>Actuar</strong><p>Diferenciar una anomalía estable de una emergencia activa y qué comunicar al teléfono 112.</p></div>
+      <div class="card"><strong>Prevenir</strong><p>Cómo cargar, almacenar, inspeccionar por fuera y gestionar correctamente una batería dañada.</p></div>
+    </div>
+
+    <h3>Dos situaciones diferentes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Situación</th>
+            <th>Señales típicas</th>
+            <th>Actuación correcta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag">Anomalía sin humo ni fuego</span></td>
+            <td>Carcasa deformada o hinchada, caída fuerte, pérdida repentina de autonomía, carga irregular o errores nuevos.</td>
+            <td>Deja de usar y cargar. No manipules ni abras. Solicita evaluación profesional.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-danger">Humo, fuego o reacción activa</span></td>
+            <td>Humo, siseos, chasquidos, olor químico intenso creciente, calor descontrolado o llamas.</td>
+            <td><strong>Evacúa inmediatamente, aléjate y llama al 112.</strong> No desconectes ni muevas el equipo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice-info">
+      <strong>Nota de privacidad local:</strong> este tutorial puede guardar en tu propio navegador (<code>localStorage</code>) el tema claro/oscuro, el tamaño de letra y el estado de las listas de comprobación. No recopila datos personales ni realiza conexiones externas.
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 2: FUNDAMENTOS ===================== -->
+  <section class="panel" id="fundamentos" role="tabpanel" aria-labelledby="tab-fundamentos">
+    <h2 class="section-title">1. Qué es una batería de ion-litio</h2>
+    <p>Una batería de ion-litio es un sistema electroquímico recargable que almacena energía eléctrica mediante el movimiento de iones de litio entre dos electrodos. En una bicicleta eléctrica suele integrar numerosas celdas conectadas entre sí, una carcasa, cables, conectores y un sistema de gestión electrónica.</p>
+
+    <h3>Componentes principales: qué es, para qué sirve y por qué importa</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Qué es</th>
+            <th>Para qué sirve</th>
+            <th>Por qué importa en seguridad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ánodo</strong></td>
+            <td>Electrodo donde se produce la oxidación durante la descarga. En muchas baterías comerciales es grafito.</td>
+            <td>Libera electrones hacia el circuito externo durante el uso.</td>
+            <td>Los daños o reacciones anómalas en electrodos contribuyen al calentamiento interno.</td>
+          </tr>
+          <tr>
+            <td><strong>Cátodo</strong></td>
+            <td>Electrodo que recibe iones de litio durante la descarga. Su composición depende de la química de la celda.</td>
+            <td>Completa la reacción electroquímica que genera corriente.</td>
+            <td>Algunas químicas liberan oxígeno o calor si alcanzan temperaturas críticas.</td>
+          </tr>
+          <tr>
+            <td><strong>Electrolito</strong></td>
+            <td>Medio líquido o similar que transporta iones entre electrodos.</td>
+            <td>Permite el paso de carga interna dentro de la celda.</td>
+            <td>Puede ser inflamable en muchas baterías comerciales si la celda falla o se rompe.</td>
+          </tr>
+          <tr>
+            <td><strong>Separador</strong></td>
+            <td>Membrana delgada situada entre ánodo y cátodo.</td>
+            <td>Mantiene separados los electrodos mientras deja pasar iones.</td>
+            <td>Si se perfora o funde por calor o golpe, puede ocurrir un cortocircuito interno.</td>
+          </tr>
+          <tr>
+            <td><strong>BMS</strong></td>
+            <td><em>Battery Management System</em> (sistema electrónico de gestión de batería).</td>
+            <td>Supervisa tensiones, corrientes y temperaturas, protege frente a ciertos fallos y equilibra celdas.</td>
+            <td>Reduce determinados riesgos, pero no impide todos los daños internos ni físicos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Qué es una celda y cómo se agrupa</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>Celda</h3>
+        <p>Es la unidad electroquímica básica. Varias celdas juntas forman el paquete o módulo de batería.</p>
+      </div>
+      <div class="card">
+        <h3>Conexión en serie</h3>
+        <p>Las celdas se encadenan para aumentar la <strong>tensión</strong> (medida en voltios, <strong>V</strong>), según el diseño del motor y la bicicleta.</p>
+      </div>
+      <div class="card">
+        <h3>Conexión en paralelo</h3>
+        <p>Las celdas se agrupan en paralelo para aumentar la <strong>capacidad</strong> (amperios-hora, <strong>Ah</strong>) y la corriente disponible.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Límite del BMS:</strong> el BMS reduce determinados riesgos eléctricos y térmicos, pero <strong>no convierte una batería en infalible</strong> ni puede impedir todos los fallos internos, defectos de fabricación o daños físicos.
+    </div>
+
+    <h3>Densidad energética</h3>
+    <p>Es la cantidad de energía almacenada por unidad de masa o volumen (la energía total de un paquete suele indicarse en vatios-hora, <strong>Wh</strong>). La tecnología de ion-litio ofrece una densidad energética elevada: permite guardar mucha energía con poco peso, razón por la que un fallo libera energía térmica de forma rápida.</p>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>Una batería no es un bloque simple: es un conjunto de celdas con electrolito a menudo inflamable y un separador delicado. El BMS ayuda a vigilarla, pero no elimina el riesgo de daño físico o fallo interno.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 3: FALLOS Y FUGA TÉRMICA ===================== -->
+  <section class="panel" id="fallos" role="tabpanel" aria-labelledby="tab-fallos">
+    <h2 class="section-title">2. Cómo puede producirse un incendio</h2>
+    <p>Un incidente térmico puede originarse por distintas causas:</p>
+    <ul>
+      <li>Defectos de fabricación.</li>
+      <li>Daños físicos por golpes, aplastamiento o perforación.</li>
+      <li>Cortocircuitos internos o externos.</li>
+      <li>Sobrecalentamiento ambiental o por uso anómalo.</li>
+      <li>Cargadores incompatibles o defectuosos.</li>
+      <li>Cables o conexiones deteriorados.</li>
+      <li>Modificaciones no autorizadas o puentes en el BMS.</li>
+      <li>Envejecimiento, corrosión o deterioro.</li>
+    </ul>
+
+    <div class="card">
+      <p><strong>Daño invisible:</strong> el deterioro interno puede no verse desde fuera. Una carcasa intacta no garantiza que todas las celdas estén en buen estado.</p>
+    </div>
+
+    <h2>3. Qué es la fuga térmica</h2>
+    <p>La fuga térmica (en inglés, <em>thermal runaway</em>) es un proceso de calentamiento interno autoacelerado: el propio calor alimenta reacciones químicas que producen todavía más calor.</p>
+
+    <ol>
+      <li><strong>Inicio del fallo:</strong> una celda sufre un problema interno, golpe, cortocircuito o sobrecalentamiento.</li>
+      <li><strong>Aumento de temperatura:</strong> sube el calor dentro de esa celda.</li>
+      <li><strong>Reacciones en cadena:</strong> pueden desencadenarse reacciones químicas que liberan calor adicional.</li>
+      <li><strong>Generación de gases:</strong> aparecen gases y puede aumentar la presión interna.</li>
+      <li><strong>Venteo o rotura:</strong> la carcasa de la celda puede liberar gases a presión o romperse (siseos o chasquidos).</li>
+      <li><strong>Ignición y propagación:</strong> puede producirse fuego y extenderse a las celdas vecinas.</li>
+    </ol>
+
+    <div class="grid">
+      <div class="card">
+        <h3>¿Puede continuar después de desenchufar?</h3>
+        <p><strong>Sí.</strong> Cortar la alimentación eléctrica externa no detiene necesariamente las reacciones químicas internas que ya han comenzado.</p>
+      </div>
+      <div class="card">
+        <h3>¿Puede volver a encenderse?</h3>
+        <p><strong>Sí.</strong> Una batería aparentemente apagada puede conservar calor y sufrir una <strong>reignición</strong>. La evaluación y vigilancia posterior corresponden a los servicios de emergencia y especialistas.</p>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>La fuga térmica se alimenta desde el interior de la celda. Por eso desenchufar o dejar de ver llamas no significa que el peligro haya desaparecido.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 4: SEÑALES DE ALERTA ===================== -->
+  <section class="panel" id="alertas" role="tabpanel" aria-labelledby="tab-alertas">
+    <h2 class="section-title">4. Señales de advertencia</h2>
+    <p>Reconocer pronto una anomalía física o eléctrica permite apartarse y pedir revisión antes de exponerse a un incendio.</p>
+
+    <h3>Señales físicas</h3>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Revisar / detener uso</span>
+        <h3>Calor anormal</h3>
+        <p>Calentamiento inusual, creciente o localizado. <strong>No la toques</strong> para comprobarlo.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Revisar / detener uso</span>
+        <h3>Hinchazón</h3>
+        <p>Carcasa abombada, grietas o deformación. No presiones ni abras la batería.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Alejarse</span>
+        <h3>Olor extraño</h3>
+        <p>Olor químico o irritante. No acerques la cara ni inhales deliberadamente.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-danger">Alerta alta</span>
+        <h3>Ruidos</h3>
+        <p>Siseos, chasquidos o crujidos inusuales. Si se intensifican o hay calor/humo, evacúa y llama al 112.</p>
+      </div>
+      <div class="card">
+        <span class="tag">No tocar</span>
+        <h3>Fugas</h3>
+        <p>Líquidos o residuos. No los toques ni intentes limpiarlos por tu cuenta.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-danger">Emergencia inmediata</span>
+        <h3>Humo o llama</h3>
+        <p>Evacúa de inmediato, avisa a los demás y llama al <strong>112</strong>.</p>
+      </div>
+    </div>
+
+    <h3>Señales eléctricas que justifican revisión profesional</h3>
+    <ul>
+      <li>Pérdida repentina de autonomía.</li>
+      <li>Carga irregular o que no se comporta como de costumbre.</li>
+      <li>Apagados inesperados de la asistencia.</li>
+      <li>Errores nuevos o persistentes en la pantalla o el sistema.</li>
+      <li>Funcionamiento intermitente.</li>
+    </ul>
+    <p>Estos síntomas no anuncian necesariamente un incendio, pero si son nuevos o persistentes debes dejar de usar la batería y solicitar diagnóstico profesional.</p>
+
+    <h3>Lista interactiva: inspección visual externa antes de usar</h3>
+    <p class="small">Realízala solo a simple vista, sin abrir ni tocar zonas sospechosas o calientes. Si marcas alguna señal anómala, no uses ni cargues la batería.</p>
+    <div class="card">
+      <ul class="checklist" data-list-id="inspeccion">
+        <li><label class="check-label"><input type="checkbox" data-ck="insp-carcasa"> <span>La carcasa no muestra hinchazón, grietas, abolladuras ni deformación.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="insp-cables"> <span>Cables, conectores y enchufe visibles no están pelados, quemados ni doblados.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="insp-residuos"> <span>No se observan fugas, manchas ni residuos extraños alrededor del paquete.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="insp-olor"> <span>No se percibe olor químico extraño ni ruidos inusuales (siseos o chasquidos).</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="insp-golpes"> <span>No ha sufrido caídas importantes ni golpes recientes sin revisión posterior.</span></label></li>
+      </ul>
+      <div class="check-status">
+        <span data-status-for="inspeccion">0 / 5 comprobaciones marcadas</span>
+        <button type="button" class="ghost-sm reset-ck-btn" data-reset-list="inspeccion">Reiniciar lista</button>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>Una batería fría al tacto o sin grietas no garantiza ausencia de daño interno. Nunca uses el tacto ni el olfato de cerca para diagnosticar una batería sospechosa.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 5: EMERGENCIAS ===================== -->
+  <section class="panel" id="emergencia" role="tabpanel" aria-labelledby="tab-emergencia">
+    <h2 class="section-title">5. Protocolo de emergencia</h2>
+
+    <div class="notice">
+      <strong>Si hay humo, fuego, siseo intenso o calentamiento descontrolado:</strong>
+      evacúa, aléjate y llama al <strong>112</strong> (teléfono único de emergencias europeo).
+    </div>
+
+    <h3>Decisión rápida en segundos</h3>
+    <div class="flow-box" aria-label="Árbol de decisión rápida ante fallo de batería">
+      <div class="flow-question">¿Hay humo, llamas, siseos, chasquidos o calor intenso / creciente?</div>
+      <div class="flow-arrow" aria-hidden="true">↓</div>
+      <div class="flow-branches">
+        <div class="flow-yes">
+          <strong>SÍ — EMERGENCIA ACTIVA</strong>
+          <ol>
+            <li>Avisa a las personas cercanas y evacúa por una ruta segura.</li>
+            <li>No te acerques: no intentes apagar, cubrir, enfriar ni mover la batería.</li>
+            <li>No desconectes nada ni retires la bicicleta.</li>
+            <li>Llama al <strong>112</strong> desde un lugar seguro.</li>
+            <li>Permanece fuera hasta autorización de bomberos.</li>
+          </ol>
+        </div>
+        <div class="flow-no">
+          <strong>NO — ANOMALÍA SIN HUMO NI FUEGO</strong>
+          <ol>
+            <li>Deja de utilizar la bicicleta y no vuelvas a cargarla.</li>
+            <li>No abras, golpees ni intentes reparar la batería.</li>
+            <li>No la extraigas si debes acercarte demasiado o manipular una carcasa sospechosa.</li>
+            <li>Contacta con fabricante, vendedor o servicio técnico.</li>
+            <li>Si aparece humo, siseo, llama o calor intenso, pasa de inmediato al protocolo <strong>112</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <h3>¿Debo desconectar el cargador?</h3>
+    <div class="card">
+      <p><strong>Con humo, fuego, siseos o calentamiento intenso: NO.</strong> No te acerques ni manipules enchufes, conectores o interruptores cercanos a la batería.</p>
+      <p>Si únicamente existe una anomalía estable y no hay humo, fuego ni calor descontrolado, podría cortarse la alimentación desde un enchufe de pared claramente accesible y seguro, únicamente si puede hacerse sin aproximarse a la batería ni tocar el equipo sospechoso. <strong>Si hay dudas, no lo hagas.</strong></p>
+      <p class="small">Recuerda: cortar la alimentación externa no detiene necesariamente un fallo químico interno.</p>
+    </div>
+
+    <h3>Lista de comprobación para la llamada al 112</h3>
+    <p class="small">Úsala como guía mental o tarjeta junto a la salida. No retrases la llamada por buscar datos secundarios.</p>
+    <div class="card">
+      <ul class="checklist" data-list-id="llamada112">
+        <li><label class="check-label"><input type="checkbox" data-ck="c112-dir"> <span>Dirección exacta y forma de acceso (portal, planta, garaje, rampa).</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="c112-tipo"> <span>Indicar claramente que es una <strong>batería de ion-litio de bicicleta eléctrica</strong>.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="c112-estado"> <span>Describir si hay humo, llamas, ruidos o calentamiento.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="c112-lugar"> <span>Precisar si ocurre en vivienda, garaje compartido o local.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="c112-personas"> <span>Avisar si hay personas atrapadas, heridas o que necesiten ayuda para evacuar.</span></label></li>
+      </ul>
+      <div class="check-status">
+        <span data-status-for="llamada112">0 / 5 datos preparados</span>
+        <button type="button" class="ghost-sm reset-ck-btn" data-reset-list="llamada112">Reiniciar lista</button>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>Ante humo, fuego, siseos o calor descontrolado: salir sin recoger objetos, no manipular la batería, avisar al 112 y esperar fuera aunque las llamas desaparezcan.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 6: PREVENCIÓN Y CARGA ===================== -->
+  <section class="panel" id="prevencion" role="tabpanel" aria-labelledby="tab-prevencion">
+    <h2 class="section-title">6. Prevención en el uso diario</h2>
+    <ul>
+      <li>Utiliza siempre el cargador suministrado o expresamente autorizado por el fabricante.</li>
+      <li>Comprueba la compatibilidad exacta de tensión (V) y especificaciones eléctricas.</li>
+      <li>No utilices baterías deformadas, golpeadas o perforadas.</li>
+      <li>No utilices conectores ni cables deteriorados.</li>
+      <li>No improvises adaptadores.</li>
+      <li>No modifiques ni puentes el BMS.</li>
+      <li>No abras el paquete ni sustituyas celdas por tu cuenta.</li>
+      <li>No dejes la batería cargando sin vigilancia ni mientras duermes.</li>
+      <li>No cubras la batería ni el cargador durante la carga.</li>
+      <li>Respeta las instrucciones del fabricante.</li>
+      <li>Tras una caída importante, solicita evaluación profesional.</li>
+    </ul>
+
+    <h2>7. Dónde y cómo cargar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condición</th>
+            <th>Recomendación segura</th>
+            <th>Qué debes evitar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ubicación</strong></td>
+            <td>Lugar seco, despejado, conforme al fabricante y sobre superficie estable y no combustible cuando corresponda.</td>
+            <td>Dormitorios, pasillos, escaleras, rellanos, junto a puertas de salida o cerca de materiales combustibles.</td>
+          </tr>
+          <tr>
+            <td><strong>Vigilancia</strong></td>
+            <td>Cargar despierto, presente y con atención a posibles señales anómalas.</td>
+            <td>Cargar durante el sueño o al salir de casa.</td>
+          </tr>
+          <tr>
+            <td><strong>Equipos y ventilación</strong></td>
+            <td>Cargador autorizado, cables sanos y espacio despejado sin objetos encima.</td>
+            <td>Tapar el cargador/batería o usar cables dañados o adaptadores improvisados.</td>
+          </tr>
+          <tr>
+            <td><strong>Finalización</strong></td>
+            <td>Desconectar según las instrucciones del fabricante.</td>
+            <td>Ignorar calentamientos o ruidos anómalos durante el proceso.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>¿Cargar en una biblioteca o un bar?</h3>
+    <div class="card">
+      <p>No presupongas que un establecimiento permite cargar baterías. Respeta sus normas y no bloquees nunca salidas ni zonas de paso. <strong>Nunca traslades una batería sospechosa</strong> a una biblioteca, bar o espacio público para cargarla.</p>
+    </div>
+
+    <h3>Lista interactiva antes de enchufar</h3>
+    <div class="card">
+      <ul class="checklist" data-list-id="carga">
+        <li><label class="check-label"><input type="checkbox" data-ck="chg-cargador"> <span>Cargador oficial o expresamente compatible para este modelo.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="chg-lugar"> <span>Ubicación seca, despejada y lejos de salidas, dormitorios y combustibles.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="chg-presencia"> <span>Permaneceré despierto y presente durante toda la carga.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="chg-libre"> <span>Ni el cargador ni la batería están cubiertos ni tienen objetos encima.</span></label></li>
+        <li><label class="check-label"><input type="checkbox" data-ck="chg-estado"> <span>La batería no presenta golpes, hinchazón ni comportamiento eléctrico extraño.</span></label></li>
+      </ul>
+      <div class="check-status">
+        <span data-status-for="carga">0 / 5 requisitos verificados</span>
+        <button type="button" class="ghost-sm reset-ck-btn" data-reset-list="carga">Reiniciar lista</button>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>Nunca cargues una batería en una ruta de evacuación ni mientras duermes, y usa exclusivamente su cargador compatible autorizado.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 7: ALMACENAMIENTO Y RESIDUOS ===================== -->
+  <section class="panel" id="almacenamiento" role="tabpanel" aria-labelledby="tab-almacenamiento">
+    <h2 class="section-title">8. Almacenamiento, transporte y fin de vida</h2>
+
+    <h3>Almacenamiento</h3>
+    <ul>
+      <li>Conserva la batería en un lugar seco.</li>
+      <li>Respeta el rango de temperatura indicado por el fabricante.</li>
+      <li>Aléjala de fuentes de calor y materiales combustibles.</li>
+      <li>Protégela de golpes, aplastamientos y humedad.</li>
+      <li>Evita que objetos metálicos puedan puentear los terminales.</li>
+      <li>No la guardes en pasillos, escaleras ni rutas de evacuación.</li>
+      <li>Para periodos largos sin uso, sigue las instrucciones del fabricante.</li>
+    </ul>
+
+    <div class="notice-info">
+      <strong>Sin porcentaje universal:</strong> no existe un porcentaje de carga único válido para guardar todas las baterías. Depende de la química, el diseño y las indicaciones concretas del fabricante.
+    </div>
+
+    <h3>Transporte</h3>
+    <p>No transportes por medios ordinarios una batería hinchada, golpeada, perforada, caliente, con fugas, olor extraño o que haya sufrido un incendio. Contacta primero con el fabricante o un gestor autorizado.</p>
+
+    <h3>Después de una caída</h3>
+    <p>Una batería puede sufrir daños internos sin señales externas visibles. Tras un golpe importante, no la cargues ni la utilices: solicita evaluación profesional.</p>
+
+    <h2>12. Gestión de baterías dañadas</h2>
+    <div class="card">
+      <p><strong>No arrojes baterías de litio al contenedor doméstico ni las abandones.</strong> Una batería dañada requiere instrucciones específicas de manipulación, embalaje y transporte.</p>
+      <p>Contacta con el fabricante, distribuidor, punto de recogida o gestor autorizado. Comunica de forma expresa que está dañada. No la lleves por tu cuenta a un punto limpio si no te han confirmado previamente que pueden recibirla en esas condiciones.</p>
+    </div>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>Una batería dañada o vieja no es basura doméstica ni un bulto ordinario: pide instrucciones al fabricante o gestor autorizado antes de moverla.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 8: MITOS, EXTINCIÓN Y HUMOS ===================== -->
+  <section class="panel" id="mitos" role="tabpanel" aria-labelledby="tab-mitos">
+    <h2 class="section-title">9. Extintores, agua y mitos</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>¿Puedo apagarla con un extintor ABC?</h3>
+        <p class="small"><em>(ABC alude a fuegos de sólidos, líquidos y gases inflamables.)</em></p>
+        <p>No conviertas un extintor doméstico en un motivo para acercarte a una batería en fuga térmica. El incendio puede reactivarse y el paquete seguir generando calor y gases. La actuación segura es evacuar y llamar al <strong>112</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>¿El agua soluciona el problema?</h3>
+        <p>La intervención con agua u otros agentes depende del incidente, la instalación y el criterio de los bomberos. No improvises una estrategia de extinción, no te acerques para echar agua ni manipules una batería que está reaccionando.</p>
+      </div>
+      <div class="card">
+        <h3>¿Si se apaga, ya terminó?</h3>
+        <p>No. Puede existir <strong>reignición</strong> o propagación posterior. No regreses ni manipules restos hasta que los servicios de emergencia lo autoricen.</p>
+      </div>
+      <div class="card">
+        <h3>¿Desenchufar detiene la fuga térmica?</h3>
+        <p>No necesariamente. Desconectar la red eléctrica no detiene las reacciones químicas internas de una celda.</p>
+      </div>
+      <div class="card">
+        <h3>¿Una batería nueva nunca se incendia?</h3>
+        <p>No. Ningún producto debe considerarse absolutamente exento de riesgo.</p>
+      </div>
+    </div>
+
+    <h2>10. Humo y primeros auxilios</h2>
+    <div class="notice">
+      El humo de una batería en fallo puede contener sustancias irritantes y tóxicas. No intentes identificarlo por el olor ni permanezcas en una habitación para ventilarla.
+    </div>
+    <ul>
+      <li>Sal al aire libre sin atravesar el humo si existe una ruta segura.</li>
+      <li>No vuelvas a entrar para rescatar objetos.</li>
+      <li>Si alguien ha inhalado humo, llama al <strong>112</strong> y sigue sus instrucciones.</li>
+      <li>Dificultad respiratoria, tos intensa, mareo o confusión requieren atención médica urgente.</li>
+      <li>Si hay contacto con líquidos o residuos de la batería, evita el contacto adicional y pide orientación médica.</li>
+    </ul>
+
+    <h2>11. Después de un incendio</h2>
+    <ul>
+      <li>No reingreses hasta recibir autorización expresa de bomberos.</li>
+      <li>No toques la batería, la bicicleta ni los restos.</li>
+      <li>No intentes recuperar celdas, cables ni componentes.</li>
+      <li>Informa al fabricante y a la aseguradora cuando sea seguro.</li>
+      <li>La retirada y gestión de residuos debe coordinarse con personal competente.</li>
+    </ul>
+
+    <div class="summary-box">
+      <h3>Idea clave para recordar</h3>
+      <p>No improvises la extinción ni te quedes respirando humo. La extinción y vigilancia posterior corresponden a bomberos y especialistas.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 9: 10 CASOS PRÁCTICOS ===================== -->
+  <section class="panel" id="casos" role="tabpanel" aria-labelledby="tab-casos">
+    <h2 class="section-title">13. Diez casos prácticos</h2>
+    <div class="notice-info">
+      <strong>Ejemplos didácticos hipotéticos:</strong> estos escenarios sirven para practicar decisiones seguras. No son instrucciones para experimentar con baterías reales.
+    </div>
+    <div id="casesList"></div>
+  </section>
+
+  <!-- ===================== PANEL 10: 10 PROYECTOS ===================== -->
+  <section class="panel" id="proyectos" role="tabpanel" aria-labelledby="tab-proyectos">
+    <h2 class="section-title">14. Diez proyectos de prevención</h2>
+    <div class="notice-info">
+      <strong>Proyectos didácticos de prevención:</strong> todos se limitan a organización, documentación o inspección visual externa. Ninguno requiere abrir, perforar, cortocircuitar, descargar deliberadamente ni manipular una batería dañada.
+    </div>
+    <div id="projectsList"></div>
+  </section>
+
+  <!-- ===================== PANEL 11: PROMPTS ===================== -->
+  <section class="panel" id="prompts" role="tabpanel" aria-labelledby="tab-prompts">
+    <h2 class="section-title">15. Prompts para estudiar y documentar</h2>
+    <div class="notice-info">
+      Todos los prompts siguientes son <strong>prompts didácticos elaborados para este tutorial</strong> (conservados íntegramente desde V002). La IA no sustituye al fabricante, a un técnico cualificado ni a los servicios de emergencia.
+    </div>
+    <div id="promptsList"></div>
+  </section>
+
+  <!-- ===================== PANEL 12: 33 PREGUNTAS ===================== -->
+  <section class="panel" id="preguntas" role="tabpanel" aria-labelledby="tab-preguntas">
+    <h2 class="section-title">16. Treinta y tres preguntas y respuestas</h2>
+    <p>Organizadas en <strong>tres niveles exactos</strong>: 11 básicas, 11 intermedias y 11 avanzadas. Todas permanecen plegadas al abrir el tutorial.</p>
+
+    <div class="summary-box">
+      <h3>Regla esencial que debes recordar siempre</h3>
+      <p>Ante humo, fuego, siseos o calentamiento descontrolado: <strong>evacuar, alejarse y llamar al 112.</strong></p>
+    </div>
+
+    <div class="filter-pills" aria-label="Filtrar preguntas por nivel">
+      <button type="button" class="ghost-sm pill-btn" data-qa-level="todos" aria-pressed="true">Todas (33)</button>
+      <button type="button" class="ghost-sm pill-btn" data-qa-level="basico" aria-pressed="false">Básico (11)</button>
+      <button type="button" class="ghost-sm pill-btn" data-qa-level="intermedio" aria-pressed="false">Intermedio (11)</button>
+      <button type="button" class="ghost-sm pill-btn" data-qa-level="avanzado" aria-pressed="false">Avanzado (11)</button>
+    </div>
+
+    <input id="qaSearch" type="search" placeholder="Buscar una pregunta o respuesta…">
+    <p class="small" id="qaCount" aria-live="polite"></p>
+    <div id="qaList"></div>
+  </section>
+
+  <!-- ===================== PANEL 13: ERRORES ===================== -->
+  <section class="panel" id="errores" role="tabpanel" aria-labelledby="tab-errores">
+    <h2 class="section-title">17. Errores frecuentes</h2>
+    <p>Cada error indica su categoría, causa habitual, consecuencia, prevención y forma segura de recuperación.</p>
+
+    <div class="filter-pills" aria-label="Filtrar errores por categoría">
+      <button type="button" class="ghost-sm pill-btn" data-err-cat="todos" aria-pressed="true">Todos (10)</button>
+      <button type="button" class="ghost-sm pill-btn" data-err-cat="seguridad" aria-pressed="false">Seguridad</button>
+      <button type="button" class="ghost-sm pill-btn" data-err-cat="concepto" aria-pressed="false">Concepto</button>
+      <button type="button" class="ghost-sm pill-btn" data-err-cat="procedimiento" aria-pressed="false">Procedimiento</button>
+      <button type="button" class="ghost-sm pill-btn" data-err-cat="herramienta" aria-pressed="false">Herramienta</button>
+    </div>
+
+    <div class="grid" id="errorsGrid"></div>
+
+    <div class="summary-box">
+      <h3>Cómo corregir un error</h3>
+      <p>Detén la actividad. No intentes compensar una mala decisión con otra maniobra improvisada. Ante humo, fuego o reacción activa, evacúa y llama al <strong>112</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 14: GLOSARIO ===================== -->
+  <section class="panel" id="glosario" role="tabpanel" aria-labelledby="tab-glosario">
+    <h2 class="section-title">18. Glosario</h2>
+    <p>Términos técnicos, siglas, unidades y expresiones en inglés utilizadas en este tutorial, ordenados alfabéticamente.</p>
+    <input id="glossSearch" type="search" placeholder="Buscar término o definición…">
+    <div class="gloss-alpha" id="glossAlpha" aria-label="Filtro por letra inicial"></div>
+    <p class="small" id="glossCount" aria-live="polite"></p>
+    <div id="glossaryList"></div>
+  </section>
+
+  <!-- ===================== PANEL 15: FUENTES ===================== -->
+  <section class="panel" id="fuentes" role="tabpanel" aria-labelledby="tab-fuentes">
+    <h2 class="section-title">19. Fuentes y consulta</h2>
+
+    <h3>Materiales base utilizados para generar V003</h3>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Documento fuente</span>
+        <h4>Baterías-de-io.html (V002)</h4>
+        <p class="small">Tutorial base proporcionado por el usuario (31/12/2026, Rubén Sbarsky). Todo su contenido técnico, casos, proyectos, prompts, preguntas, errores y glosario se han conservado e integrado.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Especificación de método</span>
+        <h4>SKILL-tutorial-html-profesional-v3.0.0.md</h4>
+        <p class="small">Guía de estructura, pedagogía, diseño Terracota y Expreso, accesibilidad, móvil primero y auditoría GAUNTLET proporcionada por el usuario.</p>
+      </div>
+    </div>
+
+    <h3>Organizaciones y enlaces institucionales incluidos en V002</h3>
+    <div class="notice-info">
+      <strong>Nota de verificación:</strong> los enlaces siguientes se han conservado exactamente tal como figuraban en el documento base V002. En esta revisión no se ha verificado automáticamente su disponibilidad en tiempo real; comprueba que sigan activos y que sus recomendaciones se apliquen a tu modelo y situación. En una emergencia, llama al <strong>112</strong>.
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Generalitat Valenciana – 112 Comunitat Valenciana</h4>
+        <p class="small">Servicio de emergencias de la Comunitat Valenciana.</p>
+        <a href="https://www.112cv.gva.es/" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+      </div>
+      <div class="card">
+        <h4>Comunidad de Madrid – Emergencias 112</h4>
+        <p class="small">Información y recomendaciones de emergencias.</p>
+        <a href="https://www.comunidad.madrid/servicios/112" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+      </div>
+      <div class="card">
+        <h4>London Fire Brigade</h4>
+        <p class="small">Consejos de seguridad frente a incendios de baterías de bicicletas y patinetes eléctricos.</p>
+        <a href="https://www.london-fire.gov.uk/safety/lithium-batteries/" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+      </div>
+      <div class="card">
+        <h4>National Fire Protection Association (NFPA)</h4>
+        <p class="small">Información general de seguridad y prevención de incendios relacionados con baterías de ion-litio.</p>
+        <a href="https://www.nfpa.org/" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+      </div>
+      <div class="card">
+        <h4>Scottish Fire and Rescue Service</h4>
+        <p class="small">Recomendaciones de seguridad contra incendios y baterías de movilidad eléctrica.</p>
+        <a href="https://www.firescotland.gov.uk/" target="_blank" rel="noopener noreferrer">Abrir enlace en nueva ventana</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 16: CRÉDITOS ===================== -->
+  <section class="panel" id="creditos" role="tabpanel" aria-labelledby="tab-creditos">
+    <h2 class="section-title">Créditos</h2>
+    <div class="credits-box">
+      <h3 style="color:var(--text);font-size:1.35rem;margin-top:0">Baterías de ion-litio en bicicletas eléctricas: prevención, identificación de riesgos y actuación ante incendios</h3>
+
+      <div class="credits-svg" id="creditsSvgMount"></div>
+      <p class="small">Ilustración vectorial original (formato 4:5): batería de bicicleta eléctrica en sección con matriz de celdas de ion-litio, módulo BMS con supervisión de estado en verde, flujo energético controlado, ruedas estilizadas en segundo plano y escudo protector.</p>
+
+      <div class="credits-author">Rubén Sbarsky</div>
+      <p style="margin:2px 0;font-weight:700">Autor del tutorial</p>
+      <p class="small" style="margin-top:12px">Versión <strong>V003</strong> · Creada el <strong>31/12/2026 · 13:40 CET</strong> (España)</p>
+      <p class="small">Material educativo autónomo. No sustituye a los servicios de emergencia (112), a las instrucciones del fabricante ni a una evaluación técnica profesional. La autoría identificada corresponde al tutorial y al método, no a las organizaciones externas enlazadas.</p>
+      <p class="small" style="letter-spacing:0.06em;font-weight:700;color:var(--accent-soft)">VENI, VIDI, COGITAVI.</p>
+    </div>
+  </section>
+
+  <!-- Controles anterior / siguiente -->
+  <div class="pager" aria-label="Navegación entre secciones">
+    <button type="button" id="prevBtn">← Anterior</button>
+    <div class="pager-info" id="pagerInfo">1 / 16</div>
+    <button type="button" id="nextBtn">Siguiente →</button>
+  </div>
+</main>
+
+<footer>
+  <div><strong>Baterías de ion-litio: prevención y emergencias</strong> · Versión V003 · 31/12/2026 · 13:40 CET</div>
+  <div>Rubén Sbarsky · Material educativo autónomo sin dependencias externas. Ante emergencia real, llama al 112.</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Activa la ocultación progresiva de paneles una vez que JS funciona */
+  document.documentElement.classList.add("js-enabled");
+
+  /* -------------------------------------------------------------------------
+     1. DATOS DEL TUTORIAL (100 % fidelidad a V002 + estructura v3.0.0)
+  ------------------------------------------------------------------------- */
+  const SECTIONS = [
+    { id: "inicio", label: "Inicio" },
+    { id: "fundamentos", label: "Fundamentos" },
+    { id: "fallos", label: "Fallos y fuga térmica" },
+    { id: "alertas", label: "Señales de alerta" },
+    { id: "emergencia", label: "Emergencias" },
+    { id: "prevencion", label: "Prevención y carga" },
+    { id: "almacenamiento", label: "Almacenamiento y residuos" },
+    { id: "mitos", label: "Mitos, extinción y humos" },
+    { id: "casos", label: "10 casos prácticos" },
+    { id: "proyectos", label: "10 proyectos" },
+    { id: "prompts", label: "Prompts" },
+    { id: "preguntas", label: "33 preguntas" },
+    { id: "errores", label: "Errores" },
+    { id: "glosario", label: "Glosario" },
+    { id: "fuentes", label: "Fuentes" },
+    { id: "creditos", label: "Créditos" }
+  ];
+
+  const CASES = [
+    {
+      title: "Batería hinchada antes de salir",
+      situation: "Ves que la carcasa está abombada, pero no hay humo ni calor perceptible.",
+      objective: "Dejar de usarla y evitar cualquier intento de carga.",
+      materials: "Ninguno. Solo teléfono para contactar con soporte técnico.",
+      steps: [
+        "No enciendas ni montes la bicicleta para probar la batería.",
+        "No la conectes al cargador ni presiones la carcasa.",
+        "No intentes abrirla ni repararla.",
+        "Contacta con el fabricante o un técnico e informa de la deformación."
+      ],
+      result: "Batería fuera de servicio sin exposición adicional.",
+      rationale: "El abombamiento puede indicar presión interna o deterioro en las celdas; cargar o comprimir puede agravar el fallo.",
+      error: "Pensar que una deformación pequeña no importa.",
+      recovery: "Si ya habías comenzado a usarla, detén la actividad de inmediato y pide evaluación profesional; ante humo o calor intenso, evacúa y llama al 112."
+    },
+    {
+      title: "Cargador caliente y olor inusual",
+      situation: "Durante una carga notas olor extraño y calentamiento anormal.",
+      objective: "Evitar exposición y determinar si existe emergencia activa.",
+      materials: "Acceso seguro al enchufe de pared o interruptor remoto, solo si está lejos del riesgo.",
+      steps: [
+        "Observa a distancia si hay humo, siseos o calor creciente.",
+        "Si existen esos signos activos, sal inmediatamente y llama al 112.",
+        "Si solo hay anomalía estable, no toques el cargador ni el conector.",
+        "Corta la corriente únicamente desde un punto lejano y seguro; si tienes dudas, no lo hagas.",
+        "Solicita revisión profesional antes de volver a usar el conjunto."
+      ],
+      result: "Carga suspendida sin manipular el equipo sospechoso.",
+      rationale: "El olor químico o el exceso de calor pueden anticipar un fallo eléctrico o térmico; acercarse aumenta la exposición a gases y quemaduras.",
+      error: "Tocar el cargador o conector para comprobar cuánto quema.",
+      recovery: "Aléjate, ventila solo si ya estás fuera de peligro y sin permanecer en la sala ante humo; si los síntomas empeoran, llama al 112."
+    },
+    {
+      title: "Humo en el garaje",
+      situation: "La batería empieza a emitir humo dentro de un garaje compartido.",
+      objective: "Proteger a todas las personas presentes.",
+      materials: "Teléfono móvil para llamar al 112 desde el exterior.",
+      steps: [
+        "Avisa de inmediato a las personas cercanas.",
+        "Evacúa por una salida segura alejada del humo.",
+        "No intentes sacar ni mover la bicicleta.",
+        "Llama al 112 e informa de que se trata de una batería de ion-litio en un garaje compartido."
+      ],
+      result: "Personas a salvo fuera y servicios de emergencia en camino.",
+      rationale: "Un garaje cerrado acumula humo tóxico rápidamente y una batería en fallo puede encenderse de forma repentina durante el traslado.",
+      error: "Intentar sacar la bicicleta por la rampa.",
+      recovery: "Suéltala si aún no te has acercado a la zona de riesgo, prioriza la salida y avisa al 112."
+    },
+    {
+      title: "Incidente durante la noche",
+      situation: "Te despierta un ruido y ves humo cerca de la zona de carga.",
+      objective: "Salir de la vivienda sin exponerse al humo ni al fuego.",
+      materials: "Ninguno. No retrases la evacuación buscando pertenencias.",
+      steps: [
+        "No te acerques al origen ni desenchufes la batería.",
+        "Avisa a las personas de la vivienda sin demorar tu propia salida.",
+        "Evacúa por una ruta despejada evitando atravesar el humo.",
+        "Llama al 112 desde un lugar seguro en el exterior."
+      ],
+      result: "Evacuación inmediata de los ocupantes.",
+      rationale: "Durante la noche disminuye la reacción temprana y el humo puede incapacitar en pocos minutos en espacios cerrados.",
+      error: "Entrar o detenerse a recoger teléfono, llaves u objetos.",
+      recovery: "Sal cuanto antes y pide ayuda a vecinos o transeúntes para llamar al 112."
+    },
+    {
+      title: "Batería golpeada en una caída",
+      situation: "La bicicleta cayó de lado y la batería recibió un impacto.",
+      objective: "Evitar utilizar o cargar un paquete con posible daño interno.",
+      materials: "Datos de contacto del fabricante o taller autorizado.",
+      steps: [
+        "No cargues ni vuelvas a encender la batería tras el golpe.",
+        "No abras la carcasa para revisar el interior.",
+        "Contacta con el servicio técnico y describe la caída.",
+        "Mantén vigilancia pasiva a distancia; ante humo, siseo o calor intenso, evacúa y llama al 112."
+      ],
+      result: "Batería apartada del servicio hasta evaluación técnica.",
+      rationale: "Un golpe puede dañar el separador interno de una celda aunque la carcasa externa parezca intacta.",
+      error: "Probarla para ver si todavía funciona.",
+      recovery: "Deja de usarla de inmediato, anota lo ocurrido y solicita diagnóstico profesional."
+    },
+    {
+      title: "Carga en un dormitorio",
+      situation: "El único enchufe disponible está junto a la cama.",
+      objective: "Evitar cargar en una estancia que compromete el descanso y la evacuación.",
+      materials: "Manual del fabricante para confirmar condiciones permitidas.",
+      steps: [
+        "No cargues la batería mientras duermes ni bloquees la salida.",
+        "Evalúa una ubicación seca, despejada y compatible con el manual y las normas locales.",
+        "Si no existe una ubicación segura disponible, pospón la carga."
+      ],
+      result: "La carga solo se realiza en un lugar adecuado y con vigilancia despierta.",
+      rationale: "Si ocurre una fuga térmica junto a la cama, el humo y el fuego bloquean el tiempo de reacción y la ruta de escape.",
+      error: "Pensar que basta con dejar la puerta abierta.",
+      recovery: "Cambia el hábito de inmediato y planifica un punto alternativo seguro para futuras cargas."
+    },
+    {
+      title: "Batería que se apaga sola",
+      situation: "La asistencia eléctrica se corta de forma repetida y la autonomía cae de golpe.",
+      objective: "Distinguir una avería que exige revisión de una emergencia activa.",
+      materials: "Registro breve de los síntomas observados y datos del modelo.",
+      steps: [
+        "Deja de usar la batería si el fallo es nuevo o persistente.",
+        "No abras el paquete ni realices pruebas caseras.",
+        "Pide diagnóstico a un servicio técnico competente.",
+        "Si aparecen calor anormal, olor, humo o deformación, aplica el protocolo correspondiente."
+      ],
+      result: "Diagnóstico profesional previo antes de volver a circular.",
+      rationale: "Cortes y caídas bruscas de autonomía pueden deberse a desequilibrio, desgaste o fallo interno.",
+      error: "Seguir circulando hasta que falle por completo.",
+      recovery: "Detén su uso, evita cargarla y documenta el historial para el técnico."
+    },
+    {
+      title: "Batería aparentemente apagada",
+      situation: "Tras un incidente, ya no se observan llamas.",
+      objective: "Evitar una posible reignición y la exposición a gases o residuos.",
+      materials: "Ninguno. Espera indicaciones de los servicios de emergencia.",
+      steps: [
+        "No vuelvas a entrar al recinto afectado.",
+        "No toques restos, cables ni la bicicleta.",
+        "Permanece fuera hasta que bomberos autoricen el regreso."
+      ],
+      result: "Zona controlada por profesionales hasta confirmar seguridad.",
+      rationale: "Las celdas dañadas pueden retener calor suficiente para reactivar la combustión minutos u horas después.",
+      error: "Acercarse para comprobar si se enfrió.",
+      recovery: "Retrocede de inmediato a un lugar seguro y avisa a los bomberos si detectas humo o chasquidos nuevos."
+    },
+    {
+      title: "Batería vieja para desechar",
+      situation: "Una batería ya no ofrece autonomía suficiente y quieres retirarla.",
+      objective: "Gestionar el fin de vida por un canal autorizado.",
+      materials: "Datos de marca y modelo; información de cualquier daño previo.",
+      steps: [
+        "No la arrojes al contenedor doméstico ni la abandones.",
+        "Consulta al fabricante, distribuidor o gestor autorizado.",
+        "Informa claramente si presenta golpes, hinchazón u otros daños.",
+        "Sigue sus instrucciones de entrega confirmadas."
+      ],
+      result: "Entrega segura mediante un canal de gestión apropiado.",
+      rationale: "Las baterías de ion-litio contienen energía residual y materiales que pueden provocar incendios en camiones o plantas de basura.",
+      error: "Dejarla en un contenedor común.",
+      recovery: "Si aún no se ha retirado, recupérala solo si no está dañada ni caliente; si hay riesgo activo o duda, solicita instrucciones al gestor."
+    },
+    {
+      title: "Carga en un local público",
+      situation: "Quieres llevar una batería que ha mostrado anomalías a un bar para cargarla.",
+      objective: "Evitar trasladar un riesgo a otras personas y espacios cerrados.",
+      materials: "Teléfono para contactar con soporte técnico o gestor.",
+      steps: [
+        "No transportes ni cargues la batería sospechosa en el establecimiento.",
+        "Déjala fuera de servicio y solicita instrucciones al fabricante o gestor.",
+        "Si muestra signos activos de fallo, evacúa el área y llama al 112."
+      ],
+      result: "No se expone a terceros ni se bloquean salidas de locales públicos.",
+      rationale: "Una batería anómala puede fallar durante el traslado o en un entorno lleno de público no preparado.",
+      error: "Pensar que cambiar de enchufe soluciona el problema.",
+      recovery: "Detén la intención de trasladarla y mantén la batería apartada de zonas con personas hasta recibir orientación profesional."
+    }
+  ];
+
+  const PROJECTS = [
+    {
+      title: "Ficha de identificación de batería",
+      level: "Básico",
+      objective: "Registrar los datos clave del fabricante para consultar manuales, emergencias o garantías.",
+      requirements: "Hoja impresa o documento digital, manual del fabricante y etiquetas externas visibles de la batería (no abrir la carcasa).",
+      steps: [
+        "Lee el manual y la etiqueta externa sin desmontar nada.",
+        "Anota marca, modelo exacto y número de serie.",
+        "Registra tensión nominal (V), capacidad (Ah) y energía (Wh) si figura.",
+        "Guarda copia digital o impresa junto a la documentación de la bicicleta."
+      ],
+      result: "Ficha digital o impresa con datos verificables.",
+      criteria: "Marca, modelo, tensión, capacidad, número de serie y referencia al manual están completos sin datos inventados.",
+      caution: "No desmontar ni medir internamente; copiar únicamente datos visibles.",
+      guide: "Si un dato no aparece en la etiqueta ni en el manual, anota «No especificado» en lugar de estimarlo."
+    },
+    {
+      title: "Inventario de cargadores",
+      level: "Básico",
+      objective: "Relacionar cada batería con su cargador autorizado y referencia exacta.",
+      requirements: "Lista de cargadores existentes en casa, etiquetas de cada equipo y confirmación del fabricante.",
+      steps: [
+        "Separa visualmente cada cargador que tengas en casa.",
+        "Anota referencia de modelo, tensión de salida y corriente indicada en la etiqueta.",
+        "Contrasta cada cargador con la ficha oficial de tu batería.",
+        "Etiqueta el cargador compatible y aparta los dudosos o no autorizados."
+      ],
+      result: "Tabla de compatibilidad confirmada por el fabricante.",
+      criteria: "Cada batería está vinculada a un único cargador autorizado y claramente identificado.",
+      caution: "No deducir compatibilidad por la forma del conector.",
+      guide: "Si falta información técnica de un cargador antiguo, márcalo como «No usar hasta confirmar»."
+    },
+    {
+      title: "Inspección visual externa",
+      level: "Básico",
+      objective: "Establecer una rutina sencilla para detectar signos externos antes de cargar o circular.",
+      requirements: "Lista de control impresa o la checklist interactiva de la pestaña «Señales de alerta».",
+      steps: [
+        "Revisa a simple vista la carcasa buscando abombamientos o grietas.",
+        "Comprueba visualmente soportes, conectores y cables externos.",
+        "Verifica que no haya residuos ni manchas extrañas.",
+        "Anota fecha y cualquier cambio respecto a la revisión anterior."
+      ],
+      result: "Lista de control y registro periódico de incidencias.",
+      criteria: "Cubre carcasa, cables, residuos, olores/ruidos y golpes recientes.",
+      caution: "No abrir, presionar, oler de cerca ni manipular una batería dañada.",
+      guide: "Si detectas cualquier signo nuevo, detén el uso y pasa al protocolo de revisión profesional."
+    },
+    {
+      title: "Mapa de evacuación doméstico",
+      level: "Básico",
+      objective: "Visualizar rutas libres para salir con rapidez si ocurre una emergencia en casa.",
+      requirements: "Papel, lápiz o aplicación de dibujo sencilla y colaboración de los convivientes.",
+      steps: [
+        "Dibuja la distribución básica de la vivienda con todas las puertas y salidas.",
+        "Señala la ruta principal y una alternativa si existiera.",
+        "Marca dónde nunca deben colocarse baterías ni cargadores (pasillos, escaleras, salidas).",
+        "Acuerda un punto de reunión en el exterior."
+      ],
+      result: "Plano sencillo accesible a todas las personas que conviven.",
+      criteria: "Cualquier miembro de la casa identifica en segundos salida y punto de reunión.",
+      caution: "No ubicar baterías ni cargadores en rutas de salida.",
+      guide: "Coloca una copia visible en un lugar de paso sin obstruir puertas."
+    },
+    {
+      title: "Zona de carga segura",
+      level: "Intermedio",
+      objective: "Evaluar si el lugar habitual de carga cumple condiciones básicas de seguridad.",
+      requirements: "Manual de la batería, normativa local aplicable y lista de inspección visual.",
+      steps: [
+        "Comprueba que la zona sea seca y esté lejos de dormitorios y puertas de salida.",
+        "Verifica la distancia a materiales combustibles (cortinas, papel, ropa, madera).",
+        "Confirma que el enchufe y el cableado están en buen estado.",
+        "Documenta por qué la ubicación es adecuada o qué alternativas se usarán."
+      ],
+      result: "Decisión documentada sobre la ubicación conforme al fabricante.",
+      criteria: "Sin combustibles próximos, lejos de rutas de escape y con vigilancia posible.",
+      caution: "No construir una caja cerrada o recinto improvisado para encerrar una batería.",
+      guide: "Si ninguna zona de tu casa es segura, pospón la carga hasta resolver una ubicación conforme al fabricante."
+    },
+    {
+      title: "Tarjeta de emergencia 112",
+      level: "Básico",
+      objective: "Reunir los datos clave para hacer una llamada clara y rápida al 112.",
+      requirements: "Tarjeta pequeña, rotulador legible y dirección completa de la vivienda o garaje.",
+      steps: [
+        "Escribe dirección exacta, piso, portal y detalles de acceso para bomberos.",
+        "Añade la frase: «Batería de ion-litio de bicicleta eléctrica».",
+        "Incluye los cuatro recordatorios: avisar, evacuar, no manipular, llamar al 112.",
+        "Coloca la tarjeta cerca de la salida, lejos del lugar de carga."
+      ],
+      result: "Tarjeta legible situada en un punto seguro de salida.",
+      criteria: "Se lee de un vistazo y no obliga a acercarse a la zona de riesgo.",
+      caution: "No retrasar la llamada para completar datos secundarios.",
+      guide: "Revisa la tarjeta si te mudas o cambias el lugar de estacionamiento."
+    },
+    {
+      title: "Registro de mantenimiento",
+      level: "Intermedio",
+      objective: "Conservar el historial de uso, golpes, revisiones y sustituciones autorizadas.",
+      requirements: "Libreta u hoja de cálculo simple.",
+      steps: [
+        "Crea columnas para fecha, evento, síntoma observado y acción realizada.",
+        "Anota cada caída importante, error eléctrico o revisión técnica.",
+        "Adjunta comprobantes de reparaciones o piezas sustituidas por servicio autorizado.",
+        "Consulta el registro si aparecen cambios en autonomía o comportamiento."
+      ],
+      result: "Historial cronológico útil para detectar cambios graduales.",
+      criteria: "Cada incidencia incluye fecha, descripción objetiva y decisión tomada.",
+      caution: "No interpretar el registro como certificado de seguridad.",
+      guide: "Comparte este historial cuando solicites diagnóstico al fabricante o taller."
+    },
+    {
+      title: "Plan de gestión de batería dañada",
+      level: "Intermedio",
+      objective: "Tener localizados los contactos adecuados antes de necesitar desechar o evaluar una batería dañada.",
+      requirements: "Teléfono o navegador para consultar los canales oficiales del fabricante y gestores autorizados.",
+      steps: [
+        "Identifica el soporte del fabricante o vendedor oficial.",
+        "Localiza gestores autorizados de residuos en tu municipio.",
+        "Confirma por escrito o teléfono si aceptan baterías dañadas y en qué condiciones.",
+        "Guarda los contactos junto a la ficha de identificación."
+      ],
+      result: "Directorio de contactos y procedimiento confirmado.",
+      criteria: "Sabes exactamente a quién llamar y qué no debes hacer (no tirar al contenedor ni transportar sin permiso).",
+      caution: "No transportar ni embalar por cuenta propia una batería dañada sin instrucciones.",
+      guide: "Deja anotado el requisito de avisar expresamente si la batería sufrió daño o hinchazón."
+    },
+    {
+      title: "Formación familiar de respuesta",
+      level: "Intermedio",
+      objective: "Asegurar que todos los convivientes conozcan cómo reaccionar ante humo o fallo.",
+      requirements: "10 minutos en familia, mapa de evacuación y tarjeta 112.",
+      steps: [
+        "Explica las señales de advertencia principales (calor, hinchazón, olor, siseo, humo).",
+        "Repasa la regla principal: no tocar, no desenchufar con fuego/humo y salir.",
+        "Muestra la ruta de evacuación y el punto de reunión exterior.",
+        "Confirma que todos saben marcar el 112 y qué indicar."
+      ],
+      result: "Todas las personas comprenden la regla de no acercarse.",
+      criteria: "Cada conviviente sabe resumir qué haría si ve humo en la bicicleta.",
+      caution: "No hacer simulacros con fuego, humo ni baterías reales.",
+      guide: "Adapta el vocabulario si participan menores o personas mayores."
+    },
+    {
+      title: "Auditoría anual de seguridad",
+      level: "Avanzado",
+      objective: "Revisar de forma integral toda la documentación, equipos y planes preventivos una vez al año.",
+      requirements: "Ficha, inventario de cargadores, registro de mantenimiento, mapa, tarjeta 112 y contactos de gestores.",
+      steps: [
+        "Comprueba que los manuales y contactos siguen vigentes.",
+        "Repasa el historial de incidencias y el estado externo visible.",
+        "Verifica que el cargador y la zona de carga mantienen condiciones seguras.",
+        "Redacta acciones correctivas para cualquier carencia detectada."
+      ],
+      result: "Informe anual breve con hallazgos y mejoras planificadas.",
+      criteria: "Fecha de auditoría registrada, cada punto evaluado y pendientes asignados.",
+      caution: "No certificar el estado interno sin diagnóstico técnico profesional.",
+      guide: "Fija un recordatorio anual coincidiendo con el cambio de temporada o revisión general de la bicicleta."
+    }
+  ];
+
+  const PROMPTS = [
+    {
+      title: "Evaluación de manual",
+      use: "Para extraer especificaciones exactas de un manual oficial en PDF o texto sin inventar datos.",
+      text: "Analiza este manual de batería y extrae únicamente los datos explícitos: modelo, tensión, capacidad, cargador compatible, temperaturas permitidas, almacenamiento y advertencias. Señala qué datos no aparecen. No inventes especificaciones."
+    },
+    {
+      title: "Lista de inspección externa",
+      use: "Para adaptar una revisión puramente visual al modelo concreto de tu bicicleta.",
+      text: "Crea una lista de inspección visual externa para una batería de bicicleta eléctrica. No incluyas apertura, desmontaje, pruebas eléctricas caseras ni manipulación de una batería dañada."
+    },
+    {
+      title: "Plan de carga segura",
+      use: "Para revisar una ubicación doméstica considerando salidas, combustibles y límites normativos.",
+      text: "Ayúdame a evaluar una ubicación de carga según instrucciones del fabricante, separación de combustibles, vigilancia y rutas de evacuación. Distingue recomendaciones generales de requisitos legales que deban verificarse."
+    },
+    {
+      title: "Tarjeta de emergencia",
+      use: "Para redactar una nota breve y clara destinada a convivientes o familiares.",
+      text: "Redacta una tarjeta breve para convivientes: señales de alarma, evacuación, no manipular y llamada al 112."
+    },
+    {
+      title: "Comparación de cargadores",
+      use: "Para comprobar si dos fichas técnicas coinciden con la batería sin asumir compatibilidad por el conector.",
+      text: "Compara las especificaciones de estos dos cargadores con la ficha oficial de la batería. No declares compatibilidad si falta un dato esencial; identifica las diferencias y recomienda confirmación del fabricante."
+    },
+    {
+      title: "Gestión de batería dañada",
+      use: "Para redactar una consulta formal al fabricante o servicio técnico sobre una batería afectada.",
+      text: "Redacta un mensaje al fabricante describiendo los daños visibles y solicitando instrucciones seguras para evaluación, retirada y gestión. No recomiendes transportar la batería sin autorización."
+    },
+    {
+      title: "Explicación para principiantes",
+      use: "Para repasar conceptos clave de la pestaña Fundamentos con lenguaje sencillo y preciso.",
+      text: "Explica qué son celda, BMS y fuga térmica con analogías sencillas, pero sin simplificar hasta crear falsas garantías."
+    },
+    {
+      title: "Auditoría preventiva",
+      use: "Para identificar posibles omisiones al describir por escrito tu zona habitual de carga.",
+      text: "Audita esta descripción de mi zona de carga. Identifica riesgos de ubicación, obstáculos de evacuación y datos que faltan. No sustituyas una evaluación presencial profesional."
+    }
+  ];
+
+  /* Exactamente 33 preguntas: 11 básicas, 11 intermedias y 11 avanzadas */
+  const QA = [
+    /* Básico (1–11) */
+    { level: "basico", q: "¿Qué es una batería de ion-litio?", a: "Un sistema electroquímico recargable que almacena energía mediante el movimiento de iones de litio entre electrodos." },
+    { level: "basico", q: "¿Qué es una celda?", a: "La unidad electroquímica básica que forma parte del paquete de batería." },
+    { level: "basico", q: "¿Qué significa BMS?", a: "Battery Management System: sistema electrónico de gestión y supervisión de la batería." },
+    { level: "basico", q: "¿El BMS impide todos los incendios?", a: "No. Reduce ciertos riesgos, pero no puede prevenir todos los fallos internos, defectos o daños físicos." },
+    { level: "basico", q: "¿Qué es la fuga térmica?", a: "Un proceso de calentamiento interno autoacelerado que puede generar gases, rotura de la celda e incendio." },
+    { level: "basico", q: "¿Qué es la densidad energética?", a: "La cantidad de energía almacenada por unidad de masa o volumen." },
+    { level: "basico", q: "¿Qué hago si veo humo?", a: "Evacúa, aléjate, avisa a otras personas y llama al 112. No manipules la batería." },
+    { level: "basico", q: "¿Puedo cargar mientras duermo?", a: "No es una práctica prudente. Carga despierto, presente y siguiendo las instrucciones del fabricante." },
+    { level: "basico", q: "¿Puedo usar cualquier cargador que encaje?", a: "No. Debe ser el cargador autorizado y compatible con el modelo exacto." },
+    { level: "basico", q: "¿Qué hago si la batería está hinchada?", a: "Deja de usarla y cargarla. No la abras ni presiones; pide instrucciones profesionales." },
+    { level: "basico", q: "¿Debo tirar la batería a la basura?", a: "No. Debe gestionarse mediante un canal adecuado para baterías, comunicando si está dañada." },
+
+    /* Intermedio (12–22) */
+    { level: "intermedio", q: "¿El humo puede ser peligroso?", a: "Sí. Puede contener gases y partículas irritantes o tóxicas. Evita inhalarlo y sal al aire libre." },
+    { level: "intermedio", q: "¿Por qué puede incendiarse una batería?", a: "Por distintas causas: defectos, daños, cortocircuitos, sobrecalentamiento, cargadores inadecuados o deterioro." },
+    { level: "intermedio", q: "¿Puede incendiarse sin estar cargando?", a: "Sí. La carga no es la única condición en la que puede ocurrir un fallo." },
+    { level: "intermedio", q: "¿Desenchufar detiene la fuga térmica?", a: "No necesariamente. Las reacciones internas pueden continuar sin alimentación externa." },
+    { level: "intermedio", q: "¿Puede reencenderse después de apagarse?", a: "Sí. Puede persistir calor interno y producirse reignición." },
+    { level: "intermedio", q: "¿Qué señales requieren revisión?", a: "Deformación, calentamiento anormal, olor extraño, fugas, daños tras golpes o comportamiento eléctrico nuevo y persistente." },
+    { level: "intermedio", q: "¿Puedo llevar una batería sospechosa a un taller?", a: "No la transportes sin instrucciones. Contacta primero con fabricante o servicio técnico." },
+    { level: "intermedio", q: "¿Puedo guardar una batería al 100 % durante meses?", a: "Sigue las indicaciones del fabricante; el nivel adecuado para almacenamiento depende del modelo y la química." },
+    { level: "intermedio", q: "¿Puedo dejarla en un pasillo?", a: "No. Nunca debe comprometer una salida, escalera o ruta de evacuación." },
+    { level: "intermedio", q: "¿Qué hago tras una caída fuerte?", a: "No la cargues ni uses hasta recibir evaluación profesional; puede haber daño interno no visible." },
+    { level: "intermedio", q: "¿El olor permite identificar el producto químico?", a: "No. No intentes identificar gases oliéndolos; aléjate y evita la exposición." },
+
+    /* Avanzado (23–33) */
+    { level: "avanzado", q: "¿Una batería fría al tacto está necesariamente bien?", a: "No. La temperatura superficial no permite descartar daños internos." },
+    { level: "avanzado", q: "¿Puedo abrir la carcasa para inspeccionarla?", a: "No. Abrirla puede causar cortocircuitos, daños o exposición a materiales peligrosos." },
+    { level: "avanzado", q: "¿Puedo reemplazar celdas por mi cuenta?", a: "No es una reparación doméstica segura. Debe intervenir personal cualificado." },
+    { level: "avanzado", q: "¿Qué datos doy al 112?", a: "Dirección, acceso, que se trata de una batería de ion-litio y si hay humo, llamas o personas afectadas." },
+    { level: "avanzado", q: "¿Debo intentar sacar la bicicleta del edificio?", a: "No si hay humo, fuego o reacción activa. Evacúa sin exponerte y deja actuar a emergencias." },
+    { level: "avanzado", q: "¿Qué hago si una batería deja de arder?", a: "No te acerques ni reingreses. Puede reencenderse; espera la autorización de bomberos." },
+    { level: "avanzado", q: "¿Puedo usar una batería reacondicionada?", a: "Solo si procede de un proveedor competente, está documentada y es expresamente compatible." },
+    { level: "avanzado", q: "¿Todas las baterías de litio tienen la misma química?", a: "No. Existen distintas químicas y diseños con propiedades diferentes." },
+    { level: "avanzado", q: "¿El agua siempre es el agente adecuado?", a: "No debe improvisarse. La estrategia de extinción corresponde a los servicios de emergencia." },
+    { level: "avanzado", q: "¿Qué hago con una batería dañada al final de su vida?", a: "Contacta con fabricante, distribuidor o gestor autorizado y comunica claramente el daño." },
+    { level: "avanzado", q: "¿Una inspección visual certifica seguridad?", a: "No. Solo detecta algunos problemas externos; no descarta daños internos." }
+  ];
+
+  const ERRORS = [
+    {
+      cat: "seguridad",
+      catLabel: "Seguridad / riesgo",
+      title: "Seguir usando una batería hinchada",
+      cause: "Minimizar deformaciones leves porque todavía no hay humo ni calor.",
+      consequence: "Mantener en servicio un conjunto posiblemente dañado.",
+      prevention: "Dejar de usar y cargar; pedir evaluación profesional.",
+      recovery: "Detén su uso de inmediato, no presiones ni abras y contacta con soporte."
+    },
+    {
+      cat: "concepto",
+      catLabel: "Concepto",
+      title: "Creer que el BMS evita cualquier incendio",
+      cause: "Confundir protección electrónica con inmunidad total frente a fallos.",
+      consequence: "Falsa sensación de seguridad.",
+      prevention: "Entender que el BMS mitiga ciertos fallos, no todos.",
+      recovery: "Aplica medidas físicas de prevención y vigilancia durante cada carga."
+    },
+    {
+      cat: "herramienta",
+      catLabel: "Herramienta",
+      title: "Usar un cargador parecido",
+      cause: "Guiarse solo por la forma del conector o por el voltaje aproximado.",
+      consequence: "Incompatibilidad eléctrica o térmica.",
+      prevention: "Utilizar el cargador autorizado para el modelo exacto.",
+      recovery: "Descontinúa su uso, etiqueta los cargadores y confirma especificaciones."
+    },
+    {
+      cat: "seguridad",
+      catLabel: "Seguridad / riesgo",
+      title: "Desconectar durante un incendio",
+      cause: "Creer que cortar la corriente apagará el fallo químico.",
+      consequence: "Exposición directa al humo, calor o llamas.",
+      prevention: "Evacuar; no acercarse ni manipular enchufes o conectores.",
+      recovery: "Aléjate de inmediato y llama al 112 desde una zona segura."
+    },
+    {
+      cat: "procedimiento",
+      catLabel: "Procedimiento",
+      title: "Trasladar una batería sospechosa",
+      cause: "Intentar sacarla a la calle o llevarla a un taller/local público.",
+      consequence: "Exponer a otras personas y lugares durante el traslado.",
+      prevention: "No moverla; pedir instrucciones especializadas.",
+      recovery: "Mantén la zona despejada y coordina la gestión con fabricante o gestor."
+    },
+    {
+      cat: "procedimiento",
+      catLabel: "Procedimiento",
+      title: "Cargar mientras se duerme",
+      cause: "Aprovechar la noche por comodidad.",
+      consequence: "No detectar a tiempo una anomalía o humo.",
+      prevention: "Cargar despierto, presente y en un lugar adecuado.",
+      recovery: "Reorganiza tus rutinas para cargar únicamente con presencia despierta."
+    },
+    {
+      cat: "seguridad",
+      catLabel: "Seguridad / riesgo",
+      title: "Dejarla en un pasillo",
+      cause: "Falta de espacio alternativo en casa.",
+      consequence: "Bloquear una ruta de salida ante una emergencia.",
+      prevention: "Mantener libres puertas, pasillos y escaleras.",
+      recovery: "Reubica la bicicleta o busca una zona segura lejos de vías de escape."
+    },
+    {
+      cat: "concepto",
+      catLabel: "Concepto",
+      title: "Confiar en que el humo desaparecerá",
+      cause: "Subestimar la toxicidad del humo y el riesgo de reignición.",
+      consequence: "Exposición a gases peligrosos o reactivación del fuego.",
+      prevention: "Evacuar y esperar a los servicios de emergencia.",
+      recovery: "Sal al aire libre y no reingreses hasta autorización de bomberos."
+    },
+    {
+      cat: "herramienta",
+      catLabel: "Herramienta",
+      title: "Abrir el paquete para revisar celdas",
+      cause: "Intentar diagnosticar o reparar en casa.",
+      consequence: "Cortocircuito, daño mecánico o exposición a sustancias.",
+      prevention: "No abrir; recurrir a personal cualificado.",
+      recovery: "Si la carcasa fue manipulada, no cargues la batería y consulta con un profesional."
+    },
+    {
+      cat: "procedimiento",
+      catLabel: "Procedimiento",
+      title: "Tirar una batería al cubo",
+      cause: "Desconocimiento sobre el tratamiento de baterías usadas o dañadas.",
+      consequence: "Riesgo de incendio en la recogida y tratamiento de residuos.",
+      prevention: "Contactar con un gestor autorizado.",
+      recovery: "Informa al distribuidor o punto autorizado sobre el estado exacto antes de entregarla."
+    }
+  ];
+
+  const GLOSSARY = [
+    ["112", "Teléfono único de emergencias en España y la Unión Europea para incendios, urgencias sanitarias y rescate."],
+    ["Ah (Amperio-hora)", "Unidad habitual para expresar la capacidad de carga eléctrica de una batería."],
+    ["Ánodo", "Electrodo donde ocurre la oxidación durante la descarga. En muchas baterías comerciales se utiliza grafito."],
+    ["Batería", "Conjunto de celdas, carcasa, conexiones y gestión electrónica que almacena energía eléctrica."],
+    ["BMS", "Battery Management System: sistema electrónico de gestión, protección y supervisión de una batería."],
+    ["Capacidad", "Cantidad de carga eléctrica que puede entregar una batería; suele expresarse en Ah."],
+    ["Cátodo", "Electrodo que recibe iones de litio durante la descarga."],
+    ["Celda", "Unidad electroquímica básica de una batería."],
+    ["Cortocircuito", "Conexión eléctrica no prevista de muy baja impedancia que puede generar corrientes elevadas y calor."],
+    ["Densidad energética", "Energía almacenada por unidad de masa o volumen."],
+    ["Electrolito", "Medio que permite el transporte de iones entre electrodos; puede ser inflamable en muchas baterías comerciales."],
+    ["Extintor ABC", "Extintor diseñado para fuegos de sólidos (A), líquidos (B) y gases inflamables (C); no debe usarse como excusa para acercarse a una fuga térmica."],
+    ["Fuga térmica", "Proceso autoacelerado de calentamiento interno de una celda."],
+    ["Gestor autorizado", "Entidad habilitada para recoger, embalar, transportar o tratar baterías usadas o dañadas conforme a la normativa."],
+    ["Ion", "Átomo o molécula con carga eléctrica."],
+    ["Ion-litio", "Familia de tecnologías de baterías recargables basadas en el movimiento de iones de litio."],
+    ["Reignición", "Reaparición del fuego después de una aparente extinción."],
+    ["Separador", "Membrana que mantiene separados los electrodos y permite el paso de iones."],
+    ["Tensión (V)", "Diferencia de potencial eléctrico, medida en voltios (V)."],
+    ["Thermal runaway", "Expresión inglesa para fuga térmica."],
+    ["Vatio-hora (Wh)", "Unidad de energía; equivale a un vatio de potencia durante una hora."]
+  ].sort((a, b) => a[0].localeCompare(b[0], "es"));
+
+  /* -------------------------------------------------------------------------
+     2. UTILIDADES SEGURAS (persistencia local, escapes, feedback)
+  ------------------------------------------------------------------------- */
+  const STORAGE = {
+    theme: "ebike-battery-theme-v3",
+    font: "ebike-battery-font-v3",
+    checks: "ebike-battery-checks-v3"
+  };
+
+  function safeGet(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  /* Escapa caracteres especiales para inserción HTML segura */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  /* Copia segura al portapapeles con alternativa para iframe / file:// */
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        /* Continúa con alternativa clásica */
+      }
+    }
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    helper.style.pointerEvents = "none";
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(helper);
+    return ok;
+  }
+
+  /* -------------------------------------------------------------------------
+     3. MONTAJE REUTILIZABLE DEL SVG ORIGINAL (IDs únicos garantizados)
+  ------------------------------------------------------------------------- */
+  function mountSvg(containerId, uniqueSuffix) {
+    const tpl = document.getElementById("svg-src");
+    const target = document.getElementById(containerId);
+    if (!tpl || !target) return;
+    const raw = tpl.innerHTML.replace(/__ID__/g, uniqueSuffix);
+    target.innerHTML = raw;
+  }
+
+  mountSvg("heroSvgMount", "_hero");
+  mountSvg("creditsSvgMount", "_credits");
+
+  /* Control manual de pausa/reanudación de animación SVG */
+  const motionBtn = document.getElementById("toggleMotion");
+  if (motionBtn) {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      document.documentElement.classList.add("motion-paused");
+      motionBtn.setAttribute("aria-pressed", "true");
+      motionBtn.textContent = "▶ Animación reducida";
+    }
+    motionBtn.addEventListener("click", () => {
+      const paused = document.documentElement.classList.toggle("motion-paused");
+      motionBtn.setAttribute("aria-pressed", String(paused));
+      motionBtn.textContent = paused ? "▶ Reanudar animación" : "⏸ Pausar animación";
+      showToast(paused ? "Animación pausada" : "Animación reanudada");
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     4. NAVEGACIÓN: PESTAÑAS, TECLADO, ÍNDICE Y HASH
+  ------------------------------------------------------------------------- */
+  const tabsEl = document.getElementById("tabs");
+  const indexListEl = document.getElementById("indexLinks");
+  const indexBackdrop = document.getElementById("indexBackdrop");
+  const openIndexBtn = document.getElementById("openIndex");
+  const openIndexHeroBtn = document.getElementById("openIndexHero");
+  const closeIndexBtn = document.getElementById("closeIndex");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const pagerInfo = document.getElementById("pagerInfo");
+  const progressFill = document.getElementById("progressFill");
+
+  let currentIndex = 0;
+  let lastIndexOpener = null;
+
+  SECTIONS.forEach((sec, i) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "tab";
+    tab.id = "tab-" + sec.id;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", sec.id);
+    tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    tab.textContent = sec.label;
+    tab.addEventListener("click", () => showSection(i, true));
+    tab.addEventListener("keydown", (ev) => handleTabKeydown(ev, i));
+    tabsEl.appendChild(tab);
+
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + sec.id;
+    link.className = "btn index-link";
+    link.innerHTML = `<span>${escapeHtml(sec.label)}</span><span class="index-num">${i + 1} / ${SECTIONS.length}</span>`;
+    if (i === 0) link.setAttribute("aria-current", "page");
+    link.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      closeIndex();
+      showSection(i, true);
+    });
+    li.appendChild(link);
+    indexListEl.appendChild(li);
+  });
+
+  function handleTabKeydown(ev, idx) {
+    let target = null;
+    if (ev.key === "ArrowRight") target = (idx + 1) % SECTIONS.length;
+    if (ev.key === "ArrowLeft") target = (idx - 1 + SECTIONS.length) % SECTIONS.length;
+    if (ev.key === "Home") target = 0;
+    if (ev.key === "End") target = SECTIONS.length - 1;
+    if (target !== null) {
+      ev.preventDefault();
+      tabsEl.children[target].focus();
+      showSection(target, false);
+    }
+  }
+
+  function showSection(idx, scrollTop) {
+    currentIndex = Math.max(0, Math.min(SECTIONS.length - 1, idx));
+    const activeId = SECTIONS[currentIndex].id;
+
+    SECTIONS.forEach((sec, i) => {
+      const panel = document.getElementById(sec.id);
+      const isActive = i === currentIndex;
+      panel.classList.toggle("active", isActive);
+      panel.hidden = !isActive;
+
+      const tab = tabsEl.children[i];
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.setAttribute("tabindex", isActive ? "0" : "-1");
+
+      const idxLink = indexListEl.children[i].querySelector("a");
+      if (isActive) {
+        idxLink.setAttribute("aria-current", "page");
+      } else {
+        idxLink.removeAttribute("aria-current");
+      }
+    });
+
+    const activeTab = tabsEl.children[currentIndex];
+    if (activeTab && typeof activeTab.scrollIntoView === "function") {
+      activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === SECTIONS.length - 1;
+    pagerInfo.textContent = `${currentIndex + 1} / ${SECTIONS.length} · ${SECTIONS[currentIndex].label}`;
+    progressFill.style.width = `${((currentIndex + 1) / SECTIONS.length) * 100}%`;
+
+    try {
+      history.replaceState(null, "", "#" + activeId);
+    } catch (_) {
+      /* Entornos sin historial editable */
+    }
+
+    if (scrollTop) {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+  }
+
+  prevBtn.addEventListener("click", () => showSection(currentIndex - 1, true));
+  nextBtn.addEventListener("click", () => showSection(currentIndex + 1, true));
+
+  document.querySelectorAll("[data-goto]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-goto");
+      const found = SECTIONS.findIndex((s) => s.id === id);
+      if (found >= 0) showSection(found, true);
+    });
+  });
+
+  function openIndex(opener) {
+    lastIndexOpener = opener || openIndexBtn;
+    indexBackdrop.classList.add("open");
+    openIndexBtn.setAttribute("aria-expanded", "true");
+    closeIndexBtn.focus();
+  }
+
+  function closeIndex() {
+    if (!indexBackdrop.classList.contains("open")) return;
+    indexBackdrop.classList.remove("open");
+    openIndexBtn.setAttribute("aria-expanded", "false");
+    if (lastIndexOpener && typeof lastIndexOpener.focus === "function") {
+      lastIndexOpener.focus();
+    }
+  }
+
+  openIndexBtn.addEventListener("click", () => {
+    if (indexBackdrop.classList.contains("open")) {
+      closeIndex();
+    } else {
+      openIndex(openIndexBtn);
+    }
+  });
+  if (openIndexHeroBtn) {
+    openIndexHeroBtn.addEventListener("click", () => openIndex(openIndexHeroBtn));
+  }
+  closeIndexBtn.addEventListener("click", closeIndex);
+  indexBackdrop.addEventListener("click", (ev) => {
+    if (ev.target === indexBackdrop) closeIndex();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeIndex();
+  });
+
+  /* Carga inicial desde hash si coincide con una sección */
+  const initHash = (window.location.hash || "").replace("#", "");
+  const initIdx = SECTIONS.findIndex((s) => s.id === initHash);
+  showSection(initIdx >= 0 ? initIdx : 0, false);
+
+  /* -------------------------------------------------------------------------
+     5. TEMA CLARO / OSCURO, TAMAÑO DE LETRA E IMPRESIÓN
+  ------------------------------------------------------------------------- */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMeta = document.getElementById("themeMeta");
+
+  function applyTheme(mode) {
+    const isLight = mode === "light";
+    document.body.classList.toggle("light", isLight);
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+    themeToggle.setAttribute("aria-label", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    themeMeta.setAttribute("content", isLight ? "#FFF8F7" : "#1F1008");
+  }
+
+  applyTheme(safeGet(STORAGE.theme, "dark"));
+  themeToggle.addEventListener("click", () => {
+    const next = document.body.classList.contains("light") ? "dark" : "light";
+    applyTheme(next);
+    safeSet(STORAGE.theme, next);
+    showToast(next === "light" ? "Modo claro activado" : "Modo oscuro activado");
+  });
+
+  const FONT_STEPS = [0.9, 1, 1.12, 1.24];
+  let fontStepIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, Number(safeGet(STORAGE.font, "1"))));
+  if (Number.isNaN(fontStepIdx)) fontStepIdx = 1;
+
+  function applyFont() {
+    document.documentElement.style.setProperty("--font-scale", String(FONT_STEPS[fontStepIdx]));
+    safeSet(STORAGE.font, String(fontStepIdx));
+  }
+  applyFont();
+
+  document.getElementById("fontDown").addEventListener("click", () => {
+    if (fontStepIdx > 0) {
+      fontStepIdx -= 1;
+      applyFont();
+      showToast(`Tamaño de letra: ${Math.round(FONT_STEPS[fontStepIdx] * 100)} %`);
+    }
+  });
+  document.getElementById("fontUp").addEventListener("click", () => {
+    if (fontStepIdx < FONT_STEPS.length - 1) {
+      fontStepIdx += 1;
+      applyFont();
+      showToast(`Tamaño de letra: ${Math.round(FONT_STEPS[fontStepIdx] * 100)} %`);
+    }
+  });
+
+  /* Impresión: despliega temporalmente todos los details para que salga el manual completo */
+  let closedBeforePrint = [];
+  window.addEventListener("beforeprint", () => {
+    closedBeforePrint = Array.from(document.querySelectorAll("details:not([open])"));
+    closedBeforePrint.forEach((d) => d.setAttribute("open", ""));
+  });
+  window.addEventListener("afterprint", () => {
+    closedBeforePrint.forEach((d) => d.removeAttribute("open"));
+    closedBeforePrint = [];
+  });
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  /* -------------------------------------------------------------------------
+     6. RENDERIZADO DE CASOS, PROYECTOS, PROMPTS, 33 PREGUNTAS, ERRORES Y GLOSARIO
+  ------------------------------------------------------------------------- */
+  const casesRoot = document.getElementById("casesList");
+  CASES.forEach((c, i) => {
+    const d = document.createElement("details");
+    d.className = "accordion";
+    d.id = `caso-${i + 1}`;
+    const stepsHtml = c.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+    d.innerHTML = `
+      <summary><span>${i + 1}. ${escapeHtml(c.title)} <span class="tag">Ejemplo hipotético</span></span></summary>
+      <div class="details-body">
+        <p><strong>Situación o problema:</strong> ${escapeHtml(c.situation)}</p>
+        <p><strong>Objetivo:</strong> ${escapeHtml(c.objective)}</p>
+        <p><strong>Materiales o requisitos:</strong> ${escapeHtml(c.materials)}</p>
+        <p><strong>Procedimiento paso a paso:</strong></p>
+        <ol>${stepsHtml}</ol>
+        <p><strong>Resultado esperado:</strong> ${escapeHtml(c.result)}</p>
+        <p><strong>Explicación razonada:</strong> ${escapeHtml(c.rationale)}</p>
+        <p><strong>Error previsible:</strong> ${escapeHtml(c.error)}</p>
+        <p><strong>Cómo recuperarse:</strong> ${escapeHtml(c.recovery)}</p>
+      </div>`;
+    casesRoot.appendChild(d);
+  });
+
+  const projectsRoot = document.getElementById("projectsList");
+  PROJECTS.forEach((p, i) => {
+    const d = document.createElement("details");
+    d.className = "accordion";
+    d.id = `proyecto-${i + 1}`;
+    const stepsHtml = p.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+    d.innerHTML = `
+      <summary><span>${i + 1}. ${escapeHtml(p.title)} <span class="tag">${escapeHtml(p.level)}</span></span></summary>
+      <div class="details-body">
+        <p><span class="tag">Proyecto didáctico de prevención</span></p>
+        <p><strong>Objetivo:</strong> ${escapeHtml(p.objective)}</p>
+        <p><strong>Requisitos y materiales:</strong> ${escapeHtml(p.requirements)}</p>
+        <p><strong>Pasos de realización:</strong></p>
+        <ol>${stepsHtml}</ol>
+        <p><strong>Resultado esperado:</strong> ${escapeHtml(p.result)}</p>
+        <p><strong>Criterios de finalización:</strong> ${escapeHtml(p.criteria)}</p>
+        <p><strong>Guía orientativa:</strong> ${escapeHtml(p.guide)}</p>
+        <p><strong>Precaución:</strong> ${escapeHtml(p.caution)}</p>
+      </div>`;
+    projectsRoot.appendChild(d);
+  });
+
+  const promptsRoot = document.getElementById("promptsList");
+  PROMPTS.forEach((p, i) => {
+    const d = document.createElement("details");
+    d.className = "accordion";
+    d.id = `prompt-${i + 1}`;
+    if (i === 0) d.setAttribute("open", "");
+    d.innerHTML = `
+      <summary><span>${i + 1}. ${escapeHtml(p.title)}</span></summary>
+      <div class="details-body">
+        <p><span class="tag">Prompt didáctico elaborado para este tutorial</span></p>
+        <p><strong>Dónde y para qué se usa:</strong> ${escapeHtml(p.use)}</p>
+        <pre class="prompt-pre">${escapeHtml(p.text)}</pre>
+        <button type="button" class="copy-btn primary">Copiar prompt</button>
+      </div>`;
+    const copyBtn = d.querySelector(".copy-btn");
+    copyBtn.addEventListener("click", async () => {
+      const ok = await copyText(p.text);
+      if (ok) {
+        copyBtn.textContent = "Copiado ✓";
+        showToast("Prompt copiado al portapapeles");
+        setTimeout(() => { copyBtn.textContent = "Copiar prompt"; }, 2400);
+      } else {
+        copyBtn.textContent = "Selecciona y copia manualmente";
+        showToast("No se pudo copiar automáticamente; selecciona el texto");
+      }
+    });
+    promptsRoot.appendChild(d);
+  });
+
+  /* 33 preguntas: filtro por nivel + búsqueda textual */
+  const qaRoot = document.getElementById("qaList");
+  const qaCount = document.getElementById("qaCount");
+  const qaSearch = document.getElementById("qaSearch");
+  let activeQaLevel = "todos";
+
+  function renderQa() {
+    const filterText = qaSearch.value.trim().toLowerCase();
+    qaRoot.innerHTML = "";
+    let shown = 0;
+    let lastHeading = "";
+    const levelNames = {
+      basico: "Nivel 1: Básico (11 preguntas)",
+      intermedio: "Nivel 2: Intermedio (11 preguntas)",
+      avanzado: "Nivel 3: Avanzado (11 preguntas)"
+    };
+
+    QA.forEach((item, i) => {
+      if (activeQaLevel !== "todos" && item.level !== activeQaLevel) return;
+      const hay = (item.q + " " + item.a).toLowerCase();
+      if (filterText && !hay.includes(filterText)) return;
+
+      if (levelNames[item.level] !== lastHeading) {
+        const h = document.createElement("h3");
+        h.textContent = levelNames[item.level];
+        qaRoot.appendChild(h);
+        lastHeading = levelNames[item.level];
+      }
+
+      const d = document.createElement("details");
+      d.className = "qa";
+      d.id = `qa-${i + 1}`;
+      d.innerHTML = `
+        <summary><span>${i + 1}. ${escapeHtml(item.q)}</span></summary>
+        <div class="details-body"><p>${escapeHtml(item.a)}</p></div>`;
+      qaRoot.appendChild(d);
+      shown += 1;
+    });
+
+    qaCount.textContent = shown > 0
+      ? `Mostrando ${shown} de ${QA.length} preguntas.`
+      : "No hay preguntas que coincidan con tu búsqueda.";
+  }
+
+  document.querySelectorAll("[data-qa-level]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeQaLevel = btn.getAttribute("data-qa-level");
+      document.querySelectorAll("[data-qa-level]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderQa();
+    });
+  });
+  qaSearch.addEventListener("input", renderQa);
+  renderQa();
+
+  /* Errores: filtro por categoría */
+  const errorsGrid = document.getElementById("errorsGrid");
+  let activeErrCat = "todos";
+
+  function renderErrors() {
+    errorsGrid.innerHTML = "";
+    ERRORS.filter((err) => activeErrCat === "todos" || err.cat === activeErrCat)
+      .forEach((err, i) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.id = `error-${i + 1}`;
+        const tagClass = err.cat === "seguridad" ? "tag tag-danger" : "tag";
+        card.innerHTML = `
+          <span class="${tagClass}">${escapeHtml(err.catLabel)}</span>
+          <h3>${escapeHtml(err.title)}</h3>
+          <p><strong>Causa:</strong> ${escapeHtml(err.cause)}</p>
+          <p><strong>Consecuencia:</strong> ${escapeHtml(err.consequence)}</p>
+          <p><strong>Prevención:</strong> ${escapeHtml(err.prevention)}</p>
+          <p><strong>Recuperación:</strong> ${escapeHtml(err.recovery)}</p>`;
+        errorsGrid.appendChild(card);
+      });
+  }
+
+  document.querySelectorAll("[data-err-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeErrCat = btn.getAttribute("data-err-cat");
+      document.querySelectorAll("[data-err-cat]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderErrors();
+    });
+  });
+  renderErrors();
+
+  /* Glosario con filtro por letra y búsqueda */
+  const glossList = document.getElementById("glossaryList");
+  const glossSearch = document.getElementById("glossSearch");
+  const glossAlpha = document.getElementById("glossAlpha");
+  const glossCount = document.getElementById("glossCount");
+  let activeLetter = "TODAS";
+
+  function normalizeLetter(text) {
+    return text.charAt(0).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  const letters = ["TODAS", ...Array.from(new Set(GLOSSARY.map((t) => normalizeLetter(t[0]))))];
+  letters.forEach((letter) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ghost-sm pill-btn";
+    b.textContent = letter;
+    b.setAttribute("aria-pressed", String(letter === "TODAS"));
+    b.addEventListener("click", () => {
+      activeLetter = letter;
+      glossAlpha.querySelectorAll("button").forEach((el) => {
+        el.setAttribute("aria-pressed", String(el === b));
+      });
+      renderGlossary();
+    });
+    glossAlpha.appendChild(b);
+  });
+
+  function renderGlossary() {
+    const q = glossSearch.value.trim().toLowerCase();
+    glossList.innerHTML = "";
+    const filtered = GLOSSARY.filter(([term, def]) => {
+      const letterMatch = activeLetter === "TODAS" || normalizeLetter(term) === activeLetter;
+      const textMatch = !q || (term + " " + def).toLowerCase().includes(q);
+      return letterMatch && textMatch;
+    });
+
+    filtered.forEach(([term, def]) => {
+      const row = document.createElement("div");
+      row.className = "gloss-item";
+      row.innerHTML = `<div class="gloss-term">${escapeHtml(term)}</div><div>${escapeHtml(def)}</div>`;
+      glossList.appendChild(row);
+    });
+
+    glossCount.textContent = filtered.length > 0
+      ? `Mostrando ${filtered.length} de ${GLOSSARY.length} términos.`
+      : "No se encontraron términos que coincidan con el filtro actual.";
+  }
+
+  glossSearch.addEventListener("input", renderGlossary);
+  renderGlossary();
+
+  /* -------------------------------------------------------------------------
+     7. CHECKLISTS INTERACTIVAS (persistencia segura sin confirm())
+  ------------------------------------------------------------------------- */
+  let checkState = {};
+  try {
+    checkState = JSON.parse(safeGet(STORAGE.checks, "{}")) || {};
+  } catch (_) {
+    checkState = {};
+  }
+
+  function updateChecklistCounter(listId) {
+    const ul = document.querySelector(`[data-list-id="${listId}"]`);
+    const status = document.querySelector(`[data-status-for="${listId}"]`);
+    if (!ul || !status) return;
+    const boxes = ul.querySelectorAll('input[type="checkbox"][data-ck]');
+    const done = Array.from(boxes).filter((b) => b.checked).length;
+    status.textContent = `${done} / ${boxes.length} marcados`;
+  }
+
+  document.querySelectorAll('input[type="checkbox"][data-ck]').forEach((box) => {
+    const key = box.getAttribute("data-ck");
+    box.checked = Boolean(checkState[key]);
+    const list = box.closest("[data-list-id]");
+    box.addEventListener("change", () => {
+      checkState[key] = box.checked;
+      safeSet(STORAGE.checks, JSON.stringify(checkState));
+      if (list) updateChecklistCounter(list.getAttribute("data-list-id"));
+    });
+  });
+
+  document.querySelectorAll("[data-list-id]").forEach((ul) => {
+    updateChecklistCounter(ul.getAttribute("data-list-id"));
+  });
+
+  /* Confirmación en dos toques dentro del propio botón (sin confirm()) */
+  document.querySelectorAll(".reset-ck-btn").forEach((btn) => {
+    let confirmTimer = null;
+    btn.addEventListener("click", () => {
+      const listId = btn.getAttribute("data-reset-list");
+      if (btn.dataset.armed !== "true") {
+        btn.dataset.armed = "true";
+        btn.textContent = "¿Confirmar reinicio?";
+        confirmTimer = setTimeout(() => {
+          btn.dataset.armed = "false";
+          btn.textContent = "Reiniciar lista";
+        }, 4000);
+        return;
+      }
+      clearTimeout(confirmTimer);
+      btn.dataset.armed = "false";
+      btn.textContent = "Reiniciar lista";
+      const ul = document.querySelector(`[data-list-id="${listId}"]`);
+      if (!ul) return;
+      ul.querySelectorAll('input[type="checkbox"][data-ck]').forEach((box) => {
+        box.checked = false;
+        delete checkState[box.getAttribute("data-ck")];
+      });
+      safeSet(STORAGE.checks, JSON.stringify(checkState));
+      updateChecklistCounter(listId);
+      showToast("Lista reiniciada");
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     8. BUSCADOR GLOBAL EN TODO EL TUTORIAL
+  ------------------------------------------------------------------------- */
+  const toggleSearchBtn = document.getElementById("toggleSearch");
+  const searchDrawer = document.getElementById("searchDrawer");
+  const globalSearchInput = document.getElementById("globalSearch");
+  const globalSearchResults = document.getElementById("globalSearchResults");
+  const clearGlobalSearchBtn = document.getElementById("clearGlobalSearch");
+
+  /* Índice textual precalculado para búsquedas rápidas */
+  function buildSearchIndex() {
+    const entries = [];
+    SECTIONS.forEach((sec, secIdx) => {
+      const panel = document.getElementById(sec.id);
+      if (!panel) return;
+      const text = panel.textContent.replace(/\s+/g, " ").trim();
+      entries.push({
+        secIdx,
+        secLabel: sec.label,
+        title: sec.label,
+        snippet: text.slice(0, 140),
+        full: text.toLowerCase(),
+        targetId: sec.id
+      });
+    });
+
+    CASES.forEach((c, i) => {
+      entries.push({
+        secIdx: SECTIONS.findIndex((s) => s.id === "casos"),
+        secLabel: "10 casos prácticos",
+        title: `Caso ${i + 1}: ${c.title}`,
+        snippet: c.situation,
+        full: (c.title + " " + c.situation + " " + c.steps.join(" ") + " " + c.rationale).toLowerCase(),
+        targetId: `caso-${i + 1}`
+      });
+    });
+
+    PROJECTS.forEach((p, i) => {
+      entries.push({
+        secIdx: SECTIONS.findIndex((s) => s.id === "proyectos"),
+        secLabel: "10 proyectos",
+        title: `Proyecto ${i + 1}: ${p.title}`,
+        snippet: p.objective,
+        full: (p.title + " " + p.objective + " " + p.steps.join(" ")).toLowerCase(),
+        targetId: `proyecto-${i + 1}`
+      });
+    });
+
+    PROMPTS.forEach((p, i) => {
+      entries.push({
+        secIdx: SECTIONS.findIndex((s) => s.id === "prompts"),
+        secLabel: "Prompts",
+        title: `Prompt ${i + 1}: ${p.title}`,
+        snippet: p.use,
+        full: (p.title + " " + p.use + " " + p.text).toLowerCase(),
+        targetId: `prompt-${i + 1}`
+      });
+    });
+
+    QA.forEach((item, i) => {
+      entries.push({
+        secIdx: SECTIONS.findIndex((s) => s.id === "preguntas"),
+        secLabel: "33 preguntas",
+        title: `Pregunta ${i + 1}: ${item.q}`,
+        snippet: item.a,
+        full: (item.q + " " + item.a).toLowerCase(),
+        targetId: `qa-${i + 1}`,
+        isQa: true
+      });
+    });
+
+    GLOSSARY.forEach(([term, def]) => {
+      entries.push({
+        secIdx: SECTIONS.findIndex((s) => s.id === "glosario"),
+        secLabel: "Glosario",
+        title: term,
+        snippet: def,
+        full: (term + " " + def).toLowerCase(),
+        targetId: "glosario"
+      });
+    });
+
+    return entries;
+  }
+
+  const SEARCH_INDEX = buildSearchIndex();
+
+  function renderGlobalSearch() {
+    const q = globalSearchInput.value.trim().toLowerCase();
+    globalSearchResults.innerHTML = "";
+    if (q.length < 2) {
+      globalSearchResults.innerHTML = q.length === 1
+        ? '<p class="small">Escribe al menos 2 caracteres para buscar.</p>'
+        : "";
+      return;
+    }
+
+    const matches = SEARCH_INDEX.filter((item) => item.full.includes(q)).slice(0, 14);
+    if (matches.length === 0) {
+      globalSearchResults.innerHTML = '<p class="small">Sin resultados para esa búsqueda.</p>';
+      return;
+    }
+
+    matches.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-result-btn";
+      btn.innerHTML = `
+        <span class="search-result-section">${escapeHtml(m.secLabel)}</span>
+        <span>${escapeHtml(m.title)}</span>
+        <span class="search-result-snippet">${escapeHtml(m.snippet.slice(0, 115))}${m.snippet.length > 115 ? "…" : ""}</span>`;
+      btn.addEventListener("click", () => {
+        if (m.isQa) {
+          activeQaLevel = "todos";
+          qaSearch.value = "";
+          document.querySelectorAll("[data-qa-level]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-qa-level") === "todos"));
+          });
+          renderQa();
+        }
+        showSection(m.secIdx, false);
+        searchDrawer.classList.remove("open");
+        toggleSearchBtn.setAttribute("aria-expanded", "false");
+        const target = document.getElementById(m.targetId);
+        if (target) {
+          if (target.tagName === "DETAILS") target.setAttribute("open", "");
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.classList.add("search-highlight");
+            setTimeout(() => target.classList.remove("search-highlight"), 1800);
+          }, 80);
+        }
+      });
+      globalSearchResults.appendChild(btn);
+    });
+  }
+
+  toggleSearchBtn.addEventListener("click", () => {
+    const isOpen = searchDrawer.classList.toggle("open");
+    toggleSearchBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) globalSearchInput.focus();
+  });
+  globalSearchInput.addEventListener("input", renderGlobalSearch);
+  clearGlobalSearchBtn.addEventListener("click", () => {
+    globalSearchInput.value = "";
+    renderGlobalSearch();
+    globalSearchInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
